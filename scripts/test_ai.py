@@ -67,6 +67,20 @@ class AgentResources(unittest.TestCase):
                     self.assertEqual(data[8:12], b"WEBP")
                     self.assertEqual(data, (DOCS / "assets" / Path(url).name).read_bytes())
 
+    def test_editable_documents(self):
+        index = json.loads((AI / "manifest.json").read_text())
+        with ZipFile(AI / "artlesshand.zip") as bundle:
+            for view in ("document", "proposal"):
+                self.assertIn(view, index["views"])
+                file = DOCS / "assets" / Path(index["documents"][view]).name
+                self.assertEqual(bundle.read("artlesshand/assets/" + file.name), file.read_bytes())
+                with ZipFile(file) as word:
+                    self.assertIsNone(word.testzip())
+                    self.assertIn(b"Roboto Serif", word.read("word/styles.xml"))
+                    self.assertIn(b"0000FF", word.read("word/styles.xml"))
+                    self.assertIn(b"<w:tbl>" if view == "proposal" else b"ListBullet", word.read("word/document.xml"))
+                    self.assertNotIn(b'TargetMode="External"', word.read("word/_rels/document.xml.rels"))
+
     def test_downloads(self):
         index = json.loads((AI / "manifest.json").read_text())
         with ZipFile(AI / "artlesshand.zip") as bundle:

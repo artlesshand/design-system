@@ -10,7 +10,7 @@
     </script>
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
     <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
-    <link rel="stylesheet" href="library.css?v=c6150e5fef8b" />
+    <link rel="stylesheet" href="library.css?v=d64a67a187a3" />
     <link rel="stylesheet" href="assets/fls-buttons.css?v=8f18d88a7105" />
     <link rel="stylesheet" href="fls.css?v=17de111e8505" />
     <link rel="icon" href="assets/favicon.svg" />
@@ -33,7 +33,8 @@
           <option value="type">Type & colour</option>
           <option value="home">Homepage</option>
           <option value="case">Case study</option>
-          <option value="document">Document</option>
+          <option value="document">Working paper</option>
+          <option value="proposal">Proposal</option>
           <option value="audit">Coverage</option></select
         ><button
           class="ah-linkbutton"
@@ -1286,84 +1287,118 @@
       </section>
       <section
         id="ah-document"
-        class="ah-page"
+        class="ah-page ah-print"
         data-preview="document"
-        aria-label="Document"
+        aria-label="Working paper"
         hidden
       >
-        <div class="ah-doc-stage">
-          <article class="ah-doc">
-            <div class="ah-doc-head">
-              <span class="ah-meta">Farzan Balkani</span
-              ><span class="ah-meta">Working paper / 01</span>
-            </div>
-            <h1>How I lay out<br />a working paper</h1>
-            <p class="ah-muted">Design notes / Working draft</p>
+        <div class="doc-tools">
+          <button class="ah-linkbutton" data-go="proposal">View proposal</button
+          ><a href="assets/working-paper.docx" download
+            >Download working paper (.docx)</a
+          >
+        </div>
+        <div class="doc-desk">
+          <article class="manuscript">
+            <h1>Print Orders<br /><em>Choosing the Right Size</em></h1>
+            <h2>What Should We Change?</h2>
             <p>
-              I put the question at the top of the page. Someone reading five
-              minutes before a meeting should be able to find the decision, the
-              evidence and the next step.
+              I’d show the size of the printed image and the size of the paper
+              as soon as someone selects a photograph. A buyer with a frame at
+              home needs both measurements.
             </p>
-            <h2>1. Give the idea a clear hierarchy</h2>
+            <h2>Where the Confusion Starts</h2>
             <p>
-              Lead with the decision or question. Use headings to reveal the
-              structure, short paragraphs to develop the reasoning, and emphasis
-              only where it helps someone find the point.
+              Take a 20 × 30 cm photograph printed on a 30 × 40 cm sheet. If we
+              list only the image size, a buyer could order a frame ten
+              centimetres too short.
             </p>
-            <div class="ah-note">
-              <b class="ah-serif" style="font-size: 18px">The principle</b>
-              <p>
-                Make the most important thing easy to find, then give it enough
-                context to be understood.
-              </p>
-            </div>
-            <h2>2. Make consistency practical</h2>
+            <h3>What the buyer should see</h3>
+            <ul>
+              <li>Show the image and paper sizes next to the price.</li>
+              <li>
+                Draw the border to scale. Keep the crop fixed when the paper
+                size changes.
+              </li>
+              <li>Repeat the outer dimensions in the basket.</li>
+            </ul>
+            <h2>How We’ll Check</h2>
             <p>
-              A small set of reusable choices is easier to maintain. Start with
-              the patterns used most often, and add new ones when the work calls
-              for them.
+              Give five people a 30 × 40 cm frame and ask them to choose a
+              print. Before checkout, ask what they expect to arrive and which
+              edge they measured.
             </p>
-            <table class="ah-table">
+            <h3>Decision</h3>
+            <p>
+              Keep the two measurements if all five choose a sheet that fits. If
+              anyone still chooses by image size alone, test a label that starts
+              with the frame size.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section
+        id="ah-proposal"
+        class="ah-page ah-print"
+        data-preview="proposal"
+        aria-label="Proposal"
+        hidden
+      >
+        <div class="doc-tools">
+          <button class="ah-linkbutton" data-go="document">
+            View working paper</button
+          ><a href="assets/proposal.docx" download>Download proposal (.docx)</a>
+        </div>
+        <div class="doc-desk">
+          <article class="manuscript">
+            <h1>Print Shop Redesign</h1>
+            <p class="subtitle">Design &amp; Usability Testing</p>
+            <h2>1. The Opportunity</h2>
+            <p>
+              People buying a print for an existing frame need to know whether
+              it fits. I propose a two-week trial on the product page and in the
+              basket before we change the rest of the shop.
+            </p>
+            <h2>2. Scope of Work</h2>
+            <h3>Week one</h3>
+            <p>
+              I’ll use three photographs from your catalogue to build a mobile
+              prototype. Each will show the image, paper and border at the same
+              scale.
+            </p>
+            <h3>Week two</h3>
+            <p>
+              I’ll test the prototype with five buyers, revise the size selector
+              and hand over the designs and test notes. Your team will supply
+              the photographs and recruit the buyers.
+            </p>
+            <h2>3. Fees and Approval</h2>
+            <table>
               <thead>
                 <tr>
-                  <th>Foundation</th>
-                  <th>Application</th>
+                  <th>Milestone</th>
+                  <th>Payment due</th>
+                  <th>Share</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Roboto Serif</td>
-                  <td>Titles, headings and key quotations</td>
+                  <td>Prototype</td>
+                  <td>At kickoff</td>
+                  <td>50%</td>
                 </tr>
                 <tr>
-                  <td>Open Sans</td>
-                  <td>Body copy, tables and supporting detail</td>
-                </tr>
-                <tr>
-                  <td>Signature blue</td>
-                  <td>Primary headings, links and takeaway rules</td>
+                  <td>Revised designs</td>
+                  <td>At handover</td>
+                  <td>50%</td>
                 </tr>
               </tbody>
             </table>
-            <h2>3. Keep evidence close</h2>
             <p>
-              Place a source, qualification or next step alongside the statement
-              it supports. The reader should be able to understand both the
-              conclusion and its limits.
+              The design fee is [amount and currency]. Development and
+              participant costs are separate. To start, please confirm the fee
+              and the date the photographs will be ready.
             </p>
-            <div class="ah-note">
-              <b>Next step</b>
-              <p>
-                Review the system in a document, a homepage and a case study
-                before applying it to the live portfolio.
-              </p>
-            </div>
-            <footer
-              class="ah-footer"
-              style="border-top: 1px solid var(--ah-line); padding-top: 16px"
-            >
-              <span>artlesshand.com</span><span>01</span>
-            </footer>
           </article>
         </div>
       </section>

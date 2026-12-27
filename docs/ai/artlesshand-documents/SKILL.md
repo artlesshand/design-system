@@ -5,10 +5,9 @@ description: Create or typeset Artlesshand working papers, proposals, case studi
 
 # Artlesshand documents
 
-Use the requested editor and keep the original document editable. Preserve links, comments, citations, numerical precision and the author’s claims. For the visual rules see [DESIGN.md](references/DESIGN.md). The [working paper](https://artlesshand.github.io/design-system/library.html?view=document) is a visual reference.
+Read the [typesetting guide](references/documents.md) for page geometry, spacing, native styles, partnership pitches, audits and Persian text. Use [DESIGN.md](references/DESIGN.md) for the wider design system.
 
-1. Find the decision, evidence and next step in the supplied text. If the task is formatting only, keep the wording. Where writing is in scope, turn vague headings into concrete questions.
-2. Use native paragraph styles. Start a printed page with a short identifier and a blue Roboto Serif title around 26pt. Try black 17pt section headings, Open Sans body at 11–12pt and 9–10pt captions. These are print equivalents of the web specimen. Respect the document’s paper size and test long titles. If fonts are unavailable, use Georgia and Arial and mention the substitution.
-3. Keep paper white, ink #111111 and the title #0000FF. Use a blue left rule on a single takeaway. Orange belongs in a small accent, never a paragraph. Avoid coloured section boxes.
-4. Use native tables, repeat headers across pages, align units and decimals, and keep the evidence beside its source. Keep a heading with its opening paragraph. Avoid single-line carryovers and clipped footers.
-5. Inspect the export page by page if possible. Check for substitution, bad wraps, breaks, missing links and shifted columns. Deliver in the requested format and distinguish a checked export from an unrendered source.
+1. Keep the requested editor, page size, language and editable structure. A supplied reference takes priority. Preserve wording when formatting, along with comments, links, claims and numbers.
+2. Choose the layout by the reader’s task. The [working paper](assets/working-paper.docx) sets a 23 pt black subject above a same-size italic purpose. Set 17 pt blue sections, 13 pt black subheads and 11 pt Roboto Serif body. Start with the recommendation, show the evidence and close with the decision or test.
+3. For a [proposal](assets/proposal.docx), set the project in 28 pt blue, then an 18 pt italic service line. Use dark numbered 15 pt sections, 12 pt subheads and 11 pt Roboto Serif at 1.5 spacing. State scope, responsibilities, delivery, exclusions and approval. Use a native milestone table for agreed terms. Treat example copy and payment splits as fictional. Leave missing terms explicit.
+4. Apply paragraph styles first and character emphasis second. Keep native lists, repeat table headers, align numeric columns and keep headings with their first paragraph. Check the outline, page breaks, links and font substitutions after export. Report any unverified format or substitution.

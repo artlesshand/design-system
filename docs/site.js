@@ -169,7 +169,8 @@ const entries = [
   ["Templates"],
   ["home", "Homepage", "portfolio"],
   ["case", "Case study", "atlas"],
-  ["document", "Document", "print paper"],
+  ["document", "Working paper", "document print google docs word brief letter"],
+  ["proposal", "Proposal", "document print google docs word scope fees table"],
   ["audit", "Coverage", "accessibility benchmark guidelines"],
 ];
 const catalogue = get("#catalogue"),

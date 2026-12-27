@@ -302,9 +302,16 @@ FLS uses the studio blue and warmer orange under **fls**. Its printed scenes sit
 
 ## Typography
 
-Use Roboto Serif 500 for titles and Open Sans for reading and controls. Emphasise one meaningful word in blue italic. A long heading may need a quieter style. Let it wrap naturally before shrinking it. Reserve the large display for a short opening line. Body copy works best at 55–70 characters per line. FLS uses Raleway 600 for headlines and Raleway for its studio interface.
+On screen, use Roboto Serif 500 for interface titles and Open Sans for reading and controls. Emphasise one meaningful word in blue italic. A long heading may need a quieter style. Let it wrap naturally before shrinking it. Reserve the large display for a short opening line. Body copy works best at 55–70 characters per line. FLS uses Raleway 600 for headlines and Raleway for its studio interface.
 
-For a working paper, start with the decision or question. Use a blue serif title, black section headings, left-aligned paragraphs, and one takeaway with a blue rule. Put the source beside the claim. For print, keep a heading with the first paragraph and check page breaks in the actual export.
+### Documents and proposals
+
+Use Roboto Serif throughout the two [document templates](https://artlesshand.github.io/design-system/#documents). Use #0000FF on white. Choose which level carries the blue according to how people will read the document.
+
+- A working paper uses a black 23 pt bold subject and an italic second line at the same size. The argument unfolds through blue 17 pt sections and black 13 pt subheads. Set the 11 pt body at 1.15 spacing with 72 pt margins on US Letter.
+- A proposal uses a blue 28 pt title and black 18 pt italic service line. Number the dark 15 pt sections, with 12 pt subheads. Use an 11 pt body at 1.5 spacing and a native table for milestones and fees. On US Letter allow 50 pt above and below, 59 pt on each side.
+
+Keep the source beside the claim. Preserve local type and script in a supplied template. See the [typesetting guide](https://artlesshand.github.io/design-system/assets/documents.md) for print settings, partnership pitches, audit reports and Persian text.
 
 ## Layout
 

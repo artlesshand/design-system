@@ -6,6 +6,8 @@
 4. For FLS use `assets/fls-buttons.css` with Raleway 700. Choose a variant and copy its markup from the [button examples](https://artlesshand.github.io/design-system/#fls-buttons).
 5. Use [the art direction notes](assets/art-direction.md) to choose a reference. Each illustration has a light and a dark file. Choose the appropriate edition for the page. The FLS comic is available for comparison on the [public site](https://artlesshand.github.io/design-system/#fls).
 
+For documents read [the typesetting guide](assets/documents.md) and use the matching editable [working paper](assets/working-paper.docx) or [proposal](assets/proposal.docx). Replace all sample terms with the actual brief.
+
 ## Example requests
 
 - Use `$artlesshand-ui` to design a booking form with a date-range error. Keep my existing checkout logic.

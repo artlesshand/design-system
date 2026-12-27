@@ -8,6 +8,9 @@
 - [Machine-readable index](https://artlesshand.github.io/design-system/ai/manifest.json): Sections, previews, skills and downloads.
 - [Tokens](https://artlesshand.github.io/design-system/ai/tokens.json): JSON equivalent of the design front matter.
 - [CSS](https://artlesshand.github.io/design-system/assets/tokens.css): Runtime variables including both themes and reduced motion.
+- [Typesetting](https://artlesshand.github.io/design-system/assets/documents.md): Print hierarchy, page sizes and proposal tables.
+- [Working paper](https://artlesshand.github.io/design-system/assets/working-paper.docx): Editable DOCX.
+- [Proposal](https://artlesshand.github.io/design-system/assets/proposal.docx): Editable DOCX.
 - [Illustration notes](https://artlesshand.github.io/design-system/assets/art-direction.md): How to plan and review the six drawings.
 - [FLS buttons](https://artlesshand.github.io/design-system/assets/fls-buttons.css): Studio action styles and interaction states.
 
@@ -34,5 +37,6 @@
 - [Type & colour](https://artlesshand.github.io/design-system/library.html?view=type)
 - [Homepage](https://artlesshand.github.io/design-system/library.html?view=home)
 - [Case study](https://artlesshand.github.io/design-system/library.html?view=case)
-- [Document](https://artlesshand.github.io/design-system/library.html?view=document)
+- [Working paper](https://artlesshand.github.io/design-system/library.html?view=document)
+- [Proposal](https://artlesshand.github.io/design-system/library.html?view=proposal)
 - [Coverage](https://artlesshand.github.io/design-system/library.html?view=audit)

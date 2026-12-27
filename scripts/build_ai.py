@@ -184,6 +184,10 @@ def write_kit():
     kit["assets/art-direction.md"] = (ASSETS / "art-direction.md").read_bytes()
     index["artDirection"] = BASE + "assets/art-direction.md"
     index["studioButtons"] = BASE + "assets/fls-buttons.css"
+    index["documents"] = {}
+    for key, name in (("guide", "documents.md"), ("document", "working-paper.docx"), ("proposal", "proposal.docx")):
+        kit["assets/" + name] = (ASSETS / name).read_bytes()
+        index["documents"][key] = BASE + "assets/" + name
     index["illustrations"] = {}
     for scene in ("letterform", "proofs", "critique", "shoot", "frames", "camera"):
         index["illustrations"][scene] = {}
@@ -218,6 +222,9 @@ def write_kit():
              "- [Machine-readable index]("+BASE+"ai/manifest.json): Sections, previews, skills and downloads.",
              "- [Tokens]("+links["tokens"]+"): JSON equivalent of the design front matter.",
              "- [CSS]("+links["css"]+"): Runtime variables including both themes and reduced motion.",
+             "- [Typesetting]("+index["documents"]["guide"]+"): Print hierarchy, page sizes and proposal tables.",
+             "- [Working paper]("+index["documents"]["document"]+"): Editable DOCX.",
+             "- [Proposal]("+index["documents"]["proposal"]+"): Editable DOCX.",
              "- [Illustration notes]("+index["artDirection"]+"): How to plan and review the six drawings.",
              "- [FLS buttons]("+index["studioButtons"]+"): Studio action styles and interaction states.", "", "## Skills", ""]
     for name, item in index["skills"].items():

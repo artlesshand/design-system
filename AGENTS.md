@@ -19,3 +19,5 @@ For design work read [DESIGN.md](DESIGN.md). Use Artlesshand by default. Use the
 - Run `python3 scripts/build_ai.py` after relevant changes. Verify with `python3 scripts/build_ai.py --check`. Include updated generated outputs with their sources.
 - Check the affected views on a phone and desktop in both themes. Confirm keyboard control, content overflow, reduced motion and honest demo states. Report any untested checks.
 - Keep local exports, private workspace files and credentials out of public downloads. Changes pushed to main publish through GitHub Pages. Only publish when authorised.
+
+For changes to the working paper or proposal, edit the manuscript in `docs/library.html`, run `python3 scripts/build_documents.py` with python-docx and lxml, then rebuild the AI kit. Inspect the exported pages before publishing.

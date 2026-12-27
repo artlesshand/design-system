@@ -930,44 +930,6 @@
   background: var(--ah-blue);
   margin-bottom: 8px;
 }
-#ah-system .ah-doc-stage {
-  background: var(--color-surface);
-  padding: 40px 24px;
-}
-#ah-system .ah-doc {
-  max-width: 740px;
-  margin: auto;
-  background: var(--color-paper);
-  padding: 56px 60px;
-}
-#ah-system .ah-doc-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 18px;
-}
-#ah-system .ah-doc h1 {
-  font-size: 35px;
-  line-height: 1.3;
-  margin: 26px 0 18px;
-  color: var(--ah-blue);
-}
-#ah-system .ah-doc h2 {
-  font-size: 23px;
-  margin: 30px 0 16px;
-}
-#ah-system .ah-doc p {
-  font-size: 14px;
-  line-height: 1.85;
-  margin-bottom: 18px;
-}
-#ah-system .ah-doc .ah-table {
-  font-size: 14px;
-}
-#ah-system .ah-doc .ah-table th {
-  font-size: 14px;
-}
 @media (max-width: 640px) {
   #ah-system .ah-top {
     padding: 24px 20px;
@@ -1066,15 +1028,6 @@
   }
   #ah-system summary {
     font-size: 17px;
-  }
-  #ah-system .ah-doc-stage {
-    padding: 20px 8px;
-  }
-  #ah-system .ah-doc {
-    padding: 32px 22px;
-  }
-  #ah-system .ah-doc h1 {
-    font-size: 28px;
   }
   #ah-system .ah-phone-content {
     padding: 20px;
@@ -1236,9 +1189,6 @@ html[data-theme="dark"] #ah-system .work-art {
   max-height: 90vh;
   overflow: auto;
 }
-#ah-system .ah-doc p {
-  font-size: 16px;
-}
 #ah-system .ah-phone-head {
   gap: 8px;
   flex-wrap: wrap;
@@ -1281,15 +1231,6 @@ html[data-theme="dark"] #ah-system .work-art {
   #ah-system .ah-metric strong {
     font-size: 26px;
     margin: 0;
-  }
-  #ah-system .ah-doc-stage {
-    padding: 0;
-  }
-  #ah-system .ah-doc {
-    padding: 24px 0;
-  }
-  #ah-system .ah-doc-head {
-    flex-wrap: wrap;
   }
   #ah-system .ah-table {
     font-size: 14px;
@@ -1355,17 +1296,211 @@ html[data-theme="dark"] #ah-system .work-art {
     padding: 22px;
   }
 }
+
+#ah-system .doc-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin: 12px auto;
+  max-width: 816px;
+}
+#ah-system .doc-tools :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 15px var(--font-body);
+  text-underline-offset: 5px;
+  color: var(--color-link);
+  text-decoration: underline;
+}
+#ah-system .doc-desk {
+  background: var(--color-surface);
+  padding: 32px clamp(12px, 2vw, 32px);
+}
+#ah-system .manuscript {
+  --doc-ink: var(--color-ink);
+  --doc-blue: var(--color-link);
+  box-sizing: border-box;
+  margin: auto;
+  color: var(--doc-ink);
+  background: var(--color-paper);
+  max-width: 612pt;
+  min-height: 792pt;
+  padding: clamp(36px, 8vw, 72pt);
+  font: 400 11pt/1.15 var(--font-display);
+}
+#ah-system .manuscript :is(h1, h2, h3, p, li, table) {
+  font: inherit;
+  letter-spacing: normal;
+  color: inherit;
+}
+#ah-system .manuscript h1 {
+  font-weight: 700;
+  font-size: 23pt;
+  margin: 0 0 6pt;
+}
+#ah-system .manuscript h1 em {
+  font-weight: 400;
+}
+#ah-system .manuscript h2 {
+  font-weight: 700;
+  font-size: 17pt;
+  color: var(--doc-blue);
+  margin: 18pt 0 4pt;
+}
+#ah-system .manuscript h3 {
+  font-weight: 700;
+  font-size: 13pt;
+  margin: 14pt 0 4pt;
+}
+#ah-system .manuscript p,
+#ah-system .manuscript ul {
+  margin: 12pt 0;
+}
+#ah-system .manuscript ul {
+  padding-left: 36pt;
+}
+#ah-system .manuscript li {
+  margin: 5pt 0;
+}
+#ah-system #ah-proposal .manuscript {
+  padding: clamp(32px, 6vw, 50pt) clamp(32px, 7vw, 59pt);
+  line-height: 1.5;
+}
+#ah-system #ah-proposal h1 {
+  font-size: 28pt;
+  color: var(--doc-blue);
+  line-height: 1;
+}
+#ah-system #ah-proposal .subtitle {
+  font-size: 18pt;
+  font-style: italic;
+  margin: 10pt 0 26pt;
+  line-height: 1;
+}
+#ah-system #ah-proposal h2 {
+  font-size: 15pt;
+  color: inherit;
+  margin: 16pt 0 7pt;
+}
+#ah-system #ah-proposal h3 {
+  font-size: 12pt;
+  margin: 10pt 0 2pt;
+}
+#ah-system #ah-proposal p {
+  margin: 0 0 6pt;
+}
+#ah-system .manuscript table {
+  border-collapse: collapse;
+  width: 100%;
+  line-height: 1.15;
+  margin: 0 0 12pt;
+}
+#ah-system .manuscript :is(td, th) {
+  padding: 4pt 6pt;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+#ah-system .manuscript th {
+  background: var(--color-soft);
+}
+#ah-system .manuscript tr > :last-child {
+  text-align: right;
+  width: 18%;
+}
+#ah-system .manuscript tr > :first-child {
+  width: 42%;
+}
+:root[data-theme="light"] #ah-system .manuscript {
+  --doc-ink: #000;
+}
+:root[data-theme="light"] #ah-system #ah-proposal .manuscript {
+  --doc-ink: #242221;
+}
+:root[data-theme="light"] #ah-system .manuscript th {
+  background: #f4f2ed;
+}
+@media screen and (max-width: 740px) {
+  #ah-system .doc-desk {
+    padding: 0;
+    background: none;
+  }
+  #ah-system :is(#ah-document, #ah-proposal) .manuscript {
+    padding: 24px 0;
+    min-height: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+  #ah-system :is(#ah-document, #ah-proposal) h1 {
+    font-size: clamp(26px, 6vw, 34px);
+    line-height: 1.18;
+  }
+  #ah-system #ah-document h1 em,
+  #ah-system #ah-proposal .subtitle {
+    font-size: 21px;
+    line-height: 1.22;
+  }
+  #ah-system .manuscript ul {
+    padding-left: 22px;
+  }
+  #ah-system .manuscript :is(th, td) {
+    padding: 9px 5px;
+  }
+  #ah-system .manuscript table {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  #ah-system .manuscript tr > :first-child {
+    width: 38%;
+  }
+  #ah-system .manuscript tr > :last-child {
+    width: auto;
+  }
+}
+@page working {
+  size: letter;
+  margin: 72pt;
+}
+@page offer {
+  size: letter;
+  margin: 50pt 59pt;
+}
 @media print {
-  #ah-system .ah-top {
+  #ah-system .ah-top,
+  #ah-system .doc-tools {
     display: none;
   }
-  #ah-system .ah-doc-stage,
-  #ah-system .ah-doc {
-    padding: 0;
-    background: white;
-    color: #111;
+  #ah-system #ah-document {
+    page: working;
   }
-  #ah-system .ah-doc h1 {
-    color: blue;
+  #ah-system #ah-proposal {
+    page: offer;
+  }
+  :root:has(.ah-print:not([hidden])) {
+    color-scheme: light;
+  }
+  body:has(.ah-print:not([hidden])),
+  #ah-system:has(.ah-print:not([hidden])),
+  #ah-system .ah-print,
+  #ah-system .doc-desk,
+  #ah-system :is(#ah-document, #ah-proposal) .manuscript {
+    background: white;
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+    max-width: none;
+    --doc-blue: #0000ff;
+    --doc-ink: #000;
+    --color-border: #d2cec8;
+    --color-soft: #f4f2ed;
+  }
+  #ah-system .manuscript :is(h1, h2, h3) {
+    break-after: avoid;
+  }
+  #ah-system .manuscript :is(li, tr) {
+    break-inside: avoid;
   }
 }

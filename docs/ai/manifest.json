@@ -11,6 +11,7 @@
     "library": "https://artlesshand.github.io/design-system/#library",
     "motion": "https://artlesshand.github.io/design-system/#motion",
     "patterns": "https://artlesshand.github.io/design-system/#patterns",
+    "documents": "https://artlesshand.github.io/design-system/#documents",
     "illustrations": "https://artlesshand.github.io/design-system/#illustrations",
     "fls": "https://artlesshand.github.io/design-system/#fls",
     "fls-buttons": "https://artlesshand.github.io/design-system/#fls-buttons",
@@ -70,8 +71,12 @@
       "url": "https://artlesshand.github.io/design-system/library.html?view=case"
     },
     "document": {
-      "title": "Document",
+      "title": "Working paper",
       "url": "https://artlesshand.github.io/design-system/library.html?view=document"
+    },
+    "proposal": {
+      "title": "Proposal",
+      "url": "https://artlesshand.github.io/design-system/library.html?view=proposal"
     },
     "audit": {
       "title": "Coverage",
@@ -107,6 +112,11 @@
   },
   "artDirection": "https://artlesshand.github.io/design-system/assets/art-direction.md",
   "studioButtons": "https://artlesshand.github.io/design-system/assets/fls-buttons.css",
+  "documents": {
+    "guide": "https://artlesshand.github.io/design-system/assets/documents.md",
+    "document": "https://artlesshand.github.io/design-system/assets/working-paper.docx",
+    "proposal": "https://artlesshand.github.io/design-system/assets/proposal.docx"
+  },
   "illustrations": {
     "letterform": {
       "light": "https://artlesshand.github.io/design-system/assets/letterform.webp",
