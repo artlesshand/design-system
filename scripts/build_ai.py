@@ -194,7 +194,7 @@ def write_kit():
     kit["assets/art-direction.md"] = (ASSETS / "art-direction.md").read_bytes()
     index["artDirection"] = BASE + "assets/art-direction.md"
     for key, name in (("signature", "farzan-balkani.svg"), ("identityCSS", "identity.css"), ("motionJS", "motion.js"),
-                      ("motionCSS", "motion.css"), ("choicesCSS", "choices.css"),
+                      ("motionCSS", "motion.css"), ("choicesCSS", "choices.css"), ("fieldsCSS", "fields.css"),
                       ("iconsJS", "icons.js"), ("iconsCSS", "icons.css"), ("iconsLicense", "icons-LICENSE.txt")):
         kit["assets/" + name] = (ASSETS / name).read_bytes()
         index[key] = BASE + "assets/" + name

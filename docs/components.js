@@ -1,47 +1,3 @@
-const entries = [
-  ["Controls"],
-  [
-    "components",
-    "Buttons & links",
-    "action primary secondary disabled input message",
-  ],
-  ["forms", "Contact form", "email subject message validation review"],
-  [
-    "fields",
-    "Form controls",
-    "labels password phone url search date time number select file upload suggestions checkbox radio range toggle switch states invalid",
-  ],
-  [
-    "navigation",
-    "Navigation",
-    "header pagination breadcrumbs filters tabs breadcrumb",
-  ],
-  ["mobile", "Mobile patterns", "sheet menu bottom navigation saved enquiry"],
-  [
-    "motion",
-    "Motion & feedback",
-    "dialog modal alert progress loading skeleton empty error notification",
-  ],
-  ["Content"],
-  ["data", "Data table", "sort select rows search filter status"],
-  ["structure", "Tables & accordion", "spacing disclosure details"],
-  ["work", "Work & metrics", "atlas interviews statistics"],
-  ["type", "Type & colour", "typography palette text colours"],
-  ["Templates"],
-  ["home", "Homepage", "portfolio"],
-  ["case", "Case study", "atlas"],
-  ["document", "Working paper", "document print google docs word brief letter"],
-  ["proposal", "Proposal", "document print google docs word scope fees table"],
-
-  ["FLS and review"],
-  [
-    "fls",
-    "FLS buttons",
-    "studio primary outline white contact navigation form submit secondary state variations",
-  ],
-
-  ["audit", "Component checks", "coverage accessibility benchmark guidelines"],
-];
 const catalogue = get("#catalogue"),
   frame = get("#frame");
 const browse = get("#browse"),
@@ -97,7 +53,7 @@ window.addEventListener("blur", () => {
 });
 const groups = [];
 let group;
-for (const [id, label, tags] of entries) {
+for (const [id, label] of entries) {
   if (!label) {
     group = document.createElement("div");
     const summary = document.createElement("h3");
@@ -109,21 +65,14 @@ for (const [id, label, tags] of entries) {
   }
   const b = document.createElement("button");
   b.dataset.view = id;
-  b.dataset.terms = (
-    label +
-    " " +
-    tags +
-    " " +
-    group.firstChild.textContent
-  ).toLowerCase();
   b.textContent = label;
   group.append(b);
 }
 const items = all("[data-view]");
 function filter() {
-  const query = search.value.toLowerCase().trim();
+  const matches = findPreviews(search.value);
   for (const item of items) {
-    const hidden = !item.dataset.terms.includes(query);
+    const hidden = !matches.includes(item.dataset.view);
     if (item.hidden !== hidden) item.hidden = hidden;
   }
   for (const group of groups) {
@@ -184,7 +133,30 @@ function restoreView() {
   choose(new URLSearchParams(location.search).get("view"), false);
 }
 window.addEventListener("popstate", restoreView);
+// The iframe grows to fit its page. The browser cannot account for the
+// parent toolbar when it scrolls a focused child into view.
+function revealFocus(event) {
+  const target = event.target;
+  if (target.matches("[data-preview]")) return;
+  requestAnimationFrame(() => {
+    if (!target.isConnected || target !== frame.contentDocument?.activeElement)
+      return;
+    const rect = target.getBoundingClientRect();
+    const y = frame.getBoundingClientRect().top;
+    const scroll = preview.classList.contains("expanded") ? preview : window;
+    const top = Math.max(0, bar.getBoundingClientRect().bottom) + 10;
+    const bottom = window.innerHeight - 10;
+    const start = y + rect.top,
+      end = y + rect.bottom;
+    if (start < top || end > bottom) {
+      const offset =
+        rect.height > bottom - top || start < top ? start - top : end - bottom;
+      scroll.scrollBy({ top: offset, behavior: "instant" });
+    }
+  });
+}
 frame.addEventListener("preview-ready", () => {
+  frame.contentDocument.addEventListener("focusin", revealFocus);
   frame.dataset.ready = "";
   sizeOptions();
   frame.contentWindow.showPreview(current.dataset.view);
@@ -212,7 +184,7 @@ function sizeOptions() {
     "[data-width]",
     stage.dataset.size ? get("[data-width=" + stage.dataset.size + "]") : wide,
   );
-  frame.contentDocument?.documentElement.classList.toggle(
+  frame.contentDocument?.documentElement?.classList.toggle(
     "compact-catalogue",
     compact,
   );

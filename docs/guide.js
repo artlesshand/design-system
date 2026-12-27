@@ -141,12 +141,26 @@ function updateSample() {
   const style = get("#tester").style;
   style.fontFamily = get("#family").value;
   style.fontWeight = get("#weight").value;
-  style.fontSize = get("#size-value").value = get("#size").value + "px";
+  const size = get("#size").value;
+  style.fontSize = get("#size-value").value = size + "px";
+  get("#size").setAttribute("aria-valuetext", size + " pixels");
+  fitSample();
 }
 get(".specimen").oninput = (event) => {
   updateSample();
   if (event.target.matches("select")) artlessMotion.refresh(get("#tester"));
 };
+// CSS field-sizing handles this natively where available. Refit on font
+// and width changes in other browsers without overwriting the sample.
+function fitSample() {
+  const area = get("#tester");
+  if (CSS.supports("field-sizing: content") || !area.clientWidth) return;
+  area.style.height = "auto";
+  area.style.height = area.scrollHeight + "px";
+}
+get("#tester").oninput = fitSample;
+new ResizeObserver(fitSample).observe(get("#type .specimen"));
+document.fonts.ready.then(fitSample);
 updateSample();
 showPage(true);
 for (const px of [4, 8, 12, 16, 24, 32, 48, 64])

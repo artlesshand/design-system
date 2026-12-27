@@ -23,7 +23,7 @@
     ],
   ];
   const states = {
-    live: "Select a button for its HTML.",
+    live: "Try the actions or inspect their HTML.",
     hover: "A 2px lift reveals the edge.",
     focus: "A 3px ring sits 4px outside the target.",
     pressed: "The two layers line up.",
@@ -38,37 +38,28 @@
   const note = host.querySelector(".studio-explain");
   let state = "live";
   function inspect(button) {
-    const variant = button.classList[1] || "";
-    const current = button.hasAttribute("aria-current")
-      ? ' aria-current="page"'
-      : "";
-    const submit = variant === "fls-action--submit";
-    const tag = submit ? "button" : "a";
-    const target = button.classList.contains("fls-action--outline")
-      ? "services.html"
-      : button.classList.contains("fls-action--nav") ||
-          button.classList.contains("fls-action--closing")
-        ? "contact.html"
-        : "games.html";
-    const attr = submit
-      ? 'type="submit"'
-      : 'href="https://fls.ae/' + target + '"';
-    const markup = snippets.get(button);
-    markup.textContent =
-      "<" +
-      tag +
-      " " +
-      attr +
-      ' class="' +
-      button.className +
-      '"' +
-      current +
-      (button.disabled && submit ? " disabled" : "") +
-      ">" +
-      button.textContent +
-      "</" +
-      tag +
-      ">";
+    const submit = button.classList.contains("fls-action--submit");
+    const element = document.createElement(submit ? "button" : "a");
+    element.className = button.className;
+    element.textContent = button.textContent;
+    if (submit) {
+      element.type = "submit";
+      element.disabled = button.disabled;
+    } else if (button.disabled) {
+      // aria-disabled alone cannot prevent an anchor with an href navigating.
+      element.setAttribute("role", "link");
+      element.setAttribute("aria-disabled", "true");
+    } else {
+      const page = button.matches(".fls-action--outline")
+        ? "services"
+        : button.matches(".fls-action--nav,.fls-action--closing")
+          ? "contact"
+          : "games";
+      element.href = "https://fls.ae/" + page + ".html";
+    }
+    if (button.hasAttribute("aria-current"))
+      element.setAttribute("aria-current", "page");
+    snippets.get(button).textContent = element.outerHTML;
   }
   for (const [key, label, text, copy] of samples) {
     const box = document.createElement("div");
@@ -105,15 +96,22 @@
     code.hidden = true;
     code.id = "studio-code-" + key;
     snippets.set(b, code);
-    box.append(code);
-    b.setAttribute("aria-controls", code.id);
-    b.setAttribute("aria-expanded", "false");
-    b.onclick = () => {
-      inspect(b);
-      const open = b.getAttribute("aria-expanded") !== "true";
-      b.setAttribute("aria-expanded", String(open));
-      artlessMotion.disclose(code, open);
-    };
+    const toggle = document.createElement("button");
+    toggle.className = "studio-code";
+    toggle.textContent = "HTML";
+    toggle.setAttribute("aria-label", label + " HTML");
+    box.append(toggle, code);
+    for (const trigger of [b, toggle]) {
+      trigger.setAttribute("aria-controls", code.id);
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.onclick = () => {
+        inspect(b);
+        const open = toggle.getAttribute("aria-expanded") !== "true";
+        b.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-expanded", String(open));
+        artlessMotion.disclose(code, open);
+      };
+    }
     examples.push(b);
     host.querySelector(".studio-samples").append(box);
   }

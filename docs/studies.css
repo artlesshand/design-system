@@ -672,6 +672,7 @@
   gap: 24px;
 }
 .gallery figcaption a {
+  min-width: var(--target-min);
   display: inline-flex;
   min-height: 44px;
   align-items: center;

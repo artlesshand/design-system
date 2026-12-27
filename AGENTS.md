@@ -18,6 +18,7 @@ For design work read [DESIGN.md](DESIGN.md). Use Artless System by default. Use 
 - Edit CSS variables in `docs/assets/tokens.css`, narrative in the body of `DESIGN.md`, skill instructions in `.agents/skills/*/SKILL.md` and the export mappings in `scripts/build_ai.py`. The build regenerates the guide frontmatter, skill references, public downloads and discovery files.
 - Run `python3 scripts/build_ai.py` after relevant changes. Verify with `python3 scripts/build_ai.py --check`. Include updated generated outputs with their sources.
 - Check the affected views on a phone and desktop in both themes. Confirm keyboard control, content overflow, reduced motion and honest demo states. Report any untested checks.
-- Keep local exports, private workspace files and credentials out of public downloads. Changes pushed to main publish through GitHub Pages. Only publish when authorised.
+- Keep local exports, private workspace files and credentials out of public downloads. Only publish when authorised.
+- Follow [QUALITY.md](QUALITY.md) and run `npm run check` before pushing. Add regression coverage for changes in behaviour. GitHub Actions publishes the checked version of `docs/` from main after the full suite passes.
 
 For changes to the working paper or proposal, edit the manuscript in `docs/library.html`, run `python3 scripts/build_documents.py` with python-docx and lxml, then rebuild the AI kit. Inspect the exported pages before publishing.

@@ -1,5 +1,6 @@
 :root {
   --color-signature: #0000ff;
+  --color-pressed: #1919b0;
   --color-ink: #111111;
   --color-paper: #ffffff;
   --color-surface: #f8f8f8;
@@ -35,9 +36,9 @@
   color-scheme: light;
   --color-link: var(--color-signature);
   --color-control: #909090;
-  --color-field: #f3f3f5;
+  --color-field: #e7e8ed;
   --color-soft: #ededee;
-  --color-info-surface: #f2f3ff;
+  --color-info-surface: #e1e6ff;
   --color-error-surface: #fff1ef;
   --color-success-surface: #edf8f0;
   --color-warm-surface: #fff1ea;
@@ -50,11 +51,11 @@
   --color-surface: #1d1d23;
   --color-muted: #bebec8;
   --color-control: #81818a;
-  --color-field: #25252d;
+  --color-field: #33343e;
   --color-soft: #303039;
   --color-error: #ff9d90;
   --color-success: #82deac;
-  --color-info-surface: #202440;
+  --color-info-surface: #283563;
   --color-error-surface: #391f23;
   --color-success-surface: #163529;
   --color-warm-surface: #39261e;

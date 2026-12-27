@@ -6,6 +6,7 @@ colors:
   primary: "#0000FF"
   light:
     signature: "#0000FF"
+    pressed: "#1919B0"
     ink: "#111111"
     paper: "#FFFFFF"
     surface: "#F8F8F8"
@@ -15,14 +16,15 @@ colors:
     success: "#246344"
     link: "#0000FF"
     control: "#909090"
-    field: "#F3F3F5"
+    field: "#E7E8ED"
     soft: "#EDEDEE"
-    info-surface: "#F2F3FF"
+    info-surface: "#E1E6FF"
     error-surface: "#FFF1EF"
     success-surface: "#EDF8F0"
     warm-surface: "#FFF1EA"
   dark:
     signature: "#0000FF"
+    pressed: "#1919B0"
     ink: "#FAFAFA"
     paper: "#111115"
     surface: "#1D1D23"
@@ -32,9 +34,9 @@ colors:
     success: "#82DEAC"
     link: "#99ADFF"
     control: "#81818A"
-    field: "#25252D"
+    field: "#33343E"
     soft: "#303039"
-    info-surface: "#202440"
+    info-surface: "#283563"
     error-surface: "#391F23"
     success-surface: "#163529"
     warm-surface: "#39261E"
@@ -388,7 +390,7 @@ Keep the source beside the claim. Preserve local type and script in a supplied t
 
 Space starts at 4px. Allow 8px between a label and its field, 24px between related controls and 64px between major sections. A wide showcase uses up to 1344px with 6% side margins. The illustrated landing page opens with a full-width title. At phone sizes, break the title between words and keep the whole drawing below the introduction. Give the [component catalogue](https://artlesshand.github.io/design-system/components.html) its own page so the reading order stays intact.
 
-On a phone, show each example at the available width. Keep the component picker and expand control in one row. Offer size presets only on a wide screen and only when they fit. Keep the reading order intact. Collapse a crowded header into a labelled menu. Give actions at least 44px of height and keep field text at 16px. Check at 320px, 390px, 768px and a wide desktop size. Keep long words, keyboard focus, open errors and the last row in view.
+On a phone, show each example at the available width. Keep the component picker and expand control in one row. Offer size presets only on a wide screen and only when they fit. Keep the reading order intact. Collapse a crowded header into a labelled menu. Give standalone actions at least 44px of width and height and keep field text at 16px. Check at 320px, 390px, 768px and a wide desktop size. Keep long words, keyboard focus, open errors and the last row in view.
 
 ## Elevation & Depth
 
@@ -420,7 +422,7 @@ Press feedback starts on contact and settles in 80ms. A check appears in its box
 
 When a tab, filter or preview changes, show the new content immediately and bring it to full opacity over 140ms. Move sorted rows from their previous positions. Keep focus, filters and drafts. Tint an invalid field and show its correction together. Open and close dialogs over 140ms. On the landing page a new section can rise 4px once in 180ms.
 
-An FLS button changes colour over 160ms and moves its lower edge over 240ms. FLS uses a slower entrance from 10px below and a 420ms crossfade between registered drawings. The studio comic holds each pose for three seconds and its final pose for 4.2 seconds. Apply this pace only to a sequence. Avoid bounce, parallax and permanent loops on reading surfaces.
+An FLS button moves its lower edge over 240ms. Allow 160ms for a face change when the label stays light. When foreground and background exchange lightness, swap both colours in one frame. Keep the edge moving. FLS uses a slower entrance from 10px below and a 420ms crossfade between registered drawings. The studio comic holds each pose for three seconds and its final pose for 4.2 seconds. Apply this pace only to a sequence. Avoid bounce, parallax and permanent loops on reading surfaces.
 
 With reduced motion, show the final state immediately. Keep the same text and focus destination. Offer manual steps for a comic. [Try the motion examples](https://artlesshand.github.io/design-system/guide.html#motion).
 
@@ -431,11 +433,11 @@ Name what the reader can find or do. A download heading should identify the file
 ## Components
 
 - [Actions](https://artlesshand.github.io/design-system/library.html?view=components) use one primary per decision. Use link text on the info surface for the secondary action. Keep a visible focus ring outside the edge.
-- [Fields](https://artlesshand.github.io/design-system/library.html?view=fields) use a 17px Roboto Serif label above the field. Use a flat field fill with no resting border. On focus, tint the fill and turn the label blue. Add a 2px inset ring for keyboard focus. In high contrast, show control boundaries. Mark errors with a tinted fill and a specific correction below the field. Connect hints and errors to the field. Identify the first invalid field and preserve entered values.
+- [Fields](https://artlesshand.github.io/design-system/library.html?view=fields) use a 17px Roboto Serif label above the field. Use a flat field fill with no resting border. On focus, tint the fill and turn the label blue. Use a 3px inset accent on pointer focus and a 2px inset ring for keyboard focus. Keep the label stable when a hint, count or error changes. In high contrast, show control boundaries. Mark errors with a tinted fill and a specific correction below the field. Connect hints and errors to the field. Identify the first invalid field and preserve entered values.
 - Use an empty 20px box with 5px corners for each independent choice. Selection fills the box with blue and reveals a check. A short bar indicates a partial selection. For mutually exclusive options, use a 20px circular radio button with a central dot when selected. Keep both silhouettes distinct even when empty, disabled or viewed in greyscale. Give the full label a 44px tap target.
-- [Data](https://artlesshand.github.io/design-system/library.html?view=data) uses aligned columns, a quiet header fill and space between rows. Keep sorting, row identity, units and selected state when stacking rows. A mixed checkbox describes visible rows.
+- [Data](https://artlesshand.github.io/design-system/library.html?view=data) uses aligned columns, a quiet header fill and space between rows. Keep sorting, row identity, units and selected state when stacking rows. A mixed checkbox describes visible rows. Sorting preserves selection. Filtering clears hidden selections. At zero results, disable bulk actions. Above stacked rows show the sort field and direction together.
 - [Disclosures](https://artlesshand.github.io/design-system/library.html?view=structure) use a full-width summary and rotating chevron. Preserve native keyboard operation.
-- [Mobile navigation](https://artlesshand.github.io/design-system/library.html?view=mobile) keeps a visible current destination and a way back. Menus close on Escape. Sheets expose explicit apply and cancel actions.
+- [Mobile navigation](https://artlesshand.github.io/design-system/library.html?view=mobile) keeps a visible current destination and a way back. Keep unsaved edits until the user deliberately restores an older version. Menus close on Escape. Sheets expose explicit apply and cancel actions.
 - [Documents](https://artlesshand.github.io/design-system/library.html?view=document) use white paper in print. [Homepage](https://artlesshand.github.io/design-system/library.html?view=home) and [case study](https://artlesshand.github.io/design-system/library.html?view=case) show alternative editorial hierarchies.
 
 ## Do's and Don'ts

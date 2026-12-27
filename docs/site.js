@@ -43,6 +43,17 @@ menu.addEventListener("keydown", (event) => {
     nav.querySelector("a").focus();
   }
 });
+nav.addEventListener("keydown", (event) => {
+  if (
+    narrowNav.matches &&
+    event.key === "Tab" &&
+    event.shiftKey &&
+    event.target === nav.querySelector("a")
+  ) {
+    event.preventDefault();
+    menu.focus();
+  }
+});
 narrowNav.addEventListener("change", () => openMenu(false, true));
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
@@ -53,39 +64,53 @@ document.addEventListener("keydown", (e) => {
 
 openMenu(false, true);
 
+// Only undo inert flags owned by this layer. A preview can contain a dialog
+// while the catalogue around it is already expanded.
+function isolate(element) {
+  const siblings = [];
+  for (let node = element; node !== document.body; node = node.parentElement) {
+    for (const sibling of node.parentElement.children) {
+      if (
+        sibling === node ||
+        !(sibling instanceof HTMLElement) ||
+        sibling.inert
+      )
+        continue;
+      sibling.inert = true;
+      siblings.push(sibling);
+    }
+  }
+  return () => {
+    for (const node of siblings) node.inert = false;
+  };
+}
+
 // Keep the same document and iframe mounted, including unfinished form edits.
 for (const toggle of all("[data-expand]")) {
   const panel = document.getElementById(toggle.getAttribute("aria-controls"));
   const frame = panel.querySelector("iframe");
   const space = document.createElement("div");
-  const background = [];
+  let restoreBackground, restoreModal;
   let top = 0;
+  frame?.addEventListener("preview-modal", () => {
+    if (frame.contentDocument?.querySelector("dialog[open]")) {
+      restoreModal ??= isolate(frame);
+    } else {
+      restoreModal?.();
+      restoreModal = null;
+    }
+  });
   function expand(open) {
-    if (open === panel.classList.contains("expanded")) return;
+    if (restoreModal || open === panel.classList.contains("expanded")) return;
     const rect = panel.getBoundingClientRect();
     if (open) {
       top = window.scrollY;
       space.style.height = rect.height + "px";
       space.style.marginBlock = getComputedStyle(panel).marginBlock;
       panel.before(space);
-      for (
-        let node = panel;
-        node !== document.body;
-        node = node.parentElement
-      ) {
-        for (const sibling of node.parentElement.children) {
-          if (
-            sibling !== node &&
-            !sibling.inert &&
-            sibling instanceof HTMLElement
-          ) {
-            sibling.inert = true;
-            background.push(sibling);
-          }
-        }
-      }
+      restoreBackground = isolate(panel);
     } else {
-      for (const element of background.splice(0)) element.inert = false;
+      restoreBackground();
       space.remove();
     }
     document.documentElement.classList.toggle("preview-open", open);
@@ -104,6 +129,8 @@ for (const toggle of all("[data-expand]")) {
     if (
       e.key !== "Escape" ||
       e.isComposing ||
+      restoreModal ||
+      (e.target.matches("input[type=search]") && e.target.value) ||
       !panel.classList.contains("expanded")
     )
       return;

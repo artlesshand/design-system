@@ -67,6 +67,12 @@ a.fls-action,
   z-index: -2;
   transition: transform var(--shift) var(--ease);
 }
+/* Never interpolate through a light-on-light midpoint. Keep edge motion. */
+.fls-action--outline,
+.fls-action--white,
+.fls-action--closing {
+  --fast: 0ms;
+}
 .fls-action--outline {
   --face: #fff;
   --label: #111;
@@ -96,9 +102,10 @@ a.fls-action,
 .fls-action--nav[aria-current="page"] {
   --face: var(--fls-blue, #0432ff);
 }
-.fls-action:where(:hover, :focus-visible, :active):not(:disabled):not(
-    [data-preview-state]
-  ),
+.fls-action:where(:hover, :focus-visible, :active):not(
+    :disabled,
+    [aria-disabled="true"]
+  ):not([data-preview-state]),
 .fls-action:is(
   [data-preview-state="hover"],
   [data-preview-state="focus"],
@@ -115,7 +122,9 @@ a.fls-action,
   outline-offset: 4px;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .fls-action:hover:not(:disabled):not(:active):not([data-preview-state]) {
+  .fls-action:hover:not(:disabled, [aria-disabled="true"]):not(:active):not(
+      [data-preview-state]
+    ) {
     --offset: 6px;
     --lift: -2px;
   }
@@ -124,12 +133,14 @@ a.fls-action,
   --offset: 6px;
   --lift: -2px;
 }
-.fls-action:active:not(:disabled):not([data-preview-state]),
+.fls-action:active:not(:disabled, [aria-disabled="true"]):not(
+    [data-preview-state]
+  ),
 .fls-action[data-preview-state="pressed"] {
   --offset: 0px;
   --lift: 0px;
 }
-.fls-action:disabled {
+.fls-action:is(:disabled, [aria-disabled="true"]) {
   opacity: 0.5;
   cursor: not-allowed;
 }

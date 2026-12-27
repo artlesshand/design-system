@@ -143,7 +143,7 @@ class AgentResources(unittest.TestCase):
                 self.assertIn(urlsplit(url).fragment, ids)
                 self.assertTrue(urlsplit(url).path.endswith("/guide.html"))
         library = (DOCS / "library.html").read_text()
-        catalogue = (DOCS / "components.js").read_text().split('const entries =', 1)[1].split('];', 1)[0]
+        catalogue = (DOCS / "catalogue.js").read_text().split('const entries =', 1)[1].split('];', 1)[0]
         labels = dict(re.findall(r'\[\s*"([a-z]+)",\s*"([^"]+)"', catalogue))
         self.assertEqual(labels, {key: info["title"] for key, info in index["views"].items()})
         picker = library.split('id="preview-select"', 1)[1].split('</select>', 1)[0]

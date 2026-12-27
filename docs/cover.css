@@ -65,8 +65,7 @@
 .essay .story-link {
   margin-top: clamp(16px, 1.8vw, 28px);
 }
-.spread,
-.drawing-story {
+.spread {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
@@ -151,13 +150,30 @@
   margin-bottom: 0.4em;
 }
 .drawing-story {
-  padding-block: var(--spread-gap);
+  background: var(--color-soft);
+  transition: background-color var(--motion-change) var(--motion-ease);
+  overflow: clip;
+}
+.drawing-story .spread {
   grid-template-columns: 53% minmax(0, 1fr);
   gap: 6%;
 }
+.drawing-story .essay {
+  padding-block: var(--spread-gap);
+}
+/* Stop above the cuffs in the original 3:2 image.
+   The wrists should meet the change of paper, even when the copy wraps. */
 .drawing-story .feature {
-  grid-row: 1;
-  grid-column: 1;
+  grid-area: 1 / 1;
+  align-self: end;
+  aspect-ratio: 15 / 8;
+  min-height: 0;
+  width: 100%;
+  overflow: clip;
+}
+/* Let the near-white paper in the compressed artwork disappear into the page. */
+.drawing-story img {
+  filter: contrast(1.04);
 }
 .studio-story .spread {
   padding-block: var(--spread-gap);
@@ -271,7 +287,7 @@
   }
   .cover,
   .spread,
-  .drawing-story,
+  .drawing-story .spread,
   .studio-story .spread {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
@@ -302,7 +318,8 @@
     width: min(100%, 490px);
     justify-self: center;
   }
-  .on-paper .essay {
+  .on-paper .essay,
+  .drawing-story .essay {
     padding: var(--spread-gap) 0 0;
   }
   .paper-proof {

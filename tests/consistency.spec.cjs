@@ -1,0 +1,209 @@
+const { test, expect, settle } = require("./fixtures.cjs");
+const manifest = require("../docs/ai/manifest.json");
+const views = Object.keys(manifest.views);
+const chapters = [
+  "colour",
+  "type",
+  "space",
+  "logo",
+  "icons",
+  "motion",
+  "patterns",
+  "illustrations",
+  "fls",
+  "ai",
+];
+
+async function auditPage(page, name) {
+  await settle(page);
+  const result = await page.evaluate(async () => {
+    const { violations } = await window.axe.run(document, {
+      runOnly: {
+        type: "tag",
+        values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+      },
+      resultTypes: ["violations"],
+    });
+    return violations.map((rule) => [
+      rule.id,
+      rule.nodes.map((node) => node.target.join(" ")),
+    ]);
+  });
+  expect.soft(result, name).toEqual([]);
+}
+
+test("accessibility · landing, guide and every standalone preview", async ({
+  page,
+}) => {
+  test.setTimeout(120000);
+  for (const route of ["/", "/guide.html", "/library.html"]) {
+    await page.goto(route);
+    await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+    if (route === "/") await auditPage(page, "landing");
+    if (route === "/guide.html") {
+      for (const chapter of chapters) {
+        await page.goto("/guide.html#" + chapter);
+        await expect(page.locator("#" + chapter)).toBeVisible();
+        await auditPage(page, chapter);
+      }
+    }
+    if (route === "/library.html") {
+      for (const id of views) {
+        await page.locator("#preview-select").selectOption(id);
+        await expect(page.locator("[data-preview=" + id + "]")).toBeVisible();
+        await auditPage(page, id);
+      }
+    }
+  }
+});
+test("guide · all chapters fit and interactive targets meet the design tokens", async ({
+  page,
+  isMobile,
+  colorScheme,
+}) => {
+  test.setTimeout(60000);
+  for (const width of isMobile ? [320, 390] : [768, 1440]) {
+    await page.setViewportSize({ width, height: 840 });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-theme",
+      colorScheme,
+    );
+    for (const chapter of ["landing", ...chapters]) {
+      if (chapter !== "landing") {
+        await page.goto("/guide.html#" + chapter);
+        await expect(page.locator("#" + chapter)).toBeVisible();
+      }
+      await page.evaluate(() => document.fonts.ready);
+      const issues = await page.evaluate(() => {
+        const list = [];
+        if (document.documentElement.scrollWidth > innerWidth + 1)
+          list.push("horizontal overflow");
+        for (const n of document.querySelectorAll(
+          "button,summary,nav a,.gallery a",
+        )) {
+          if (!n.getClientRects().length || n.closest("[inert]")) continue;
+          if (n.offsetWidth < 44 || n.offsetHeight < 44)
+            list.push([
+              n.id || n.innerText || n.getAttribute("aria-label"),
+              n.offsetWidth,
+              n.offsetHeight,
+            ]);
+        }
+        return list;
+      });
+      expect.soft(issues, width + " " + chapter).toEqual([]);
+    }
+  }
+});
+test("art direction · paired studies, gallery editions, download and close", async ({
+  page,
+}) => {
+  await page.goto("/guide.html#illustrations");
+  const topics = page.locator("#art-topics button");
+  await expect(topics).toHaveCount(7);
+  for (const tab of await topics.all()) {
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#art-pair figure")).toHaveCount(2);
+    await page.locator("#art-guides").click();
+    await page.locator("#art-small").click();
+  }
+  const gallery = page.locator(".gallery button");
+  await expect(gallery).toHaveCount(Object.keys(manifest.illustrations).length);
+  for (const button of await gallery.all()) {
+    await button.click();
+    for (const mode of ["light", "dark"]) {
+      await page.locator('[data-edition="' + mode + '"]').click();
+      const target = await page.locator("#lightbox a").getAttribute("href");
+      await expect(page.locator("#lightbox img")).toHaveAttribute(
+        "src",
+        target,
+      );
+      await expect
+        .poll(() =>
+          page
+            .locator("#lightbox img")
+            .evaluate((n) => n.complete && n.naturalWidth > 0),
+        )
+        .toBe(true);
+    }
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#lightbox")).toBeHidden();
+  }
+});
+test("theme persistence, icon names and AI draft retention", async ({
+  page,
+  colorScheme,
+}) => {
+  await page.goto("/guide.html#icons");
+  const theme = page.locator("[data-theme-toggle]");
+  await theme.click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-theme",
+    colorScheme === "dark" ? "light" : "dark",
+  );
+  await expect(page.locator("#icon-list button")).toHaveCount(21);
+  for (const button of await page.locator("#icon-list button").all())
+    await expect(button).toHaveAccessibleName(/Copy .+ SVG/i);
+  await page.goto("/guide.html#ai");
+  const task = page.locator("#task"),
+    prompt = page.locator("#prompt");
+  await prompt.fill("Keep my edited brief.");
+  for (const option of await task
+    .locator("option")
+    .evaluateAll((ns) => ns.map((n) => n.value))) {
+    await task.selectOption(option);
+    await expect(page.locator("#get-skill")).toHaveAttribute(
+      "href",
+      "ai/artlesshand-" + option + ".zip",
+    );
+  }
+  await task.selectOption("ui");
+  await expect(prompt).toHaveValue("Keep my edited brief.");
+  await prompt.clear();
+  await page.locator("#copy-prompt").click();
+  await expect(prompt).toBeFocused();
+});
+
+test("landing · wrists meet the change of paper", async ({
+  page,
+  isMobile,
+  colorScheme,
+}, info) => {
+  await page.goto("/");
+  const story = page.locator(".drawing-story");
+  const image = story.locator("img");
+  for (const width of isMobile ? [320, 390] : [741, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await story.scrollIntoViewIfNeeded();
+    await image.evaluate((n) => n.decode());
+    await settle(page);
+    await expect(image).toHaveAttribute(
+      "src",
+      colorScheme === "dark" ? "assets/frames-dark.webp" : "assets/frames.webp",
+    );
+    const crop = await story.locator(".feature").boundingBox();
+    const next = await page.locator(".studio-story").boundingBox();
+    const original = await image.boundingBox();
+    expect(Math.abs(crop.y + crop.height - next.y)).toBeLessThan(1);
+    expect(Math.abs(crop.y - original.y)).toBeLessThan(1);
+    // Show the wrists and stop above the cuffs, which start at 83%.
+    expect(crop.height / original.height).toBeLessThan(0.825);
+    expect(crop.height / original.height).toBeGreaterThan(0.77);
+    await expect(story.locator(".feature")).toHaveCSS("overflow", "clip");
+    const paper = await page
+      .locator("body")
+      .evaluate((n) => getComputedStyle(n).backgroundColor);
+    await expect(story).not.toHaveCSS("background-color", paper);
+    await expect(story).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const { y, height } = await story.boundingBox();
+    const path = info.outputPath("hands-" + width + ".png");
+    await page.screenshot({
+      path,
+      clip: { x: 0, y, width, height: height + 40 },
+    });
+    await info.attach("Hands at " + width, { path, contentType: "image/png" });
+  }
+});

@@ -29,11 +29,13 @@
 }
 .studio-tabs button,
 .studio-current,
-#ah-system :is(.studio-tabs button, .studio-current) {
+.studio-code,
+#ah-system :is(.studio-tabs button, .studio-current, .studio-code) {
   font: 600 15px/1.5 var(--font-body);
   color: var(--color-ink);
   background: none;
-  min-height: 44px;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
   cursor: pointer;
   border: 0;
   padding: 0;
@@ -90,6 +92,19 @@
   color: var(--color-link);
   min-height: 44px;
 }
+.studio-code,
+#ah-system .studio-code {
+  color: var(--color-link);
+  font-size: 14px;
+  text-align: left;
+}
+.studio-current {
+  margin-right: 16px;
+}
+.studio-code[aria-expanded="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .studio-inspect {
   display: flex;
   gap: 8px 24px;
@@ -134,7 +149,7 @@
 }
 @container (max-width:305px) {
   .studio-tabs {
-    gap: 0 10px;
+    gap: 0 5px;
   }
   .studio-tabs button,
   #ah-system .studio-tabs button {

@@ -76,7 +76,12 @@ Set `data-theme="dark"` on the root HTML element for the dark palette. See [them
 
 From the repository root, run `python3 -m http.server 8767 --bind 127.0.0.1 --directory docs` and visit [localhost](http://127.0.0.1:8767/).
 
-The showcase uses plain HTML, CSS and JavaScript. The illustrated introduction lives in `docs/index.html` and `cover.css`. The reference sections live in `guide.html` and `guide.js`. The searchable catalogue lives in `components.html` and `components.js`. Each uses `site.css` and `site.js` for shared styles and navigation. The examples live in `docs/library.html`, `library.css` and `library.js`. GitHub Pages serves the `docs` directory on `main` directly.
-
+The showcase uses plain HTML, CSS and JavaScript. The illustrated introduction lives in `docs/index.html` and `cover.css`. The reference sections live in `guide.html` and `guide.js`. The searchable catalogue lives in `components.html` and `components.js`. Each uses `site.css` and `site.js` for shared styles and navigation. The examples live in `docs/library.html`, `library.css` and `library.js`.
 
 The interactive studies live in `docs/studies.js` and `docs/studies.css`. The FLS comparison uses the studio’s headline and the first three panels of its homepage comic. Those assets are separate from the downloadable Artless System scenes.
+
+## Check a change
+
+[![Artless System checks](https://github.com/artlesshand/design-system/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/artlesshand/design-system/actions/workflows/quality.yml)
+
+Run `npm run check` before pushing. The [quality guide](QUALITY.md) covers setup, the 24 usability checks and how to inspect a failed run. GitHub Actions publishes the tested site from `main` after the checks pass.

@@ -21,7 +21,9 @@
   let saved;
   try {
     saved = localStorage.getItem("ah-theme");
-  } catch {}
+  } catch {
+    /* Storage can be unavailable in a private tab. Keep this page usable. */
+  }
   const resolve = (theme) => theme || (system.matches ? "dark" : "light");
   root.dataset.theme = resolve(saved);
   function apply(theme, initial = false) {
@@ -52,7 +54,9 @@
         saved = root.dataset.theme === "dark" ? "light" : "dark";
         try {
           localStorage.setItem("ah-theme", saved);
-        } catch {}
+        } catch {
+          /* Storage can be unavailable in a private tab. Keep this page usable. */
+        }
         apply(saved);
         document
           .querySelector("iframe")

@@ -1,0 +1,70 @@
+# Checking Artless System
+
+Run the same checks locally and in [GitHub Actions](.github/workflows/quality.yml). Each push and pull request runs the suite. Only a successful run on `main` can send its tested copy of `docs/` to Pages. A failed check leaves the published version in place. This protects publication. Contributors can still push work in progress.
+
+## Run locally
+
+Use Node 22.18 or later in the 22 series and Python 3.12. From the repository root, run the following commands.
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium webkit
+npm run check
+```
+
+On a fresh Linux runner use `npx playwright install --with-deps chromium webkit`. The test server binds to 127.0.0.1 on port 8769 and serves only `docs/`. Leave that port free. The suite starts and stops the server itself.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run format` | Format web and test sources, then rebuild the public downloads and versioned asset URLs. Review the diff. |
+| `npm run build` | Rebuild derived files without formatting sources. |
+| `npm run lint` | Check JavaScript and formatting without rewriting files. |
+| `npm run test:static` | Verify generated files, archives, tokens, links, labels, editable documents and motion logic. |
+| `npm run test:browser` | Exercise the interface in eight browser, size and theme combinations. |
+| `npm run check` | Run all three checks above without updating the site. |
+
+Use `npm run test:browser -- --project=webkit-phone-dark -g 'wrists'` to isolate one test. Run `npx playwright show-report` to inspect the latest local run. Each browser failure captures a trace and screenshot. GitHub retains the browser report for seven days. Keep local reports out of commits.
+
+## What the browser checks
+
+[Playwright](playwright.config.cjs) runs Chromium and WebKit with a 1440 × 960 desktop and a 390 × 820 touch viewport, each in light and dark mode. Layout checks add 320 and 768 pixels. The landing crop also runs at 741 pixels, just above the layout change. [Consistency checks](tests/consistency.spec.cjs) attach screenshots so reviewers can see where the wrists meet the edge of the section.
+
+The suite checks the landing page, ten guide chapters and the standalone previews with axe. [Browser fixtures](tests/fixtures.cjs) surface uncaught exceptions, console errors and HTTP failures. The interaction tests cover the embedded catalogue as well. Mobile runs use browser emulation. Review changed artwork, actual device input, screen reader output and printed page breaks separately when relevant. Automated checks cannot judge those reliably.
+
+## Usability regressions
+
+The numbers match the original audit. Search the test titles in [interactions](tests/interactions.spec.cjs) and [system](tests/system.spec.cjs) to reproduce a finding.
+
+| ID | Behaviour to preserve |
+| --- | --- |
+| 01 | Sorting keeps each selection with its project. Filtering drops hidden selections before a bulk action. |
+| 02 | Opening a saved enquiry preserves newer edits until the user chooses to restore it. |
+| 03 | A focused control remains visible below the preview toolbar. |
+| 04 | Enter in search navigates to a preview without validating another form. |
+| 05 | Disabled FLS links and submit controls stay disabled in the example and the copied markup. |
+| 06 | Button text remains readable throughout the colour change. |
+| 07 | The size slider announces its name and value. |
+| 08 | Changing a service leaves an unresolved email error visible. |
+| 09 | Leaving a preview conceals any revealed password. |
+| 10 | Removing an attachment preserves the other fields. |
+| 11 | The error summary links to each invalid field and updates as errors are corrected. |
+| 12 | Labels stay stable while hints, counters and errors change. |
+| 13 | At a pagination boundary, focus moves to the current page. |
+| 14 | Empty, focused and disabled controls stay distinct. Unchecked checkboxes and radio buttons have different shapes. |
+| 15 | Phone users can choose a sort field and direction. The selection column stays aligned. |
+| 16 | Standalone actions maintain a 44 × 44 pixel target. |
+| 17 | Feedback reflects the current saved list after removal. |
+| 18 | While a dialog is open, the surrounding preview controls are inert. Escape closes the top layer first. |
+| 19 | The component browser handles frame loading and reloads without errors. |
+| 20 | Reverse tabbing from the mobile menu reaches its trigger. |
+| 21 | The type sample grows with the text and preserves edits during resizing. |
+| 22 | Playback continues from the manually selected panel. |
+| 23 | Preview links have usable destinations and preserve browser navigation. |
+| 24 | The review checklist reaches every other preview. |
+
+## Make a change
+
+- Change shared values in [tokens.css](docs/assets/tokens.css), design guidance in the body of [DESIGN.md](DESIGN.md) and skill instructions in `.agents/skills/*/SKILL.md`. [The exporter](scripts/build_ai.py) owns the generated front matter, references, manifests, downloads and asset versions.
+- Add a preview to [catalogue.js](docs/catalogue.js) and the selector in [library.html](docs/library.html). Give the section matching `id="ah-example"` and `data-preview="example"` values. Add a real link with `href="library.html?view=example"` and `data-go="example"` to the review checklist.
+- Keep routing in [library.js](docs/library.js) and the frame controls in [components.js](docs/components.js). Group behaviour by feature as in [forms](docs/forms.js), [projects](docs/projects.js), [mobile](docs/mobile.js) and [proofs](docs/proofs.js). Use the shared field and choice styles.
+- Reproduce a new defect in a test first. Assert the visible outcome, including keyboard focus or recovery when relevant. Run the focused case, then the full suite. Check affected layouts in both themes and commit the regenerated files alongside the source.

@@ -11,7 +11,7 @@
       "press",
       "Press & save",
       "fast",
-      "The label changes first. The fill follows.",
+      "The label changes immediately. The fill follows when the text stays light.",
     ],
     ["switch", "Switch", "change", "The margins appear as the switch moves."],
     [
@@ -67,9 +67,11 @@
     return active;
   }
   save.onclick = () => {
+    save.getAnimations().forEach((animation) => animation.cancel());
     const old = getComputedStyle(save).backgroundColor;
     const active = reverse(save, "aria-pressed");
     save.textContent = active ? "Saved" : "Save proof";
+    if (document.documentElement.dataset.theme === "dark") return;
     run(
       save,
       [
