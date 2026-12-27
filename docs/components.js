@@ -49,7 +49,7 @@ const browse = get("#browse"),
   search = get("#search");
 
 const compactCatalogue = matchMedia("(max-width:1023px)");
-function showChoices(open, animate = false) {
+function showChoices(open) {
   browse.setAttribute("aria-expanded", String(open));
   browse.setAttribute(
     "aria-label",
@@ -61,13 +61,10 @@ function showChoices(open, animate = false) {
   choices.inert = compactCatalogue.matches && !open;
   if (choices.hidden === choices.inert) return;
   choices.hidden = choices.inert;
-  if (open && animate) {
-    choices.scrollTop = 0;
-    artlessMotion.run(choices, [{ opacity: 0.75 }, { opacity: 1 }], "fast");
-  }
+  if (open) choices.scrollTop = 0;
 }
 browse.onclick = () =>
-  showChoices(browse.getAttribute("aria-expanded") !== "true", true);
+  showChoices(browse.getAttribute("aria-expanded") !== "true");
 const sidebar = browse.parentElement;
 const bar = get(".bar");
 const stage = get(".stage");
@@ -125,7 +122,10 @@ for (const [id, label, tags] of entries) {
 const items = all("[data-view]");
 function filter() {
   const query = search.value.toLowerCase().trim();
-  for (const item of items) item.hidden = !item.dataset.terms.includes(query);
+  for (const item of items) {
+    const hidden = !item.dataset.terms.includes(query);
+    if (item.hidden !== hidden) item.hidden = hidden;
+  }
   for (const group of groups) {
     group.hidden = !group.querySelector("button:not([hidden])");
   }
@@ -137,7 +137,7 @@ choices.onkeydown = (e) => {
   search.value = "";
   filter();
   if (compactCatalogue.matches) {
-    showChoices(false, true);
+    showChoices(false);
     browse.focus();
   } else search.focus();
 };
@@ -219,6 +219,7 @@ function sizeOptions() {
 }
 all("[data-width]").forEach((button) => {
   button.onclick = () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
     stage.dataset.size = button.dataset.width;
     sizeOptions();
   };

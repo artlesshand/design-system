@@ -115,6 +115,8 @@
   "signature": "https://artlesshand.github.io/design-system/assets/farzan-balkani.svg",
   "identityCSS": "https://artlesshand.github.io/design-system/assets/identity.css",
   "motionJS": "https://artlesshand.github.io/design-system/assets/motion.js",
+  "motionCSS": "https://artlesshand.github.io/design-system/assets/motion.css",
+  "choicesCSS": "https://artlesshand.github.io/design-system/assets/choices.css",
   "iconsJS": "https://artlesshand.github.io/design-system/assets/icons.js",
   "iconsCSS": "https://artlesshand.github.io/design-system/assets/icons.css",
   "iconsLicense": "https://artlesshand.github.io/design-system/assets/icons-LICENSE.txt",

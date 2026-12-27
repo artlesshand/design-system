@@ -246,6 +246,7 @@
   color: var(--color-paper);
   text-decoration: none;
   transition:
+    opacity var(--motion-fast) var(--motion-ease),
     background var(--motion-fast) var(--motion-ease),
     color var(--motion-fast) var(--motion-ease);
 }
@@ -279,7 +280,9 @@
   color: var(--ah-blue);
   font-size: 14px;
   font-weight: 600;
-  transition: color var(--motion-fast) var(--motion-ease);
+  transition:
+    color var(--motion-fast) var(--motion-ease),
+    opacity var(--motion-fast) var(--motion-ease);
 }
 #ah-system .ah-linkbutton:hover {
   color: var(--color-ink);
@@ -372,19 +375,8 @@
   letter-spacing: -0.025em;
   margin-bottom: 12px;
 }
-#ah-system .ah-choice {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 48px;
-  font-size: 14px;
-  cursor: pointer;
-}
-#ah-system .ah-choice input {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  accent-color: var(--ah-blue);
+#ah-system .ah-choice input.ah-switch {
+  flex: none;
   margin: 0;
 }
 #ah-system .ah-switch {
@@ -405,7 +397,9 @@
   left: 4px;
   top: 4px;
   border-radius: 0;
-  transition: transform var(--motion-change) var(--motion-ease);
+  transition:
+    transform var(--motion-change) var(--motion-ease),
+    scale var(--motion-fast) var(--motion-ease);
 }
 #ah-system .ah-switch:checked {
   background: var(--ah-blue);
@@ -657,10 +651,6 @@
   min-height: 44px;
   padding: 10px;
   color: var(--color-ink);
-}
-#ah-system .ah-pagination button[aria-current="page"] {
-  background: var(--color-ink);
-  color: var(--color-paper);
 }
 #ah-system .ah-pagination button:disabled {
   color: var(--color-control);
@@ -1706,74 +1696,6 @@ html[data-theme="dark"] #ah-system .work-art {
     flex-basis: 100%;
   }
 }
-@media (forced-colors: none) {
-  #ah-system
-    :is(.ah-choice, .tracker)
-    input:is([type="checkbox"], [type="radio"]):not(.ah-switch) {
-    appearance: none;
-    border: 0;
-    border-radius: 0;
-    background-color: var(--color-control);
-    cursor: pointer;
-    display: grid;
-    place-content: center;
-    transition: background-color var(--motion-fast) var(--motion-ease);
-  }
-  #ah-system .ah-choice input[type="radio"] {
-    border-radius: 50% !important;
-  }
-  #ah-system
-    :is(.ah-choice, .tracker)
-    input:is([type="checkbox"], [type="radio"]):not(.ah-switch)::after {
-    content: "";
-    width: 12px;
-    height: 12px;
-    background: var(--color-paper);
-    border-radius: inherit;
-    transform: scale(0);
-    transition: transform var(--motion-fast) var(--motion-ease);
-  }
-  #ah-system
-    :is(.ah-choice, .tracker)
-    input:is([type="checkbox"], [type="radio"]):not(.ah-switch):checked {
-    background-color: var(--color-link);
-  }
-  #ah-system
-    :is(.ah-choice, .tracker)
-    input:is([type="checkbox"], [type="radio"]):not(.ah-switch):checked::after {
-    transform: scale(1);
-  }
-  #ah-system
-    :is(.ah-choice, .tracker)
-    input[type="checkbox"]:not(.ah-switch):checked::after {
-    clip-path: polygon(0 51%, 13% 38%, 39% 63%, 87% 13%, 100% 26%, 39% 89%);
-  }
-  #ah-system .ah-choice input[type="radio"]:not(.ah-switch):checked::after {
-    transform: scale(0.67);
-  }
-  #ah-system
-    :is(.ah-choice, .tracker)
-    input[type="checkbox"]:not(.ah-switch):indeterminate {
-    background: var(--color-link);
-  }
-  #ah-system
-    :is(.ah-choice, .tracker)
-    input[type="checkbox"]:not(.ah-switch):indeterminate::after {
-    transform: scale(1, 0.25);
-  }
-  #ah-system
-    :is(.ah-choice, .tracker)
-    input:is([type="checkbox"], [type="radio"]):not(
-      .ah-switch
-    ):enabled:hover:not(:checked, :indeterminate) {
-    background-color: var(--color-muted);
-  }
-  #ah-system .ah-choice input:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
-
 @media (min-width: 769px) {
   .embedded:not(.compact-catalogue)
     #ah-system
@@ -1884,9 +1806,6 @@ html[data-theme="dark"] #ah-system .work-art {
   margin: -10px 0;
   cursor: pointer;
 }
-#ah-system .ah-choice {
-  min-height: 44px;
-}
 #ah-system .ah-progress {
   display: block;
   margin: 10px 0;
@@ -1974,4 +1893,86 @@ html[data-theme="dark"] #ah-system .work-art {
   align-items: center;
   min-height: 44px;
   width: fit-content;
+}
+
+#ah-system,
+#ah-system
+  :is(
+    .ah-top,
+    .ah-feedback,
+    .ah-sheet,
+    .ah-swatch,
+    .message-review,
+    .ah-motion-stage,
+    .ah-form-body,
+    .ah-form-layout
+  ) {
+  transition:
+    background-color var(--motion-change) var(--motion-ease),
+    color var(--motion-change) var(--motion-ease);
+}
+#ah-system
+  :is(.ah-subnav, .ah-bottomnav, .ah-mobile-menu)
+  button:is(:hover, :focus-visible):not(:disabled) {
+  color: var(--color-link);
+}
+#ah-system
+  :is(
+    .ah-work,
+    .ah-footer,
+    .review-links,
+    .ah-breadcrumb,
+    .ah-section,
+    .ah-hero
+  )
+  a:not(.ah-button, .ah-identity, .fls-action, .ah-list-item a):is(
+    :hover,
+    :focus-visible
+  ) {
+  color: var(--color-ink);
+}
+#ah-system .tracker tbody tr {
+  transition: background-color var(--motion-change) var(--motion-ease);
+}
+#ah-system .tracker tr:has(input:focus-visible) {
+  background-color: var(--color-info-surface);
+}
+@media (hover: hover) {
+  #ah-system .tracker tbody tr:hover:not(:has(input:checked)) {
+    background-color: var(--color-surface);
+  }
+}
+#ah-system .ah-switch {
+  cursor: pointer;
+}
+#ah-system .ah-choice:active .ah-switch:not(:disabled)::after {
+  scale: 0.8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #ah-system
+    :is(
+      .ah-error,
+      .ah-success,
+      .ah-status:not(:empty),
+      #ah-error-summary,
+      .message-review
+    ):not([hidden]) {
+    animation: answer var(--motion-change) var(--motion-ease);
+  }
+  @keyframes answer {
+    from {
+      opacity: 0.65;
+      translate: 0 2px;
+    }
+  }
+  #ah-system .ah-skeleton {
+    transform-origin: left;
+    animation: fill-sample var(--motion-enter) var(--motion-ease);
+  }
+  @keyframes fill-sample {
+    from {
+      scale: 0.55 1;
+    }
+  }
 }

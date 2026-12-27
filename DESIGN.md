@@ -94,6 +94,7 @@ typography:
     lineHeight: 1.3
 rounded:
   control: "0px"
+  choice: "10px"
 spacing:
   space-1: "4px"
   space-2: "8px"
@@ -173,10 +174,15 @@ components:
     textColor: "{colors.light.link}"
     typography: "{typography.body}"
   choice:
-    backgroundColor: "{colors.light.control}"
+    backgroundColor: "{colors.light.paper}"
+    rounded: "{rounded.choice}"
     height: "20px"
+  choice-ring:
+    backgroundColor: "{colors.light.control}"
+    height: "2px"
   choice-selected:
     backgroundColor: "{colors.light.link}"
+    rounded: "{rounded.choice}"
     height: "20px"
   keyboard-focus:
     backgroundColor: "{colors.light.link}"
@@ -254,10 +260,15 @@ components:
     textColor: "{colors.dark.link}"
     typography: "{typography.body}"
   choice-dark:
-    backgroundColor: "{colors.dark.control}"
+    backgroundColor: "{colors.dark.paper}"
+    rounded: "{rounded.choice}"
     height: "20px"
+  choice-ring-dark:
+    backgroundColor: "{colors.dark.control}"
+    height: "2px"
   choice-selected-dark:
     backgroundColor: "{colors.dark.link}"
+    rounded: "{rounded.choice}"
     height: "20px"
   keyboard-focus-dark:
     backgroundColor: "{colors.dark.link}"
@@ -368,7 +379,7 @@ Use whitespace and changes of paper tone to group content. Align related rows an
 
 ## Shapes
 
-Keep Artless System controls square. Use a quiet rectangular action with an upright label. Give text links a heavier weight. Use the info surface and link colour for secondary actions. Omit decorative arrows, fake browser frames, routine pills, raised card grids and ornamental gradients.
+Keep buttons, fields and switches square. Use a circle for a choice. Use a quiet rectangular action with an upright label. Give text links a heavier weight. Use the info surface and link colour for secondary actions. Omit decorative arrows, fake browser frames, routine pills, raised card grids and ornamental gradients.
 
 The [FLS buttons](https://artlesshand.github.io/design-system/guide.html#fls-buttons) use two cut paper shapes behind an upright Raleway 700 label. Pair black with an outlined alternative on white. Use a white face on black or blue. On blue the white face turns black on hover. Desktop navigation uses a 15px label and the full-width form button keeps the regular 20px label.
 
@@ -388,11 +399,13 @@ Use [Artless System icons](https://artlesshand.github.io/design-system/guide.htm
 
 Show the new state on the first frame. Turn the disclosure chevron with its content, switch the sort direction with the rows and confirm a copy only after it succeeds. Let a second tap reverse the action. Keep the same form, focus and scroll position when expanding a preview.
 
-Show the result immediately. Keep focus, filters and drafts when switching examples. Press feedback starts on contact and settles in 80ms. Use 140ms for a switch or disclosure and keep the trigger still. On the landing page a new section can rise 4px once in 180ms. Skip the entrance for tabs, results, validation and preview changes. A second action interrupts the first.
+Press feedback starts on contact and settles in 80ms. A check draws across its circle in 140ms. A switch or disclosure takes the same time. Keep the trigger still.
+
+When a tab, filter or preview changes, show the new content immediately and bring it to full opacity over 140ms. Move sorted rows from their previous positions. Keep focus, filters and drafts. Tint an invalid field and show its correction together. Open and close dialogs over 140ms. On the landing page a new section can rise 4px once in 180ms.
 
 An FLS button changes colour over 160ms and moves its lower edge over 240ms. FLS uses a slower entrance from 10px below and a 420ms crossfade between registered drawings. The studio comic holds each pose for three seconds and its final pose for 4.2 seconds. Apply this pace only to a sequence. Avoid bounce, parallax and permanent loops on reading surfaces.
 
-With reduced motion, show the final state immediately. Keep the same text and focus destination. Offer manual steps for a comic. [Compare the six examples](https://artlesshand.github.io/design-system/guide.html#motion).
+With reduced motion, show the final state immediately. Keep the same text and focus destination. Offer manual steps for a comic. [Try the motion examples](https://artlesshand.github.io/design-system/guide.html#motion).
 
 ## Voice & Content Strategy
 
@@ -400,10 +413,11 @@ Name what the reader can find or do. A download heading should identify the file
 
 ## Components
 
-- [Actions](https://artlesshand.github.io/design-system/library.html?view=components) use one primary per decision. Use ink on paper for the secondary action. Keep a visible focus ring outside the edge.
+- [Actions](https://artlesshand.github.io/design-system/library.html?view=components) use one primary per decision. Use link text on the info surface for the secondary action. Keep a visible focus ring outside the edge.
 - [Fields](https://artlesshand.github.io/design-system/library.html?view=fields) use a 17px Roboto Serif label above the field. Use a flat field fill with no resting border. On focus, tint the fill and turn the label blue. Add a 2px inset ring for keyboard focus. In high contrast, show control boundaries. Mark errors with a tinted fill and a specific correction below the field. Connect hints and errors to the field. Identify the first invalid field and preserve entered values.
+- A checkbox starts as an open 20px circle. Selection fills the circle with blue and reveals a check. A short bar indicates a partial selection. A radio button keeps the ring and adds a central dot. Give the full label a 44px tap target.
 - [Data](https://artlesshand.github.io/design-system/library.html?view=data) uses aligned columns, a quiet header fill and space between rows. Keep sorting, row identity, units and selected state when stacking rows. A mixed checkbox describes visible rows.
-- [Disclosures](https://artlesshand.github.io/design-system/library.html?view=structure) use a full-width summary and plus or minus sign. Preserve native keyboard operation.
+- [Disclosures](https://artlesshand.github.io/design-system/library.html?view=structure) use a full-width summary and rotating chevron. Preserve native keyboard operation.
 - [Mobile navigation](https://artlesshand.github.io/design-system/library.html?view=mobile) keeps a visible current destination and a way back. Menus close on Escape. Sheets expose explicit apply and cancel actions.
 - [Documents](https://artlesshand.github.io/design-system/library.html?view=document) use white paper in print. [Homepage](https://artlesshand.github.io/design-system/library.html?view=home) and [case study](https://artlesshand.github.io/design-system/library.html?view=case) show alternative editorial hierarchies.
 

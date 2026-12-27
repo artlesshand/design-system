@@ -28,7 +28,7 @@ const motion = vm.runInNewContext(
   {
     matchMedia: () => preference,
     document,
-    getComputedStyle: () => ({ getPropertyValue }),
+    getComputedStyle: () => ({ getPropertyValue, opacity: "0.85" }),
   },
 );
 const timeline = [];
@@ -96,6 +96,66 @@ click();
 assert.equal(count + 1, timeline.length);
 timeline.at(-1).finish();
 assert(details.open);
+const list = {
+  children: [],
+  getClientRects() {
+    return [{}];
+  },
+  replaceChildren(...rows) {
+    this.children = rows;
+  },
+};
+function makeRow() {
+  return {
+    getClientRects: list.getClientRects,
+    getBoundingClientRect() {
+      return { top: this.visibleTop ?? list.children.indexOf(this) * 60 };
+    },
+    animate(frames, options) {
+      const a = details.animate(frames, options);
+      const cancel = a.cancel.bind(a);
+      a.cancel = () => {
+        delete this.visibleTop;
+        cancel();
+      };
+      return a;
+    },
+  };
+}
+const atlas = makeRow(),
+  crox = makeRow();
+list.replaceChildren(atlas, crox);
+motion.reorder(list, [crox, atlas]);
+const down = timeline.at(-1);
+assert.equal(down.frames[0].transform, "translateY(-60px)");
+assert.equal(down.duration, 140);
+atlas.visibleTop = 24;
+crox.visibleTop = 36;
+motion.reorder(list, [atlas, crox]);
+assert(down.cancelled);
+assert.equal(timeline.at(-2).frames[0].transform, "translateY(24px)");
+assert.equal(timeline.at(-1).frames[0].transform, "translateY(-24px)");
+down.finish();
+const stationaryCount = timeline.length;
+motion.reorder(list, [atlas, crox]);
+assert.equal(timeline.length, stationaryCount);
+motion.refresh(atlas, "fast");
+const flash = timeline.at(-1);
+assert.equal(flash.duration, 80);
+motion.refresh(atlas);
+assert(flash.cancelled);
+assert.equal(timeline.at(-1).frames[0].opacity, "0.85");
+const beforeReduce = timeline.length;
+preference.matches = true;
+preference.change();
+motion.refresh(atlas);
+motion.reorder(list, [crox, atlas]);
+assert.equal(timeline.length, beforeReduce);
+assert.equal(list.children[0], crox);
+preference.matches = false;
+preference.change();
+motion.refresh({ getClientRects: () => [] });
+assert.equal(timeline.length, beforeReduce);
 console.log(
-  "Motion timings, interruption, stale completion, reduced motion and re-entry passed.",
+  "Press, refresh, interrupted sorting, disclosure, reduced motion and re-entry passed.",
 );

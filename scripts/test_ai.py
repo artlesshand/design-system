@@ -80,9 +80,13 @@ class AgentResources(unittest.TestCase):
         for name in ("index", "guide", "components", "library"):
             html = (DOCS / (name + ".html")).read_text()
             self.assertIn('src="assets/motion.js?', html)
+            self.assertIn('href="assets/motion.css?', html)
+            if name in ("guide", "library"):
+                self.assertIn('href="assets/choices.css?', html)
             self.assertNotRegex(html, r">\s*0[1-9]\s*/\s*[A-Za-z]")
         with ZipFile(AI / "artlesshand.zip") as bundle:
-            self.assertEqual(bundle.read("artlesshand/assets/motion.js"), (DOCS / "assets/motion.js").read_bytes())
+            for file in ("motion.js", "motion.css", "choices.css"):
+                self.assertEqual(bundle.read("artlesshand/assets/" + file), (DOCS / "assets" / file).read_bytes())
 
     def test_landing_navigation(self):
         page = (DOCS / "index.html").read_text()

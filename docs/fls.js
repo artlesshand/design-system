@@ -110,8 +110,9 @@
     b.setAttribute("aria-expanded", "false");
     b.onclick = () => {
       inspect(b);
-      code.hidden = !code.hidden;
-      b.setAttribute("aria-expanded", String(!code.hidden));
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      artlessMotion.disclose(code, open);
     };
     examples.push(b);
     host.querySelector(".studio-samples").append(box);
@@ -121,6 +122,7 @@
     b.textContent = key[0].toUpperCase() + key.slice(1);
     b.type = "button";
     b.onclick = () => {
+      if (state === key && b.hasAttribute("aria-pressed")) return;
       state = key;
       for (const other of controls.children)
         other.setAttribute("aria-pressed", String(b === other));
@@ -131,6 +133,7 @@
       }
       host.querySelector(".studio-current").disabled = state === "disabled";
       note.textContent = copy;
+      artlessMotion.refresh(note);
       for (const item of examples)
         if (!snippets.get(item).hidden) inspect(item);
     };

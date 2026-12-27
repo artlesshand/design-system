@@ -99,3 +99,24 @@ label:has(:is(input, select, textarea):focus) {
     background: var(--color-link);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  input[type="range"]::-webkit-slider-thumb {
+    transition: scale var(--motion-fast) var(--motion-ease);
+  }
+  input[type="range"]:is(:active, :focus-visible)::-webkit-slider-thumb {
+    scale: 1.15;
+  }
+  input[type="range"]::-moz-range-thumb {
+    transition: scale var(--motion-fast) var(--motion-ease);
+  }
+  input[type="range"]:is(:active, :focus-visible)::-moz-range-thumb {
+    scale: 1.15;
+  }
+}
+input::file-selector-button {
+  transition: color var(--motion-fast) var(--motion-ease);
+}
+#ah-system input:is(:hover, :focus-visible)::file-selector-button {
+  color: var(--color-ink);
+}

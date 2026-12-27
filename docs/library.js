@@ -15,6 +15,7 @@
       show = i.type === "password";
     i.type = show ? "text" : "password";
     passwordControl(show);
+    artlessMotion.refresh(i, "fast");
   };
 
   const searchComponents = () => {
@@ -22,9 +23,14 @@
     const names = qa("#preview-select option")
       .map((o) => o.textContent.trim())
       .filter((name) => name.toLowerCase().includes(term));
-    q("#ah-search-result").textContent = term
+    const output = q("#ah-search-result");
+    const result = term
       ? names.join(", ") || "No components found."
       : "Search all " + names.length + " previews.";
+    if (output.textContent !== result) {
+      output.textContent = result;
+      artlessMotion.refresh(output, "fast");
+    }
   };
   q("#ah-search").oninput = searchComponents;
   searchComponents();
@@ -50,6 +56,7 @@
   function validate() {
     const bad = !email.validity.valid;
     email.setAttribute("aria-invalid", String(bad));
+    q("#ah-email-help").hidden = bad;
     q("#ah-email-error").hidden = !bad;
     q("#ah-error-summary").hidden = !bad;
     return !bad;
@@ -73,6 +80,7 @@
   form.addEventListener("submit", submitExample);
   form.onreset = () => {
     email.removeAttribute("aria-invalid");
+    q("#ah-email-help").hidden = false;
     q("#ah-email-error").hidden = true;
     q("#ah-error-summary").hidden = true;
     q("#ah-submit-status").textContent = "";
@@ -106,10 +114,11 @@
   let page = 1,
     filter = "All";
   function renderPages() {
+    const results = q("#ah-results");
     const list = items.filter((x) => filter === "All" || x[1] === filter),
       total = Math.max(1, Math.ceil(list.length / 2));
     page = Math.min(page, total);
-    q("#ah-results").replaceChildren();
+    results.replaceChildren();
     list.slice((page - 1) * 2, page * 2).forEach((x) => {
       const a = document.createElement("article");
       a.className = "ah-list-item";
@@ -124,8 +133,9 @@
       p.className = "ah-muted";
       p.textContent = x[2];
       a.append(h, p);
-      q("#ah-results").append(a);
+      results.append(a);
     });
+    artlessMotion.refresh(results);
     q(".ah-pagination").hidden = total < 2;
     q("#ah-page-label").textContent = "Page " + page + " of " + total;
     q("#ah-prev").disabled = page === 1;
@@ -138,6 +148,7 @@
       b.setAttribute("aria-label", "Page " + i);
       if (i === page) b.setAttribute("aria-current", "page");
       b.onclick = () => {
+        if (page === i) return;
         page = i;
         renderPages();
         q("#ah-page-numbers [aria-current]").focus({ preventScroll: true });
@@ -158,6 +169,7 @@
   qa("[data-filter]").forEach(
     (b) =>
       (b.onclick = () => {
+        if (filter === b.dataset.filter && page === 1) return;
         filter = b.dataset.filter;
         page = 1;
         qa("[data-filter]").forEach((x) =>
@@ -236,6 +248,7 @@
           action.onclick = () => q('[data-go="forms"]').click();
           work.append(document.createElement("br"), action);
         }
+        artlessMotion.refresh(work);
         menuState(false);
         toggle.focus();
       }),
@@ -261,6 +274,7 @@
   q("#ah-sheet-apply").onclick = () => {
     applied = q("[name=mobile-filter]:checked").value;
     showWork();
+    artlessMotion.refresh(work);
     closeSheet();
   };
 
@@ -316,6 +330,7 @@
           );
           toolContent.append(label);
         }
+        artlessMotion.refresh(toolContent);
       }),
   );
   q("#ah-mobile-save").onclick = () => {
@@ -371,6 +386,7 @@
         message.hidden = loading;
         q("#proof-progress").hidden = !loading;
         if (!loading) message.textContent = feedback[kind];
+        artlessMotion.refresh(loading ? q("#proof-progress") : message);
       }),
   );
   const dialog = q("#ah-dialog");
@@ -402,6 +418,7 @@
       area.append(row);
     }
     if (!proofs.size) area.textContent = "No saved proofs.";
+    artlessMotion.refresh(area);
     load.textContent = samples.every((name) => proofs.has(name))
       ? "Remove sample proofs"
       : "Add sample proofs";
@@ -506,9 +523,11 @@
       active.querySelector("dialog[open]")?.close();
       active.hidden = true;
     }
+    const changed = Boolean(active);
     active = page;
     picker.value = id;
     page.hidden = false;
+    if (changed) artlessMotion.refresh(page);
     document.title =
       picker.selectedOptions[0].textContent + " — Artless System";
     if (!embedded) {
@@ -609,7 +628,9 @@
         ? "Your shortlist is empty. Choose Show all to add projects."
         : "No matching projects.";
   }
+  const projectRows = new Map();
   function render() {
+    const previous = visible;
     visible = projects
       .filter(
         (row) =>
@@ -620,24 +641,36 @@
           (show.getAttribute("aria-pressed") === "false" || saved.has(row[0])),
       )
       .sort((a, b) => direction * a[column].localeCompare(b[column]));
-    rows.replaceChildren();
-    for (const [name, status] of visible) {
-      const row = rows.insertRow();
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.checked = selected.has(name);
-      input.setAttribute("aria-label", "Select " + name);
-      input.onchange = () => {
-        if (input.checked) selected.add(name);
-        else selected.delete(name);
-        update();
-      };
-      const label = document.createElement("label");
-      label.append(input);
-      row.insertCell().append(label);
-      row.insertCell().textContent = name;
-      row.insertCell().textContent = status;
+    if (
+      previous.length !== visible.length ||
+      visible.some((item, i) => item !== previous[i])
+    ) {
+      artlessMotion.reorder(
+        rows,
+        visible.map(([name, status]) => {
+          if (projectRows.has(name)) return projectRows.get(name);
+          const row = document.createElement("tr");
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.checked = selected.has(name);
+          input.setAttribute("aria-label", "Select " + name);
+          input.onchange = () => {
+            if (input.checked) selected.add(name);
+            else selected.delete(name);
+            update();
+          };
+          const label = document.createElement("label");
+          label.append(input);
+          row.insertCell().append(label);
+          row.insertCell().textContent = name;
+          row.insertCell().textContent = status;
+          projectRows.set(name, row);
+          return row;
+        }),
+      );
     }
+    for (const [name] of visible)
+      projectRows.get(name).querySelector("input").checked = selected.has(name);
     update();
   }
   document.querySelectorAll("[data-sort]").forEach(

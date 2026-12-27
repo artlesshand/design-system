@@ -16,6 +16,10 @@ Find the state change first. Read the motion section of [DESIGN.md](references/D
 | FLS entrance | Opacity 0 to 1, translateY from 10px to zero | 480ms |
 | FLS panel change | Crossfade two aligned, decoded scenes inside a fixed-size frame | 420ms |
 
+Load [interaction styles](assets/motion.css) with the tokens. Use [native choices](assets/choices.css) inside an `ah-choice` label. The check reveals in 140ms and a mixed group shows a bar. Test both selection and clearing.
+
+Use `artlessMotion.refresh(node)` after updating a tab, preview, feedback message or result list. Keep typing and focus immediate. Pass existing row elements in their new order to `artlessMotion.reorder(list, rows)`. Animate only changed positions. Keep drafts and selection through each update.
+
 Use the CSS easing paired with each duration. The [showcase implementation](assets/motion.js) demonstrates single entrances and interruptible disclosures. Load it after the tokens in a standalone HTML page. It handles native summary clicks across the page, so check for an existing handler before integrating it. For a disclosure, measure the current rendered height on reversal, cancel any older animation, animate to the new height and restore automatic sizing. Ensure a stale completion handler cannot hide reopened content. Preserve focus on the trigger. Use native keyboard behaviour where possible.
 
 Respect reduced motion in CSS and script. On a preference change finish active animations and clear timers. Keep manual panel controls available. Pause a playing sequence when offscreen or hidden. Show results and errors immediately.

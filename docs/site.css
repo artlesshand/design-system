@@ -695,13 +695,14 @@ footer .ah-identity {
   }
   nav.open {
     display: grid;
+  }
+  nav.open,
+  nav[inert] {
     gap: 2px;
     position: absolute;
     inset: 100% 0 auto;
     background: var(--color-paper);
     padding: 8px 5%;
-  }
-  nav.open {
     max-height: calc(100dvh - 72px);
     overflow: auto;
   }
@@ -942,23 +943,11 @@ footer .ah-identity {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cover .feature,
-  #lightbox[open] {
+  .cover .feature {
     animation: page-entrance var(--motion-enter) var(--motion-ease);
   }
   #notice:not(:empty) {
     animation: page-entrance var(--motion-change) var(--motion-ease);
-  }
-  dialog[open]::backdrop {
-    animation: dim var(--motion-change) var(--motion-ease);
-  }
-  @keyframes dim {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
   }
 }
 
@@ -1522,7 +1511,7 @@ summary:active {
   transition-duration: 0s;
 }
 @media (max-width: 900px) {
-  #nav.open a {
+  #nav:is(.open, [inert]) a {
     min-height: 44px;
     padding-block: 10px;
   }
@@ -1569,4 +1558,60 @@ summary:active {
   .preview.expanded:not(:has([data-size="phone"], [data-size="tablet"]))
   .stage {
   background: var(--color-paper);
+}
+
+/* Close menus visually after focus has returned to the trigger. */
+@media (prefers-reduced-motion: no-preference) {
+  #nav,
+  #choices {
+    transition:
+      opacity var(--motion-fast) var(--motion-ease),
+      translate var(--motion-change) var(--motion-ease),
+      display var(--motion-change) allow-discrete;
+  }
+  #nav[inert],
+  #choices[inert] {
+    opacity: 0;
+    translate: 0 -4px;
+    pointer-events: none;
+  }
+  @starting-style {
+    #nav.open,
+    #choices:not([hidden]) {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+  #catalogue button,
+  #empty {
+    transition:
+      opacity var(--motion-fast) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease);
+  }
+  @starting-style {
+    #catalogue button:not([hidden]),
+    #empty:not([hidden]) {
+      opacity: 0.55;
+    }
+  }
+  #frame {
+    transition: width var(--motion-change) var(--motion-ease);
+  }
+}
+:is(
+    #nav a,
+    .devices button,
+    .tabs button,
+    [data-motion],
+    .art-modes button,
+    #icon-list button,
+    .theme,
+    #menu,
+    #browse,
+    [data-expand]
+  ):is(:hover, :focus-visible):not(:disabled, .copied) {
+  color: var(--color-link);
+}
+:is(.agent-links a, #next-page, .credit a):is(:hover, :focus-visible) {
+  color: var(--color-ink);
 }

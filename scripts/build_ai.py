@@ -101,8 +101,9 @@ def design():
         hover["textColor"] = "{colors.light.paper}"
         parts["button-primary-hover" + suffix] = hover
         parts["inline-link" + suffix] = dict(textColor=color+"link}", typography="{typography.body}")
-        parts["choice" + suffix] = dict(backgroundColor=color+"control}", height="20px")
-        parts["choice-selected" + suffix] = dict(backgroundColor=color+"link}", height="20px")
+        parts["choice" + suffix] = dict(backgroundColor=color+"paper}", rounded="{rounded.choice}", height="20px")
+        parts["choice-ring" + suffix] = dict(backgroundColor=color+"control}", height="2px")
+        parts["choice-selected" + suffix] = dict(backgroundColor=color+"link}", rounded="{rounded.choice}", height="20px")
         parts["keyboard-focus" + suffix] = dict(backgroundColor=color+"link}", height="2px")
         parts["accent-mark" + suffix] = dict(backgroundColor=color+"accent}")
         parts["message-review" + suffix] = dict(
@@ -141,7 +142,7 @@ def design():
             "studio-action": font("fls", "20px", 700, 1.3),
             "studio-nav": font("fls", "15px", 700, 1.3),
         },
-        "rounded": {"control": "0px" if css["radius-control"] == "0" else css["radius-control"]},
+        "rounded": {"control": "0px" if css["radius-control"] == "0" else css["radius-control"], "choice": css["radius-choice"]},
         "spacing": {k: v for k, v in css.items() if k.startswith("space-")} | {"target-min": css["target-min"]},
         "motion": {"press": motion("fast"), "change": motion("change"), "enter": motion("enter"),
                    "fls-face": motion("face", "ease-studio"), "fls-edge": motion("edge", "ease-studio"),
@@ -191,6 +192,7 @@ def write_kit():
     kit["assets/art-direction.md"] = (ASSETS / "art-direction.md").read_bytes()
     index["artDirection"] = BASE + "assets/art-direction.md"
     for key, name in (("signature", "farzan-balkani.svg"), ("identityCSS", "identity.css"), ("motionJS", "motion.js"),
+                      ("motionCSS", "motion.css"), ("choicesCSS", "choices.css"),
                       ("iconsJS", "icons.js"), ("iconsCSS", "icons.css"), ("iconsLicense", "icons-LICENSE.txt")):
         kit["assets/" + name] = (ASSETS / name).read_bytes()
         index[key] = BASE + "assets/" + name

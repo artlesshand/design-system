@@ -235,7 +235,8 @@
   .landing .mast {
     position: relative;
   }
-  .landing nav.open {
+  .landing nav.open,
+  .landing nav[inert] {
     padding: 12px 0;
     height: auto;
     gap: 0;

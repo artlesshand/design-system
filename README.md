@@ -29,7 +29,7 @@ Rebuild after changing tokens, guide text, previews or skills with `python3 scri
 ## Explore
 
 - **[Design DNA](https://artlesshand.github.io/design-system/guide.html#dna)** — See how scale, whitespace and ink establish a reading order across print and screens.
-- **[Motion](https://artlesshand.github.io/design-system/guide.html#motion)** — Try six examples at normal speed, quarter speed or with instant changes. A system preference for reduced motion takes priority.
+- **[Motion](https://artlesshand.github.io/design-system/guide.html#motion)** — Try checkboxes, disclosures and page transitions at normal speed, quarter speed or with instant changes. A system preference for reduced motion takes priority.
 - **[FLS](https://artlesshand.github.io/design-system/guide.html#fls)** — Compare a single headline in both styles and step through three frames from the [studio homepage](https://fls.ae/). Raleway, #0432FF, #FF4B23 and the 480ms entrance and 420ms crossfade belong to this variation. Try the [six button treatments](https://artlesshand.github.io/design-system/guide.html#fls-buttons) or download the [studio CSS](docs/assets/fls-buttons.css).
 
 - **[Icons](https://artlesshand.github.io/design-system/guide.html#icons)** — Copy the SVG for a control. The [local set](docs/assets/icons.js) adapts [Lucide Animated](https://github.com/pqoqubbw/icons) to [CSS transitions](docs/assets/icons.css). [Licence notices](docs/assets/icons-LICENSE.txt).

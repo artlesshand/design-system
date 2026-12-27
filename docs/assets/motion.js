@@ -27,6 +27,38 @@ const artlessMotion = (() => {
       done?.();
     };
   }
+  // Content is already current. Never delay a new value, move focus or restart
+  // a page entrance to acknowledge a local change.
+  function refresh(node, token = "change") {
+    if (reduced.matches || !node.getClientRects().length) return;
+    const opacity = active.has(node) ? getComputedStyle(node).opacity : 0.64;
+    run(node, [{ opacity }, { opacity: 1 }], token);
+  }
+  // Reuse keyed rows. Measure before cancelling so a rapid reversal continues
+  // from the positions the reader can actually see.
+  function reorder(list, next) {
+    const animate = !reduced.matches && list.getClientRects().length;
+    const previous = new Map();
+    if (animate) {
+      for (const row of list.children)
+        previous.set(row, row.getBoundingClientRect().top);
+      for (const row of previous.keys()) cancel(row);
+    }
+    list.replaceChildren(...next);
+    if (!animate) return;
+    const offsets = next.map(
+      (row) => previous.get(row) - row.getBoundingClientRect().top,
+    );
+    next.forEach((row, i) => {
+      const dy = offsets[i];
+      if (!previous.has(row)) refresh(row);
+      else if (Math.abs(dy) > 0.5)
+        run(row, [
+          { transform: "translateY(" + dy + "px)" },
+          { transform: "translateY(0)" },
+        ]);
+    });
+  }
   function enter(node, studio = false) {
     run(
       node,
@@ -100,5 +132,5 @@ const artlessMotion = (() => {
     if (reduced.matches)
       for (const animation of active.values()) animation.finish();
   });
-  return { run, enter, once, disclose, cancel };
+  return { run, enter, once, refresh, reorder, disclose, cancel };
 })();

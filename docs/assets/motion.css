@@ -1,0 +1,63 @@
+/* Use with tokens.css. A press is immediate, its release takes 80ms. */
+:is(a, button, summary):not(.fls-action):where(:not(#mark, #note-trigger)) {
+  transition:
+    color var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease),
+    opacity var(--motion-fast) var(--motion-ease);
+}
+:is(a, button, summary):not(.fls-action, :disabled):where(
+    :not(#mark, #note-trigger)
+  ):active {
+  opacity: 0.72;
+  transition-duration: 0s;
+}
+label,
+legend,
+:where(small, output, [role="status"]) {
+  transition: color var(--motion-fast) var(--motion-ease);
+}
+
+/* Native dialogs release focus immediately, including when closed with Escape. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog,
+  dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--motion-change) var(--motion-ease),
+      translate var(--motion-change) var(--motion-ease),
+      display var(--motion-change) allow-discrete,
+      overlay var(--motion-change) allow-discrete;
+  }
+  dialog {
+    translate: 0 4px;
+  }
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+  dialog[open] {
+    translate: 0 0;
+  }
+  @starting-style {
+    dialog[open],
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+    dialog[open] {
+      translate: 0 4px;
+    }
+  }
+  dialog:not([open]),
+  dialog:not([open])::backdrop {
+    pointer-events: none;
+  }
+  [data-theme-toggle] .ah-icon {
+    animation: ink-icon var(--motion-change) var(--motion-ease);
+  }
+  @keyframes ink-icon {
+    from {
+      opacity: 0.5;
+      scale: 0.85;
+    }
+  }
+}

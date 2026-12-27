@@ -250,7 +250,7 @@
     b.onclick = () => {
       if (current === index) return;
       render(index);
-
+      artlessMotion.refresh(pair);
     };
     tabs.append(b);
   }

@@ -1,0 +1,100 @@
+.ah-choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--target-min);
+  font: 400 14px/1.5 var(--font-body);
+  letter-spacing: normal;
+  cursor: pointer;
+}
+.ah-choice input:is([type="checkbox"], [type="radio"]):not(.ah-switch) {
+  box-sizing: border-box;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--color-link);
+}
+.ah-choice:has(input:disabled) {
+  cursor: not-allowed;
+  color: var(--color-muted);
+}
+.ah-choice:has(input:focus-visible),
+.ah-choice:hover:has(input:enabled) {
+  color: var(--color-link);
+}
+/* Keep native values and keyboard behaviour. Only the mark moves. */
+@media (forced-colors: none) {
+  :is(.ah-choice, .tracker)
+    input:is([type="checkbox"], [type="radio"]):not(.ah-switch) {
+    appearance: none;
+    border: 0;
+    border-radius: var(--radius-choice);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    color: var(--color-control);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 2px currentColor;
+    transition:
+      color var(--motion-fast) var(--motion-ease),
+      background-color var(--motion-fast) var(--motion-ease),
+      box-shadow var(--motion-change) var(--motion-ease);
+  }
+  :is(.ah-choice, .tracker)
+    input[type="checkbox"]:not(.ah-switch):is(:checked, :indeterminate) {
+    color: var(--color-link);
+    background-color: currentColor;
+    box-shadow: inset 0 0 0 0 currentColor;
+  }
+  :is(.ah-choice, .tracker) input[type="checkbox"]:not(.ah-switch)::after {
+    content: "";
+    width: 13px;
+    height: 13px;
+    background: var(--color-paper);
+    clip-path: polygon(0 51%, 13% 38%, 39% 63%, 87% 13%, 100% 26%, 39% 89%);
+    scale: 0 1;
+    transform-origin: left;
+    transition:
+      scale var(--motion-change) var(--motion-ease),
+      clip-path var(--motion-fast) var(--motion-ease);
+  }
+  :is(.ah-choice, .tracker)
+    input[type="checkbox"]:not(.ah-switch):is(:checked, :indeterminate)::after {
+    scale: 1;
+  }
+  :is(.ah-choice, .tracker)
+    input[type="checkbox"]:not(.ah-switch):indeterminate::after {
+    clip-path: polygon(8% 42%, 39% 42%, 60% 42%, 92% 42%, 92% 58%, 8% 58%);
+  }
+  .ah-choice input[type="radio"]:checked:not(.ah-switch) {
+    color: var(--color-link);
+  }
+  .ah-choice input[type="radio"]::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: inherit;
+    background: currentColor;
+    scale: 0;
+    transition: scale var(--motion-change) var(--motion-ease);
+  }
+  .ah-choice input[type="radio"]:checked::after {
+    scale: 1;
+  }
+  :is(.ah-choice, .tracker label):is(:hover, :active)
+    input:enabled:is([type="checkbox"], [type="radio"]):not(
+      .ah-switch,
+      :checked,
+      :indeterminate
+    ) {
+    color: var(--color-link);
+    background-color: var(--color-info-surface);
+  }
+  :is(.ah-choice, .tracker) input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}

@@ -16,11 +16,8 @@ function openMenu(open, instant = false) {
     return;
   menu.setAttribute("aria-expanded", String(open));
   menu.setAttribute("aria-label", open ? "Close menu" : "Menu");
-  artlessMotion.cancel(nav);
   nav.inert = narrowNav.matches && !open;
   nav.classList.toggle("open", open && narrowNav.matches);
-  if (open && !instant && narrowNav.matches)
-    artlessMotion.run(nav, [{ opacity: 0.8 }, { opacity: 1 }], "fast");
 }
 menu.onclick = () => openMenu(menu.getAttribute("aria-expanded") !== "true");
 nav.onclick = () => openMenu(false);
@@ -99,6 +96,7 @@ for (const toggle of all("[data-expand]")) {
     toggle.replaceChildren(artlessIcons.create(open ? "minimize" : "maximize"));
     if (open) panel.scrollTop = 0;
     else window.scrollTo({ top, behavior: "instant" });
+    artlessMotion.refresh(panel);
     toggle.focus({ preventScroll: true });
   }
   toggle.onclick = () => expand(!panel.classList.contains("expanded"));

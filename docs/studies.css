@@ -73,6 +73,10 @@
   display: grid;
   place-items: center;
 }
+[data-demo-stage="checkbox"] .ah-choice {
+  font-size: 16px;
+  font-weight: 600;
+}
 #mark {
   transition: none;
   min-width: 164px;

@@ -16,7 +16,10 @@ function showPage(initial = false) {
     sectionsByPage.find((group) => group.includes(section?.id)) ||
     sectionsByPage[0];
 
+  const chapter = get("#" + ids[0]);
+  const changed = chapter.hidden;
   for (const page of pages) page.hidden = !ids.includes(page.id);
+  if (changed && !initial) artlessMotion.refresh(chapter);
 
   const current = get('#nav a[href="#' + ids[0] + '"]');
   const next =
@@ -66,7 +69,10 @@ all("[data-panel]").forEach((b) => {
     all("[data-panel]").forEach(
       (x) => (get("#" + x.dataset.panel).hidden = x !== b),
     );
-    if (event.isTrusted) history.replaceState(null, "", "#" + b.dataset.panel);
+    if (event.isTrusted) {
+      artlessMotion.refresh(get("#" + b.dataset.panel));
+      history.replaceState(null, "", "#" + b.dataset.panel);
+    }
   };
 });
 const palette = [
@@ -137,7 +143,10 @@ function updateSample() {
   style.fontWeight = get("#weight").value;
   style.fontSize = get("#size-value").value = get("#size").value + "px";
 }
-get(".specimen").oninput = updateSample;
+get(".specimen").oninput = (event) => {
+  updateSample();
+  if (event.target.matches("select")) artlessMotion.refresh(get("#tester"));
+};
 updateSample();
 showPage(true);
 for (const px of [4, 8, 12, 16, 24, 32, 48, 64])
@@ -208,6 +217,7 @@ get("#timing").addEventListener("toggle", (e) => {
   }
   task.onchange = () => {
     selectSkill();
+    artlessMotion.refresh(promptBox);
   };
   promptBox.oninput = () => drafts.set(task.value, promptBox.value);
   selectSkill();
