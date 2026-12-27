@@ -301,14 +301,29 @@ test("landing · wrists meet the change of paper", async ({
       "src",
       colorScheme === "dark" ? "assets/frames-dark.webp" : "assets/frames.webp",
     );
-    const crop = await story.locator(".feature").boundingBox();
-    const next = await page.locator(".studio-story").boundingBox();
-    const original = await image.boundingBox();
-    expect(Math.abs(crop.y + crop.height - next.y)).toBeLessThan(1);
-    expect(Math.abs(crop.y - original.y)).toBeLessThan(1);
-    // Show the wrists and stop above the cuffs, which start at 83%.
-    expect(crop.height / original.height).toBeLessThan(0.825);
-    expect(crop.height / original.height).toBeGreaterThan(0.77);
+    // The intersection observer can start the entrance after settle() returns.
+    // Measure all three edges in one frame and require the final alignment.
+    await expect(async () => {
+      const { crop, next, original } = await story.evaluate((section) => {
+        const feature = section.querySelector(".feature");
+        return {
+          crop: feature.getBoundingClientRect().toJSON(),
+          next: document
+            .querySelector(".studio-story")
+            .getBoundingClientRect()
+            .toJSON(),
+          original: feature
+            .querySelector("img")
+            .getBoundingClientRect()
+            .toJSON(),
+        };
+      });
+      expect(Math.abs(crop.bottom - next.top)).toBeLessThan(1);
+      expect(Math.abs(crop.top - original.top)).toBeLessThan(1);
+      // Show the wrists and stop above the cuffs, which start at 83%.
+      expect(crop.height / original.height).toBeLessThan(0.825);
+      expect(crop.height / original.height).toBeGreaterThan(0.77);
+    }).toPass({ timeout: 4000 });
     await expect(story.locator(".feature")).toHaveCSS("overflow", "clip");
     const paper = await page
       .locator("body")
