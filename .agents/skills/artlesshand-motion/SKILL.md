@@ -5,7 +5,7 @@ description: Implement or review Artless System and FLS animations, micro-intera
 
 # Artless System motion
 
-Find the state change first. Read the motion section of [DESIGN.md](references/DESIGN.md) and use the motion properties in [tokens.css](assets/tokens.css). Compare [the live studies](https://artlesshand.github.io/design-system/#motion). For a static brief, deliver specifications only.
+Find the state change first. Read the motion section of [DESIGN.md](references/DESIGN.md) and use the motion properties in [tokens.css](assets/tokens.css). Compare [the live studies](https://artlesshand.github.io/design-system/guide.html#motion). For a static brief, deliver specifications only.
 
 | Trigger | Visible response | Duration |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 # Artless System
 
-[Open the showcase](https://artlesshand.github.io/design-system/) · [Browse components](https://artlesshand.github.io/design-system/#library) · [Explore illustrations](https://artlesshand.github.io/design-system/#illustrations)
+[Open the showcase](https://artlesshand.github.io/design-system/) · [Browse components](https://artlesshand.github.io/design-system/components.html) · [Explore illustrations](https://artlesshand.github.io/design-system/guide.html#illustrations)
 
 A personal design system by [Farzan Balkani](https://artlesshand.com) for editorial pages, digital products and documents.
 
@@ -10,7 +10,7 @@ A personal design system by [Farzan Balkani](https://artlesshand.com) for editor
 
 ## Use with an AI assistant
 
-[Open the prompt builder](https://artlesshand.github.io/design-system/#ai) · [Download the full kit](https://artlesshand.github.io/design-system/ai/artlesshand.zip) · [Read DESIGN.md](DESIGN.md)
+[Open the prompt builder](https://artlesshand.github.io/design-system/guide.html#ai) · [Download the full kit](https://artlesshand.github.io/design-system/ai/artlesshand.zip) · [Read DESIGN.md](DESIGN.md)
 
 For a single brief, attach `DESIGN.md` and your source material. For a project, copy the relevant skill folders from the downloaded `skills/` directory into `.agents/skills/`. This repository already includes all five. The [Agent Skills format](https://agentskills.io/specification) keeps instructions and their references together.
 
@@ -28,14 +28,14 @@ Rebuild after changing tokens, guide text, previews or skills with `python3 scri
 
 ## Explore
 
-- **[Design DNA](https://artlesshand.github.io/design-system/#dna)** — See how scale, whitespace and ink establish a reading order across print and screens.
-- **[Motion](https://artlesshand.github.io/design-system/#motion)** — Try six examples at normal speed, quarter speed or with instant changes. A system preference for reduced motion takes priority.
-- **[FLS](https://artlesshand.github.io/design-system/#fls)** — Compare a single headline in both styles and step through three frames from the [studio homepage](https://fls.ae/). Raleway, #0432FF, #FF4B23 and the 480ms entrance and 420ms crossfade belong to this variation. Try the [six button treatments](https://artlesshand.github.io/design-system/#fls-buttons) or download the [studio CSS](docs/assets/fls-buttons.css).
+- **[Design DNA](https://artlesshand.github.io/design-system/guide.html#dna)** — See how scale, whitespace and ink establish a reading order across print and screens.
+- **[Motion](https://artlesshand.github.io/design-system/guide.html#motion)** — Try six examples at normal speed, quarter speed or with instant changes. A system preference for reduced motion takes priority.
+- **[FLS](https://artlesshand.github.io/design-system/guide.html#fls)** — Compare a single headline in both styles and step through three frames from the [studio homepage](https://fls.ae/). Raleway, #0432FF, #FF4B23 and the 480ms entrance and 420ms crossfade belong to this variation. Try the [six button treatments](https://artlesshand.github.io/design-system/guide.html#fls-buttons) or download the [studio CSS](docs/assets/fls-buttons.css).
 
 - **Foundations** — Download the [hand](docs/assets/hand.svg) and [handwritten name](docs/assets/farzan-balkani.svg), copy colour values, check link contrast, and typeset a sample.
-- **Components** — The landing page opens on the component library. Use the header to switch sections. Search the previews, change the preview width or open an example on its own. Try the [form controls](https://artlesshand.github.io/design-system/?view=fields#library), [project tracker](https://artlesshand.github.io/design-system/?view=data#library) and [mobile navigation](https://artlesshand.github.io/design-system/?view=mobile#library).
-- **Templates** — Compare the [homepage](https://artlesshand.github.io/design-system/library.html?view=home), [case study](https://artlesshand.github.io/design-system/library.html?view=case) and [documents](https://artlesshand.github.io/design-system/#documents). Open the editable [working paper](docs/assets/working-paper.docx) or [proposal](docs/assets/proposal.docx) in Word or Google Docs. See the [typesetting guide](docs/assets/documents.md). Both examples use fictional content.
-- **Illustrations** — Compare [seven paired studies](https://artlesshand.github.io/design-system/#illustrations). Toggle construction guides and thumbnails, read the [art direction notes](docs/assets/art-direction.md) or compare the light and dark editions in [Illustration downloads](https://artlesshand.github.io/design-system/#drawings).
+- **Components** — The [component library](https://artlesshand.github.io/design-system/components.html) has its own page. Search the previews, change the preview width or open an example on its own. Try the [form controls](https://artlesshand.github.io/design-system/components.html?view=fields), [project tracker](https://artlesshand.github.io/design-system/components.html?view=data) and [mobile navigation](https://artlesshand.github.io/design-system/components.html?view=mobile).
+- **Templates** — Compare the [homepage](https://artlesshand.github.io/design-system/library.html?view=home), [case study](https://artlesshand.github.io/design-system/library.html?view=case) and [documents](https://artlesshand.github.io/design-system/guide.html#documents). Open the editable [working paper](docs/assets/working-paper.docx) or [proposal](docs/assets/proposal.docx) in Word or Google Docs. See the [typesetting guide](docs/assets/documents.md). Both examples use fictional content.
+- **Illustrations** — Compare [seven paired studies](https://artlesshand.github.io/design-system/guide.html#illustrations). Toggle construction guides and thumbnails, read the [art direction notes](docs/assets/art-direction.md) or compare the light and dark editions in [Illustration downloads](https://artlesshand.github.io/design-system/guide.html#drawings).
 
 Forms and data controls run locally as demonstrations. The theme follows the system preference until you choose one. The browser remembers that choice.
 
@@ -75,7 +75,7 @@ Set `data-theme="dark"` on the root HTML element for the dark palette. See [them
 
 From the repository root, run `python3 -m http.server 8767 --bind 127.0.0.1 --directory docs` and visit [localhost](http://127.0.0.1:8767/).
 
-The showcase uses plain HTML, CSS and JavaScript. Edit `docs/index.html`, `site.css` and `site.js` for the landing page. The examples live in `docs/library.html`, `library.css` and `library.js`. GitHub Pages serves the `docs` directory on `main` directly.
+The showcase uses plain HTML, CSS and JavaScript. The illustrated introduction lives in `docs/index.html` and `cover.css`. The reference sections live in `guide.html` and `guide.js`. The searchable catalogue lives in `components.html` and `components.js`. Each uses `site.css` and `site.js` for shared styles and navigation. The examples live in `docs/library.html`, `library.css` and `library.js`. GitHub Pages serves the `docs` directory on `main` directly.
 
 
 The interactive studies live in `docs/studies.js` and `docs/studies.css`. The FLS comparison uses the studio’s headline and the first three panels of its homepage comic. Those assets are separate from the downloadable Artless System scenes.

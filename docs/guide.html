@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Design guide — Artless System</title>
+    <meta
+      name="description"
+      content="Farzan Balkani’s guide to type, colour, motion, illustration and the Fractured Light Studios variation."
+    />
+    <meta property="og:title" content="Design guide — Artless System" />
+    <meta property="og:site_name" content="Artless System" />
+    <meta
+      property="og:description"
+      content="Farzan Balkani’s guide to type, colour, motion, illustration and the Fractured Light Studios variation."
+    />
+    <meta
+      property="og:image"
+      content="https://artlesshand.github.io/design-system/assets/letterform.webp"
+    />
+    <link rel="stylesheet" href="assets/fls-buttons.css?v=977c9427597b" />
+    <link rel="stylesheet" href="fls.css?v=17de111e8505" />
+    <link rel="stylesheet" href="assets/identity.css?v=12e611ae04d6" />
+    <link rel="icon" type="image/svg+xml" href="assets/hand.svg" />
+    <link rel="apple-touch-icon" href="assets/artlesshand.png" />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="DESIGN.md"
+      title="Design guide"
+    />
+    <link
+      rel="alternate"
+      type="application/json"
+      href="ai/manifest.json"
+      title="Agent resources"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/roboto-serif-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <script src="theme.js?v=f31acb778766"></script>
+    <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
+    <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
+    <link rel="stylesheet" href="site.css?v=f632cb75c75c" />
+    <link rel="stylesheet" href="studies.css?v=6a6d9965b207" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap mast">
+        <a
+          class="ah-identity"
+          href="./"
+          aria-label="Farzan Balkani, Artless System home"
+          ><img
+            class="hand-mark"
+            src="assets/hand.svg"
+            alt=""
+            width="46"
+            height="46" /><img
+            class="signature"
+            src="assets/farzan-balkani.svg"
+            alt="Farzan Balkani"
+            width="130"
+            height="60"
+        /></a>
+        <nav id="nav" aria-label="Main">
+          <a href="#foundations">Foundations</a>
+          <a href="#motion">Motion</a>
+          <a href="#patterns">Templates</a>
+          <a href="#illustrations">Illustration</a>
+          <a href="#fls">FLS</a>
+          <a href="components.html">Components</a><a href="#ai">AI kit</a>
+        </nav>
+        <div class="tools">
+          <button
+            class="theme"
+            data-theme-toggle
+            aria-label="Dark mode"
+            aria-pressed="false"
+            title="Dark mode"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              />
+            </svg>
+          </button>
+          <button id="menu" aria-expanded="false" aria-controls="nav">
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="foundations" class="band">
+        <div class="wrap">
+          <div class="section-title">
+            <h2>Foundations</h2>
+            <div class="tabs" aria-label="Foundations" role="group">
+              <button aria-pressed="true" data-panel="colour">Colour</button>
+              <button aria-pressed="false" data-panel="type">Typography</button>
+              <button aria-pressed="false" data-panel="space">Spacing</button>
+              <button aria-pressed="false" data-panel="logo">Logo</button>
+            </div>
+          </div>
+          <div id="logo" hidden>
+            <p class="foundation-note">
+              Keep the hand and my name together. Both are blue on white and
+              white on dark backgrounds.
+            </p>
+            <div class="logo-pair">
+              <div>
+                <span class="ah-identity" data-paper="light"
+                  ><img
+                    class="hand-mark"
+                    src="assets/hand.svg"
+                    alt=""
+                    width="46"
+                    height="46" /><img
+                    class="signature"
+                    src="assets/farzan-balkani.svg"
+                    alt="Farzan Balkani"
+                    width="130"
+                    height="60"
+                /></span>
+              </div>
+              <div>
+                <span class="ah-identity" data-paper="dark"
+                  ><img
+                    class="hand-mark"
+                    src="assets/hand.svg"
+                    alt=""
+                    width="46"
+                    height="46" /><img
+                    class="signature"
+                    src="assets/farzan-balkani.svg"
+                    alt="Farzan Balkani"
+                    width="130"
+                    height="60"
+                /></span>
+              </div>
+            </div>
+            <div class="meta">
+              <a class="link" href="assets/hand.svg" download>Hand (SVG)</a
+              ><a class="link" href="assets/farzan-balkani.svg" download
+                >Handwritten name (SVG)</a
+              >
+            </div>
+          </div>
+          <div id="colour">
+            <p class="foundation-note">
+              Signature blue stays the same in both themes. Links and focus
+              rings get lighter on dark backgrounds.
+            </p>
+            <div class="swatches"></div>
+            <div class="meta">
+              <span id="colour-note"
+                >Select a swatch to copy its hex value.</span
+              ><span id="contrast"></span
+              ><a class="link" href="assets/tokens.css?v=5bb60f8c8163" download
+                >Download CSS tokens</a
+              >
+            </div>
+          </div>
+          <div id="type" hidden>
+            <div class="specimen">
+              <label
+                >Family<select id="family">
+                  <option>Roboto Serif</option>
+                  <option>Open Sans</option>
+                </select></label
+              ><label
+                >Weight<select id="weight">
+                  <option>400</option>
+                  <option selected>500</option>
+                  <option>600</option>
+                  <option>700</option>
+                </select></label
+              ><label
+                >Size <output id="size-value">64px</output
+                ><input id="size" type="range" min="16" max="112" value="64"
+              /></label>
+            </div>
+            <label class="sample"
+              >Edit the sample<textarea id="tester" rows="2" spellcheck="false">
+The right size for the frame</textarea>
+            </label>
+            <p>
+              I use Roboto Serif for headlines and Open Sans for interface text.
+              In my working papers and proposals, Roboto Serif carries the body
+              text too.
+            </p>
+          </div>
+          <div id="space" hidden>
+            <div class="scale"></div>
+            <p>
+              I work in multiples of 4px. A label sits 8px above its field.
+              Related controls get 24px between them, and a new section usually
+              starts 64px away.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="dna" class="wrap dna">
+        <h2>Design DNA</h2>
+        <div>
+          <p>
+            I start in black and white and zoom out until I can barely read the
+            words. If I lose the headline or the main action, I change its size
+            or the space around it.
+          </p>
+          <p>
+            Blue tells you where to look next. On a proposal it picks out the
+            project name. In the
+            <a class="inline" href="#drawings">letterform illustration</a> it
+            connects the designer to the letter on her easel. A piece of orange
+            tape holds the sheet in place.
+          </p>
+        </div>
+      </section>
+      <section class="wrap section" id="motion">
+        <div class="section-title">
+          <h2>Motion</h2>
+          <p>
+            Choose a transition to replay it at quarter speed. For a button,
+            switch or disclosure, try the control itself.
+          </p>
+        </div>
+        <div class="motion-lab">
+          <div>
+            <h3>Micro-interactions</h3>
+            <div role="group" aria-label="Micro-interactions" id="micro"></div>
+            <h3>Transitions</h3>
+            <div
+              role="group"
+              aria-label="Transitions and animation"
+              id="transitions"
+            ></div>
+          </div>
+          <div class="motion-example">
+            <div class="motion-viewport">
+              <div data-demo-stage="press">
+                <button id="mark" class="primary" aria-pressed="false">
+                  Save proof
+                </button>
+              </div>
+              <div data-demo-stage="switch" hidden>
+                <button role="switch" aria-checked="false" id="guides">
+                  Show margins <span></span>
+                </button>
+                <div class="guide-sheet" aria-hidden="true">Aa</div>
+              </div>
+              <div data-demo-stage="disclosure" hidden>
+                <div class="unfold">
+                  <button
+                    aria-expanded="false"
+                    aria-controls="note-body"
+                    id="note-trigger"
+                  >
+                    Printer’s note
+                  </button>
+                  <div id="note-body" hidden>
+                    Leave 3 mm of bleed on each side of the page.
+                  </div>
+                </div>
+              </div>
+              <div data-demo-stage="entrance" hidden>
+                <div class="print-title">First <em>proof.</em></div>
+              </div>
+              <div data-demo-stage="reveal" hidden>
+                <div class="print-title fls-type">First <em>proof.</em></div>
+              </div>
+              <div data-demo-stage="panel" class="panel-preview" hidden>
+                <img
+                  width="1536"
+                  height="1024"
+                  loading="lazy"
+                  src="assets/fls/01-white-v2.webp"
+                  alt="First panel of the FLS studio sequence"
+                /><img
+                  width="1536"
+                  height="1024"
+                  loading="lazy"
+                  src="assets/fls/02-white-v2.webp"
+                  alt="Second panel of the FLS studio sequence"
+                />
+              </div>
+            </div>
+            <div class="motion-bar">
+              <button class="link" id="again">Replay</button>
+              <div class="tabs" role="group" aria-label="Example playback">
+                <button data-speed="1" aria-pressed="true">1×</button
+                ><button data-speed="4" aria-pressed="false">¼×</button
+                ><button data-speed="0" aria-pressed="false">Still</button>
+              </div>
+            </div>
+            <p id="instruction" aria-live="polite"></p>
+            <p id="curve"></p>
+          </div>
+        </div>
+        <details class="timing-detail" id="timing">
+          <summary>Compare motion timings</summary>
+          <div class="timings"></div>
+          <button class="link" id="replay">Replay together</button
+          ><span role="status" id="motion-note"></span>
+          <p>
+            Keyboard focus appears immediately. With reduced motion on, the
+            examples change instantly and you advance the studio comic by hand.
+          </p>
+        </details>
+      </section>
+      <section class="band" id="patterns">
+        <div class="wrap">
+          <div class="section-title">
+            <h2>Web templates</h2>
+            <p>
+              Compare the <a href="components.html?view=home">homepage</a> and
+              <a href="components.html?view=case">case study</a> at different
+              screen sizes, or skip to <a href="#documents">print templates</a>.
+            </p>
+          </div>
+          <div class="examples">
+            <a href="library.html?view=home"
+              ><span class="mini homepage" aria-hidden="true"
+                ><b>Farzan<br /><i>Balkani.</i></b
+                ><span
+                  >I’m a product designer in Dubai. I’ve led teams at Alibaba
+                  Travels and worked on a shopping assistant for Digikala.</span
+                ></span
+              ><span class="link">Open homepage</span></a
+            >
+            <a href="library.html?view=case"
+              ><span class="mini case" aria-hidden="true"
+                ><b>Atlas for<br /><i>Alibaba Travels</i></b
+                ><span
+                  >From 2019 to 2024, I led the design of Atlas, a shared
+                  library for the teams building Alibaba’s travel
+                  products.</span
+                ></span
+              ><span class="link">Open case study</span></a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="wrap section" id="documents">
+        <div class="section-title">
+          <h2>Documents &amp; proposals</h2>
+          <p>
+            A photograph can fit a frame while the paper it’s printed on is too
+            big. The working paper explains the mistake. The proposal sets out
+            the test, the cost split and who supplies the photographs.
+          </p>
+        </div>
+        <div class="paper-pair">
+          <div>
+            <div class="preview-paper">
+              <b>Print Orders</b><em>Choosing the Right Size</em
+              ><strong>Show Both Sizes</strong
+              ><span
+                >List the image size and the paper size beside the price.</span
+              >
+            </div>
+            <h3>Working paper</h3>
+            <p>
+              Read the blue headings in order. They take you from the sizing
+              error to the test that would settle it.
+            </p>
+            <div class="paper-links">
+              <a class="link" href="library.html?view=document"
+                >Open working paper</a
+              ><a
+                class="link"
+                href="assets/working-paper.docx"
+                aria-label="Download working paper (.docx)"
+                download
+                >Download .docx</a
+              >
+            </div>
+          </div>
+          <div>
+            <div class="preview-paper offer">
+              <b>Print Shop Redesign</b><em>Design &amp; Usability Testing</em
+              ><strong>1. Choosing a Print That Fits</strong
+              ><span
+                >Your customers often know their frame size before they choose a
+                photograph.</span
+              >
+            </div>
+            <h3>Proposal</h3>
+            <p>
+              The client can refer to the scope in section two and the payment
+              schedule in section three.
+            </p>
+            <div class="paper-links">
+              <a class="link" href="library.html?view=proposal">Open proposal</a
+              ><a
+                class="link"
+                href="assets/proposal.docx"
+                aria-label="Download proposal (.docx)"
+                download
+                >Download .docx</a
+              >
+            </div>
+          </div>
+        </div>
+        <details class="doc-specs">
+          <summary>Compare Google Docs settings</summary>
+          <div>
+            <div>
+              <h3>Working paper</h3>
+              <p>
+                Allow 1 inch on each side. Keep both title lines in Heading 1 at
+                23 pt. Use blue 17 pt Heading 2 and black 13 pt Heading 3. Set
+                body spacing to 1.15 with 12 pt before and after.
+              </p>
+            </div>
+            <div>
+              <h3>Proposal</h3>
+              <p>
+                Allow 0.7 inches above and below, 0.82 inches on each side. Pair
+                a 28 pt title with an 18 pt subtitle. Set headings at 15 and 12
+                pt. Use 1.5 line spacing with 6 pt after each paragraph.
+              </p>
+            </div>
+          </div>
+        </details>
+        <div class="doc-legend">
+          <p>
+            Both examples use fictional content and 11 pt Roboto Serif on US
+            Letter. Edit them in Word or Google Docs.
+          </p>
+          <a class="link" href="assets/documents.md" download
+            >Download typesetting guide</a
+          >
+        </div>
+      </section>
+      <section class="wrap section" id="illustrations">
+        <div class="section-title">
+          <h2>Illustration</h2>
+          <p>
+            I draw the points of contact first. Turn on the guides to see where
+            the photographer rests his elbow or how the designer balances on the
+            stool. <a href="#drawings">Download illustrations</a>
+          </p>
+        </div>
+        <div
+          id="art-topics"
+          class="tabs"
+          role="group"
+          aria-label="Art direction"
+        ></div>
+        <div class="art-header">
+          <div>
+            <h3 id="art-question" aria-live="polite"></h3>
+            <p id="art-intro"></p>
+          </div>
+          <div class="art-modes" role="group" aria-label="Drawing comparison">
+            <button
+              id="art-guides"
+              aria-pressed="false"
+              aria-controls="art-pair"
+            >
+              Guides
+            </button>
+            <button
+              id="art-small"
+              aria-pressed="false"
+              aria-controls="art-pair"
+            >
+              Thumbnails
+            </button>
+          </div>
+        </div>
+        <div id="art-pair"></div>
+        <div class="art-test">
+          <p id="art-test"></p>
+          <a class="link" href="assets/art-direction.md" download
+            >Download illustration guide</a
+          >
+        </div>
+        <div class="art-index" id="drawings">
+          <h3>Illustration downloads</h3>
+          <p>
+            Select an image to preview it. Choose Light or Dark to download the
+            WebP.
+          </p>
+        </div>
+        <div class="gallery"></div>
+        <dialog id="lightbox" aria-labelledby="art-title">
+          <div>
+            <h3 id="art-title"></h3>
+            <button id="close">Close</button>
+          </div>
+          <img alt="" />
+          <p id="art-description"></p>
+          <div class="art-editions">
+            <div class="tabs" role="group" aria-label="Drawing edition">
+              <button data-edition="light">Light</button
+              ><button data-edition="dark">Dark</button>
+            </div>
+            <a class="link" download>Download illustration</a>
+          </div>
+        </dialog>
+      </section>
+      <section id="fls" class="band">
+        <div class="wrap">
+          <div class="section-title">
+            <h2>The FLS variation</h2>
+            <p>
+              Fractured Light Studios uses Raleway, a warmer orange and a
+              sequence of drawings. The headline stays the same in both
+              examples.
+              <a href="#fls-buttons">See FLS buttons</a>
+            </p>
+          </div>
+          <div class="duet">
+            <article>
+              <h3>Artless System</h3>
+              <div class="print">
+                <p>A different <em>angle</em><br />on play<span>.</span></p>
+                <img
+                  loading="lazy"
+                  width="1536"
+                  height="1024"
+                  src="assets/critique.webp"
+                  alt="Two designers considering a poster"
+                />
+              </div>
+              <div class="ink-key">
+                <span>#0000FF</span><span>#FF4B00</span>
+              </div>
+              <p>
+                The woman points out a detail. Her colleague studies the poster.
+                In a single drawing, both gestures have to be clear at once.
+              </p>
+            </article>
+            <article>
+              <h3>Fractured Light Studios</h3>
+              <div class="print studio">
+                <p class="fls-type">A different <em>angle</em><br />on play.</p>
+                <div
+                  id="strip"
+                  aria-label="First three panels of the FLS homepage comic"
+                >
+                  <img
+                    width="1536"
+                    height="1024"
+                    loading="lazy"
+                    src="assets/fls/01-white-v2.webp"
+                    alt="A man points to the proof while a woman studies it."
+                    aria-hidden="false"
+                  />
+                  <img
+                    width="1536"
+                    height="1024"
+                    loading="lazy"
+                    src="assets/fls/02-white-v2.webp"
+                    alt="The woman points to the paper as the man rests his chin on his hand."
+                    aria-hidden="true"
+                  />
+                  <img
+                    width="1536"
+                    height="1024"
+                    loading="lazy"
+                    src="assets/fls/03-white-v2.webp"
+                    alt="Both designers rest their chins on their hands as they study the proof."
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+              <div class="ink-key">
+                <span>#0432FF</span><span>#FF4B23</span>
+              </div>
+              <p>
+                Watch the hands as the panels change. The table and the drawing
+                stay in place.
+              </p>
+              <div class="strip-controls">
+                <button class="link" id="play-strip">Play excerpt</button
+                ><button id="next-panel">Next panel</button
+                ><span id="panel-count" role="status">1 of 3</span>
+              </div>
+            </article>
+          </div>
+          <p class="credit">
+            These are the first three panels from the
+            <a href="https://fls.ae/">Fractured Light Studios homepage</a>. The
+            first two hold for three seconds each. Playback stops on the third.
+          </p>
+          <section id="fls-buttons">
+            <div class="section-title">
+              <h3>FLS buttons</h3>
+              <a
+                class="link"
+                href="library.html?view=fls"
+                target="_blank"
+                rel="noopener"
+                >Open preview</a
+              >
+            </div>
+            <p class="fls-about">
+              The face changes colour in 160 ms. The edge moves in 240 ms. The
+              label stays upright.
+            </p>
+            <div data-studio-controls></div>
+          </section>
+        </div>
+      </section>
+      <section id="ai" class="wrap section agent-kit">
+        <div>
+          <h2>AI kit</h2>
+          <p>
+            Attach DESIGN.md to a brief, or download the kit for the fonts,
+            illustrations, editable documents, design tokens and five skills.
+          </p>
+          <div class="actions">
+            <a
+              href="ai/artlesshand.zip"
+              download="artless-system.zip"
+              class="primary"
+              >Download kit</a
+            >
+            <a href="DESIGN.md" download class="link">DESIGN.md</a>
+          </div>
+          <details>
+            <summary>Set up a project</summary>
+            <p>
+              Unzip the kit. Place <code>DESIGN.md</code> in your project root.
+              If you already have a guide, keep both and tell your agent which
+              to use.
+            </p>
+            <p>
+              For Codex, copy the skill folders you want from
+              <code>skills/</code> to <code>.agents/skills/</code> in the
+              project. Start a new session and mention a skill by name. For
+              other assistants, attach the guide and your brief.
+            </p>
+            <p>
+              For web projects, keep the stylesheets and the fonts folder
+              together in <code>assets/</code>.
+            </p>
+          </details>
+        </div>
+        <div class="brief">
+          <label for="task">Choose a skill</label>
+          <select id="task">
+            <option value="ui">Interface design</option>
+            <option value="documents">Documents</option>
+            <option value="illustration">Illustration</option>
+            <option value="motion">Motion</option>
+            <option value="review">Design review</option>
+          </select>
+          <label for="prompt">Edit the prompt</label>
+          <textarea id="prompt" rows="7" spellcheck="false">
+Use $artlesshand-ui with https://artlesshand.github.io/design-system/DESIGN.md
+
+Build a project enquiry form. Keep the draft when someone corrects their email address. Check both themes at 390px and 1440px.</textarea>
+          <div class="actions">
+            <button class="primary" id="copy-prompt">Copy prompt</button>
+            <a class="link" id="get-skill" href="ai/artlesshand-ui.zip" download
+              >Download this skill</a
+            >
+          </div>
+        </div>
+        <div class="agent-links">
+          <a href="llms.txt">llms.txt</a>
+          <a href="ai/manifest.json">Agent index</a>
+          <a href="ai/tokens.json" download>JSON tokens</a>
+          <a href="assets/tokens.css?v=5bb60f8c8163" download>CSS tokens</a>
+          <a
+            href="https://github.com/artlesshand/design-system/blob/main/AGENTS.md"
+            >AGENTS.md</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a
+          class="ah-identity"
+          href="https://artlesshand.com"
+          aria-label="Farzan Balkani, portfolio"
+          ><img
+            class="hand-mark"
+            src="assets/hand.svg"
+            alt=""
+            width="46"
+            height="46" /><img
+            class="signature"
+            src="assets/farzan-balkani.svg"
+            alt="Farzan Balkani"
+            width="130"
+            height="60" /></a
+        ><a href="./">Artless System</a
+        ><a href="https://github.com/artlesshand/design-system">GitHub</a
+        ><a id="next-page" href="#motion">Motion</a>
+      </div>
+    </footer>
+    <div id="notice" role="status"></div>
+    <script src="assets/motion.js?v=d4e781b83e1d"></script>
+    <script src="site.js?v=fa5ab819a654"></script>
+    <script src="guide.js?v=e4004ad7de1b"></script>
+    <script src="studies.js?v=f7a6f0cb9c31"></script>
+    <script src="plates.js?v=c3e4db9be174"></script>
+    <script src="fls.js?v=fa66d332b1fb"></script>
+    <script src="strip.js?v=ad14b171f5d1"></script>
+  </body>
+</html>

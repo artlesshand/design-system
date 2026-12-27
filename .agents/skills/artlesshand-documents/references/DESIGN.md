@@ -347,7 +347,7 @@ White paper, near-black ink and saturated blue. Blue marks a decision, a link, a
 
 Use the light or dark group as a complete set. Use **link** on **paper** for interactive text and focus. Keep **signature** for filled graphic shapes and white-on-blue actions. A dark page uses lighter link text and its own illustration. Never invert the drawing. The muted **border** separates rows. The stronger **control** marks a field boundary.
 
-FLS uses the studio blue and warmer orange under **fls**. Its printed scenes sit on white even on the dark comparison page. The [FLS comparison](https://artlesshand.github.io/design-system/#fls) shows the same words in both identities.
+FLS uses the studio blue and warmer orange under **fls**. Its printed scenes sit on white even on the dark comparison page. The [FLS comparison](https://artlesshand.github.io/design-system/guide.html#fls) shows the same words in both identities.
 
 ## Typography
 
@@ -355,7 +355,7 @@ On screen, use Roboto Serif 500 for interface titles and Open Sans for reading a
 
 ### Documents and proposals
 
-Use Roboto Serif throughout the two [document templates](https://artlesshand.github.io/design-system/#documents). Use #0000FF on white. Choose which level carries the blue according to how people will read the document.
+Use Roboto Serif throughout the two [document templates](https://artlesshand.github.io/design-system/guide.html#documents). Use #0000FF on white. Choose which level carries the blue according to how people will read the document.
 
 - A working paper uses a black 23 pt bold subject and an italic second line at the same size. The argument unfolds through blue 17 pt sections and black 13 pt subheads. Set the 11 pt body at 1.15 spacing with 72 pt margins on US Letter.
 - A proposal uses a blue 28 pt title and black 18 pt italic service line. Number the dark 15 pt sections, with 12 pt subheads. Use an 11 pt body at 1.5 spacing and a native table for milestones and fees. On US Letter allow 50 pt above and below, 59 pt on each side.
@@ -364,7 +364,7 @@ Keep the source beside the claim. Preserve local type and script in a supplied t
 
 ## Layout
 
-Space starts at 4px. Allow 8px between a label and its field, 24px between related controls and 64px between major sections. A wide showcase uses up to 1344px with 6% side margins. The library cover sets the title beside a drawing that occupies 37% of the width. Stack it below 741px, putting the heading before the image. Adjust those proportions to suit the subject.
+Space starts at 4px. Allow 8px between a label and its field, 24px between related controls and 64px between major sections. A wide showcase uses up to 1344px with 6% side margins. The illustrated landing page opens with a full-width title. At phone sizes, break the title between words and keep the whole drawing below the introduction. Give the [component catalogue](https://artlesshand.github.io/design-system/components.html) its own page so the reading order stays intact.
 
 On a phone, keep the reading order intact. Collapse a crowded header into a labelled menu. Give actions at least 44px of height and keep field text at 16px. Check at 320px, 390px, 768px and a wide desktop size. Keep long words, keyboard focus, open errors and the last row in view.
 
@@ -376,7 +376,7 @@ Use whitespace and changes of paper tone to group content. A fine rule can separ
 
 Keep Artless System controls square. Use a quiet rectangular action with an upright label. A link can simply be a word with an underline. Omit decorative arrows, fake browser frames, routine pills, raised card grids and ornamental gradients.
 
-The [FLS buttons](https://artlesshand.github.io/design-system/#fls-buttons) use two cut paper shapes behind an upright Raleway 700 label. Pair black with an outlined alternative on white. Use a white face on black or blue. On blue the white face turns black on hover. Desktop navigation uses a 15px label and the full-width form button keeps the regular 20px label.
+The [FLS buttons](https://artlesshand.github.io/design-system/guide.html#fls-buttons) use two cut paper shapes behind an upright Raleway 700 label. Pair black with an outlined alternative on white. Use a white face on black or blue. On blue the white face turns black on hover. Desktop navigation uses a 15px label and the full-width form button keeps the regular 20px label.
 
 ### Illustration
 
@@ -384,7 +384,7 @@ Begin with a gesture that would still read in silhouette. Give the hands a task.
 
 Start with a black top and blue trousers on white. Let the blue run through the leg. Cut narrow white wedges into the cloth where it bends. Keep angular folds inside a natural silhouette. Use the edge between two solid fills for most contours. Save small marks for the gaze, grip and overlaps. In a dark edition, add selective light cuts to separate the figure from the ground. Preserve the skin tone and blue.
 
-Use the [seven paired studies](https://artlesshand.github.io/design-system/#illustrations) and the [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md). At 144px check the photographer’s stance. At full size compare the two grips on the film and the loss of detail in the camera body as it recedes from view. Change the action, casting and staging for a new commission. Keep the full silhouette visible when fitting art to a phone.
+Use the [seven paired studies](https://artlesshand.github.io/design-system/guide.html#illustrations) and the [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md). At 144px check the photographer’s stance. At full size compare the two grips on the film and the loss of detail in the camera body as it recedes from view. Change the action, casting and staging for a new commission. Keep the full silhouette visible when fitting art to a phone.
 
 ## Motion & Micro-interaction
 
@@ -392,7 +392,7 @@ On the landing page, introduce each section once as it enters the viewport. Appl
 
 An FLS button changes colour over 160ms and moves its lower edge over 240ms. FLS uses a slower entrance from 10px below and a 420ms crossfade between registered drawings. The studio comic holds each pose for three seconds and its final pose for 4.2 seconds. Apply this pace only to a sequence. Avoid bounce, parallax and permanent loops on reading surfaces.
 
-With reduced motion, show the final state immediately. Keep the same text and focus destination. Offer manual steps for a comic. [Compare the six examples](https://artlesshand.github.io/design-system/#motion).
+With reduced motion, show the final state immediately. Keep the same text and focus destination. Offer manual steps for a comic. [Compare the six examples](https://artlesshand.github.io/design-system/guide.html#motion).
 
 ## Voice & Content Strategy
 

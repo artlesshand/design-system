@@ -5,7 +5,7 @@ description: Review an Artless System or FLS design, implementation, illustratio
 
 # Artless System review
 
-Read [the guide](references/DESIGN.md) and identify the requested surface and brand. Compare the supplied artefact with the closest [public example](https://artlesshand.github.io/design-system/#library). Work from observable behaviour. For a screenshot, limit findings to visible evidence. A review request alone calls for findings.
+Read [the guide](references/DESIGN.md) and identify the requested surface and brand. Compare the supplied artefact with the closest [public example](https://artlesshand.github.io/design-system/components.html). Work from observable behaviour. For a screenshot, limit findings to visible evidence. A review request alone calls for findings.
 
 ## Review in context
 

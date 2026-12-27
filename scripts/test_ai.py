@@ -47,7 +47,7 @@ class AgentResources(unittest.TestCase):
         self.assertEqual(json.loads((AI / "tokens.json").read_text())["name"], index["name"])
         mark = "assets/" + Path(index["logo"]).name
         signature = "assets/" + Path(index["signature"]).name
-        for filename in ("index.html", "library.html"):
+        for filename in ("index.html", "guide.html", "components.html", "library.html"):
             source = (DOCS / filename).read_text()
             self.assertIn("Artless System</title>", source)
             self.assertIn('href="' + mark + '"', source)
@@ -65,7 +65,7 @@ class AgentResources(unittest.TestCase):
         self.assertIn("data:image/png;base64,", hand)
         self.assertIn('data-paper="dark"] img', (DOCS / "assets/identity.css").read_text())
         self.assertTrue(manifest["motionJS"].endswith("/assets/motion.js"))
-        for name in ("index", "library"):
+        for name in ("index", "guide", "components", "library"):
             html = (DOCS / (name + ".html")).read_text()
             self.assertIn('src="assets/motion.js?', html)
             self.assertNotRegex(html, r">\s*0[1-9]\s*/\s*[A-Za-z]")
@@ -76,26 +76,52 @@ class AgentResources(unittest.TestCase):
 
     def test_landing_navigation(self):
         page = (DOCS / "index.html").read_text()
+        catalogue = (DOCS / "components.html").read_text()
+        self.assertIn('href="components.html"', page)
+        self.assertIn('href="guide.html"', page)
+        for selector in ('<iframe', 'id="catalogue"', 'id="search"', 'src="components.js'):
+            self.assertNotIn(selector, page)
+            self.assertIn(selector, catalogue)
+        self.assertIn('id="library"', catalogue)
+        for path in DOCS.glob("*.html"):
+            html = path.read_text()
+            ids = re.findall(r'\bid="([^"]+)"', html)
+            self.assertEqual(len(ids), len(set(ids)), path)
+            for href in re.findall(r'(?:href|src)="([^"]+)"', html):
+                ref = urlsplit(href)
+                if ref.scheme or ref.netloc:
+                    continue
+                target = DOCS / ref.path if ref.path else path
+                if target.is_dir():
+                    target = target / "index.html"
+                self.assertTrue(target.is_file(), (path, href))
+                if ref.fragment:
+                    self.assertIn('id="' + ref.fragment + '"', target.read_text(), href)
+
+    def test_guide_navigation(self):
+        page = (DOCS / "guide.html").read_text()
         index = json.loads((AI / "manifest.json").read_text())
         ids = re.findall(r'\bid="([^"]+)"', page)
-        self.assertEqual(len(ids), len(set(ids)))
-        links = re.findall(r'href="#([^"]+)"', page)
-        self.assertFalse(set(links) - set(ids))
         nav = page.split('<nav id="nav"', 1)[1].split('</nav>', 1)[0]
         chapters = re.findall(r'href="#([^"]+)"', nav)
         self.assertTrue(chapters)
         self.assertEqual(chapters, [key for key in ids if key in chapters])
-        for url in index["sections"].values():
-            self.assertIn(urlsplit(url).fragment, ids)
+        redirects = (DOCS / "routes.js").read_text()
+        self.assertTrue(index["sections"]["library"].endswith("/components.html"))
+        for key, url in index["sections"].items():
+            self.assertIn('"' + key + '"', redirects)
+            if key != "library":
+                self.assertIn(urlsplit(url).fragment, ids)
+                self.assertTrue(urlsplit(url).path.endswith("/guide.html"))
         library = (DOCS / "library.html").read_text()
-        catalogue = (DOCS / "site.js").read_text().split('const entries =', 1)[1].split('];', 1)[0]
+        catalogue = (DOCS / "components.js").read_text().split('const entries =', 1)[1].split('];', 1)[0]
         labels = dict(re.findall(r'\[\s*"([a-z]+)",\s*"([^"]+)"', catalogue))
         self.assertEqual(labels, {key: info["title"] for key, info in index["views"].items()})
         picker = library.split('id="preview-select"', 1)[1].split('</select>', 1)[0]
         self.assertEqual(list(labels), re.findall(r'<option value="([a-z]+)"', picker))
         for key in labels:
             self.assertIn('id="ah-' + key + '"', library)
-        for view in re.findall(r'library.html\?view=([a-z]+)', page):
+        for view in re.findall(r'(?:library|components).html\?view=([a-z]+)', page):
             self.assertIn(view, labels)
 
     def test_preview_destinations(self):
@@ -104,14 +130,14 @@ class AgentResources(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         views = set(json.loads((AI / "manifest.json").read_text())["views"])
         self.assertFalse(set(re.findall(r'data-go="([^"]+)"', library)) - views)
-        index = (DOCS / "index.html").read_text()
+        index = (DOCS / "guide.html").read_text()
         self.assertIn("Illustration downloads", index)
         self.assertNotIn("All six drawings", index)
         self.assertNotIn("Example saved.", library)
 
     def test_discovery(self):
         index = json.loads((AI / "manifest.json").read_text())
-        page = (DOCS / "index.html").read_text()
+        page = (DOCS / "guide.html").read_text()
         for section in ("motion", "illustrations", "fls", "ai"):
             self.assertIn('id="' + urlsplit(index["sections"][section]).fragment + '"', page)
         for href in re.findall(r'\]\((https://artlesshand.github.io/design-system/[^)]+)\)', (DOCS / "llms.txt").read_text()):

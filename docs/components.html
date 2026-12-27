@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Components — Artless System</title>
+    <meta
+      name="description"
+      content="Search the Artless System components and compare working examples at desktop, tablet and phone widths."
+    />
+    <meta property="og:title" content="Components — Artless System" />
+    <meta property="og:site_name" content="Artless System" />
+    <meta
+      property="og:description"
+      content="Search the Artless System components and compare working examples at desktop, tablet and phone widths."
+    />
+    <meta
+      property="og:image"
+      content="https://artlesshand.github.io/design-system/assets/letterform.webp"
+    />
+    <link rel="stylesheet" href="assets/identity.css?v=12e611ae04d6" />
+    <link rel="icon" type="image/svg+xml" href="assets/hand.svg" />
+    <link rel="apple-touch-icon" href="assets/artlesshand.png" />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="DESIGN.md"
+      title="Design guide"
+    />
+    <link
+      rel="alternate"
+      type="application/json"
+      href="ai/manifest.json"
+      title="Agent resources"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/roboto-serif-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <script src="theme.js?v=f31acb778766"></script>
+    <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
+    <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
+    <link rel="stylesheet" href="site.css?v=f632cb75c75c" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap mast">
+        <a
+          class="ah-identity"
+          href="./"
+          aria-label="Farzan Balkani, Artless System home"
+          ><img
+            class="hand-mark"
+            src="assets/hand.svg"
+            alt=""
+            width="46"
+            height="46" /><img
+            class="signature"
+            src="assets/farzan-balkani.svg"
+            alt="Farzan Balkani"
+            width="130"
+            height="60"
+        /></a>
+        <nav id="nav" aria-label="Main">
+          <a href="guide.html#foundations">Foundations</a>
+          <a href="guide.html#motion">Motion</a>
+          <a href="guide.html#patterns">Templates</a>
+          <a href="guide.html#illustrations">Illustration</a>
+          <a href="guide.html#fls">FLS</a>
+          <a href="components.html" aria-current="page">Components</a
+          ><a href="guide.html#ai">AI kit</a>
+        </nav>
+        <div class="tools">
+          <button
+            class="theme"
+            data-theme-toggle
+            aria-label="Dark mode"
+            aria-pressed="false"
+            title="Dark mode"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              />
+            </svg>
+          </button>
+          <button id="menu" aria-expanded="false" aria-controls="nav">
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="wrap section" id="library">
+        <div class="workbench">
+          <aside aria-label="Component catalogue">
+            <h1>Components</h1>
+            <button
+              type="button"
+              id="browse"
+              aria-expanded="false"
+              aria-controls="choices"
+            >
+              <span id="current" aria-live="polite">Buttons &amp; links</span
+              ><span>Browse</span>
+            </button>
+            <div id="choices">
+              <input
+                type="search"
+                id="search"
+                placeholder="Search components"
+                aria-label="Search components"
+              />
+              <div id="catalogue"></div>
+              <p id="empty" hidden>No matches. Try “button” or “table”.</p>
+            </div>
+          </aside>
+          <div class="preview">
+            <div class="bar">
+              <a
+                class="link"
+                id="full"
+                href="library.html?view=components"
+                target="_blank"
+                rel="noopener"
+                >Open preview</a
+              >
+              <div class="devices" role="group" aria-label="Preview width">
+                <button data-width="wide" aria-pressed="true" title="Desktop">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 3h20v14H2zM12 17v4M7 21h10" /></svg
+                  >Desktop
+                </button>
+                <button data-width="tablet" aria-pressed="false" title="Tablet">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="2" width="16" height="20" rx="1" />
+                    <path d="M10 19h4" /></svg
+                  >Tablet
+                </button>
+                <button data-width="phone" aria-pressed="false" title="Mobile">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6" y="2" width="12" height="20" rx="1" />
+                    <path d="M11 19h2" /></svg
+                  >Mobile
+                </button>
+              </div>
+            </div>
+            <p id="scroll-note" hidden>
+              Scroll sideways to see the full preview.
+            </p>
+            <div class="stage">
+              <iframe
+                title="Interactive component preview"
+                id="frame"
+                src="library.html?view=components"
+                height="520"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a
+          class="ah-identity"
+          href="https://artlesshand.com"
+          aria-label="Farzan Balkani, portfolio"
+          ><img
+            class="hand-mark"
+            src="assets/hand.svg"
+            alt=""
+            width="46"
+            height="46" /><img
+            class="signature"
+            src="assets/farzan-balkani.svg"
+            alt="Farzan Balkani"
+            width="130"
+            height="60" /></a
+        ><a href="./">Artless System</a
+        ><a href="https://github.com/artlesshand/design-system">GitHub</a
+        ><a href="guide.html">Design guide</a>
+      </div>
+    </footer>
+    <div id="notice" role="status"></div>
+    <script src="assets/motion.js?v=d4e781b83e1d"></script>
+    <script src="site.js?v=fa5ab819a654"></script>
+    <script src="components.js?v=2d2ea3f285d0"></script>
+  </body>
+</html>

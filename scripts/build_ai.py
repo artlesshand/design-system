@@ -159,7 +159,7 @@ def write_kit():
         key = sha256((SITE / file).read_bytes()).hexdigest()[:12]
         return f'{attr}="{file}?v={key}"'
 
-    for path in (SITE / "index.html", SITE / "library.html"):
+    for path in (SITE / "index.html", SITE / "components.html", SITE / "guide.html", SITE / "library.html"):
         html = re.sub(r'(href|src)="((?:assets/)?[\w-]+\.(?:js|css))(?:\?v=[\da-f]+)?"',
                       version, path.read_text())
         emit(path, html)
@@ -177,7 +177,9 @@ def write_kit():
         raise ValueError("Library selector and rendered examples differ")
     links = dict(guide=BASE + "DESIGN.md", tokens=BASE + "ai/tokens.json", css=BASE + "assets/tokens.css",
                  kit=BASE + "ai/artlesshand.zip", source="https://github.com/artlesshand/design-system")
-    sections = {s: BASE + "#" + s for s in re.findall(r'<section [^>]*id="([\w-]+)"', (SITE / "index.html").read_text())}
+    sections = {"library": BASE + "components.html", "drawings": BASE + "guide.html#drawings"}
+    for section in re.findall(r'<section [^>]*id="([\w-]+)"', (SITE / "guide.html").read_text()):
+        sections[section] = BASE + "guide.html#" + section
     index = {"name": tokens["name"], **links, "sections": sections, "views": views, "skills": {}}
     kit = {"DESIGN.md": guide.encode(), "tokens.json": outputs[AI / "tokens.json"],
            "assets/tokens.css": (ASSETS / "tokens.css").read_bytes()}
@@ -245,6 +247,8 @@ def write_kit():
         raise ValueError("Check expected skill set")
     lines = ["# Artless System", "", "> Farzan Balkani’s design system for documents, websites and illustrations. FLS is the studio variation.", "",
              "## Start here", "", "- [DESIGN.md]("+links["guide"]+"): Design decisions, component recipes and tokens.",
+             "- [Design guide]("+BASE+"guide.html): Foundations, motion, templates, illustrations and FLS.",
+             "- [Component library]("+sections["library"]+"): Search examples and compare screen sizes.",
              "- [Artlesshand logo]("+index["logo"]+"): Original hand mark for Artless System.",
              "- [Handwritten name]("+index["signature"]+"): Farzan Balkani’s lettering, paired with the hand.",
              "- [Machine-readable index]("+BASE+"ai/manifest.json): Sections, previews, skills and downloads.",

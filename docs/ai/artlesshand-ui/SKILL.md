@@ -21,4 +21,4 @@ Pair the original [hand](assets/hand.svg) with [Farzan Balkani’s handwritten n
 
 For FLS load the [studio buttons](assets/fls-buttons.css) with Raleway 700. Put `fls-action` on a button or a link. Add one modifier as needed, e.g. `class="fls-action fls-action--outline"`. Use `--white` on black, `--closing` on blue, `--nav` with aria-current on the active page and `--submit` for a full-width form action. Keep the cut edges on the two background layers and leave the type level.
 
-Open the nearest [component example](https://artlesshand.github.io/design-system/#library) when useful. Exercise the primary flow, an error and recovery with keyboard and touch-sized controls. Verify both themes at 320px and a wide desktop width. Report what actually ran.
+Open the nearest [component example](https://artlesshand.github.io/design-system/components.html) when useful. Exercise the primary flow, an error and recovery with keyboard and touch-sized controls. Verify both themes at 320px and a wide desktop width. Report what actually ran.

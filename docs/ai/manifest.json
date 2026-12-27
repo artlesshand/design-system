@@ -6,16 +6,17 @@
   "kit": "https://artlesshand.github.io/design-system/ai/artlesshand.zip",
   "source": "https://github.com/artlesshand/design-system",
   "sections": {
-    "library": "https://artlesshand.github.io/design-system/#library",
-    "foundations": "https://artlesshand.github.io/design-system/#foundations",
-    "dna": "https://artlesshand.github.io/design-system/#dna",
-    "motion": "https://artlesshand.github.io/design-system/#motion",
-    "patterns": "https://artlesshand.github.io/design-system/#patterns",
-    "documents": "https://artlesshand.github.io/design-system/#documents",
-    "illustrations": "https://artlesshand.github.io/design-system/#illustrations",
-    "fls": "https://artlesshand.github.io/design-system/#fls",
-    "fls-buttons": "https://artlesshand.github.io/design-system/#fls-buttons",
-    "ai": "https://artlesshand.github.io/design-system/#ai"
+    "library": "https://artlesshand.github.io/design-system/components.html",
+    "drawings": "https://artlesshand.github.io/design-system/guide.html#drawings",
+    "foundations": "https://artlesshand.github.io/design-system/guide.html#foundations",
+    "dna": "https://artlesshand.github.io/design-system/guide.html#dna",
+    "motion": "https://artlesshand.github.io/design-system/guide.html#motion",
+    "patterns": "https://artlesshand.github.io/design-system/guide.html#patterns",
+    "documents": "https://artlesshand.github.io/design-system/guide.html#documents",
+    "illustrations": "https://artlesshand.github.io/design-system/guide.html#illustrations",
+    "fls": "https://artlesshand.github.io/design-system/guide.html#fls",
+    "fls-buttons": "https://artlesshand.github.io/design-system/guide.html#fls-buttons",
+    "ai": "https://artlesshand.github.io/design-system/guide.html#ai"
   },
   "views": {
     "components": {
