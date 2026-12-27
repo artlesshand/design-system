@@ -45,34 +45,31 @@ class AgentResources(unittest.TestCase):
         index = json.loads((AI / "manifest.json").read_text())
         self.assertEqual(index["name"], "Artless System")
         self.assertEqual(json.loads((AI / "tokens.json").read_text())["name"], index["name"])
-        mark = "assets/" + Path(index["logo"]).name
+        self.assertEqual(index["logo"], index["signature"])
+        self.assertTrue(index["signature"].endswith("/assets/farzan-balkani.svg"))
         signature = "assets/" + Path(index["signature"]).name
         for filename in ("index.html", "guide.html", "components.html", "library.html"):
             source = (DOCS / filename).read_text()
             self.assertIn("Artless System</title>", source)
-            self.assertIn('href="' + mark + '"', source)
-            self.assertIn('src="' + mark + '"', source)
+            self.assertIn('rel="icon" type="image/svg+xml" href="' + signature + '"', source)
+            self.assertNotRegex(source, r'hand-mark|assets/(?:hand\.svg|artlesshand\.png)')
             self.assertEqual(source.count('class="ah-identity"'), source.count('src="' + signature + '"'))
-            self.assertEqual(source.count('class="hand-mark"'), source.count('src="' + signature + '"'))
             self.assertIn('src="' + signature + '"', source)
         with ZipFile(AI / "artlesshand.zip") as bundle:
-            for path in (mark, signature, "assets/identity.css"):
+            self.assertFalse(any(Path(path).name in {"hand.svg", "artlesshand.png"} for path in bundle.namelist()))
+            for path in (signature, "assets/identity.css"):
                 self.assertEqual(bundle.read("artlesshand/" + path), (DOCS / path).read_bytes())
 
     def test_identity_motion_and_headings(self):
         manifest = json.loads((AI / "manifest.json").read_text())
-        hand = (DOCS / "assets/hand.svg").read_text()
-        self.assertIn("data:image/png;base64,", hand)
-        self.assertIn('data-paper="dark"] img', (DOCS / "assets/identity.css").read_text())
+        self.assertIn('data-paper="dark"] .signature', (DOCS / "assets/identity.css").read_text())
         self.assertTrue(manifest["motionJS"].endswith("/assets/motion.js"))
         for name in ("index", "guide", "components", "library"):
             html = (DOCS / (name + ".html")).read_text()
             self.assertIn('src="assets/motion.js?', html)
             self.assertNotRegex(html, r">\s*0[1-9]\s*/\s*[A-Za-z]")
-            self.assertEqual(html.count('class="hand-mark"'), html.count('src="assets/hand.svg"'))
         with ZipFile(AI / "artlesshand.zip") as bundle:
-            for name in ("motion.js", "hand.svg"):
-                self.assertEqual(bundle.read("artlesshand/assets/" + name), (DOCS / "assets" / name).read_bytes())
+            self.assertEqual(bundle.read("artlesshand/assets/motion.js"), (DOCS / "assets/motion.js").read_bytes())
 
     def test_landing_navigation(self):
         page = (DOCS / "index.html").read_text()
@@ -123,6 +120,21 @@ class AgentResources(unittest.TestCase):
             self.assertIn('id="ah-' + key + '"', library)
         for view in re.findall(r'(?:library|components).html\?view=([a-z]+)', page):
             self.assertIn(view, labels)
+
+    def test_icon_controls(self):
+        for path in DOCS.glob("*.html"):
+            html = path.read_text()
+            self.assertIn("assets/icons.js?", html)
+            self.assertIn("assets/icons.css?", html)
+            self.assertNotIn("Open preview", html)
+            if path.stem in ("components", "guide"):
+                self.assertIn("data-expand", html)
+                self.assertIn('aria-label="Expand preview"', html)
+        for path in DOCS.glob("*.css"):
+            self.assertNotRegex(path.read_text(), r'\bcontent:\s*"[^"]+"')
+        with ZipFile(AI / "artlesshand.zip") as bundle:
+            for name in ("icons.js", "icons.css", "icons-LICENSE.txt"):
+                self.assertEqual(bundle.read("artlesshand/assets/" + name), (DOCS / "assets" / name).read_bytes())
 
     def test_preview_destinations(self):
         library = (DOCS / "library.html").read_text()

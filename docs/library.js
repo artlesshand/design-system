@@ -4,12 +4,17 @@
     qa = (s) => [...r.querySelectorAll(s)];
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const enter = artlessMotion.enter;
+  function passwordControl(show) {
+    const button = q("#ah-reveal");
+    button.title = show ? "Hide password" : "Show password";
+    button.setAttribute("aria-label", button.title);
+    button.replaceChildren(artlessIcons.create(show ? "eye-off" : "eye"));
+  }
   q("#ah-reveal").onclick = () => {
     const i = q("#ah-password"),
       show = i.type === "password";
     i.type = show ? "text" : "password";
-    q("#ah-reveal").textContent = show ? "Hide" : "Show";
-    q("#ah-reveal").setAttribute("aria-pressed", String(show));
+    passwordControl(show);
   };
 
   const searchComponents = () => {
@@ -77,8 +82,7 @@
     q("#ah-range-out").textContent = "12 hours";
     requestAnimationFrame(searchComponents);
     q("#ah-password").type = "password";
-    q("#ah-reveal").textContent = "Show";
-    q("#ah-reveal").setAttribute("aria-pressed", "false");
+    passwordControl(false);
   };
   const items = [
     [
@@ -167,7 +171,7 @@
   function menuState(open) {
     r.ahReveal(menu, open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "Close" : "Menu";
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
   }
   toggle.onclick = () =>
     menuState(toggle.getAttribute("aria-expanded") !== "true");
@@ -399,7 +403,7 @@
   load.onclick = () => {
     const samples = ["Letterform", "Proofing", "Critique"];
     load.disabled = true;
-    load.textContent = "Loading…";
+    load.textContent = "Loading";
     area.setAttribute("aria-busy", "true");
     q("#proof-progress").hidden = false;
     progress.value = 0;
@@ -506,14 +510,17 @@
   const r = document.getElementById("ah-system");
   const f = r.querySelector("#ah-contact-form");
   const fields = ["name", "email", "message"];
+  function checkField(el) {
+    const bad = !el.value.trim() || !el.validity.valid;
+    el.setAttribute("aria-invalid", String(bad));
+    r.querySelector("#" + el.id + "-error").hidden = !bad;
+    return !bad;
+  }
   function validate() {
     let first = null;
     fields.forEach((name) => {
-      const el = r.querySelector("#ah-contact-" + name),
-        bad = !el.value.trim() || !el.validity.valid;
-      el.setAttribute("aria-invalid", String(bad));
-      r.querySelector("#ah-contact-" + name + "-error").hidden = !bad;
-      if (bad && !first) first = el;
+      const el = r.querySelector("#ah-contact-" + name);
+      if (!checkField(el) && !first) first = el;
     });
     r.querySelector("#ah-contact-errors").hidden = !first;
     const preview = r.querySelector("#ah-contact-result");
@@ -531,6 +538,7 @@
       r.querySelector("#review-subject").textContent = value("subject");
       r.querySelector("#review-message").textContent = value("message");
       preview.focus();
+      artlessMotion.enter(preview);
     }
     return !first;
   }
@@ -545,20 +553,20 @@
     e.preventDefault();
     validate();
   });
-  fields.forEach((name) =>
-    r.querySelector("#ah-contact-" + name).addEventListener("input", (e) => {
+  fields.forEach((name) => {
+    const el = r.querySelector("#ah-contact-" + name);
+    el.addEventListener("blur", () => {
+      if (el.value.length || el.hasAttribute("aria-invalid")) checkField(el);
+    });
+    el.addEventListener("input", () => {
       if (
-        e.target.getAttribute("aria-invalid") === "true" &&
-        e.target.validity.valid &&
-        e.target.value.trim()
-      ) {
-        e.target.setAttribute("aria-invalid", "false");
-        r.querySelector("#ah-contact-" + name + "-error").hidden = true;
-        if (!f.querySelector('[aria-invalid="true"]'))
-          r.querySelector("#ah-contact-errors").hidden = true;
-      }
-    }),
-  );
+        el.getAttribute("aria-invalid") === "true" &&
+        checkField(el) &&
+        !f.querySelector('[aria-invalid="true"]')
+      )
+        r.querySelector("#ah-contact-errors").hidden = true;
+    });
+  });
 })();
 (() => {
   const get = (s) => document.querySelector(s);

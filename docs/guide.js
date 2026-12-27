@@ -32,8 +32,11 @@ function showPage(initial = false) {
   }
   get(".skip").href = "#" + ids[0];
   document.title = current.textContent + " — Artless System";
-  const destination = anchor && section ? anchor : pages[0];
-  if (anchor && anchor.hidden) get('[data-panel="' + anchor.id + '"]')?.click();
+  const tab = all("[data-panel]").find(
+    (button) => button.dataset.panel === anchor?.id,
+  );
+  const destination = anchor && section && !tab ? anchor : pages[0];
+  if (tab && anchor.hidden) tab.click();
   if (
     section &&
     destination.hidden === false &&
@@ -219,6 +222,7 @@ get("#timing").addEventListener("toggle", (e) => {
     }
     try {
       await navigator.clipboard.writeText(promptBox.value);
+      confirmCopy(get("#copy-prompt"));
       notice("Prompt copied");
     } catch {
       promptBox.focus();
@@ -234,3 +238,43 @@ artlessMotion.once(
     ".dna, .section-title, .motion-lab, .examples, .paper-pair, #art-pair, .gallery, .duet .print, #ai > div",
   ),
 );
+
+const copied = new WeakMap();
+function confirmCopy(button) {
+  clearTimeout(copied.get(button));
+  const icon = button.querySelector("svg");
+  const name = button.dataset.copyIcon || "copy";
+  icon.replaceWith(artlessIcons.create("check"));
+  button.classList.add("copied");
+  copied.set(
+    button,
+    setTimeout(() => {
+      button.querySelector("svg").replaceWith(artlessIcons.create(name));
+      button.classList.remove("copied");
+    }, 1250),
+  );
+}
+for (const name of artlessIcons.names) {
+  const button = document.createElement("button");
+  const svg = artlessIcons.create(name);
+  const markup = new XMLSerializer().serializeToString(svg);
+  const label = name.replace("-", " ");
+  button.dataset.copyIcon = name;
+  button.setAttribute("aria-label", "Copy " + label + " SVG");
+  button.append(svg, label[0].toUpperCase() + label.slice(1));
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(markup);
+      confirmCopy(button);
+      notice("Copied " + label + " SVG");
+    } catch {
+      const source = get("#icon-source");
+      source.hidden = false;
+      source.value = markup;
+      source.focus();
+      source.select();
+      notice("SVG selected for copying");
+    }
+  };
+  get("#icon-list").append(button);
+}

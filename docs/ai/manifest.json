@@ -112,10 +112,13 @@
     }
   },
   "artDirection": "https://artlesshand.github.io/design-system/assets/art-direction.md",
-  "logo": "https://artlesshand.github.io/design-system/assets/hand.svg",
   "signature": "https://artlesshand.github.io/design-system/assets/farzan-balkani.svg",
   "identityCSS": "https://artlesshand.github.io/design-system/assets/identity.css",
   "motionJS": "https://artlesshand.github.io/design-system/assets/motion.js",
+  "iconsJS": "https://artlesshand.github.io/design-system/assets/icons.js",
+  "iconsCSS": "https://artlesshand.github.io/design-system/assets/icons.css",
+  "iconsLicense": "https://artlesshand.github.io/design-system/assets/icons-LICENSE.txt",
+  "logo": "https://artlesshand.github.io/design-system/assets/farzan-balkani.svg",
   "studioButtons": "https://artlesshand.github.io/design-system/assets/fls-buttons.css",
   "documents": {
     "guide": "https://artlesshand.github.io/design-system/assets/documents.md",

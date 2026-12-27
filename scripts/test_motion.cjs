@@ -34,6 +34,7 @@ const motion = vm.runInNewContext(
 const timeline = [];
 const details = {
   tagName: "DETAILS",
+  dataset: {},
   style: {},
   open: false,
   getBoundingClientRect() {
@@ -72,12 +73,14 @@ assert.equal(start.duration, 200);
 details.visible = 137;
 click();
 const reverse = timeline.at(-1);
+assert.equal(details.dataset.closing, "");
 assert.equal(reverse.frames[0].height, "137px");
 assert.equal(reverse.frames[1].height, "48px");
 assert(start.cancelled);
 details.visible = 88;
 click();
 reverse.finish();
+assert.equal(details.dataset.closing, undefined);
 assert(details.open);
 preference.matches = true;
 preference.change();

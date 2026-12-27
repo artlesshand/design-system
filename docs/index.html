@@ -18,9 +18,8 @@
       property="og:image"
       content="https://artlesshand.github.io/design-system/assets/letterform.webp"
     />
-    <link rel="stylesheet" href="assets/identity.css?v=12e611ae04d6" />
-    <link rel="icon" type="image/svg+xml" href="assets/hand.svg" />
-    <link rel="apple-touch-icon" href="assets/artlesshand.png" />
+    <link rel="stylesheet" href="assets/identity.css?v=921785196735" />
+    <link rel="icon" type="image/svg+xml" href="assets/farzan-balkani.svg" />
     <link
       rel="alternate"
       type="text/markdown"
@@ -40,12 +39,13 @@
       href="assets/fonts/roboto-serif-latin-wght-normal.woff2"
       crossorigin
     />
-    <script src="routes.js?v=ee5652afde17"></script>
-    <script src="theme.js?v=f31acb778766"></script>
+    <script src="routes.js?v=d47243b8499e"></script>
+    <script src="theme.js?v=f1fbcb664a81"></script>
     <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
-    <link rel="stylesheet" href="site.css?v=f632cb75c75c" />
-    <link rel="stylesheet" href="cover.css?v=a3fdea6043e2" />
+    <link rel="stylesheet" href="site.css?v=33ad6405c3ae" />
+    <link rel="stylesheet" href="cover.css?v=9b2cf5288094" />
+    <link rel="stylesheet" href="assets/icons.css?v=f424f8ece329" />
   </head>
   <body id="top" class="landing">
     <a class="skip" href="#main">Skip to content</a>
@@ -56,11 +56,6 @@
           href="./"
           aria-label="Farzan Balkani, Artless System home"
           ><img
-            class="hand-mark"
-            src="assets/hand.svg"
-            alt=""
-            width="46"
-            height="46" /><img
             class="signature"
             src="assets/farzan-balkani.svg"
             alt="Farzan Balkani"
@@ -80,17 +75,15 @@
             aria-pressed="false"
             title="Dark mode"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
-              />
-            </svg>
+            <span data-icon="moon"></span><span data-icon="sun"></span>
           </button>
-          <button id="menu" aria-expanded="false" aria-controls="nav">
-            Menu
+          <button
+            id="menu"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <span data-icon="menu"></span>
           </button>
         </div>
       </div>
@@ -229,8 +222,12 @@
               />
             </div>
             <figcaption>
-              <button id="play-strip" class="story-link">Play excerpt</button>
-              <button id="next-panel">Next panel</button>
+              <button id="play-strip" class="story-link">
+                <span data-icon="play"></span>Play excerpt
+              </button>
+              <button id="next-panel">
+                Next panel<span data-icon="next"></span>
+              </button>
               <span id="panel-count" role="status">1 of 3</span>
             </figcaption>
           </figure>
@@ -245,11 +242,6 @@
             href="https://artlesshand.com"
             aria-label="Farzan Balkani, portfolio"
             ><img
-              class="hand-mark"
-              src="assets/hand.svg"
-              alt=""
-              width="46"
-              height="46" /><img
               class="signature"
               src="assets/farzan-balkani.svg"
               alt="Farzan Balkani"
@@ -269,9 +261,10 @@
       </div>
     </footer>
     <div id="notice" role="status"></div>
-    <script src="assets/motion.js?v=d4e781b83e1d"></script>
-    <script src="site.js?v=fa5ab819a654"></script>
-    <script src="strip.js?v=ad14b171f5d1"></script>
+    <script src="assets/icons.js?v=b2c62c2b7183"></script>
+    <script src="assets/motion.js?v=9c2d032bcb66"></script>
+    <script src="site.js?v=aeec72255e14"></script>
+    <script src="strip.js?v=0fd78a6507d1"></script>
     <script src="cover.js?v=b9b4ae42883f"></script>
   </body>
 </html>

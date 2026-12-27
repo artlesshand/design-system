@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Component library — Artless System</title>
-    <script src="theme.js?v=f31acb778766"></script>
+    <script src="theme.js?v=f1fbcb664a81"></script>
     <script>
       if (self !== top) document.documentElement.classList.add("embedded");
     </script>
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
     <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
-    <link rel="stylesheet" href="library.css?v=21f62612ccfb" />
+    <link rel="stylesheet" href="library.css?v=75a801805eae" />
     <link rel="stylesheet" href="assets/fls-buttons.css?v=977c9427597b" />
-    <link rel="stylesheet" href="fls.css?v=17de111e8505" />
-    <link rel="stylesheet" href="assets/identity.css?v=12e611ae04d6" />
-    <link rel="icon" type="image/svg+xml" href="assets/hand.svg" />
-    <link rel="apple-touch-icon" href="assets/artlesshand.png" />
+    <link rel="stylesheet" href="fls.css?v=40c4c99020b1" />
+    <link rel="stylesheet" href="assets/identity.css?v=921785196735" />
+    <link rel="icon" type="image/svg+xml" href="assets/farzan-balkani.svg" />
+    <link rel="stylesheet" href="assets/icons.css?v=f424f8ece329" />
   </head>
   <body>
     <main id="ah-system">
@@ -25,11 +25,6 @@
           href="./"
           aria-label="Farzan Balkani, Artless System home"
           ><img
-            class="hand-mark"
-            src="assets/hand.svg"
-            alt=""
-            width="46"
-            height="46" /><img
             class="signature"
             src="assets/farzan-balkani.svg"
             alt="Farzan Balkani"
@@ -59,12 +54,13 @@
           <option value="fls">FLS buttons</option>
           <option value="audit">Component checks</option></select
         ><button
-          class="ah-linkbutton"
+          class="theme"
           data-theme-toggle
-          data-text
           aria-label="Dark mode"
+          aria-pressed="false"
+          title="Dark mode"
         >
-          Use dark mode
+          <span data-icon="moon"></span><span data-icon="sun"></span>
         </button>
       </header>
       <section
@@ -302,9 +298,10 @@
                       type="button"
                       id="ah-reveal"
                       aria-controls="ah-password"
-                      aria-pressed="false"
+                      aria-label="Show password"
+                      title="Show password"
                     >
-                      Show
+                      <span data-icon="eye"></span>
                     </button>
                   </div>
                   <small>Use a sample password here.</small>
@@ -494,11 +491,6 @@
           <div class="ah-site-nav" style="margin: 24px 0">
             <span class="ah-identity"
               ><img
-                class="hand-mark"
-                src="assets/hand.svg"
-                alt=""
-                width="46"
-                height="46" /><img
                 class="signature"
                 src="assets/farzan-balkani.svg"
                 alt="Farzan Balkani"
@@ -513,9 +505,9 @@
           </div>
           <nav class="ah-breadcrumb" aria-label="Breadcrumb">
             <button class="ah-linkbutton" data-go="home">Home</button
-            ><span aria-hidden="true">/</span
+            ><span data-icon="next"></span
             ><button class="ah-linkbutton" data-go="work">Work</button
-            ><span aria-hidden="true">/</span
+            ><span data-icon="next"></span
             ><span aria-current="page">Atlas</span>
           </nav>
         </section>
@@ -532,10 +524,19 @@
           </div>
           <div id="ah-results" aria-live="polite"></div>
           <nav class="ah-pagination" aria-label="Work pages">
-            <button id="ah-prev" type="button">Previous</button>
+            <button
+              id="ah-prev"
+              type="button"
+              aria-label="Previous"
+              title="Previous"
+            >
+              <span data-icon="previous"></span>
+            </button>
             <div class="ah-page-numbers" id="ah-page-numbers"></div>
             <span id="ah-page-label" class="ah-small" aria-live="polite"></span
-            ><button id="ah-next" type="button">Next</button>
+            ><button id="ah-next" type="button" aria-label="Next" title="Next">
+              <span data-icon="next"></span>
+            </button>
           </nav>
         </section>
       </section>
@@ -553,11 +554,6 @@
               <div class="ah-phone-head">
                 <span class="ah-identity"
                   ><img
-                    class="hand-mark"
-                    src="assets/hand.svg"
-                    alt=""
-                    width="46"
-                    height="46" /><img
                     class="signature"
                     src="assets/farzan-balkani.svg"
                     alt="Farzan Balkani"
@@ -565,10 +561,11 @@
                     height="60" /></span
                 ><button
                   id="ah-menu-toggle"
+                  aria-label="Menu"
                   aria-expanded="false"
                   aria-controls="ah-mobile-menu"
                 >
-                  Menu
+                  <span data-icon="menu"></span>
                 </button>
               </div>
               <nav
@@ -723,7 +720,7 @@
           <div class="ah-row">
             <button class="ah-button" id="ah-open-dialog">Save proof</button
             ><button class="ah-linkbutton" id="ah-replay">
-              Replay entrance
+              <span data-icon="replay"></span>Replay entrance
             </button>
           </div>
           <p id="ah-motion-status" class="ah-status" role="status"></p>
@@ -806,9 +803,15 @@
                   />
                 </th>
                 <th aria-sort="ascending">
-                  <button data-sort="0">Project</button>
+                  <button data-sort="0">
+                    Project<span data-icon="sort"></span>
+                  </button>
                 </th>
-                <th><button data-sort="1">Status</button></th>
+                <th>
+                  <button data-sort="1">
+                    Status<span data-icon="sort"></span>
+                  </button>
+                </th>
               </tr>
             </thead>
             <tbody id="rows"></tbody>
@@ -865,7 +868,9 @@
             </tbody>
           </table>
           <details open style="margin-top: 36px">
-            <summary>How should blue be used?</summary>
+            <summary>
+              How should blue be used?<span data-icon="down"></span>
+            </summary>
             <p>
               Reserve it for a key phrase, an actionable link or an important
               annotation. Keep long passages in ink. Underline inline links so
@@ -873,7 +878,9 @@
             </p>
           </details>
           <details>
-            <summary>What changes on smaller screens?</summary>
+            <summary>
+              What changes on smaller screens?<span data-icon="down"></span>
+            </summary>
             <p>
               Stack the columns in reading order. Keep field text at 16px and
               leave at least 44px of height for each action.
@@ -990,11 +997,6 @@
         <div class="ah-site-nav">
           <span class="ah-identity"
             ><img
-              class="hand-mark"
-              src="assets/hand.svg"
-              alt=""
-              width="46"
-              height="46" /><img
               class="signature"
               src="assets/farzan-balkani.svg"
               alt="Farzan Balkani"
@@ -1096,11 +1098,6 @@
         <div class="ah-site-nav">
           <span class="ah-identity"
             ><img
-              class="hand-mark"
-              src="assets/hand.svg"
-              alt=""
-              width="46"
-              height="46" /><img
               class="signature"
               src="assets/farzan-balkani.svg"
               alt="Farzan Balkani"
@@ -1412,8 +1409,9 @@
         </footer>
       </section>
     </main>
-    <script src="assets/motion.js?v=d4e781b83e1d"></script>
-    <script src="library.js?v=ae7149dd2501"></script>
+    <script src="assets/icons.js?v=b2c62c2b7183"></script>
+    <script src="assets/motion.js?v=9c2d032bcb66"></script>
+    <script src="library.js?v=3eeb64dcfa41"></script>
     <script src="fls.js?v=fa66d332b1fb"></script>
   </body>
 </html>

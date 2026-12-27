@@ -1,4 +1,4 @@
-<img src="docs/assets/hand.svg" width="46" alt=""> <img src="docs/assets/farzan-balkani.svg" width="130" alt="Farzan Balkani">
+<img src="docs/assets/farzan-balkani.svg" width="130" alt="Farzan Balkani">
 
 # Artless System
 
@@ -32,8 +32,9 @@ Rebuild after changing tokens, guide text, previews or skills with `python3 scri
 - **[Motion](https://artlesshand.github.io/design-system/guide.html#motion)** — Try six examples at normal speed, quarter speed or with instant changes. A system preference for reduced motion takes priority.
 - **[FLS](https://artlesshand.github.io/design-system/guide.html#fls)** — Compare a single headline in both styles and step through three frames from the [studio homepage](https://fls.ae/). Raleway, #0432FF, #FF4B23 and the 480ms entrance and 420ms crossfade belong to this variation. Try the [six button treatments](https://artlesshand.github.io/design-system/guide.html#fls-buttons) or download the [studio CSS](docs/assets/fls-buttons.css).
 
-- **Foundations** — Download the [hand](docs/assets/hand.svg) and [handwritten name](docs/assets/farzan-balkani.svg), copy colour values, check link contrast, and typeset a sample.
-- **Components** — The [component library](https://artlesshand.github.io/design-system/components.html) has its own page. Search the previews, change the preview width or open an example on its own. Try the [form controls](https://artlesshand.github.io/design-system/components.html?view=fields), [project tracker](https://artlesshand.github.io/design-system/components.html?view=data) and [mobile navigation](https://artlesshand.github.io/design-system/components.html?view=mobile).
+- **[Icons](https://artlesshand.github.io/design-system/guide.html#icons)** — Copy the SVG for a control. The [local set](docs/assets/icons.js) adapts [Lucide Animated](https://github.com/pqoqubbw/icons) to [CSS transitions](docs/assets/icons.css). [Licence notices](docs/assets/icons-LICENSE.txt).
+- **Foundations** — Download the [signature](docs/assets/farzan-balkani.svg), copy colour values, check link contrast, and typeset a sample.
+- **Components** — The [component library](https://artlesshand.github.io/design-system/components.html) has its own page. Search the previews, switch widths or expand an example in place. Press Escape to return with edits intact. Try the [form controls](https://artlesshand.github.io/design-system/components.html?view=fields), [project tracker](https://artlesshand.github.io/design-system/components.html?view=data) and [mobile navigation](https://artlesshand.github.io/design-system/components.html?view=mobile).
 - **Templates** — Compare the [homepage](https://artlesshand.github.io/design-system/library.html?view=home), [case study](https://artlesshand.github.io/design-system/library.html?view=case) and [documents](https://artlesshand.github.io/design-system/guide.html#documents). Open the editable [working paper](docs/assets/working-paper.docx) or [proposal](docs/assets/proposal.docx) in Word or Google Docs. See the [typesetting guide](docs/assets/documents.md). Both examples use fictional content.
 - **Illustrations** — Compare [seven paired studies](https://artlesshand.github.io/design-system/guide.html#illustrations). Toggle construction guides and thumbnails, read the [art direction notes](docs/assets/art-direction.md) or compare the light and dark editions in [Illustration downloads](https://artlesshand.github.io/design-system/guide.html#drawings).
 

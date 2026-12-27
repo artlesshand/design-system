@@ -21,7 +21,6 @@
     document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
       button.setAttribute("aria-pressed", String(dark));
       button.title = dark ? "Use light mode" : "Use dark mode";
-      if (button.hasAttribute("data-text")) button.textContent = button.title;
     });
     document.dispatchEvent(new Event("themechange"));
   }

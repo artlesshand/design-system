@@ -47,10 +47,16 @@ const catalogue = get("#catalogue"),
 const browse = get("#browse"),
   choices = get("#choices"),
   search = get("#search");
+frame.addEventListener("load", () => frame.removeAttribute("aria-busy"));
 const compactCatalogue = matchMedia("(max-width:900px)");
 function showChoices(open, animate = false) {
   browse.setAttribute("aria-expanded", String(open));
-  browse.lastElementChild.textContent = open ? "Close" : "Browse";
+  browse.setAttribute(
+    "aria-label",
+    (open ? "Close list" : "Browse components") +
+      ", " +
+      get("#current").textContent,
+  );
   choices.inert = compactCatalogue.matches && !open;
   artlessMotion.disclose(choices, !choices.inert, animate);
 }
@@ -112,13 +118,11 @@ function choose(view, load = true, scroll = true) {
   setPressed("[data-view]", item);
   get("#current").textContent = item.textContent;
   document.title = item.textContent + " — Artless System";
-  get("#full").setAttribute(
-    "aria-label",
-    "Open preview of " + item.textContent,
-  );
-  get("#full").href = url;
   frame.title = item.textContent + " preview";
-  if (load && frame.getAttribute("src") !== url) frame.src = url;
+  if (load && frame.getAttribute("src") !== url) {
+    frame.setAttribute("aria-busy", "true");
+    frame.src = url;
+  }
   search.value = "";
   filter();
   const focusBack =
@@ -127,7 +131,10 @@ function choose(view, load = true, scroll = true) {
   if (focusBack) browse.focus({ preventScroll: true });
   if (scroll) {
     history.replaceState(null, "", "?view=" + item.dataset.view);
-    get("#library").scrollIntoView({ block: "start", behavior: "instant" });
+    if (get("#preview").classList.contains("expanded"))
+      get("#preview").scrollTop = 0;
+    else
+      get("#library").scrollIntoView({ block: "start", behavior: "instant" });
   }
 }
 items.forEach((b) => (b.onclick = () => choose(b.dataset.view)));
@@ -154,7 +161,11 @@ function fitPreview() {
     const device = width < 640 ? "phone" : width < 900 ? "tablet" : "wide";
     setPressed("[data-width]", get("[data-width=" + device + "]"));
   }
-  const clipped = frame.offsetWidth > width + 1;
+  const pixels = frame.offsetWidth;
+  const readout = get("#preview-width");
+  if (readout.textContent !== pixels + " px")
+    readout.textContent = pixels + " px";
+  const clipped = pixels > width + 1;
   scrollNote.hidden = !clipped;
   if (clipped) {
     stage.tabIndex = 0;

@@ -337,7 +337,7 @@ components:
 
 Artless System is Farzan Balkani’s design system for product interfaces, working papers and editorial illustration. The test is a thumbnail. Can you still see the title, the thing being discussed and the next action? Fix scale and space before adding colour.
 
-Pair the [Artlesshand mark](https://artlesshand.github.io/design-system/assets/hand.svg) with [Farzan Balkani’s handwritten name](https://artlesshand.github.io/design-system/assets/farzan-balkani.svg). These two images form the entire logo. Use one ink for both the hand and the lettering. Both are signature blue (#0000FF) on light paper and white (#FFFFFF) on dark paper. Use the hand alone for the browser icon. Artless System is the page title.
+The logo is [Farzan Balkani’s handwritten name](https://artlesshand.github.io/design-system/assets/farzan-balkani.svg) alone. Preserve its proportions and lettering. Use signature blue (#0000FF) on light backgrounds and white (#FFFFFF) on dark backgrounds. Keep Artless System as the page title.
 
 Start with Artless System for personal work. Choose **FLS** for Fractured Light Studios or an explicit studio brief. Keep the project’s content, framework, language and behaviour. The examples demonstrate a visual system. Their copy, client names, numbers and images belong to those examples.
 
@@ -386,7 +386,13 @@ Start with a black top and blue trousers on white. Let the blue run through the 
 
 Use the [seven paired studies](https://artlesshand.github.io/design-system/guide.html#illustrations) and the [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md). At 144px check the photographer’s stance. At full size compare the two grips on the film and the loss of detail in the camera body as it recedes from view. Change the action, casting and staging for a new commission. Keep the full silhouette visible when fitting art to a phone.
 
+## Icons
+
+Use [Artless System icons](https://artlesshand.github.io/design-system/guide.html#icons) for familiar actions. Keep text for decisions such as saving a proof. Use a 20px SVG in a 44px target, with a visible focus ring and an accessible name on the control. Keep symbols out of text and CSS content. Reserve movement for the control under the pointer or keyboard focus.
+
 ## Motion & Micro-interaction
+
+Show the new state on the first frame. Turn the disclosure chevron with its content, switch the sort direction with the rows and confirm a copy only after it succeeds. Let a second tap reverse the action. Keep the same form, focus and scroll position when expanding a preview.
 
 On the landing page, introduce each section once as it enters the viewport. Apply the same motion to a newly selected preview. Give a press 120ms, a state change 200ms and a content entrance 280ms. Show the label or result immediately. Keep the trigger stationary while a disclosure opens. Let incoming content settle upward by 8px once. A new selection cancels the previous transition.
 

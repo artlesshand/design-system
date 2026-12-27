@@ -1,0 +1,146 @@
+/* Small movements belong to the mark. The hit area stays still. */
+svg.ah-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  vertical-align: middle;
+  pointer-events: none;
+  overflow: visible;
+  transform-origin: center;
+}
+.ah-icon path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ah-icon,
+.ah-icon path {
+  transition:
+    transform var(--motion-change, 200ms) var(--motion-ease, ease-out),
+    opacity var(--motion-fast, 120ms);
+}
+[aria-expanded="true"] .ah-icon[data-icon="menu"] path:first-child {
+  transform: translateY(6px) rotate(45deg);
+}
+[aria-expanded="true"] .ah-icon[data-icon="menu"] path:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+[aria-expanded="true"] .ah-icon[data-icon="menu"] path:last-child {
+  transform: translateY(-6px) rotate(-45deg);
+}
+details[open]:not([data-closing]) > summary .ah-icon[data-icon="down"],
+[aria-expanded="true"] .ah-icon[data-icon="down"],
+[aria-sort="descending"] .ah-icon[data-icon="sort"] {
+  transform: rotate(180deg);
+}
+[data-theme-toggle][aria-pressed="true"] [data-icon="moon"],
+[data-theme-toggle][aria-pressed="false"] [data-icon="sun"] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, a, summary):active:not(:disabled) > .ah-icon {
+    scale: 0.88;
+    transition-duration: 0s;
+  }
+  .ah-icon {
+    transition-property: scale, transform, opacity;
+  }
+  :where(button, a, summary):is(:focus-visible, :active):not(:disabled)
+    > .ah-icon {
+    --engage: 1;
+  }
+  @media (hover: hover) {
+    :where(button, a, summary):hover:not(:disabled) > .ah-icon {
+      --engage: 1;
+    }
+  }
+  .ah-icon {
+    --shift: calc(var(--engage, 0) * 1.6px);
+  }
+  .ah-icon[data-icon="minimize"] {
+    --shift: calc(var(--engage, 0) * -1.6px);
+  }
+  .ah-icon:is([data-icon="maximize"], [data-icon="minimize"]) {
+    path:nth-child(1) {
+      transform: translate(calc(-1 * var(--shift)), calc(-1 * var(--shift)));
+    }
+    path:nth-child(2) {
+      transform: translate(var(--shift), calc(-1 * var(--shift)));
+    }
+    path:nth-child(3) {
+      transform: translate(calc(-1 * var(--shift)), var(--shift));
+    }
+    path:nth-child(4) {
+      transform: translate(var(--shift), var(--shift));
+    }
+  }
+  .ah-icon[data-icon="previous"] path {
+    transform: translateX(calc(-1 * var(--shift)));
+  }
+  .ah-icon:is([data-icon="next"], [data-icon="play"]) path {
+    transform: translateX(var(--shift));
+  }
+  .ah-icon[data-icon="down"] path,
+  .ah-icon[data-icon="download"] path:last-child {
+    transform: translateY(var(--shift));
+  }
+  .ah-icon:is(
+    [data-icon="monitor"],
+    [data-icon="tablet"],
+    [data-icon="phone"],
+    [data-icon="sort"]
+  ) {
+    transform: translateY(calc(-1 * var(--shift)));
+  }
+  .ah-icon[data-icon="copy"] path:first-child {
+    transform: translate(calc(-1 * var(--shift)), calc(-1 * var(--shift)));
+  }
+  .ah-icon[data-icon="sun"] path:last-child {
+    transform: rotate(calc(var(--engage, 0) * 45deg));
+  }
+  .ah-icon[data-icon="moon"] {
+    transform: rotate(calc(var(--engage, 0) * -16deg));
+  }
+  .ah-icon[data-icon="replay"] {
+    transform: rotate(calc(var(--engage, 0) * -50deg));
+  }
+  .ah-icon[data-icon="close"] {
+    transform: rotate(calc(var(--engage, 0) * 90deg));
+  }
+  .ah-icon[data-icon="eye"] path:last-child {
+    transform: scale(calc(1 - var(--engage, 0) * 0.25));
+  }
+  .ah-icon[data-icon="eye-off"] path:last-child {
+    transform: scale(calc(1 - var(--engage, 0) * 0.18));
+  }
+  .ah-icon[data-icon="pause"] path:first-child {
+    transform: translateX(calc(-0.6 * var(--shift)));
+  }
+  .ah-icon[data-icon="pause"] path:last-child {
+    transform: translateX(calc(0.6 * var(--shift)));
+  }
+  :where(button:not([aria-expanded="true"]))
+    > .ah-icon[data-icon="menu"]
+    path:nth-child(2) {
+    transform: translateX(var(--shift));
+  }
+  .ah-icon[data-icon="check"] {
+    animation: ah-check var(--motion-change, 200ms) ease-out;
+  }
+  @keyframes ah-check {
+    from {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+    }
+    to {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-icon,
+  .ah-icon path {
+    transition: none;
+  }
+}

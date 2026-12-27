@@ -12,6 +12,7 @@
     "ai",
     "timing",
     "logo",
+    "icons",
     "type",
     "space",
     "colour",

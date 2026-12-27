@@ -19,10 +19,9 @@
       content="https://artlesshand.github.io/design-system/assets/letterform.webp"
     />
     <link rel="stylesheet" href="assets/fls-buttons.css?v=977c9427597b" />
-    <link rel="stylesheet" href="fls.css?v=17de111e8505" />
-    <link rel="stylesheet" href="assets/identity.css?v=12e611ae04d6" />
-    <link rel="icon" type="image/svg+xml" href="assets/hand.svg" />
-    <link rel="apple-touch-icon" href="assets/artlesshand.png" />
+    <link rel="stylesheet" href="fls.css?v=40c4c99020b1" />
+    <link rel="stylesheet" href="assets/identity.css?v=921785196735" />
+    <link rel="icon" type="image/svg+xml" href="assets/farzan-balkani.svg" />
     <link
       rel="alternate"
       type="text/markdown"
@@ -42,11 +41,12 @@
       href="assets/fonts/roboto-serif-latin-wght-normal.woff2"
       crossorigin
     />
-    <script src="theme.js?v=f31acb778766"></script>
+    <script src="theme.js?v=f1fbcb664a81"></script>
     <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
-    <link rel="stylesheet" href="site.css?v=f632cb75c75c" />
-    <link rel="stylesheet" href="studies.css?v=6a6d9965b207" />
+    <link rel="stylesheet" href="site.css?v=33ad6405c3ae" />
+    <link rel="stylesheet" href="studies.css?v=57d44beb49d7" />
+    <link rel="stylesheet" href="assets/icons.css?v=f424f8ece329" />
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -57,11 +57,6 @@
           href="./"
           aria-label="Farzan Balkani, Artless System home"
           ><img
-            class="hand-mark"
-            src="assets/hand.svg"
-            alt=""
-            width="46"
-            height="46" /><img
             class="signature"
             src="assets/farzan-balkani.svg"
             alt="Farzan Balkani"
@@ -84,17 +79,15 @@
             aria-pressed="false"
             title="Dark mode"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
-              />
-            </svg>
+            <span data-icon="moon"></span><span data-icon="sun"></span>
           </button>
-          <button id="menu" aria-expanded="false" aria-controls="nav">
-            Menu
+          <button
+            id="menu"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <span data-icon="menu"></span>
           </button>
         </div>
       </div>
@@ -108,23 +101,39 @@
               <button aria-pressed="true" data-panel="colour">Colour</button>
               <button aria-pressed="false" data-panel="type">Typography</button>
               <button aria-pressed="false" data-panel="space">Spacing</button>
-              <button aria-pressed="false" data-panel="logo">Logo</button>
+              <button aria-pressed="false" data-panel="logo">Logo</button
+              ><button aria-pressed="false" data-panel="icons">Icons</button>
             </div>
+          </div>
+          <div id="icons" hidden>
+            <p class="foundation-note">Select an icon to copy its SVG.</p>
+            <div id="icon-list"></div>
+            <textarea
+              hidden
+              readonly
+              id="icon-source"
+              aria-label="SVG source"
+            ></textarea>
+            <p class="credit">
+              Adapted from
+              <a href="https://github.com/pqoqubbw/icons">Lucide Animated</a>.
+              The
+              <a href="assets/icons.css?v=f424f8ece329" download
+                >motion styles</a
+              >
+              use the same timing as the controls.
+              <a href="assets/icons-LICENSE.txt">Licences</a>
+            </p>
           </div>
           <div id="logo" hidden>
             <p class="foundation-note">
-              Keep the hand and my name together. Both are blue on white and
-              white on dark backgrounds.
+              I use my handwritten name on its own, in blue on light backgrounds
+              and white on dark ones.
             </p>
             <div class="logo-pair">
               <div>
                 <span class="ah-identity" data-paper="light"
                   ><img
-                    class="hand-mark"
-                    src="assets/hand.svg"
-                    alt=""
-                    width="46"
-                    height="46" /><img
                     class="signature"
                     src="assets/farzan-balkani.svg"
                     alt="Farzan Balkani"
@@ -135,11 +144,6 @@
               <div>
                 <span class="ah-identity" data-paper="dark"
                   ><img
-                    class="hand-mark"
-                    src="assets/hand.svg"
-                    alt=""
-                    width="46"
-                    height="46" /><img
                     class="signature"
                     src="assets/farzan-balkani.svg"
                     alt="Farzan Balkani"
@@ -149,9 +153,8 @@
               </div>
             </div>
             <div class="meta">
-              <a class="link" href="assets/hand.svg" download>Hand (SVG)</a
-              ><a class="link" href="assets/farzan-balkani.svg" download
-                >Handwritten name (SVG)</a
+              <a class="link" href="assets/farzan-balkani.svg" download
+                >Download signature (SVG)</a
               >
             </div>
           </div>
@@ -265,7 +268,7 @@ The right size for the frame</textarea>
                     aria-controls="note-body"
                     id="note-trigger"
                   >
-                    Printer’s note
+                    Printer’s note<span data-icon="down"></span>
                   </button>
                   <div id="note-body" hidden>
                     Leave 3 mm of bleed on each side of the page.
@@ -297,8 +300,9 @@ The right size for the frame</textarea>
             <div class="motion-bar">
               <button class="link" id="again">Replay</button>
               <div class="tabs" role="group" aria-label="Example playback">
-                <button data-speed="1" aria-pressed="true">1×</button
-                ><button data-speed="4" aria-pressed="false">¼×</button
+                <button data-speed="1" aria-pressed="true">Normal</button
+                ><button data-speed="4" aria-pressed="false">
+                  Quarter speed</button
                 ><button data-speed="0" aria-pressed="false">Still</button>
               </div>
             </div>
@@ -307,9 +311,12 @@ The right size for the frame</textarea>
           </div>
         </div>
         <details class="timing-detail" id="timing">
-          <summary>Compare motion timings</summary>
+          <summary>
+            Compare motion timings<span data-icon="down"></span>
+          </summary>
           <div class="timings"></div>
-          <button class="link" id="replay">Replay together</button
+          <button class="link" id="replay">
+            <span data-icon="replay"></span>Replay together</button
           ><span role="status" id="motion-note"></span>
           <p>
             Keyboard focus appears immediately. With reduced motion on, the
@@ -412,7 +419,9 @@ The right size for the frame</textarea>
           </div>
         </div>
         <details class="doc-specs">
-          <summary>Compare Google Docs settings</summary>
+          <summary>
+            Compare Google Docs settings<span data-icon="down"></span>
+          </summary>
           <div>
             <div>
               <h3>Working paper</h3>
@@ -497,7 +506,9 @@ The right size for the frame</textarea>
         <dialog id="lightbox" aria-labelledby="art-title">
           <div>
             <h3 id="art-title"></h3>
-            <button id="close">Close</button>
+            <button id="close" aria-label="Close" title="Close">
+              <span data-icon="close"></span>
+            </button>
           </div>
           <img alt="" />
           <p id="art-description"></p>
@@ -584,8 +595,10 @@ The right size for the frame</textarea>
                 stay in place.
               </p>
               <div class="strip-controls">
-                <button class="link" id="play-strip">Play excerpt</button
-                ><button id="next-panel">Next panel</button
+                <button class="link" id="play-strip">
+                  <span data-icon="play"></span>Play excerpt</button
+                ><button id="next-panel">
+                  Next panel<span data-icon="next"></span></button
                 ><span id="panel-count" role="status">1 of 3</span>
               </div>
             </article>
@@ -598,13 +611,16 @@ The right size for the frame</textarea>
           <section id="fls-buttons">
             <div class="section-title">
               <h3>FLS buttons</h3>
-              <a
-                class="link"
-                href="library.html?view=fls"
-                target="_blank"
-                rel="noopener"
-                >Open preview</a
+              <button
+                type="button"
+                data-expand
+                aria-label="Expand preview"
+                title="Expand preview"
+                aria-expanded="false"
+                aria-controls="fls-buttons"
               >
+                <span data-icon="maximize"></span>
+              </button>
             </div>
             <p class="fls-about">
               The face changes colour in 160 ms. The edge moves in 240 ms. The
@@ -626,12 +642,12 @@ The right size for the frame</textarea>
               href="ai/artlesshand.zip"
               download="artless-system.zip"
               class="primary"
-              >Download kit</a
+              ><span data-icon="download"></span>Download kit</a
             >
             <a href="DESIGN.md" download class="link">DESIGN.md</a>
           </div>
           <details>
-            <summary>Set up a project</summary>
+            <summary>Set up a project<span data-icon="down"></span></summary>
             <p>
               Unzip the kit. Place <code>DESIGN.md</code> in your project root.
               If you already have a guide, keep both and tell your agent which
@@ -664,7 +680,9 @@ Use $artlesshand-ui with https://artlesshand.github.io/design-system/DESIGN.md
 
 Build a project enquiry form. Keep the draft when someone corrects their email address. Check both themes at 390px and 1440px.</textarea>
           <div class="actions">
-            <button class="primary" id="copy-prompt">Copy prompt</button>
+            <button class="primary" id="copy-prompt">
+              <span data-icon="copy"></span>Copy prompt
+            </button>
             <a class="link" id="get-skill" href="ai/artlesshand-ui.zip" download
               >Download this skill</a
             >
@@ -689,11 +707,6 @@ Build a project enquiry form. Keep the draft when someone corrects their email a
           href="https://artlesshand.com"
           aria-label="Farzan Balkani, portfolio"
           ><img
-            class="hand-mark"
-            src="assets/hand.svg"
-            alt=""
-            width="46"
-            height="46" /><img
             class="signature"
             src="assets/farzan-balkani.svg"
             alt="Farzan Balkani"
@@ -705,12 +718,13 @@ Build a project enquiry form. Keep the draft when someone corrects their email a
       </div>
     </footer>
     <div id="notice" role="status"></div>
-    <script src="assets/motion.js?v=d4e781b83e1d"></script>
-    <script src="site.js?v=fa5ab819a654"></script>
-    <script src="guide.js?v=e4004ad7de1b"></script>
-    <script src="studies.js?v=f7a6f0cb9c31"></script>
+    <script src="assets/icons.js?v=b2c62c2b7183"></script>
+    <script src="assets/motion.js?v=9c2d032bcb66"></script>
+    <script src="site.js?v=aeec72255e14"></script>
+    <script src="guide.js?v=134a0f6c1ffd"></script>
+    <script src="studies.js?v=9ad47c5e12a2"></script>
     <script src="plates.js?v=c3e4db9be174"></script>
     <script src="fls.js?v=fa66d332b1fb"></script>
-    <script src="strip.js?v=ad14b171f5d1"></script>
+    <script src="strip.js?v=0fd78a6507d1"></script>
   </body>
 </html>

@@ -8,9 +8,10 @@
 }
 #fls-buttons .section-title {
   margin-bottom: 12px;
-}
-#fls-buttons .section-title a {
-  font-size: 14px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: center;
 }
 .fls-about {
   color: var(--color-muted);

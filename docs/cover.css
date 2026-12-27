@@ -13,7 +13,7 @@
   width: min(88%, 1344px);
 }
 .landing .ah-identity {
-  --hand-size: clamp(44px, 4vw, 60px);
+  --signature-width: clamp(128px, 11.5vw, 172px);
 }
 .landing .skip:focus {
   z-index: 12;
@@ -185,7 +185,7 @@
   grid-area: 1/1;
   transition: opacity var(--motion-comic) var(--ease-comic);
 }
-.comic [aria-hidden="true"] {
+.comic img[aria-hidden="true"] {
   opacity: 0;
 }
 .comic figcaption {
@@ -218,7 +218,7 @@
   margin: 0;
 }
 .landing .colophon .ah-identity {
-  --hand-size: clamp(60px, 10.5vw, 154px);
+  --signature-width: clamp(180px, 33vw, 480px);
 }
 .landing footer {
   border: 0;
@@ -275,7 +275,7 @@
     min-height: 72px;
   }
   .landing .ah-identity {
-    --hand-size: clamp(34px, 10vw, 42px);
+    --signature-width: clamp(104px, 30vw, 128px);
   }
   .cover,
   .spread,
@@ -345,7 +345,7 @@
     gap: 28px;
   }
   .landing .colophon .ah-identity {
-    --hand-size: min(18vw, 90px);
+    --signature-width: min(70vw, 320px);
     justify-self: start;
   }
   .landing footer a:last-child {
@@ -360,4 +360,9 @@
   .landing footer a:last-child {
     grid-column: 1/-1;
   }
+}
+@media(max-width:360px) {
+  .comic figcaption {gap:8px;font-size:13px}
+  .comic figcaption :is(#next-panel,#play-strip) {gap:4px}
+  .comic figcaption span {white-space:nowrap}
 }

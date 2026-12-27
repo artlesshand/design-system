@@ -149,6 +149,10 @@
   function spec() {
     const [, , token, copy] = examples.find(([id]) => id === selected);
     const still = reduced.matches || !factor;
+    trigger.style.setProperty(
+      "--motion-change",
+      (still ? 0 : duration("change") * factor) + "ms",
+    );
     get("#instruction").textContent = still ? stillCopy[selected] : copy;
     get("#curve").textContent = reduced.matches
       ? "Reduced motion is on."
@@ -158,7 +162,11 @@
     get("#again").disabled = still && ["entrance", "reveal"].includes(selected);
     const toggle = ["press", "switch", "disclosure"].includes(selected);
     get("#again").hidden = toggle;
-    get("#again").textContent = selected === "panel" ? "Next panel" : "Replay";
+    artlessIcons.label(
+      get("#again"),
+      selected === "panel" ? "next" : "replay",
+      selected === "panel" ? "Next panel" : "Replay",
+    );
     all("[data-speed]").forEach((b) => {
       b.disabled = reduced.matches;
       b.setAttribute(

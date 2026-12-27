@@ -16,7 +16,7 @@
     paused = pause;
     clearTimeout(timer);
     timer = null;
-    start.textContent = paused ? "Resume" : "Play excerpt";
+    artlessIcons.label(start, "play", paused ? "Resume" : "Play excerpt");
   }
   function tick() {
     panel(step + 1);
@@ -27,7 +27,7 @@
     if (timer) return stop(true);
     if (!paused) panel(0);
     paused = false;
-    start.textContent = "Pause";
+    artlessIcons.label(start, "pause", "Pause");
     timer = setTimeout(tick, 3000);
   };
   get("#next-panel").onclick = () => {

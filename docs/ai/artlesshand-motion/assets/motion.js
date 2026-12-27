@@ -61,12 +61,14 @@ const artlessMotion = (() => {
     const start = node.getBoundingClientRect().height;
     cancel(node);
     goals.delete(node);
+    if (native) delete node.dataset.closing;
     node.style.overflow = "";
     display(open);
     if (!animate || reduced.matches) return;
     const end = node.getBoundingClientRect().height;
     if (Math.abs(end - start) < 1) return;
     display(true);
+    if (native && !open) node.dataset.closing = "";
     goals.set(node, open);
     node.style.overflow = "hidden";
     run(
@@ -75,6 +77,7 @@ const artlessMotion = (() => {
       "change",
       () => {
         goals.delete(node);
+        if (native) delete node.dataset.closing;
         display(open);
         node.style.overflow = "";
       },
