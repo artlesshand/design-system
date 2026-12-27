@@ -85,28 +85,13 @@
   font-weight: 500;
   letter-spacing: 0.035em;
 }
-#ah-system .ah-wordmark {
-  font:
-    600 22px "Roboto Serif",
-    serif;
-  letter-spacing: -1px;
+#ah-system .ah-phone-head .ah-identity {
+  --hand-size: 34px;
 }
-#ah-system .ah-wordmark {
-  display: inline-flex;
-  gap: 0.4em;
-  align-items: center;
-  white-space: nowrap;
-  min-height: 44px;
-}
-#ah-system .hand-mark {
-  width: 1.9em;
-  height: 1.9em;
-  flex: none;
+#ah-system .ah-top .ah-identity {
+  --hand-size: clamp(36px, 9vw, 42px);
 }
 @media (max-width: 540px) {
-  #ah-system .ah-top .ah-wordmark {
-    font-size: clamp(17px, 5vw, 21px);
-  }
   #ah-system .ah-top select {
     order: 1;
     width: 100%;
@@ -1104,10 +1089,6 @@ body {
   color: inherit;
   background-color: var(--color-surface);
   border-radius: 0;
-}
-#ah-system .ah-wordmark {
-  text-decoration: none;
-  color: var(--color-ink);
 }
 #ah-system .ah-page {
   max-width: 1120px;

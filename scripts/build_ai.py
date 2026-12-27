@@ -185,6 +185,9 @@ def write_kit():
     index["artDirection"] = BASE + "assets/art-direction.md"
     kit["assets/artlesshand.png"] = (ASSETS / "artlesshand.png").read_bytes()
     index["logo"] = BASE + "assets/artlesshand.png"
+    for key, name in (("signature", "farzan-balkani.svg"), ("identityCSS", "identity.css")):
+        kit["assets/" + name] = (ASSETS / name).read_bytes()
+        index[key] = BASE + "assets/" + name
     index["studioButtons"] = BASE + "assets/fls-buttons.css"
     index["documents"] = {}
     for key, name in (("guide", "documents.md"), ("document", "working-paper.docx"), ("proposal", "proposal.docx")):
@@ -222,6 +225,7 @@ def write_kit():
     lines = ["# Artless System", "", "> Farzan Balkani’s design system for documents, websites and illustrations. FLS is the studio variation.", "",
              "## Start here", "", "- [DESIGN.md]("+links["guide"]+"): Design decisions, component recipes and tokens.",
              "- [Artlesshand logo]("+index["logo"]+"): Original hand mark for Artless System.",
+             "- [Handwritten name]("+index["signature"]+"): Farzan Balkani’s lettering, paired with the hand.",
              "- [Machine-readable index]("+BASE+"ai/manifest.json): Sections, previews, skills and downloads.",
              "- [Tokens]("+links["tokens"]+"): JSON equivalent of the design front matter.",
              "- [CSS]("+links["css"]+"): Runtime variables including both themes and reduced motion.",

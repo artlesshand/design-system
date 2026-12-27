@@ -290,7 +290,7 @@ components:
 
 Artless System is Farzan Balkani’s design system for product interfaces, working papers and editorial illustration. The test is a thumbnail. Can you still see the title, the thing being discussed and the next action? Fix scale and space before adding colour.
 
-Use the [Artlesshand logo](https://artlesshand.github.io/design-system/assets/artlesshand.png) beside the name **Artless System**. Keep its proportions, black hand and white circle intact in both themes. Use the hand alone for the browser icon.
+Pair the [Artlesshand mark](https://artlesshand.github.io/design-system/assets/artlesshand.png) with [Farzan Balkani’s handwritten name](https://artlesshand.github.io/design-system/assets/farzan-balkani.svg). These two images form the entire logo. Keep the lettering blue on light paper and white on dark paper. Use the hand alone for the browser icon. Artless System is the page title.
 
 Start with Artless System for personal work. Choose **FLS** for Fractured Light Studios or an explicit studio brief. Keep the project’s content, framework, language and behaviour. The examples demonstrate a visual system. Their copy, client names, numbers and images belong to those examples.
 

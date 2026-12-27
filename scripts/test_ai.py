@@ -46,13 +46,18 @@ class AgentResources(unittest.TestCase):
         self.assertEqual(index["name"], "Artless System")
         self.assertEqual(json.loads((AI / "tokens.json").read_text())["name"], index["name"])
         mark = "assets/" + Path(index["logo"]).name
+        signature = "assets/" + Path(index["signature"]).name
         for filename in ("index.html", "library.html"):
             source = (DOCS / filename).read_text()
             self.assertIn("Artless System</title>", source)
             self.assertIn('href="' + mark + '"', source)
             self.assertIn('src="' + mark + '"', source)
+            self.assertEqual(source.count('class="ah-identity"'), source.count('src="' + signature + '"'))
+            self.assertEqual(source.count('class="hand-mark"'), source.count('src="' + signature + '"'))
+            self.assertIn('src="' + signature + '"', source)
         with ZipFile(AI / "artlesshand.zip") as bundle:
-            self.assertEqual(bundle.read("artlesshand/" + mark), (DOCS / mark).read_bytes())
+            for path in (mark, signature, "assets/identity.css"):
+                self.assertEqual(bundle.read("artlesshand/" + path), (DOCS / path).read_bytes())
 
     def test_discovery(self):
         index = json.loads((AI / "manifest.json").read_text())

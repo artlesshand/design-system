@@ -7,7 +7,7 @@ description: Build or restyle responsive Artless System or Fractured Light Studi
 
 Identify the product, the decision on the page and the existing implementation. Reuse the host components and routes. Follow the [design guide](references/DESIGN.md) and map [tokens.css](assets/tokens.css) into the project’s theme layer. In a standalone HTML file, include the variables locally. Set `data-theme="dark"` on the root for dark mode.
 
-Use the original [Artlesshand hand](assets/artlesshand.png) beside the name Artless System when branding the system itself. Keep the host brand on client projects.
+Pair the original [hand](assets/artlesshand.png) with [Farzan Balkani’s handwritten name](assets/farzan-balkani.svg) using the [identity styles](assets/identity.css). Use these two images alone in the logo. Keep Artless System as the page title. Keep the host brand on client projects.
 
 ## Build from a real task
 

@@ -92,19 +92,6 @@ dialog > div {
   min-height: 88px;
   gap: 2vw;
 }
-.brand {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  gap: 10px;
-  font: 620 24px/1 var(--font-display);
-  letter-spacing: -0.055em;
-}
-.hand-mark {
-  width: 1.9em;
-  height: 1.9em;
-  flex: none;
-}
 .logo-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -119,15 +106,12 @@ dialog > div {
   background: #111;
   color: white;
 }
-.logo-pair .brand {
-  font-size: clamp(24px, 2.7vw, 40px);
+.logo-pair .ah-identity {
+  --hand-size: clamp(56px, 7.5vw, 96px);
 }
 #logo .meta {
   margin-top: 0;
   flex-wrap: wrap;
-}
-#logo .meta span {
-  max-width: 66ch;
 }
 @media (max-width: 740px) {
   .logo-pair {
@@ -625,7 +609,7 @@ footer .wrap {
   flex-wrap: wrap;
   font-size: 14px;
 }
-footer .brand {
+footer .ah-identity {
   margin-right: auto;
 }
 #notice:not(:empty) {
@@ -746,11 +730,6 @@ footer .brand {
   .wrap {
     width: 89%;
   }
-  .brand {
-    font-size: clamp(18px, 5.5vw, 23px);
-    gap: 7px;
-    min-height: 44px;
-  }
   .hero {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -845,8 +824,8 @@ footer .brand {
   .timings i {
     margin-top: 16px;
   }
-  footer .brand {
-    width: 100%;
+  footer .ah-identity {
+    margin-right: 0;
   }
   footer .wrap {
     gap: 18px;

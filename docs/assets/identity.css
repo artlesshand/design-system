@@ -1,0 +1,26 @@
+.ah-identity {
+  --hand-size: 46px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  flex: none;
+  gap: calc(var(--hand-size) * 0.16);
+  line-height: 0;
+}
+.ah-identity .hand-mark {
+  width: var(--hand-size);
+  height: var(--hand-size);
+}
+.ah-identity .signature {
+  width: calc(var(--hand-size) * 2.85);
+  height: auto;
+}
+[data-theme="dark"] .ah-identity:not([data-paper="light"]) .signature,
+.ah-identity[data-paper="dark"] .signature {
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 740px) {
+  .ah-identity {
+    --hand-size: clamp(36px, 10vw, 43px);
+  }
+}
