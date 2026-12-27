@@ -31,7 +31,6 @@
     input:is([type="checkbox"], [type="radio"]):not(.ah-switch) {
     appearance: none;
     border: 0;
-    border-radius: var(--radius-choice);
     cursor: pointer;
     display: grid;
     place-items: center;
@@ -42,6 +41,12 @@
       color var(--motion-fast) var(--motion-ease),
       background-color var(--motion-fast) var(--motion-ease),
       box-shadow var(--motion-change) var(--motion-ease);
+  }
+  :is(.ah-choice, .tracker) input[type="checkbox"]:not(.ah-switch) {
+    border-radius: var(--radius-checkbox);
+  }
+  .ah-choice input[type="radio"] {
+    border-radius: var(--radius-radio);
   }
   :is(.ah-choice, .tracker)
     input[type="checkbox"]:not(.ah-switch):is(:checked, :indeterminate) {

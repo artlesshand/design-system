@@ -2,16 +2,16 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const examples = [
     [
+      "choices",
+      "Checkbox & radio",
+      "change",
+      "You can tick both extras. Choosing a finish moves the dot from one option to the other.",
+    ],
+    [
       "press",
       "Press & save",
       "fast",
       "The label changes first. The fill follows.",
-    ],
-    [
-      "checkbox",
-      "Checkbox",
-      "change",
-      "The circle fills as the check appears. Tap again to clear it.",
     ],
     ["switch", "Switch", "change", "The margins appear as the switch moves."],
     [
@@ -52,7 +52,7 @@
     guides = get("#guides"),
     trigger = get("#note-trigger"),
     note = get("#note-body");
-  let selected = "press",
+  let selected = examples[0][0],
     factor = 1,
     second = false;
   function run(el, frames, token) {
@@ -113,12 +113,7 @@
   };
   const panels = all(".panel-preview img");
   function play() {
-    if (selected === "press") save.click();
-    else if (selected === "checkbox")
-      get('[data-demo-stage="checkbox"] input').click();
-    else if (selected === "switch") guides.click();
-    else if (selected === "disclosure") trigger.click();
-    else if (selected === "panel") {
+    if (selected === "panel") {
       second = !second;
       panels.forEach((p, i) => {
         const show = Number(second) === i;
@@ -143,7 +138,7 @@
   }
   const stillCopy = {
     press: "The label and background change together.",
-    checkbox: "The check appears as soon as you select it.",
+    choices: "Choose either or both extras and one finish.",
     switch: "The switch and the page margins change together.",
     disclosure: "The note opens and closes in place.",
     entrance: "The headline appears in its final position.",
@@ -166,9 +161,7 @@
         ? "Still preview · instant change"
         : duration(token) * factor + " ms  ·  " + easing(token);
     get("#again").disabled = still && ["entrance", "reveal"].includes(selected);
-    const toggle = ["press", "checkbox", "switch", "disclosure"].includes(
-      selected,
-    );
+    const toggle = ["fast", "change"].includes(token);
     get("#again").hidden = toggle;
     artlessIcons.label(
       get("#again"),

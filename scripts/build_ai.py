@@ -101,9 +101,11 @@ def design():
         hover["textColor"] = "{colors.light.paper}"
         parts["button-primary-hover" + suffix] = hover
         parts["inline-link" + suffix] = dict(textColor=color+"link}", typography="{typography.body}")
-        parts["choice" + suffix] = dict(backgroundColor=color+"paper}", rounded="{rounded.choice}", height="20px")
+        for kind in ("checkbox", "radio"):
+            parts[kind + suffix] = dict(backgroundColor=color+"paper}", rounded="{rounded."+kind+"}", height="20px")
         parts["choice-ring" + suffix] = dict(backgroundColor=color+"control}", height="2px")
-        parts["choice-selected" + suffix] = dict(backgroundColor=color+"link}", rounded="{rounded.choice}", height="20px")
+        parts["checkbox-selected" + suffix] = dict(backgroundColor=color+"link}", rounded="{rounded.checkbox}", height="20px")
+        parts["radio-dot" + suffix] = dict(backgroundColor=color+"link}", rounded="{rounded.radio}", height="10px")
         parts["keyboard-focus" + suffix] = dict(backgroundColor=color+"link}", height="2px")
         parts["accent-mark" + suffix] = dict(backgroundColor=color+"accent}")
         parts["message-review" + suffix] = dict(
@@ -142,7 +144,7 @@ def design():
             "studio-action": font("fls", "20px", 700, 1.3),
             "studio-nav": font("fls", "15px", 700, 1.3),
         },
-        "rounded": {"control": "0px" if css["radius-control"] == "0" else css["radius-control"], "choice": css["radius-choice"]},
+        "rounded": {"control": "0px" if css["radius-control"] == "0" else css["radius-control"], "checkbox": css["radius-checkbox"], "radio": css["radius-radio"]},
         "spacing": {k: v for k, v in css.items() if k.startswith("space-")} | {"target-min": css["target-min"]},
         "motion": {"press": motion("fast"), "change": motion("change"), "enter": motion("enter"),
                    "fls-face": motion("face", "ease-studio"), "fls-edge": motion("edge", "ease-studio"),

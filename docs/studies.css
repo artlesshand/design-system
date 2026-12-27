@@ -73,9 +73,25 @@
   display: grid;
   place-items: center;
 }
-[data-demo-stage="checkbox"] .ah-choice {
-  font-size: 16px;
-  font-weight: 600;
+[data-demo-stage="choices"] {
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  gap: clamp(28px, 7vw, 88px);
+}
+[data-demo-stage="choices"] fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+[data-demo-stage="choices"] legend {
+  font: 550 clamp(17px, 1.5vw, 21px)/1.4 var(--font-display);
+  letter-spacing: -0.025em;
+  padding: 0;
+  margin-bottom: 8px;
+}
+[data-demo-stage="choices"] .ah-choice {
+  gap: 10px;
+  font-size: clamp(14px, 1.3vw, 16px);
 }
 #mark {
   transition: none;

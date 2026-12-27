@@ -54,6 +54,21 @@ class AgentResources(unittest.TestCase):
             for name in ("field-rule", "field-error-rule", "table-rule"):
                 self.assertNotIn(name + suffix, components)
 
+    def test_empty_choices_are_distinct(self):
+        tokens = json.loads((AI / "tokens.json").read_text())
+        styles = (DOCS / "assets/choices.css").read_text()
+        for suffix in ("", "-dark"):
+            for kind, radius in (("checkbox", "5px"), ("radio", "10px")):
+                recipe = tokens["components"][kind + suffix]
+                self.assertEqual(recipe["height"], "20px")
+                self.assertEqual(recipe["rounded"], "{rounded." + kind + "}")
+                self.assertEqual(tokens["rounded"][kind], radius)
+                self.assertRegex(styles, rf'input\[type="{kind}"\](?::not\(\.ah-switch\))?\s*\{{\s*border-radius: var\(--radius-{kind}\)')
+        demo = (DOCS / "guide.html").read_text().split('data-demo-stage="choices"', 1)[1].split("</div>", 1)[0]
+        self.assertEqual(demo.count('type="checkbox"'), 2)
+        self.assertEqual(demo.count('type="radio"'), 2)
+        self.assertNotIn("checked", demo)
+
     def test_brand(self):
         index = json.loads((AI / "manifest.json").read_text())
         self.assertEqual(index["name"], "Artless System")
