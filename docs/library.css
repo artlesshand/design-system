@@ -303,10 +303,10 @@
 }
 #ah-system .ah-field {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
   font-size: 14px;
   font-weight: 600;
-  margin: 0 0 28px;
+  margin: 0 0 var(--space-6);
   color: var(--color-ink);
 }
 #ah-system .ah-field input,
@@ -1504,5 +1504,42 @@ html[data-theme="dark"] #ah-system .work-art {
   }
   #ah-system .manuscript :is(li, tr) {
     break-inside: avoid;
+  }
+}
+#ah-system .action-list {
+  margin: 18px 0 12px;
+}
+#ah-system .action-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 184px;
+  gap: 24px;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  padding: 23px 0;
+}
+#ah-system .action-list h3 {
+  font: 600 19px/1.4 var(--font-display);
+  letter-spacing: -0.025em;
+}
+#ah-system .action-list p {
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 50ch;
+  margin-top: 6px;
+}
+#ah-system .action-list :is(button, a) {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 560px) {
+  #ah-system .action-list > div {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-block: 18px;
+  }
+  #ah-system .action-list :is(button, a) {
+    justify-self: start;
   }
 }

@@ -45,10 +45,10 @@
     <script src="theme.js?v=f31acb778766"></script>
     <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
-    <link rel="stylesheet" href="site.css?v=b7adc68606a2" />
-    <link rel="stylesheet" href="studies.css?v=750e887a7dd4" />
+    <link rel="stylesheet" href="site.css?v=089253812667" />
+    <link rel="stylesheet" href="studies.css?v=872df2f507a0" />
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap mast">
@@ -109,19 +109,17 @@
         </div>
       </div>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="wrap hero">
         <div>
           <h1>Artless<br /><em>System</em><span>.</span></h1>
           <p>
-            The type, colour, illustrations and interactions I use across
-            documents, websites and games.
+            I’m Farzan Balkani. Here’s how I use type, colour and motion to
+            guide the eye across a screen, a printed page or a drawing.
           </p>
           <div class="actions">
             <a class="primary" href="#library">Explore components</a
-            ><a class="link" href="assets/tokens.css?v=5bb60f8c8163" download
-              >Download tokens</a
-            >
+            ><a class="link" href="#dna">Read the principles</a>
           </div>
         </div>
         <figure class="feature">
@@ -137,17 +135,16 @@
       <section id="dna" class="wrap dna">
         <h2>Design DNA</h2>
         <div>
-          <p class="manifesto">What survives <em>at a glance?</em></p>
+          <p class="manifesto">What do you see <em>first?</em></p>
           <p>
-            I start with a page in black and white and shrink it until I can
-            barely read the words. If the heading and the next action disappear
-            into the text, I change the scale or the space around them.
+            I start in black and white, then shrink the page until the words
+            blur. Can I still pick out the headline and the main action? If I
+            can’t, I adjust their size and the space around them.
           </p>
           <p>
-            Then I add blue. In a document it marks the argument. In a form it
-            follows the cursor. In the drawing above, it connects the designer
-            to the letter she’s drawing. I save orange for a detail small enough
-            to cover with a fingertip.
+            Then I add blue. In the drawing above, the trousers lead your eye to
+            the letter. In a form, blue marks the field you’re editing. Orange
+            gets the smallest job, like the full stop in the title.
           </p>
         </div>
       </section>
@@ -156,11 +153,10 @@
           <div class="section-title">
             <h2>Foundations</h2>
             <div class="tabs" aria-label="Foundations" role="group">
-              <button aria-pressed="false" data-panel="logo">Logo</button
-              ><button aria-pressed="true" data-panel="colour">Colour</button
-              ><button aria-pressed="false" data-panel="type">Typography</button
-              ><button aria-pressed="false" data-panel="space">Spacing</button
-              ><button aria-pressed="false" data-panel="timing">Motion</button>
+              <button aria-pressed="true" data-panel="colour">Colour</button>
+              <button aria-pressed="false" data-panel="type">Typography</button>
+              <button aria-pressed="false" data-panel="space">Spacing</button>
+              <button aria-pressed="false" data-panel="logo">Logo</button>
             </div>
           </div>
           <div id="logo" hidden>
@@ -205,10 +201,18 @@
             </div>
           </div>
           <div id="colour">
+            <p class="foundation-note">
+              I keep the same blue for solid shapes in both themes. Links and
+              focus rings use a lighter blue on dark paper.
+            </p>
             <div class="swatches"></div>
             <div class="meta">
-              <span id="colour-note">Select a swatch to copy its value.</span
-              ><span id="contrast"></span>
+              <span id="colour-note"
+                >Select a swatch to copy its hex value.</span
+              ><span id="contrast"></span
+              ><a class="link" href="assets/tokens.css?v=5bb60f8c8163" download
+                >Download CSS tokens</a
+              >
             </div>
           </div>
           <div id="type" hidden>
@@ -235,53 +239,61 @@
 From paper to screen.</textarea>
             </label>
             <p>
-              Roboto Serif for titles and editorial emphasis. Open Sans for body
-              copy, labels and controls. Keep long passages between 55 and 70
-              characters per line.
+              I use Roboto Serif for headlines and Open Sans for interface text.
+              In my working papers and proposals, Roboto Serif carries the body
+              text too.
             </p>
           </div>
           <div id="space" hidden>
             <div class="scale"></div>
             <p>
-              Start with a 4px unit. Allow 8px between a label and its field,
-              24px between related controls and 64px between sections. Keep
-              touch targets at least 44px tall.
+              I work in multiples of 4px. A label sits 8px above its field.
+              Related controls get 24px between them, and a new section usually
+              starts 64px away.
             </p>
-          </div>
-          <div id="timing" hidden>
-            <div class="timings"></div>
-            <button class="primary" id="replay">Replay motion</button
-            ><span role="status" id="motion-note"></span
-            ><a class="link" href="#motion">Try the interactions</a>
           </div>
         </div>
       </section>
       <section class="wrap section" id="library">
         <div class="section-title">
-          <h2>Component library</h2>
-          <a
-            class="link"
-            id="full"
-            href="library.html?view=components"
-            target="_blank"
-            rel="noopener"
-            >Open full screen</a
-          >
+          <h2>Components</h2>
+          <p>
+            Choose an example, then change the preview width to see how it fits
+            a different screen.
+          </p>
         </div>
         <div class="workbench">
-          <aside>
-            <input
-              type="search"
-              id="search"
-              placeholder="Find a component"
-              aria-label="Find a component"
-            />
-            <div id="catalogue"></div>
-            <p id="empty" hidden>No matches. Try “button” or “table”.</p>
+          <aside aria-label="Component catalogue">
+            <button
+              type="button"
+              id="browse"
+              aria-expanded="false"
+              aria-controls="choices"
+            >
+              <span id="current" aria-live="polite">Buttons &amp; links</span
+              ><span>Browse</span>
+            </button>
+            <div id="choices">
+              <input
+                type="search"
+                id="search"
+                placeholder="Find a component"
+                aria-label="Find a component"
+              />
+              <div id="catalogue"></div>
+              <p id="empty" hidden>No matches. Try “button” or “table”.</p>
+            </div>
           </aside>
           <div class="preview">
             <div class="bar">
-              <strong id="current">Buttons & links</strong>
+              <a
+                class="link"
+                id="full"
+                href="library.html?view=components"
+                target="_blank"
+                rel="noopener"
+                >Open preview</a
+              >
               <div class="devices" role="group" aria-label="Preview width">
                 <button data-width="wide" aria-pressed="true" title="Desktop">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -302,7 +314,10 @@ From paper to screen.</textarea>
                 </button>
               </div>
             </div>
-            <div class="stage" data-size="wide">
+            <p id="scroll-note" hidden>
+              Scroll sideways to see the full preview.
+            </p>
+            <div class="stage">
               <iframe
                 title="Interactive component preview"
                 id="frame"
@@ -317,15 +332,16 @@ From paper to screen.</textarea>
         <div class="section-title">
           <h2>Motion</h2>
           <p>
-            Try saving a proof, opening a note or changing a scene. Slow each
-            movement to a quarter of its speed to see where it starts and stops.
+            I give a button just enough time to confirm a press. A headline
+            enters more slowly so the reader can follow it. Compare the two at ¼
+            speed.
           </p>
         </div>
         <div class="motion-lab">
           <div>
             <h3>Micro-interactions</h3>
             <div role="group" aria-label="Micro-interactions" id="micro"></div>
-            <h3>Transitions &amp; animation</h3>
+            <h3>Transitions</h3>
             <div
               role="group"
               aria-label="Transitions and animation"
@@ -393,35 +409,38 @@ From paper to screen.</textarea>
             <p id="curve"></p>
           </div>
         </div>
-        <p class="motion-rule">
-          With reduced motion enabled, the controls change instantly. The comic
-          advances by hand.
-        </p>
+        <details class="timing-detail" id="timing">
+          <summary>Compare motion timings</summary>
+          <div class="timings"></div>
+          <button class="link" id="replay">Replay together</button
+          ><span role="status" id="motion-note"></span>
+          <p>
+            Keyboard focus appears immediately. With reduced motion on, the
+            examples change instantly and you advance the studio comic by hand.
+          </p>
+        </details>
       </section>
       <section class="band" id="patterns">
         <div class="wrap">
-          <div class="section-title"><h2>Page templates</h2></div>
+          <div class="section-title">
+            <h2>Web templates</h2>
+            <p>
+              On my homepage I lead with my name. In the Atlas case study, the
+              project and the client come first.
+            </p>
+          </div>
           <div class="examples">
-            <button data-page="home">
-              <span class="mini homepage"
-                ><small>Farzan Balkani.</small><b>Farzan<br /><i>Balkani.</i></b
-                ><u></u></span
-              >Homepage
-            </button>
-            <button data-page="case">
-              <span class="mini case"
-                ><small>Alibaba Travels / Atlas</small
-                ><b>Atlas for<br />Alibaba Travels</b
-                ><strong>+52% &nbsp; −60% &nbsp; −40%</strong></span
-              >Case study
-            </button>
-            <a href="#documents" class="paper-jump"
-              ><span class="mini"
-                ><span class="paper"
-                  ><b>Print Orders<br /><em>Choosing the Right Size</em></b
-                  ><strong>What Should We Change?</strong><u></u
-                  ><u></u></span></span
-              >Documents &amp; proposals</a
+            <a href="library.html?view=home"
+              ><span class="mini homepage" aria-hidden="true"
+                ><small>Product design and AI</small
+                ><b>Farzan<br /><i>Balkani.</i></b></span
+              ><span class="link">Open homepage</span></a
+            >
+            <a href="library.html?view=case"
+              ><span class="mini case" aria-hidden="true"
+                ><small>Design systems</small
+                ><b>Atlas for<br /><i>Alibaba Travels</i></b></span
+              ><span class="link">Open case study</span></a
             >
           </div>
         </div>
@@ -429,31 +448,29 @@ From paper to screen.</textarea>
       <section class="wrap section" id="documents">
         <div class="section-title">
           <h2>Documents &amp; proposals</h2>
-          <a class="link" href="assets/documents.md" download
-            >Download typesetting guide</a
-          >
+          <p>
+            A customer needs a print that fits their frame. I use a working
+            paper to explain the sizing problem and a proposal to price the fix.
+          </p>
         </div>
         <div class="paper-pair">
           <div>
-            <button
-              class="preview-paper"
-              data-page="document"
-              aria-label="Preview working paper"
-            >
+            <div class="preview-paper">
               <b>Print Orders</b><em>Choosing the Right Size</em
               ><strong>What Should We Change?</strong
               ><span
                 >I’d show the size of the printed image and the size of the
                 paper as soon as someone selects a photograph.</span
               >
-            </button>
+            </div>
             <h3>Working paper</h3>
             <p>
-              Set the subject in bold and the purpose in italics. Blue headings
-              let someone skim the argument before a meeting.
+              The title pairs bold type with italics. The blue headings let a
+              reader follow the argument at a glance.
             </p>
             <div class="paper-links">
-              <a class="link" href="library.html?view=document">Open paper</a
+              <a class="link" href="library.html?view=document"
+                >Open working paper</a
               ><a
                 class="link"
                 href="assets/working-paper.docx"
@@ -464,22 +481,18 @@ From paper to screen.</textarea>
             </div>
           </div>
           <div>
-            <button
-              class="preview-paper offer"
-              data-page="proposal"
-              aria-label="Preview proposal"
-            >
+            <div class="preview-paper offer">
               <b>Print Shop Redesign</b><em>Design &amp; Usability Testing</em
               ><strong>1. The Opportunity</strong
               ><span
                 >People buying a print for an existing frame need to know
                 whether it fits.</span
               >
-            </button>
+            </div>
             <h3>Proposal</h3>
             <p>
-              Use blue for the project name. Number the sections so the client
-              can refer to scope, fees and approvals during a call.
+              I use blue for the project name. Numbered sections make it easy to
+              refer to the scope and fees during a call.
             </p>
             <div class="paper-links">
               <a class="link" href="library.html?view=proposal">Open proposal</a
@@ -514,16 +527,24 @@ From paper to screen.</textarea>
             </div>
           </div>
         </details>
-        <p class="doc-legend">
-          Both examples use 11 pt Roboto Serif on US Letter. Open the editable
-          files in Word or import them into Google Docs. The print shop is
-          fictional.
-        </p>
+        <div class="doc-legend">
+          <p>
+            Both examples use fictional content and 11 pt Roboto Serif on US
+            Letter. Edit them in Word or Google Docs.
+          </p>
+          <a class="link" href="assets/documents.md" download
+            >Download typesetting guide</a
+          >
+        </div>
       </section>
       <section class="wrap section" id="illustrations">
         <div class="section-title">
           <h2>Illustration</h2>
-          <a class="link" href="#drawings">Browse all six drawings</a>
+          <p>
+            In a drawing, a gesture does the work of a headline. Compare the
+            pairs and turn on the guides to see where a hand, a gaze or a fold
+            leads your eye. <a href="#drawings">Browse the drawings</a>
+          </p>
         </div>
         <div
           id="art-topics"
@@ -558,11 +579,11 @@ From paper to screen.</textarea>
           <strong>Try this</strong>
           <p id="art-test"></p>
           <a class="link" href="assets/art-direction.md" download
-            >Download art direction</a
+            >Download illustration guide</a
           >
         </div>
         <div class="art-index" id="drawings">
-          <h3>Drawings</h3>
+          <h3>All six drawings</h3>
           <p>
             Open a drawing to compare and download its light and dark editions.
           </p>
@@ -588,16 +609,12 @@ From paper to screen.</textarea>
         <div class="wrap">
           <div class="section-title">
             <h2>The FLS variation</h2>
-            <a class="link" href="https://fls.ae/"
-              >Visit Fractured Light Studios</a
-            >
+            <p>
+              At Fractured Light Studios (FLS), a single gesture becomes a
+              sequence. Here’s the same headline with a still illustration and a
+              three-panel comic. <a href="#fls-buttons">See FLS buttons</a>
+            </p>
           </div>
-          <p class="intro">
-            Both drawings use a blue shape, black silhouettes and a speck of
-            orange. At the studio, the drawing has another job. It has to tell a
-            story over time.
-            <a class="link" href="#fls-buttons">See FLS buttons</a>
-          </p>
           <div class="duet">
             <article>
               <h3>Artless System</h3>
@@ -615,9 +632,9 @@ From paper to screen.</textarea>
                 <span>#0000FF</span><span>#FF4B00</span>
               </div>
               <p>
-                The blue italic in Roboto Serif points to the angle on the
-                poster. The woman holds it up. Her colleague pauses to consider
-                it. That pause is the whole scene.
+                Roboto Serif draws attention to <em>angle</em>. The poster sits
+                between two people. One gestures and the other pauses. The
+                drawing holds that moment.
               </p>
             </article>
             <article>
@@ -658,9 +675,8 @@ From paper to screen.</textarea>
                 <span>#0432FF</span><span>#FF4B23</span>
               </div>
               <p>
-                FLS keeps the blue italic and sets it in Raleway. Watch who
-                points at the paper. The table stays put as the designers take
-                turns leading the discussion.
+                FLS sets <em>angle</em> in blue Raleway italic. The table stays
+                in place while the designers take turns pointing at the proof.
               </p>
               <div class="strip-controls">
                 <button class="link" id="play-strip">Play excerpt</button
@@ -670,19 +686,24 @@ From paper to screen.</textarea>
             </article>
           </div>
           <p class="credit">
-            The <a href="https://fls.ae/">FLS homepage</a> runs through ten
-            panels, holding each for three seconds and the last for 4.2 seconds.
-            This excerpt uses the first three and the original headline.
+            These are the first three panels from the
+            <a href="https://fls.ae/">Fractured Light Studios homepage</a>. Each
+            holds for three seconds before the next drawing fades in.
           </p>
           <section id="fls-buttons">
             <div class="section-title">
               <h3>FLS buttons</h3>
-              <a class="link" href="library.html?view=fls">Open full screen</a>
+              <a
+                class="link"
+                href="library.html?view=fls"
+                target="_blank"
+                rel="noopener"
+                >Open preview</a
+              >
             </div>
             <p class="fls-about">
-              Two offset shapes give each studio button its edge. Only the paper
-              tilts. The Raleway label sits level, and the whole rectangle stays
-              clickable.
+              On the studio’s buttons, two layers of cut paper move under an
+              upright label. The whole rectangle stays clickable.
             </p>
             <div data-studio-controls></div>
           </section>
@@ -692,9 +713,9 @@ From paper to screen.</textarea>
         <div>
           <h2>AI kit</h2>
           <p>
-            Give your agent the same type, colours and drawing references you
-            see here. Start with the guide or take the five skills into your
-            project.
+            To use Artless System in a project, start with DESIGN.md. The full
+            kit adds five skills, design tokens, fonts, illustrations and
+            editable documents.
           </p>
           <div class="actions">
             <a
@@ -719,8 +740,8 @@ From paper to screen.</textarea>
               other assistants, attach the guide and your brief.
             </p>
             <p>
-              For web projects, keep the fonts and licences beside the two
-              stylesheets in <code>assets/</code>.
+              For web projects, keep the stylesheets and the fonts folder
+              together in <code>assets/</code>.
             </p>
           </details>
         </div>
@@ -776,13 +797,13 @@ Design a project enquiry form in light and dark. Show how a mistyped email is co
             height="60" /></a
         ><a href="#ai">AI kit</a
         ><a href="https://github.com/artlesshand/design-system">GitHub</a
-        ><a href="#main">Back to top</a>
+        ><a href="#top">Back to top</a>
       </div>
     </footer>
     <div id="notice" role="status"></div>
-    <script src="site.js?v=5f8ebaf969dd"></script>
-    <script src="studies.js?v=33ca7276afe4"></script>
+    <script src="site.js?v=8a20d1cd4644"></script>
+    <script src="studies.js?v=f473e5faa805"></script>
     <script src="plates.js?v=11195a47c29a"></script>
-    <script src="fls.js?v=068a091b637b"></script>
+    <script src="fls.js?v=816be254640d"></script>
   </body>
 </html>

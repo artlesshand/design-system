@@ -9,7 +9,7 @@
 .dna,
 #motion {
   border-top: 1px solid var(--color-border);
-  padding-block: clamp(48px, 6vw, 94px);
+  padding-block: var(--chapter-gap);
 }
 .manifesto {
   font: 450 clamp(32px, 3.7vw, 58px)/1.12 var(--font-display);
@@ -21,7 +21,6 @@
   color: var(--color-link);
 }
 .dna p + p,
-.intro,
 .duet article > p,
 #instruction {
   margin-top: 20px;
@@ -32,9 +31,6 @@
 }
 #motion-note:empty {
   display: none;
-}
-#timing a {
-  margin-left: 16px;
 }
 .motion-lab {
   grid-template-columns: 32% minmax(0, 1fr);
@@ -233,7 +229,6 @@
   min-width: 44px;
 }
 #curve,
-.motion-rule,
 .art-index p,
 .credit {
   font-size: 14px;
@@ -243,11 +238,6 @@
   margin-top: 10px;
   font-variant-numeric: tabular-nums;
 }
-.motion-rule {
-  margin-top: 34px;
-  border-top: 1px solid var(--color-border);
-  padding-top: 18px;
-}
 .art-index h3,
 .duet h3 {
   font-size: clamp(26px, 2.5vw, 38px);
@@ -256,13 +246,6 @@
   margin: 62px 0 28px;
   border-top: 1px solid var(--color-border);
   padding-top: 30px;
-}
-#fls .section-title {
-  margin-bottom: 16px;
-}
-.intro {
-  max-width: 65ch;
-  margin: 0 0 42px;
 }
 .duet {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -421,12 +404,6 @@
   #instruction {
     margin-top: 12px;
   }
-  #timing a {
-    margin-left: 0;
-    display: flex;
-    justify-content: start;
-    width: fit-content;
-  }
   .strip-controls {
     gap: 12px;
     font-size: 14px;
@@ -436,12 +413,6 @@
   }
   .panel-preview img {
     max-height: 225px;
-  }
-  .motion-rule {
-    margin-top: 24px;
-  }
-  .intro {
-    margin-bottom: 28px;
   }
 }
 @media (max-width: 380px) {
@@ -662,5 +633,20 @@
   }
   #lightbox {
     padding: 16px;
+  }
+}
+
+@media (max-width: 740px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+  .gallery img {
+    margin-bottom: 8px;
+  }
+  .gallery button {
+    font-size: clamp(16px, 4vw, 21px);
+    padding-bottom: 12px;
+    align-self: start;
   }
 }

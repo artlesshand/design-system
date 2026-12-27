@@ -59,6 +59,30 @@ class AgentResources(unittest.TestCase):
             for path in (mark, signature, "assets/identity.css"):
                 self.assertEqual(bundle.read("artlesshand/" + path), (DOCS / path).read_bytes())
 
+    def test_landing_navigation(self):
+        page = (DOCS / "index.html").read_text()
+        index = json.loads((AI / "manifest.json").read_text())
+        ids = re.findall(r'\bid="([^"]+)"', page)
+        self.assertEqual(len(ids), len(set(ids)))
+        links = re.findall(r'href="#([^"]+)"', page)
+        self.assertFalse(set(links) - set(ids))
+        nav = page.split('<nav id="nav"', 1)[1].split('</nav>', 1)[0]
+        chapters = re.findall(r'href="#([^"]+)"', nav)
+        self.assertTrue(chapters)
+        self.assertEqual(chapters, [key for key in ids if key in chapters])
+        for url in index["sections"].values():
+            self.assertIn(urlsplit(url).fragment, ids)
+        library = (DOCS / "library.html").read_text()
+        catalogue = (DOCS / "site.js").read_text().split('const entries =', 1)[1].split('];', 1)[0]
+        labels = dict(re.findall(r'\[\s*"([a-z]+)",\s*"([^"]+)"', catalogue))
+        self.assertEqual(labels, {key: info["title"] for key, info in index["views"].items()})
+        picker = library.split('id="preview-select"', 1)[1].split('</select>', 1)[0]
+        self.assertEqual(list(labels), re.findall(r'<option value="([a-z]+)"', picker))
+        for key in labels:
+            self.assertIn('id="ah-' + key + '"', library)
+        for view in re.findall(r'library.html\?view=([a-z]+)', page):
+            self.assertIn(view, labels)
+
     def test_discovery(self):
         index = json.loads((AI / "manifest.json").read_text())
         page = (DOCS / "index.html").read_text()

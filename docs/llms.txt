@@ -27,7 +27,6 @@
 ## Examples
 
 - [Buttons & links](https://artlesshand.github.io/design-system/library.html?view=components)
-- [FLS buttons](https://artlesshand.github.io/design-system/library.html?view=fls)
 - [Contact form](https://artlesshand.github.io/design-system/library.html?view=forms)
 - [Form controls](https://artlesshand.github.io/design-system/library.html?view=fields)
 - [Navigation](https://artlesshand.github.io/design-system/library.html?view=navigation)
@@ -41,4 +40,5 @@
 - [Case study](https://artlesshand.github.io/design-system/library.html?view=case)
 - [Working paper](https://artlesshand.github.io/design-system/library.html?view=document)
 - [Proposal](https://artlesshand.github.io/design-system/library.html?view=proposal)
+- [FLS buttons](https://artlesshand.github.io/design-system/library.html?view=fls)
 - [Coverage](https://artlesshand.github.io/design-system/library.html?view=audit)

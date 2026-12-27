@@ -5,7 +5,7 @@
       "press",
       "Press & save",
       "fast",
-      "The label changes as soon as you press. Colour confirms the save while the button stays in place.",
+      "The label changes as soon as you press. Watch the background change colour just after it.",
     ],
     [
       "switch",
@@ -23,13 +23,13 @@
       "entrance",
       "Page entrance",
       "enter",
-      "Artless System moves the headline up 8px as it appears. Use this once when new content arrives.",
+      "A headline rises 8px as it appears. Let it settle once, then leave it still.",
     ],
     [
       "reveal",
       "FLS entrance",
       "reveal",
-      "FLS starts 10px lower and takes 480ms to settle. Compare the same headline in the Artless System entrance.",
+      "At Fractured Light Studios (FLS), the headline rises 10px. Compare its slower arrival with the 8px page entrance.",
     ],
     [
       "panel",
@@ -138,17 +138,30 @@
       );
     }
   }
+  const stillCopy = {
+    press: "The label and background change together.",
+    switch: "The switch and the page margins change together.",
+    disclosure: "The note opens and closes in place.",
+    entrance: "The headline appears in its final position.",
+    reveal: "The FLS headline appears in its final position.",
+    panel: "Use Next panel to switch drawings without a fade.",
+  };
   function spec() {
     const [, , token, copy] = examples.find(([id]) => id === selected);
     const still = reduced.matches || !factor;
-    get("#instruction").textContent = copy;
+    get("#instruction").textContent = still ? stillCopy[selected] : copy;
     get("#curve").textContent = reduced.matches
       ? "Reduced motion is on."
       : still
         ? "Still preview · instant change"
         : duration(token) * factor + " ms  ·  " + easing(token);
     get("#again").disabled = still && ["entrance", "reveal"].includes(selected);
-    get("#again").textContent = still ? "Change state" : "Replay";
+    const toggle = ["press", "switch", "disclosure"].includes(selected);
+    get("#again").textContent = toggle
+      ? "Toggle state"
+      : selected === "panel"
+        ? "Next panel"
+        : "Replay";
     all("[data-speed]").forEach((b) => {
       b.disabled = reduced.matches;
       b.setAttribute(

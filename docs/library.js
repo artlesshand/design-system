@@ -506,20 +506,15 @@
   get("#ah-" + picker.value).hidden = false;
   document.title = picker.selectedOptions[0].textContent + " — Artless System";
   picker.onchange = () => navigate(picker.value);
-  document
-    .querySelectorAll("[data-go]")
-    .forEach((button) => (button.onclick = () => navigate(button.dataset.go)));
-  document
-    .querySelectorAll("[data-demo]")
-    .forEach(
-      (button) =>
-        (button.onclick = () =>
-          (get("#ah-action-status").textContent = button.dataset.demo + ".")),
-    );
-  get("#ah-demo-form").onsubmit = (e) => {
-    e.preventDefault();
-    get("#ah-form-status").textContent = "Valid input. Nothing was sent.";
-  };
+  document.querySelectorAll("[data-go]").forEach(
+    (button) =>
+      (button.onclick = (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
+        navigate(button.dataset.go);
+      }),
+  );
   if (embedded)
     new ResizeObserver(() =>
       parent.postMessage(

@@ -22,10 +22,6 @@
       "title": "Buttons & links",
       "url": "https://artlesshand.github.io/design-system/library.html?view=components"
     },
-    "fls": {
-      "title": "FLS buttons",
-      "url": "https://artlesshand.github.io/design-system/library.html?view=fls"
-    },
     "forms": {
       "title": "Contact form",
       "url": "https://artlesshand.github.io/design-system/library.html?view=forms"
@@ -77,6 +73,10 @@
     "proposal": {
       "title": "Proposal",
       "url": "https://artlesshand.github.io/design-system/library.html?view=proposal"
+    },
+    "fls": {
+      "title": "FLS buttons",
+      "url": "https://artlesshand.github.io/design-system/library.html?view=fls"
     },
     "audit": {
       "title": "Coverage",

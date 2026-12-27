@@ -44,8 +44,7 @@
     focus:
       "A 3px ring sits 4px outside the rectangular target. The surface colour changes without a lift.",
     pressed: "The two plates align as the button meets the page.",
-    disabled:
-      "The complete button prints at half opacity and leaves the tab order.",
+    disabled: "Disabled buttons use 50% opacity and leave the tab order.",
   };
   const host = document.querySelector("[data-studio-controls]");
   host.innerHTML =
@@ -139,6 +138,7 @@
         if (state === "live") delete item.dataset.previewState;
         else item.dataset.previewState = state;
       }
+      host.querySelector(".studio-current").disabled = state === "disabled";
       note.textContent = copy;
       inspect(examples[state === "disabled" ? 5 : 0]);
     };

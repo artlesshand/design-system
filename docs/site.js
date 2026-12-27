@@ -11,7 +11,60 @@ function openMenu(open) {
   get("#nav").classList.toggle("open", open);
 }
 menu.onclick = () => openMenu(menu.getAttribute("aria-expanded") !== "true");
-get("#nav").onclick = () => openMenu(false);
+const nav = get("#nav");
+nav.onclick = () => openMenu(false);
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("header")) openMenu(false);
+});
+document.addEventListener("focusin", (event) => {
+  if (
+    !event.target.closest("header") ||
+    (nav.contains(event.relatedTarget) &&
+      !nav.contains(event.target) &&
+      event.target !== menu)
+  )
+    openMenu(false);
+});
+menu.addEventListener("keydown", (event) => {
+  if (
+    event.key === "Tab" &&
+    !event.shiftKey &&
+    nav.classList.contains("open")
+  ) {
+    event.preventDefault();
+    nav.querySelector("a").focus();
+  }
+});
+matchMedia("(min-width:1091px)").addEventListener("change", () =>
+  openMenu(false),
+);
+const chapters = all("#nav a").map((link) => [link, get(link.hash)]);
+const header = get("header");
+let activeLink,
+  queued = false;
+function trackChapter() {
+  queued = false;
+  const edge = header.offsetHeight + 80;
+  const last =
+    window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = chapters
+    .filter(
+      ([, section]) => last || section.getBoundingClientRect().top <= edge,
+    )
+    .pop()?.[0];
+  if (current === activeLink) return;
+  activeLink?.removeAttribute("aria-current");
+  current?.setAttribute("aria-current", "location");
+  activeLink = current;
+}
+function scheduleTrack() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(trackChapter);
+}
+window.addEventListener("scroll", scheduleTrack, { passive: true });
+new ResizeObserver(scheduleTrack).observe(document.body);
+scheduleTrack();
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
     openMenu(false);
@@ -25,21 +78,21 @@ function notice(text) {
   timer = setTimeout(() => (get("#notice").textContent = ""), 2300);
 }
 all("[data-panel]").forEach((b) => {
+  b.setAttribute("aria-controls", b.dataset.panel);
   get("#" + b.dataset.panel).hidden = b.getAttribute("aria-pressed") !== "true";
   b.onclick = () => {
     setPressed("[data-panel]", b);
     all("[data-panel]").forEach(
       (x) => (get("#" + x.dataset.panel).hidden = x !== b),
     );
-    if (b.dataset.panel === "timing") get("#replay").click();
   };
 });
 const palette = [
-  ["Signature", "signature"],
+  ["Signature blue", "signature"],
   ["Ink", "ink"],
   ["Signal orange", "accent"],
   ["Surface", "surface"],
-  ["Secondary", "muted"],
+  ["Muted text", "muted"],
   ["Paper", "paper"],
 ];
 function luminance(hex) {
@@ -88,25 +141,29 @@ function drawPalette() {
     luminance(value("link")),
   ].sort((a, b) => a - b);
   get("#contrast").textContent =
-    "Link on paper · " +
+    "Link " +
+    value("link") +
+    " on paper · " +
     ((light + 0.05) / (dark + 0.05)).toFixed(1) +
     ":1 contrast";
 }
 document.addEventListener("themechange", drawPalette);
 drawPalette();
-get(".specimen").oninput = () => {
+function updateSample() {
   const style = get("#tester").style;
   style.fontFamily = get("#family").value;
   style.fontWeight = get("#weight").value;
   style.fontSize = get("#size-value").value = get("#size").value + "px";
-};
+}
+get(".specimen").oninput = updateSample;
+updateSample();
 for (const px of [4, 8, 12, 16, 24, 32, 48, 64])
   get(".scale").insertAdjacentHTML(
     "beforeend",
     '<div><i style="height:' + px + 'px"></i>' + px + "px</div>",
   );
 for (const [ms, example] of [
-  [120, "Focus and press"],
+  [120, "Button press"],
   [200, "Selection and disclosure"],
   [280, "Content entrance"],
 ]) {
@@ -114,7 +171,7 @@ for (const [ms, example] of [
     "beforeend",
     "<article><b>" +
       ms +
-      "ms</b>" +
+      " ms</b>" +
       example +
       '<i data-time="' +
       ms +
@@ -132,17 +189,15 @@ get("#replay").onclick = () => {
       }),
     );
 };
+get("#timing").addEventListener("toggle", (e) => {
+  if (e.target.open) get("#replay").click();
+});
 const entries = [
   ["Controls"],
   [
     "components",
     "Buttons & links",
     "action primary secondary disabled input message",
-  ],
-  [
-    "fls",
-    "FLS buttons",
-    "studio primary outline white contact navigation form submit secondary state variations",
   ],
   ["forms", "Contact form", "email subject message validation labels"],
   [
@@ -153,7 +208,7 @@ const entries = [
   [
     "navigation",
     "Navigation",
-    "header pagination breadcrumbs filters tabs accordion disclosure",
+    "header pagination breadcrumbs filters tabs breadcrumb",
   ],
   ["mobile", "Mobile patterns", "sheet menu bottom navigation saved enquiry"],
   [
@@ -171,39 +226,79 @@ const entries = [
   ["case", "Case study", "atlas"],
   ["document", "Working paper", "document print google docs word brief letter"],
   ["proposal", "Proposal", "document print google docs word scope fees table"],
+  ["Studio variation"],
+  [
+    "fls",
+    "FLS buttons",
+    "studio primary outline white contact navigation form submit secondary state variations",
+  ],
+  ["Reference"],
   ["audit", "Coverage", "accessibility benchmark guidelines"],
 ];
 const catalogue = get("#catalogue"),
   frame = get("#frame");
+const browse = get("#browse"),
+  choices = get("#choices"),
+  search = get("#search");
+const compactCatalogue = matchMedia("(max-width:900px)");
+function showChoices(open) {
+  browse.setAttribute("aria-expanded", String(open));
+  browse.lastElementChild.textContent = open ? "Close" : "Browse";
+  choices.hidden = compactCatalogue.matches && !open;
+}
+browse.onclick = () => showChoices(choices.hidden);
+compactCatalogue.addEventListener("change", () => showChoices(false));
+showChoices(false);
+const groups = [];
+let group;
 for (const [id, label, tags] of entries) {
   if (!label) {
-    const h = document.createElement("h3");
-    h.textContent = id;
-    catalogue.append(h);
+    group = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = id;
+    group.append(summary);
+    groups.push(group);
+    catalogue.append(group);
     continue;
   }
   const b = document.createElement("button");
   b.dataset.view = id;
-  b.dataset.terms = (label + " " + tags).toLowerCase();
+  b.dataset.terms = (
+    label +
+    " " +
+    tags +
+    " " +
+    group.firstChild.textContent
+  ).toLowerCase();
   b.textContent = label;
-  catalogue.append(b);
+  group.append(b);
 }
 const items = all("[data-view]");
 function filter() {
-  const query = get("#search").value.toLowerCase().trim();
-  items.forEach((b) => (b.hidden = !b.dataset.terms.includes(query)));
-  let any = false;
-  for (const el of [...catalogue.children].reverse()) {
-    if (el.matches("h3")) {
-      el.hidden = !any;
-      any = false;
-    } else if (!el.hidden) any = true;
+  const query = search.value.toLowerCase().trim();
+  for (const item of items) item.hidden = !item.dataset.terms.includes(query);
+  for (const group of groups) {
+    group.hidden = !group.querySelector("button:not([hidden])");
+    group.open = query
+      ? !group.hidden
+      : !!group.querySelector('[aria-pressed="true"]');
   }
   get("#empty").hidden = items.some((b) => !b.hidden);
 }
+choices.onkeydown = (e) => {
+  if (e.key !== "Escape") return;
+  search.value = "";
+  filter();
+  if (compactCatalogue.matches) {
+    showChoices(false);
+    browse.focus();
+  } else search.focus();
+};
 get("#search").oninput = filter;
 get("#search").onkeydown = (e) => {
-  if (e.key === "Enter") items.find((b) => !b.hidden)?.click();
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  items.find((b) => !b.hidden)?.click();
 };
 function choose(view, load = true, scroll = true) {
   const item = items.find((b) => b.dataset.view === view) || items[0];
@@ -213,16 +308,19 @@ function choose(view, load = true, scroll = true) {
   get("#full").href = url;
   frame.title = item.textContent + " preview";
   if (load && frame.getAttribute("src") !== url) frame.src = url;
+  search.value = "";
+  filter();
+  const focusBack =
+    compactCatalogue.matches && choices.contains(document.activeElement);
+  showChoices(false);
+  if (focusBack) browse.focus({ preventScroll: true });
   if (scroll) {
-    get("#search").value = "";
-    filter();
     history.replaceState(null, "", "?view=" + item.dataset.view + "#library");
     get(".workbench").scrollIntoView({ block: "start", behavior: "instant" });
-    if (innerWidth <= 900) catalogue.scrollLeft = item.offsetLeft;
   }
 }
 items.forEach((b) => (b.onclick = () => choose(b.dataset.view)));
-all("[data-page]").forEach((b) => (b.onclick = () => choose(b.dataset.page)));
+
 choose(new URLSearchParams(location.search).get("view"), true, false);
 window.addEventListener("message", (e) => {
   if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
@@ -235,27 +333,37 @@ window.addEventListener("message", (e) => {
   )
     frame.height = Math.ceil(e.data.height);
 });
-function size(b) {
-  setPressed("[data-width]", b);
-  get(".stage").dataset.size = b.dataset.width;
-}
-all("[data-width]").forEach((b) => (b.onclick = () => size(b)));
-const compact = matchMedia("(max-width: 649px)");
-const medium = matchMedia("(max-width: 900px)");
+const stage = get(".stage");
+const scrollNote = get("#scroll-note");
+// Fit the available column until the reader requests a specific viewport.
 function fitPreview() {
-  size(
-    get(
-      compact.matches
-        ? "[data-width=phone]"
-        : medium.matches
-          ? "[data-width=tablet]"
-          : "[data-width=wide]",
-    ),
-  );
+  const width = stage.clientWidth;
+  if (!stage.dataset.size) {
+    const device = width < 640 ? "phone" : width < 900 ? "tablet" : "wide";
+    setPressed("[data-width]", get("[data-width=" + device + "]"));
+  }
+  const clipped = frame.offsetWidth > width + 1;
+  scrollNote.hidden = !clipped;
+  if (clipped) {
+    stage.tabIndex = 0;
+    stage.setAttribute("aria-describedby", "scroll-note");
+  } else {
+    stage.removeAttribute("tabindex");
+    stage.removeAttribute("aria-describedby");
+  }
 }
+all("[data-width]").forEach((b) => {
+  b.onclick = () => {
+    setPressed("[data-width]", b);
+    stage.dataset.size = b.dataset.width;
+    stage.scrollLeft = 0;
+    fitPreview();
+  };
+});
+const previewObserver = new ResizeObserver(fitPreview);
+previewObserver.observe(stage);
+previewObserver.observe(frame);
 fitPreview();
-for (const query of [compact, medium])
-  query.addEventListener("change", fitPreview);
 // Keep edited briefs in page memory only.
 (() => {
   const task = get("#task"),

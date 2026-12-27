@@ -10,7 +10,7 @@
     </script>
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
     <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
-    <link rel="stylesheet" href="library.css?v=88fa7a491558" />
+    <link rel="stylesheet" href="library.css?v=836f14026851" />
     <link rel="stylesheet" href="assets/fls-buttons.css?v=8f18d88a7105" />
     <link rel="stylesheet" href="fls.css?v=17de111e8505" />
     <link rel="stylesheet" href="assets/identity.css?v=6cf8f2968553" />
@@ -37,7 +37,6 @@
             height="60" /></a
         ><select aria-label="Preview" id="preview-select">
           <option value="components">Buttons & links</option>
-          <option value="fls">FLS buttons</option>
           <option value="forms">Contact form</option>
           <option value="fields">Form controls</option>
           <option value="navigation">Navigation</option>
@@ -51,6 +50,7 @@
           <option value="case">Case study</option>
           <option value="document">Working paper</option>
           <option value="proposal">Proposal</option>
+          <option value="fls">FLS buttons</option>
           <option value="audit">Coverage</option></select
         ><button
           class="ah-linkbutton"
@@ -69,59 +69,53 @@
         hidden
       >
         <section class="ah-section">
-          <div class="ah-section-head">
-            <h2>Buttons & links</h2>
-            <span class="ah-meta"
-              >Primary, secondary, disabled and text actions</span
-            >
-          </div>
-          <div class="ah-grid">
+          <h2>Buttons &amp; links</h2>
+          <div class="action-list">
             <div>
-              <div class="ah-row">
-                <button class="ah-button" data-demo="Primary action selected">
-                  Get in touch</button
-                ><button
-                  class="ah-button secondary"
-                  data-demo="Secondary action selected"
-                >
-                  View work</button
-                ><button class="ah-button" disabled>Unavailable</button
-                ><button class="ah-linkbutton" data-demo="Text link selected">
-                  Read the case study
-                </button>
+              <div>
+                <h3>Primary</h3>
+                <p>A solid fill draws attention to the next step.</p>
               </div>
-              <button class="ah-linkbutton" data-go="fls">
-                Compare FLS buttons
+              <button class="ah-button" data-go="forms">Get in touch</button>
+            </div>
+            <div>
+              <div>
+                <h3>Secondary</h3>
+                <p>An outline gives the reader a second option.</p>
+              </div>
+              <button class="ah-button secondary" data-go="work">
+                View work
               </button>
-              <p class="ah-status" id="ah-action-status" aria-live="polite"></p>
-              <div class="ah-note">
-                <b>One important idea.</b>
+            </div>
+            <div>
+              <div>
+                <h3>Text link</h3>
                 <p>
-                  A blue rule gives a finding, decision or takeaway a consistent
-                  place to stand.
+                  Use the destination as the link text. Keep the underline
+                  visible.
                 </p>
               </div>
+              <a
+                href="library.html?view=case"
+                class="ah-linkbutton"
+                data-go="case"
+                >Read the case study</a
+              >
             </div>
-            <form id="ah-demo-form">
-              <label class="ah-field"
-                >Your email<input
-                  type="email"
-                  required
-                  placeholder="you@company.com"
-                  autocomplete="off"
-                /><small>Example field. Nothing is sent or saved.</small></label
-              ><label class="ah-field"
-                >What are you working through?<textarea
-                  rows="3"
-                  required
-                  placeholder="A product, a team, a difficult decision…"
-                ></textarea></label
-              ><button class="ah-button secondary" type="submit">
-                Try form validation
-              </button>
-              <p id="ah-form-status" class="ah-status" aria-live="polite"></p>
-            </form>
+            <div>
+              <div>
+                <h3>Disabled</h3>
+                <p>
+                  Explain why the action is unavailable. For example, “Enter an
+                  email address to send your enquiry.”
+                </p>
+              </div>
+              <button class="ah-button" disabled>Send enquiry</button>
+            </div>
           </div>
+          <button class="ah-linkbutton" data-go="fls">
+            Compare FLS buttons
+          </button>
         </section>
       </section>
       <section
@@ -1557,7 +1551,7 @@
         </footer>
       </section>
     </main>
-    <script src="library.js?v=642f22ff7517"></script>
-    <script src="fls.js?v=068a091b637b"></script>
+    <script src="library.js?v=88f16aa0b6ce"></script>
+    <script src="fls.js?v=816be254640d"></script>
   </body>
 </html>
