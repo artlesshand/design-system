@@ -453,6 +453,11 @@
     width: min(100%, 540px);
   }
 }
+.art-compare {
+  max-width: 60ch;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
 #art-topics {
   gap: 0 clamp(14px, 2.2vw, 36px);
 }
@@ -594,6 +599,9 @@
   }
   #art-topics button {
     min-height: 46px;
+  }
+  .art-controls .tabs {
+    gap: 0 clamp(10px, 4vw, 20px);
   }
   .art-header {
     margin: 26px 0 8px;

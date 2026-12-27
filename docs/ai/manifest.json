@@ -91,7 +91,7 @@
       "download": "https://artlesshand.github.io/design-system/ai/artlesshand-documents.zip"
     },
     "artlesshand-illustration": {
-      "description": "Direct, create or critique Artless System editorial drawings and FLS studio scenes. Use for the signature black, blue and orange illustration style, including matching light and dark editions.",
+      "description": "Create, direct, adapt or critique original Artless System editorial illustrations and Fractured Light Studios (FLS) scenes. Use for character poses, hands, objects, composition, art direction, responsive crops and matching light and dark editions in the signature flat ink style.",
       "instructions": "https://artlesshand.github.io/design-system/ai/artlesshand-illustration/SKILL.md",
       "download": "https://artlesshand.github.io/design-system/ai/artlesshand-illustration.zip"
     },
@@ -188,6 +188,83 @@
     "reading": {
       "light": "https://artlesshand.github.io/design-system/assets/reading.webp",
       "dark": "https://artlesshand.github.io/design-system/assets/reading-dark.webp"
+    },
+    "vase": {
+      "light": "https://artlesshand.github.io/design-system/assets/vase.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/vase-dark.webp"
+    },
+    "glaze": {
+      "light": "https://artlesshand.github.io/design-system/assets/glaze.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/glaze-dark.webp"
+    },
+    "exchange": {
+      "light": "https://artlesshand.github.io/design-system/assets/exchange.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/exchange-dark.webp"
+    },
+    "crates": {
+      "light": "https://artlesshand.github.io/design-system/assets/crates.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/crates-dark.webp"
+    },
+    "rim": {
+      "light": "https://artlesshand.github.io/design-system/assets/rim.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/rim-dark.webp"
+    },
+    "bowl": {
+      "light": "https://artlesshand.github.io/design-system/assets/bowl.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/bowl-dark.webp"
+    },
+    "quay": {
+      "light": "https://artlesshand.github.io/design-system/assets/quay.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/quay-dark.webp"
+    },
+    "helm": {
+      "light": "https://artlesshand.github.io/design-system/assets/helm.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/helm-dark.webp"
+    },
+    "ring": {
+      "light": "https://artlesshand.github.io/design-system/assets/ring.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/ring-dark.webp"
+    },
+    "wipe": {
+      "light": "https://artlesshand.github.io/design-system/assets/wipe.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/wipe-dark.webp"
+    },
+    "line": {
+      "light": "https://artlesshand.github.io/design-system/assets/line.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/line-dark.webp"
+    },
+    "watch": {
+      "light": "https://artlesshand.github.io/design-system/assets/watch.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/watch-dark.webp"
+    },
+    "sail": {
+      "light": "https://artlesshand.github.io/design-system/assets/sail.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/sail-dark.webp"
+    },
+    "gull": {
+      "light": "https://artlesshand.github.io/design-system/assets/gull.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/gull-dark.webp"
+    },
+    "buoy": {
+      "light": "https://artlesshand.github.io/design-system/assets/buoy.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/buoy-dark.webp"
     }
+  },
+  "illustrationPairs": {
+    "letterform": "vase",
+    "proofs": "glaze",
+    "critique": "exchange",
+    "shoot": "crates",
+    "frames": "rim",
+    "camera": "bowl",
+    "carry": "quay",
+    "easel": "helm",
+    "ink": "ring",
+    "crease": "wipe",
+    "thread": "line",
+    "inspect": "watch",
+    "glass": "sail",
+    "hang": "gull",
+    "reading": "buoy"
   }
 }

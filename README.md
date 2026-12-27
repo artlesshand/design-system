@@ -18,7 +18,7 @@ For a single brief, attach `DESIGN.md` and your source material. For a project, 
 | --- | --- |
 | [`$artlesshand-ui`](.agents/skills/artlesshand-ui/SKILL.md) | Build an enquiry form and show error recovery on a phone. |
 | [`$artlesshand-documents`](.agents/skills/artlesshand-documents/SKILL.md) | Typeset the attached proposal and preserve its source links. |
-| [`$artlesshand-illustration`](.agents/skills/artlesshand-illustration/SKILL.md) | Draw two people passing a proof in light and dark editions. |
+| [`$artlesshand-illustration`](.agents/skills/artlesshand-illustration/SKILL.md) | Compose an original scene from a brief and inspect the light and dark editions. |
 | [`$artlesshand-motion`](.agents/skills/artlesshand-motion/SKILL.md) | Add a disclosure that reverses cleanly when tapped twice. |
 | [`$artlesshand-review`](.agents/skills/artlesshand-review/SKILL.md) | Check both themes at 390px and 1440px and rank issues by impact. |
 
@@ -36,7 +36,7 @@ Rebuild after changing tokens, guide text, previews or skills with `python3 scri
 - **Foundations** — Download the [signature](docs/assets/farzan-balkani.svg), copy colour values, check link contrast, and typeset a sample.
 - **Components** — The [component library](https://artlesshand.github.io/design-system/components.html) has its own page. Switch examples with Back and Forward. Drafts and filters last until reload. Phones use the available width. Wider screens offer size presets that fit. Expand an example in place and press Escape to return. Try the [form controls](https://artlesshand.github.io/design-system/components.html?view=fields), [project tracker](https://artlesshand.github.io/design-system/components.html?view=data) and [mobile navigation](https://artlesshand.github.io/design-system/components.html?view=mobile).
 - **Templates** — Compare the [homepage](https://artlesshand.github.io/design-system/library.html?view=home), [case study](https://artlesshand.github.io/design-system/library.html?view=case) and [documents](https://artlesshand.github.io/design-system/guide.html#documents). Open the editable [working paper](docs/assets/working-paper.docx) or [proposal](docs/assets/proposal.docx) in Word or Google Docs. See the [typesetting guide](docs/assets/documents.md). Both examples use fictional content.
-- **Illustrations** — Start with [Letterform](https://artlesshand.github.io/design-system/guide.html#drawings) to see how gesture, negative space and colour work together. Compare the print shop and studio in [fourteen paired studies](https://artlesshand.github.io/design-system/guide.html#illustrations) or read the [art direction notes](docs/assets/art-direction.md).
+- **Illustrations** — Start with [Letterform](https://artlesshand.github.io/design-system/guide.html#drawings) to see how gesture, negative space and colour work together. Compare the print shop with the harbour and the studio with the pottery workshop in [twenty-eight paired studies](https://artlesshand.github.io/design-system/guide.html#illustrations) or read the [art direction notes](docs/assets/art-direction.md).
 
 Forms and data controls run locally as demonstrations. The theme follows the system preference until you choose one. The browser remembers that choice.
 
@@ -44,7 +44,7 @@ Forms and data controls run locally as demonstrations. The theme follows the sys
 
 Roboto Serif carries headlines and editorial emphasis. Open Sans handles interface copy and controls. Both document examples use Roboto Serif throughout. Spacing starts at 4px. Press feedback is immediate. Colour settles in 100ms, selection in 180ms and an entrance in 220ms, with reduced motion support.
 
-Keep signature blue for graphic shapes and primary actions. Use the link token for text so links stay legible on dark paper. Orange marks a small detail. In the illustrations, give each scene one clear gesture, preserve natural hands and use a few angular changes in fabric to suggest movement. The fifteen AI-generated drawings have separate dark editions to preserve the figures against a dark ground.
+Keep signature blue for graphic shapes and primary actions. Use the link token for text so links stay legible on dark paper. Orange marks a small detail. In the illustrations, give each scene one clear gesture, preserve natural hands and use a few angular changes in fabric to suggest movement. The thirty AI-generated drawings have separate dark editions to preserve the figures against a dark ground.
 
 ## Use the tokens
 
@@ -78,7 +78,7 @@ From the repository root, run `python3 scripts/serve_tests.py` and visit [localh
 
 The showcase uses plain HTML, CSS and JavaScript. The illustrated introduction lives in `docs/index.html` and `cover.css`. The reference sections live in `guide.html` and `guide.js`. The searchable catalogue lives in `components.html` and `components.js`. Each uses `site.css` and `site.js` for shared styles and navigation. The examples live in `docs/library.html`, `library.css` and `library.js`.
 
-The interactive studies live in `docs/studies.js` and `docs/studies.css`. The FLS comparison uses the studio’s headline and the first three panels of its homepage comic. Those assets are separate from the downloadable Artless System scenes.
+The interactive studies live in `docs/plates.js`, `docs/studies.js` and `docs/studies.css`. The FLS comparison uses the studio’s headline and the first three panels of its homepage comic. Those assets are separate from the downloadable Artless System scenes.
 
 ## Check a change
 

@@ -94,7 +94,7 @@ test("guide · all chapters fit and interactive targets meet the design tokens",
     }
   }
 });
-test("art direction · every topic has two distinct series and keeps its controls", async ({
+test("art direction · every topic has four distinct series and keeps its controls", async ({
   page,
   colorScheme,
 }) => {
@@ -103,7 +103,7 @@ test("art direction · every topic has two distinct series and keeps its control
   const series = page.locator("[data-series]");
   const pair = page.locator("#art-pair");
   await expect(topics).toHaveCount(7);
-  await expect(series).toHaveCount(2);
+  await expect(series).toHaveCount(4);
   await expect(series.first()).toHaveAttribute("aria-pressed", "true");
   await page.locator("#art-guides").click();
   await page.locator("#art-small").click();
@@ -115,7 +115,9 @@ test("art direction · every topic has two distinct series and keeps its control
         ? ["light", "dark"]
         : [colorScheme, colorScheme];
     const sources = new Set();
+    const originals = new Map();
     for (const button of await series.all()) {
+      const setting = await button.getAttribute("data-series");
       await button.press("Enter");
       await expect(button).toHaveAttribute("aria-pressed", "true");
       await expect(tab).toHaveAttribute("aria-pressed", "true");
@@ -138,11 +140,18 @@ test("art direction · every topic has two distinct series and keeps its control
           .pop()
           .replace(/(-dark)?\.webp$/, "");
         expect(manifest.illustrations[id][papers[index]]).toContain(src);
+        const original = { harbour: "print", pottery: "studio" }[setting];
+        if (original) {
+          const key = originals.get(original + index);
+          expect(id).toBe(manifest.illustrationPairs[key]);
+        } else {
+          originals.set(setting + index, id);
+        }
         covered.add(id);
         sources.add(src);
       }
     }
-    expect(sources.size).toBe(4);
+    expect(sources.size).toBe(8);
   }
   expect([...covered].sort()).toEqual(
     Object.keys(manifest.illustrations).sort(),
@@ -191,51 +200,55 @@ test("art direction · Letterform, keyboard focus and return from a study", asyn
   }
   await openAndReturn(pair.last());
 });
-test("art direction · compare both editions of every drawing from the studies", async ({
-  page,
-  hasTouch,
-}) => {
-  await page.goto("/guide.html#illustrations");
-  const dialog = page.locator("#lightbox");
-  const visited = new Set();
-  const activate = (button) => (hasTouch ? button.tap() : button.click());
-  async function checkEditions(button) {
-    const src = await button.locator("img").getAttribute("src");
-    const id = src
-      .split("/")
-      .pop()
-      .replace(/(-dark)?\.webp$/, "");
-    if (visited.has(id)) return;
-    visited.add(id);
-    await activate(button);
-    await expect(dialog).toBeVisible();
-    await expect(dialog.locator("img")).toHaveAttribute("src", src);
-    await expect(dialog.locator("p")).not.toBeEmpty();
-    for (const mode of ["light", "dark"]) {
-      await activate(dialog.locator('[data-edition="' + mode + '"]'));
-      const image = dialog.locator("img");
-      await expect(image).toHaveAttribute(
-        "src",
-        "assets/" + manifest.illustrations[id][mode].split("/").pop(),
-      );
-      await image.evaluate((img) => img.decode());
-    }
-    await activate(dialog.locator("#close"));
-    await expect(dialog).toBeHidden();
-  }
-  await checkEditions(page.locator(".art-lead"));
-  for (const series of await page.locator("[data-series]").all()) {
-    await activate(series);
-    for (const topic of await page.locator("#art-topics button").all()) {
-      await activate(topic);
-      for (const button of await page.locator("#art-pair button").all())
-        await checkEditions(button);
-    }
-  }
-  expect([...visited].sort()).toEqual(
-    Object.keys(manifest.illustrations).sort(),
+for (const [settings, expected] of [
+  [["print", "studio"], Object.keys(manifest.illustrationPairs)],
+  [["harbour", "pottery"], Object.values(manifest.illustrationPairs)],
+]) {
+  test(
+    "art direction · compare both editions in " + settings.join(" and "),
+    async ({ page, hasTouch }) => {
+      await page.goto("/guide.html#illustrations");
+      const dialog = page.locator("#lightbox");
+      const visited = new Set();
+      const activate = (button) => (hasTouch ? button.tap() : button.click());
+      async function checkEditions(button) {
+        const src = await button.locator("img").getAttribute("src");
+        const id = src
+          .split("/")
+          .pop()
+          .replace(/(-dark)?\.webp$/, "");
+        if (visited.has(id)) return;
+        visited.add(id);
+        await activate(button);
+        await expect(dialog).toBeVisible();
+        await expect(dialog.locator("img")).toHaveAttribute("src", src);
+        await expect(dialog.locator("p")).not.toBeEmpty();
+        for (const mode of ["light", "dark"]) {
+          await activate(dialog.locator('[data-edition="' + mode + '"]'));
+          const image = dialog.locator("img");
+          await expect(image).toHaveAttribute(
+            "src",
+            "assets/" + manifest.illustrations[id][mode].split("/").pop(),
+          );
+          await image.evaluate((img) => img.decode());
+        }
+        await activate(dialog.locator("#close"));
+        await expect(dialog).toBeHidden();
+      }
+      if (settings.includes("studio"))
+        await checkEditions(page.locator(".art-lead"));
+      for (const setting of settings) {
+        await activate(page.locator('[data-series="' + setting + '"]'));
+        for (const topic of await page.locator("#art-topics button").all()) {
+          await activate(topic);
+          for (const button of await page.locator("#art-pair button").all())
+            await checkEditions(button);
+        }
+      }
+      expect([...visited].sort()).toEqual(expected.sort());
+    },
   );
-});
+}
 test("theme persistence, icon names and AI draft retention", async ({
   page,
   colorScheme,

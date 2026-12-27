@@ -1,6 +1,6 @@
 # Artless System illustration notes
 
-Use the [paired drawings](https://artlesshand.github.io/design-system/guide.html#illustrations) to test a brief. Start with Letterform. Follow the pencil to the blue stroke, then look at the gap between the arms. The outside of the knee stays rounded while the folds inside it taper to a point. Choose Print shop or Studio in any of the seven topics. Switch on Guides to see the direction of the gaze, the contact points and the places where the paper shows through. Use Thumbnails to see what survives at 144px.
+For a new commission decide the action, viewpoint and support before opening the [paired drawings](https://artlesshand.github.io/design-system/guide.html#illustrations). To study the style, start with Letterform. Follow the pencil to the blue stroke, then look at the gap between the arms. The outside of the knee stays rounded while the folds inside it taper to a point. Hold a topic steady as you switch from Print shop to Harbour or from Studio to Pottery. Switch on Guides to see the direction of the gaze, the contact points and the places where the paper shows through. Use Thumbnails to see what survives at 144px.
 
 ## A brief that an illustrator can draw
 
@@ -30,6 +30,33 @@ Choose the view according to the question.
 | How strong is the lens? | Through the loupe | Dots both inside and outside the glass |
 | Is the sheet level? | Hanging the print | Two lifted chins, orange tape, top corners |
 | How does the cloth hang? | Reading copy | Folds at the knee, underside of the hem, two flat shoes |
+
+## Carry a decision into a different scene
+
+Use the pair to identify the part you can carry forward. Close both images, describe a third action and choose the angle that shows it best. For example, the paper carrier and the woman climbing a step both shift their weight. A third brief about a dancer could show the instant a heel leaves the ground, seen from behind. The load changes feet in all three. The outside shapes should be easy to tell apart even as solid black silhouettes.
+
+| Print shop | Harbour | What changes |
+| --- | --- | --- |
+| Paper delivery | The step | A stride becomes a climb. The toolbox hangs behind the raised knee. |
+| The first coat | At the helm | A vertical board gives way to a wheel. The feet stay planted while the reach widens. |
+| The fold | On deck | The fingertips set a sharp crease. A wider palm spreads pressure across cloth. |
+| The last stitch | Mooring line | A fine pinch becomes a fist. Trace the tension past the hidden part of the line. |
+| Blue ink | Life ring | The roller gives way to a ring. Find the small fitting that interrupts each broad shape. |
+| Hanging the print | Overhead | The workers can follow a moving bird with their eyes alone. The gap between them opens up. |
+| Checking the proof | From the pier | A look crosses open water instead of the length of a forearm. |
+| Through the loupe | Under sail | The close view reveals the edge of the sail where the distant view needed only a triangle. |
+| Reading copy | The fender | One shoe now hangs free. The heel needs light where it crosses the jetty. |
+
+| Studio | Pottery | What changes |
+| --- | --- | --- |
+| Letterform | At the wheel | The potter leans into two hands at work. The designer rests her head on one. |
+| The photographer | Packing | A low stance brings the eye up to a camera or the hands down to a crate. |
+| Contact strip | The lid | Two opposite pinches become a pinch above and a firm grip below. |
+| Proofing | Glazing | The steady hand curls over a bowl instead of pressing flat on a page. |
+| Critique | The platter | The work sits below both faces. The viewer bends towards it with her hands behind her back. |
+| Still life | The footed bowl | A crescent that describes a lens now follows the inside of a glazed surface. |
+
+For new work, compare the silhouette and the empty spaces with the closest study. If you can align both by moving or flipping the drawing, rebuild the action from a different viewpoint. Keep the ink, the way the edges meet and the economy of detail. Let the brief determine the cast, setting, supports and crop.
 
 ## Start with the silhouette
 

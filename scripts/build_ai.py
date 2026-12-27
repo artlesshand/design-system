@@ -205,10 +205,15 @@ def write_kit():
         kit["assets/" + name] = (ASSETS / name).read_bytes()
         index["documents"][key] = BASE + "assets/" + name
     index["illustrations"] = {}
-    for scene in (
-        "letterform", "proofs", "critique", "shoot", "frames", "camera",
-        "carry", "easel", "ink", "crease", "thread", "inspect", "glass", "hang", "reading",
-    ):
+    # Each entry carries the same drawing decision into a different setting.
+    pairs = index["illustrationPairs"] = {
+        "letterform": "vase", "proofs": "glaze", "critique": "exchange",
+        "shoot": "crates", "frames": "rim", "camera": "bowl",
+        "carry": "quay", "easel": "helm", "ink": "ring", "crease": "wipe",
+        "thread": "line", "inspect": "watch", "glass": "sail",
+        "hang": "gull", "reading": "buoy",
+    }
+    for scene in [*pairs, *pairs.values()]:
         index["illustrations"][scene] = {}
         for variant in ("", "-dark"):
             name = scene + variant + ".webp"

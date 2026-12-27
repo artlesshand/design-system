@@ -210,10 +210,18 @@ class AgentResources(unittest.TestCase):
     def test_studio_and_illustrations(self):
         index = json.loads((AI / "manifest.json").read_text())
         self.assertIn("fls", index["views"])
-        self.assertEqual(set(index["illustrations"]), {
+        pairs = index["illustrationPairs"]
+        self.assertEqual(set(pairs), {
             "shoot", "frames", "camera", "proofs", "letterform", "critique",
             "carry", "easel", "ink", "crease", "thread", "inspect", "glass", "hang", "reading",
         })
+        self.assertEqual(len(set(pairs.values())), len(pairs))
+        self.assertTrue(set(pairs).isdisjoint(pairs.values()))
+        self.assertEqual(set(index["illustrations"]), set(pairs) | set(pairs.values()))
+        skill = (AI / "artlesshand-illustration" / "SKILL.md").read_text()
+        references = set(re.findall(r"references/([a-z]+)\.webp", skill))
+        self.assertEqual(references, set(index["illustrations"]))
+        seen = set()
         with ZipFile(AI / "artlesshand.zip") as bundle:
             for resource in ("artDirection", "studioButtons"):
                 path = "assets/" + Path(index[resource]).name
@@ -223,6 +231,8 @@ class AgentResources(unittest.TestCase):
                 for url in editions.values():
                     data = bundle.read("artlesshand/assets/" + Path(url).name)
                     self.assertEqual(data[8:12], b"WEBP")
+                    self.assertFalse(data in seen, f"Duplicate illustration at {url}")
+                    seen.add(data)
                     self.assertEqual(data, (DOCS / "assets" / Path(url).name).read_bytes())
 
     def test_editable_documents(self):

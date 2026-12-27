@@ -404,11 +404,42 @@ The [FLS buttons](https://artlesshand.github.io/design-system/guide.html#fls-but
 
 ### Illustration
 
-Begin with a gesture that would still read in silhouette. Give the hands a task. Separate the thumb and index finger at contact, group the remaining fingers and preserve the wrist. Keep the cheek light and hair dark. Use natural legs, a clear ankle, a simple shoe and a little negative space beneath the arch.
+An Artless drawing gets its sharpness from the spaces cut **into** a shape. A trouser leg curves around a knee. The light inside that bend can end in a very long point. Keep that distinction even in a drawing without a person. A bowl has a round lip and a sliver of white that tapers away inside it.
 
-Start with a black top and blue trousers on white. Let the blue run through the leg. Cut narrow white wedges into the cloth where it bends. Keep angular folds inside a natural silhouette. Use the edge between two solid fills for most contours. Save small marks for the gaze, grip and overlaps. In a dark edition, add selective light cuts to separate the figure from the ground. Preserve the skin tone and blue.
+#### Compose from the brief
 
-Use the [print shop and studio studies](https://artlesshand.github.io/design-system/guide.html#illustrations) and the [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md). At 144px compare the stride in Paper delivery with the planted foot in The first coat. Switch to Studio to check the photographer’s stance. At full size compare the two grips on the film and the loss of detail in the camera body as it recedes from view. Change the action, casting and staging for a new commission. Keep the full silhouette visible when fitting art to a phone.
+Start without the sample images. Write a single sentence naming who does what, what resists or supports the action, and exactly where they touch. Choose the instant when the force is easiest to see. Decide where the viewer stands. A profile opens up a stride. A view over the shoulder lets the viewer follow a look. A view from above can separate two overlapping grips.
+
+Block the subject in three masses. Place the darkest shape first, balance it with a generous area of blue, then carve out the light that makes the gesture readable. Leave a channel of clear paper along a sightline or between the moving limb and the trunk. Give the action room in the direction it travels. A stool, step or short plane can explain the weight of a whole figure. Leave out the rest of the room.
+
+For a new commission sketch two different arrangements in words. Change the support, the camera position and the action of the hands. Choose the arrangement that explains this particular task most clearly. Only now consult a study to resolve a question of technique. Compare the large silhouette, line of sight, points of contact, prop placement and crop. If an existing drawing would fit after a mirror, costume change or object swap, restage it. A requested revision or matching edition keeps the approved composition.
+
+#### Ink and paper
+
+| Material | How to draw it |
+| --- | --- |
+| White paper | Let the ground run into the cheek, forearm or shirt opening. Keep skin flat. A wedge of black at an overlap can make a wrist visible again. |
+| Black ink | Join hair, top or equipment into broad quiet shapes. Keep a clean break at the neck or wrist if the action needs it. Use solid black for the shoes. |
+| Ultramarine `#0000FF` | Carry one uninterrupted field through the hips, knee and cuff, or across the main face of an object. Leave enough unbroken blue for the shape to hold at thumbnail size. |
+| Vermilion `#FF4B00` | Optional. Put it on a physical detail worth finding, such as the catch that opens a case. Keep it small enough that removing it leaves the action clear. |
+
+Use adjacent fills to make an edge. Where like colours meet, open a narrow gap or insert a tapered cut that thickens near the overlap and runs out as the forms separate. End the mark there. Keep the outside contour quiet, with longer straights under tension and rounder changes of direction over joints. Reserve the sharpest points for folds, light and the spaces between things. Skip perimeter strokes, grey modelling, gradients, cast shadows, surface grain and decorative fragments. A local pattern belongs only where it describes the subject itself.
+
+#### People, hands and objects
+
+- **Stance.** Trace the load from the shoulders through the pelvis to the supporting foot, seat or knee. Set the near and far feet on the same ground plane unless the scene includes a change in height. Let one shoulder lead a reach. Keep the elbow, wrist and hand on a plausible path.
+- **Face.** Cut a small light profile out of solid hair. A brow, a dark eye and a short turn at the nose or mouth usually suffice. Aim the head and pupil at the same place. Give people distinct builds, posture and hair silhouettes. Keep adult proportions.
+- **Grip.** Decide what the near hand does and where the far one disappears. A pinch needs two opposing pads and air behind them. A palm presses with relaxed, slightly staggered fingers. A fist turns around an object, with the thumb crossing the curled fingers. Group the far fingers, show a change of length at the tips and preserve the taper into the wrist. Check the hidden digits as well as the visible ones. Avoid detached fingertips, mitten ends and rows of nail marks.
+- **Cloth and shoes.** Start with a black top and full blue trousers. Start a fold at a bend or a pull and let it die inside the cloth. Keep the calf full, let the hem clear the ankle and land a simple black flat on a heel and a forefoot. A small cut under the arch is enough. Leave off laces, trim and heavy soles.
+- **Objects.** Identify the working edge, opening or joint. Keep its perspective consistent with the supporting plane. Show depth with overlap, one dark recess or a light cut. When the object recedes, lose the fittings first. Preserve the shape that tells us what it does.
+
+#### Editions and checks
+
+Use white paper for the first drawing. For black paper edit the approved original at the same size. Preserve the white skin, blue, accent, face, grip and all contact points. Let some black areas join the ground. Recover just the edges needed to read the head, sleeve, support or shoe with short white cuts. Toggle the pair in place to catch drift. For Fractured Light Studios use blue `#0432FF` and orange `#FF4B23`. Across a sequence keep the viewpoint, horizon and shared surfaces fixed.
+
+At 144px wide, name the action and locate the support. If either is unclear, change the silhouette or open a gap. At full size trace each finger to the wrist and each tool to its contact. Check the actual phone layout with the complete gesture in view. Use a deliberate close study when the grip itself is the subject. Crop through a forearm or surface, clear of joints, contact and fingertips. Write alt text that names the action.
+
+In the [illustration studies](https://artlesshand.github.io/design-system/guide.html#illustrations), switch between Print shop and Harbour or between Studio and Pottery with the same topic selected. The [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md) explain what to compare in each pair.
 
 ## Icons
 

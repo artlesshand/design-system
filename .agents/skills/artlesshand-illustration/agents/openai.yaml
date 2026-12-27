@@ -1,4 +1,4 @@
 interface:
   display_name: "Artless System · Illustration"
   short_description: "Direct and review Artless System editorial illustrations"
-  default_prompt: "Use $artlesshand-illustration for this task. Illustrate two designers comparing proofs on a worktable."
+  default_prompt: "Use $artlesshand-illustration to compose a new scene from my brief. Plan the gesture and viewpoint before consulting examples, then check the silhouette and points of contact."

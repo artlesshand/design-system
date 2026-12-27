@@ -1,26 +1,74 @@
 ---
 name: artlesshand-illustration
-description: Direct, create or critique Artless System editorial drawings and FLS studio scenes. Use for the signature black, blue and orange illustration style, including matching light and dark editions.
+description: Create, direct, adapt or critique original Artless System editorial illustrations and Fractured Light Studios (FLS) scenes. Use for character poses, hands, objects, composition, art direction, responsive crops and matching light and dark editions in the signature flat ink style.
 ---
 
 # Artless System illustration
 
-Look at [Letterform](references/letterform.webp) for the silhouette and [Critique](references/critique.webp) for a conversation. Use [the dark study](references/letterform-dark.webp) for separation against dark paper. Follow [the drawing notes](references/DESIGN.md#illustration). Treat the examples as style references. Compose the requested scene from scratch unless the user asks for an edit.
+## Invent the scene first
 
-Read the [art direction notes](references/art-direction.md) before choosing a view. Compare the pinch in [Contact strip](references/frames.webp) with the flat palm in [Proofing](references/proofs.webp). For a low stance check the front foot and back knee in [The photographer](references/shoot.webp) and its [dark edition](references/shoot-dark.webp). For an object study see how [Still life](references/camera.webp) separates the glass from the camera body with two changes of tone.
+Read the brief. For a critique inspect the supplied work. For an edit keep every approved feature outside the requested change. For a new drawing work from the words first. Leave the sample images closed until you have a composition. Use the [illustration chapter](references/DESIGN.md#illustration) for house decisions and the [art direction notes](references/art-direction.md) for comparisons.
 
-For a walking figure use [Paper delivery](references/carry.webp). Compare the bent knee in [Reading copy](references/reading.webp). Check the easel in [The first coat](references/easel.webp) against its [dark edition](references/easel-dark.webp) to decide which edges can disappear.
+1. Name the action in one verb. Locate the instant something changes, the force that makes it happen and the point of contact. For an object study choose the feature that reveals its use.
+2. Place the viewer. Choose the aspect ratio and the space the page needs for text. Default to a horizontal 3:2 field for a guide study. Keep text outside the art. A full figure needs space around the feet, hair and working edge. A close study can run a sleeve off the paper while preserving the complete grip.
+3. Imagine two silhouettes that solve the brief with different viewpoints and supports. Pick the one whose action reads when the face disappears. Decide which part can merge into black and which gap has to stay open. For two people, give them different jobs and different lines of force.
+4. Compare with the nearest example only after these choices. Could you get your composition by tracing its large shapes and changing the object, reversing the pose or swapping the cast? If so, return to the verb. Change the moment, weight distribution, overlap and viewpoint until the new work has a distinct silhouette. Respect any features the user explicitly asked to preserve.
 
-For hands compare the pressure in [The fold](references/crease.webp), the pinch in [The last stitch](references/thread.webp) and the grip in [Blue ink](references/ink.webp). Follow the two gazes in [Hanging the print](references/hang.webp). To move from a full figure to an object, compare [Checking the proof](references/inspect.webp) with [Through the loupe](references/glass.webp).
+## Write the image instruction
 
-## Art direction
+Spell out the visual decisions even if the tool has never heard of Artless. Fill in this scaffold with the new scene. Omit irrelevant clauses. Never hand the generator a list of competing poses.
 
-Name the verb, the prop and the point of contact. Plan the direction of each gaze and where the weight lands. A person passing a sheet needs a receiver, a free edge of paper and two different grips. Preserve natural proportions.
+> One flat editorial illustration, [format and crop]. [Subject, action, instant] seen from [viewpoint]. [Where weight lands, gaze target, what each hand touches, which part is hidden]. [Object shape, orientation and working edge]. Leave [specific gap] open. Pure white ground and white skin, solid black [mass], saturated ultramarine #0000FF [continuous shape]. [Optional tiny vermilion #FF4B00 physical detail]. Broad interlocking fills with crisp edges. Natural proportions and easy bends around joints. Long pointed cuts inside the shapes at [specific pull or overlap]. Let adjacent colours meet directly. Only a short tapered separator where like colours touch. Leave the paper empty beyond [essential support]. No enclosing strokes, gradients, grey shading, cast shadows, decoration, lettering or borders.
 
-Use a broad black top, saturated #0000FF trousers and a white ground as the starting palette. One small #FF4B00 detail can hold the composition together. Give the leg a continuous plane of colour. Cut long white folds at the hip and knee. Keep a natural ankle, a simple dark shoe and an open arch. Separate thumb and index finger. Group the far fingers with a small gap. Use the light face against solid hair to describe the profile. Avoid perimeter strokes, airbrushed modelling, polygonal limbs, mitten hands and shoe ornament.
+For instance, if the brief is bicycle repair, a low side view could show a mechanic seated on a workshop stool with a wheel between the knees. A view from above could show a palm pressing a tyre into the rim while the other hand levers the last section over the lip. Choose the second if the brief is about the technique. Keep a white opening between lever and tyre so the point of resistance is visible. Discard this example when the subject changes.
 
-For FLS use #0432FF and #FF4B23. Keep the camera and tabletop registered across poses. For a dark companion use the chosen light drawing as the edit reference. Preserve pose, face, hands and pigment. Pick out dark edges with restrained white cuts.
+Prefer a first pass from text alone. If visual conditioning is needed, take separate cues from unrelated scenes, such as the length of a fold in one and the treatment of white on white in another. Describe those cues explicitly. Keep the new cast, props, camera and gesture from the brief. Avoid using a whole study as the starting canvas for a new commission.
 
-## Finish
+## Draw the forms
 
-Use an available image tool when artwork was requested. Inspect the output at full size and at phone width. Check the number and joints of visible fingers, pencil or paper contact, knees, heels, background separation and silhouette. Correct the weakest detail with a targeted edit. Deliver the image and a short description of the action for alt text. If generation is unavailable, label any brief as a brief.
+- Start with a large black anchor, a strong blue plane and the paper between them. Default to a black top and full blue trousers. On an object use the broadest useful face for blue. Reserve the warm ink for a real fitting, tab or tool. Omit it if it has no job. Keep the blue vivid and flat.
+- Think about each boundary separately. Let black against blue end cleanly. When white disappears into white, cut a dark wedge where the forms press together and run it out to nothing. Keep the longest, sharpest points inside a shape. Allow curves around a skull, knee or knuckle. Use a single recess or reflection for depth. Avoid tracing every edge, hatching and decorative facets.
+- Set the pelvis over a plausible support. Trace shoulder, elbow, wrist and hand before adding clothes. Give the head a small light cheek against a single mass of hair. Aim brow, pupil and chin towards the task. Vary build, profile and posture across the cast. Avoid oversized heads, elaborate lashes and repeated faces.
+- Place the thumb on one side of a grip. Let the index finger oppose it, then bend the remaining fingers together with staggered ends. Hide the part that turns away. For pressure, flatten the pads. For a pull, align the tension with the forearm. Keep a narrow wrist and a believable palm. Separate the digits with negative space and a few tapered cuts. Omit nail and knuckle detail unless it explains contact.
+- Let cloth hang beyond the joint. Start a white fold where fabric bunches, pull it towards the tension and stop inside the blue. Retain calf volume. Show a little ankle over a plain black shoe. Check heel, low arch and toe against the ground. Omit straps, laces, tread and stacked soles.
+- For equipment draw the part that performs the action first. Align connected edges, ellipses and hidden continuations. Reduce distant fittings to a single shape. A close view can reveal how the pieces join.
+
+## Inspect and repair
+
+Use an available image tool for requested artwork. If unavailable, identify the output as a brief. Review the actual drawing at 144px wide, in the target layout and at full resolution. Make targeted edits to the weakest area, then recheck the whole.
+
+| Symptom | Correction |
+| --- | --- |
+| The caption has to explain the action | Open space around the working edge. Separate an elbow or a tool from the torso. |
+| A person floats | Follow the load down to the seat, sole or knee. Extend the support to meet it. |
+| A hand reads as a mitten or extra fingers appear | Trace each digit back to its palm. Open the thumb gap, stagger the tips and hide the far fingers behind the object. |
+| The figure looks jagged or the leg breaks up | Restore a continuous outer curve. Shorten the inside cuts and reconnect the blue. |
+| The result resembles a sample with a new prop | Recompose from the other viewpoint. Compare outlines at thumbnail size before detailing it. |
+
+For a dark edition, edit the finished light drawing. Hold dimensions, pose, eyes, grips, feet and object positions fixed. Change the exterior ground to black. Preserve white skin, paper, blue and the accent. Recover selected black edges at the crown, cuff, heel or tool with short white glints. Allow the rest to disappear. Toggle editions at the same size and correct drift. Never invert the image.
+
+For FLS substitute #0432FF and #FF4B23. In a sequence lock the viewpoint and shared surfaces. Check hand positions and gaze in each frame.
+
+Deliver the requested art with concise alt text describing the action. For review, identify the failing contact or edge and the smallest change that fixes it.
+
+## Compare a technique
+
+Choose only the row relevant to the problem. The pairs teach a decision across different subjects.
+
+| Decision | Study | New setting |
+| --- | --- | --- |
+| Shift weight between feet | [Paper delivery](references/carry.webp) | [The step](references/quay.webp) |
+| Plant both feet for a reach | [The first coat](references/easel.webp) and [black paper](references/easel-dark.webp) | [At the helm](references/helm.webp) and [black paper](references/helm-dark.webp) |
+| Follow a bend into a cuff | [Reading copy](references/reading.webp) | [The fender](references/buoy.webp) |
+| Locate the pressure of a palm | [The fold](references/crease.webp) | [On deck](references/wipe.webp) |
+| Trace tension through the grip | [The last stitch](references/thread.webp) | [Mooring line](references/line.webp) |
+| Place a small accent on a fitting | [Blue ink](references/ink.webp) | [Life ring](references/ring.webp) |
+| Direct two gazes | [Hanging the print](references/hang.webp) | [Overhead](references/gull.webp) |
+| Set the viewing distance | [Checking the proof](references/inspect.webp) | [From the pier](references/watch.webp) |
+| Show a working part up close | [Through the loupe](references/glass.webp) | [Under sail](references/sail.webp) |
+| Balance on a seat | [Letterform](references/letterform.webp) and [black paper](references/letterform-dark.webp) | [At the wheel](references/vase.webp) and [black paper](references/vase-dark.webp) |
+| Use a low stance | [The photographer](references/shoot.webp) and [black paper](references/shoot-dark.webp) | [Packing](references/crates.webp) and [black paper](references/crates-dark.webp) |
+| Describe a pinch | [Contact strip](references/frames.webp) | [The lid](references/rim.webp) |
+| Give each hand a job | [Proofing](references/proofs.webp) | [Glazing](references/glaze.webp) |
+| Separate the observer from the maker | [Critique](references/critique.webp) | [The platter](references/exchange.webp) |
+| Suggest depth inside an object | [Still life](references/camera.webp) | [The footed bowl](references/bowl.webp) |

@@ -1,6 +1,81 @@
 (() => {
   // Locations use the native 1536 × 1024 artboard, independent of display size.
   const drawings = {
+    quay: [
+      "The step",
+      "A woman steps up onto the quay with a toolbox in her trailing hand.",
+      "The front shoe meets the step while the toolbox still hangs over the lower ground. Her free hand reaches ahead.",
+    ],
+    helm: [
+      "At the helm",
+      "A pilot stands with his feet apart and grips two spokes of a ship’s wheel.",
+      "The upper hand is close to his face. The lower one reaches almost the full width of the wheel. His stance allows for both.",
+    ],
+    buoy: [
+      "The fender",
+      "A woman sits on the jetty and ties a rope to a blue boat fender.",
+      "One sole rests beside her on the jetty. The other shoe projects past its edge, leaving the heel against black.",
+    ],
+    wipe: [
+      "On deck",
+      "A hand presses a white cloth against a blue deck.",
+      "The cuts between the fingers taper into the palm. The wide end of the cloth shows where the hand is moving.",
+    ],
+    line: [
+      "Mooring line",
+      "A hand pulls an orange rope around a black bollard.",
+      "The rope vanishes inside the fist. A glimpse of orange below the little finger tells you where it comes out.",
+    ],
+    ring: [
+      "Life ring",
+      "A blue and white life ring leans against a mooring post.",
+      "The blue bands turn around the ring. A single orange fitting catches the black cord where it crosses the post.",
+    ],
+    gull: [
+      "Overhead",
+      "A man points at a gull as a woman follows its flight.",
+      "The two faces turn up at different angles. The open space between them gives the bird room to pass.",
+    ],
+    watch: [
+      "From the pier",
+      "A man rests one hand on a railing and watches a sailboat.",
+      "The railing ends at his hand. The next horizontal mark is the water beneath the hull.",
+    ],
+    sail: [
+      "Under sail",
+      "A small boat with a blue mainsail and an orange pennant cuts across the water.",
+      "The mast separates the sails. A long sliver of white runs back from the bow, following the tilt of the hull.",
+    ],
+    vase: [
+      "At the wheel",
+      "A seated potter cups a blue vase on a wheel.",
+      "The near fingers spread over the clay. Just the thumb of the far hand shows beside the neck.",
+    ],
+    crates: [
+      "Packing",
+      "A potter kneels to lower a bowl into an open crate.",
+      "The raised knee comes up beneath her elbow. Her near hand reaches under the bowl while the other holds the lip.",
+    ],
+    rim: [
+      "The lid",
+      "One hand holds a teapot by the handle while the other lifts the lid.",
+      "A narrow gap separates the two blue shapes. Close it and the lid is back on the pot.",
+    ],
+    glaze: [
+      "Glazing",
+      "A potter steadies a bowl with one hand and brushes the inside with the other.",
+      "The brush handle disappears between her fingers. The tip just touches the inside of the bowl.",
+    ],
+    exchange: [
+      "The platter",
+      "A man holds up a blue platter for a woman to inspect.",
+      "She leans towards the rim with her hands clasped behind her. His palms take the full weight.",
+    ],
+    bowl: [
+      "The footed bowl",
+      "A blue bowl stands in front of an open packing crate.",
+      "One white crescent follows the curve of the glaze. The narrow strip above the foot bends the other way.",
+    ],
     carry: [
       "Paper delivery",
       "A woman walks with a roll of paper in the crook of her arm.",
@@ -324,9 +399,266 @@
       "Compare the gap between the cuffs. It opens high on the walking figure and much lower on the reader.",
     ],
   };
+  const harbour = {
+    Weight: [
+      "Two ways to balance",
+      "I start at the soles. Their height tells me how the shoulders can move.",
+      [
+        "quay",
+        "One step up",
+        "Her front foot has landed. The other is still a step below. I let the toolbox hang behind her hip and reach the free arm forward to balance it.",
+        "M393 881 H566 M840 1002 H1016 M1006 557 L1023 703",
+      ],
+      [
+        "helm",
+        "Holding a course",
+        "He needs room to turn the wheel. I set his feet apart and let the lower arm reach past the nearer shoe. The upper arm has room to pull back.",
+        "M370 1003 H506 M605 1003 H761 M825 176 L993 418",
+      ],
+      "Cover the hands. The difference in height between the two shoes still gives away the step.",
+    ],
+    Hands: [
+      "A push and a pull",
+      "The quickest way to change the force of a hand is to move the thumb.",
+      [
+        "wipe",
+        "Pressure across the palm",
+        "The thumb opens away from the fingers. I leave a broad piece of cloth showing ahead of the hand so you can see what it’s pressing against.",
+        "M647 555 Q684 466 867 461 M658 762 Q755 692 862 770",
+      ],
+      [
+        "line",
+        "Tension in the fist",
+        "The thumb closes over the rope. Four curled fingers hide most of its path through the hand. A short end peeks out on the left.",
+        "M378 554 L641 567 L1072 760 M416 588 Q521 663 620 588",
+      ],
+      "Look at the spaces between the thumb and index finger. One holds a piece of cloth. The other is just wide enough for the rope.",
+    ],
+    Gaze: [
+      "How far away is it?",
+      "I can place a bird overhead or a boat offshore just by changing the angle of a chin and the space in front of it.",
+      [
+        "gull",
+        "Overhead",
+        "His fingertip stops well short of the wing. Her lifted chin completes the gesture from the other side. I keep the space below the gull empty.",
+        "M337 247 L786 132 L1155 235 M545 211 L733 150",
+      ],
+      [
+        "watch",
+        "Across the water",
+        "His face turns away from us. The handrail stops at his fingers so the eye can travel across open paper to the sail.",
+        "M462 87 L1267 175 M620 508 L1150 421",
+      ],
+      "Hide the gull or the boat. Where would you put it back?",
+    ],
+    "Cloth & shoes": [
+      "What the hem tells you",
+      "When the leg bends, the hem tilts and a little of its underside comes into view.",
+      [
+        "quay",
+        "A raised knee",
+        "The trouser leg rounds the knee. Two short cuts point back into the blue. The sloping cuff leaves a narrow ankle above the flat shoe.",
+        "M509 573 Q514 540 554 521 M656 616 L541 559 L605 660 M476 769 L574 808",
+      ],
+      [
+        "buoy",
+        "A hanging foot",
+        "The long fold runs down the shin and stops short of the hem. The shoe hangs past the jetty. I pick out the heel where the two blacks meet.",
+        "M662 620 L505 847 M456 867 L626 929 M412 989 Q517 985 492 936",
+      ],
+      "Follow the white cut down the calf. Leave a band of blue before the cuff so the cloth feels whole.",
+    ],
+    Colour: [
+      "A clasp or a length of rope",
+      "Vermilion can cover very little paper and still tell you where to look.",
+      [
+        "ring",
+        "A single fastening",
+        "Three blue bands turn around the ring. The orange clasp interrupts the rhythm at the top, where the cord would otherwise disappear into the post.",
+        "M815 374 L563 682 L943 753 Z M890 298 a56 56 0 1 0 112 0 a56 56 0 1 0 -112 0",
+      ],
+      [
+        "line",
+        "A continuous pull",
+        "I stretch the same small amount of colour into a thin strip. You can follow it across the paper, around the post and out of the drawing.",
+        "M653 546 L1084 740 Q1178 779 1293 763 L1510 795",
+      ],
+      "At thumbnail size, see whether the accent holds your eye in one place or carries it across the page.",
+    ],
+    Scale: [
+      "How much boat do you need?",
+      "The sail has to read from the pier. Up close I can show how it meets the mast.",
+      [
+        "watch",
+        "From the pier",
+        "A blue triangle above a low hull is enough to catch his eye. A short strip of water gives the hull somewhere to sit.",
+        "M1146 375 L1272 171 L1272 366 Z M1137 422 H1382",
+      ],
+      [
+        "sail",
+        "At water level",
+        "The lower edge of the sail now has thickness. A sharp cut near the bow follows the rising deck. The small pennant keeps its place above the mast.",
+        "M342 786 L904 707 L906 65 M835 800 L1281 699",
+      ],
+      "Compare the wedges of space between the sail and the hull. Closing them would turn two pieces into one.",
+    ],
+    "Dark paper": [
+      "How much of the wheel can disappear?",
+      "Keep an eye on the hands as the paper changes.",
+      [
+        "helm",
+        "The full rim",
+        "On white, the dark spokes lead back to the hub. The forearm passes straight across them and the hand breaks the circle.",
+        "M689 296 Q781 194 910 252 M1012 376 L1012 453",
+        "light",
+      ],
+      [
+        "helm",
+        "Broken arcs",
+        "On black, I keep a glint along the rim and the ends of a few spokes. The white hand and the orange mark tell you how the wheel is turned.",
+        "M824 176 L834 233 M942 298 Q987 330 1004 380 M1008 458 Q988 527 934 554",
+        "dark",
+      ],
+      "Switch on Thumbnails. The white hub should still sit between the two hands and above the stand.",
+    ],
+  };
+  const pottery = {
+    Weight: [
+      "How low is the work?",
+      "I place the bowl or the vase first. Its height tells me where to put the potter’s knees.",
+      [
+        "crates",
+        "Down to the floor",
+        "The crate is low enough for her to rest one knee on the floor. Her other foot comes forward, just short of the box. There’s room between the two supports for her weight to shift.",
+        "M155 994 H435 M487 999 H699 M729 993 H1205",
+      ],
+      [
+        "vase",
+        "Level with the wheel",
+        "The seat takes his weight. The near elbow rests just above the thigh so his forearms can reach almost horizontally towards the clay.",
+        "M270 700 Q381 731 517 708 M651 521 L929 526 M520 995 H724 M819 990 H1021",
+      ],
+      "Look at the heights of the seat and the wheel. The small difference between them sets the angle of his back.",
+    ],
+    Hands: [
+      "The hand that stays still",
+      "One hand keeps the pot steady while the other does the delicate work.",
+      [
+        "rim",
+        "Lift the lid",
+        "The lower fingers curl through the handle. Up above, only two fingertips touch the knob. A thin gap under the lid shows that it’s already moving.",
+        "M718 386 a97 75 0 1 0 194 0 a97 75 0 1 0 -194 0 M649 547 Q812 558 991 547",
+      ],
+      [
+        "glaze",
+        "Turn the brush",
+        "The far thumb hooks over the rim. The other hand holds the brush well back from its tip, leaving the last part of the stroke in view.",
+        "M566 237 L662 380 M881 389 a55 63 0 1 0 110 0 a55 63 0 1 0 -110 0",
+      ],
+      "Cover the hand that holds the pot. Notice how much harder it is to judge the pressure of the other hand.",
+    ],
+    Gaze: [
+      "Looking at the rim",
+      "A shallow platter brings two heads together. A tall vase keeps the potter upright.",
+      [
+        "exchange",
+        "Two opinions",
+        "He raises the platter to meet her gaze. She leans in with her hands behind her back. The broad gap above the dish lets you follow both looks.",
+        "M566 137 L746 325 L951 188",
+      ],
+      [
+        "vase",
+        "Checking the neck",
+        "His head sits well above his hands. The unbroken space between his cheek and the lip makes the small turn of his eye enough.",
+        "M785 167 L975 305 M949 347 Q978 371 960 399",
+      ],
+      "Cover the orange mark on the platter. Both faces should still lead you to the dish.",
+    ],
+    "Cloth & shoes": [
+      "Where the cloth gathers",
+      "Look at the length of the white cuts on the thigh and behind the knee.",
+      [
+        "vase",
+        "Over the thigh",
+        "A long fold runs almost the length of his thigh. At the knee it changes direction and comes down towards the near ankle. The blue holds together around the bend.",
+        "M443 659 L747 538 L579 833 M539 890 L689 896",
+      ],
+      [
+        "crates",
+        "Under the knee",
+        "The fabric bunches into short folds above the foot tucked behind her. I give that shoe a steep angle and leave the front one flat.",
+        "M404 940 L301 865 L410 918 M67 980 L161 856 M494 1000 H685",
+      ],
+      "Compare the two heels in the kneeling pose. The raised one tells you which way the hidden ankle bends.",
+    ],
+    Colour: [
+      "Where the blue ends",
+      "The bowl stays blue in both views. The shape beside it changes the way you see the glaze.",
+      [
+        "glaze",
+        "A light interior",
+        "The white opening lets the black brush tip show. The orange handle disappears into the fingers and picks up again just below them.",
+        "M569 241 L655 378 M627 372 Q790 408 943 372",
+      ],
+      [
+        "bowl",
+        "A dark interior",
+        "Black fills the bowl almost to the lip. One white crescent follows the inside wall. I leave the outside a single field of blue.",
+        "M153 467 Q251 306 651 341 M125 439 C128 596 895 607 944 453",
+      ],
+      "Try hiding the white crescent. The blue outline of the opening survives, but the inside loses its shine.",
+    ],
+    Scale: [
+      "A bowl in the hands and on its own",
+      "When I take the hands away, I need another way to describe the curve of the bowl.",
+      [
+        "crates",
+        "Between two hands",
+        "The near palm follows the underside. The other hand turns over the lip. Their different heights tell you how deep the bowl is.",
+        "M859 701 Q899 750 981 748 M1085 565 Q1195 603 1132 664",
+      ],
+      [
+        "bowl",
+        "Above the rim",
+        "The higher viewpoint opens up the ellipse. A sliver above the foot shows where the body narrows. The crate behind gives the bowl a straight edge to play against.",
+        "M112 444 C112 258 945 258 945 444 M353 820 Q515 878 695 820",
+      ],
+      "Compare the width of the opening with its height. A small change in that ratio moves the viewer.",
+    ],
+    "Dark paper": [
+      "What holds the pose together?",
+      "The sleeve can disappear into black as long as you can still follow the reach from shoulder to bowl.",
+      [
+        "crates",
+        "The spaces between",
+        "A triangle of paper separates the sleeves. A second opening sits between the elbow and the waist. Together they show how far she bends forward.",
+        "M632 385 L686 501 L765 477 Z M463 511 L550 456 L587 521 Z",
+        "light",
+      ],
+      [
+        "crates",
+        "The places to keep",
+        "I keep the curve of the shoulder, a glint at the elbow and the light forearms. The top of the crate still passes just below the bowl.",
+        "M319 431 Q376 291 494 245 M642 472 Q689 480 685 506 M741 773 H1195",
+        "dark",
+      ],
+      "Follow the lower forearm back from the bowl. The cut at the elbow should help you find the shoulder.",
+    ],
+  };
   // Cropped subjects should meet the frame. Keep breathing room around whole figures.
-  const fullBleed = new Set(["crease", "thread", "glass", "ink", "hang"]);
-  const series = { print: printShop, studio };
+  const fullBleed = new Set([
+    "crease",
+    "thread",
+    "glass",
+    "ink",
+    "hang",
+    "line",
+    "wipe",
+    "ring",
+    "rim",
+    "buoy",
+  ]);
+  const series = { print: printShop, studio, harbour, pottery };
   const topics = Object.keys(studio);
   let collection = printShop;
   const tabs = get("#art-topics"),
