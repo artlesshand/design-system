@@ -88,11 +88,11 @@ def design():
     for mode in ("light", "dark"):
         for name, bg, fg, role, height in [
             ("button-primary", "ink", "paper", "label", "button"),
-            ("button-secondary", "paper", "ink", "label", "button"),
+            ("button-secondary", "info-surface", "link", "label", "button"),
             ("button-disabled", "soft", "muted", "label", "button"),
-            ("field", "paper", "ink", "body", "field"),
-            ("field-focus", "paper", "ink", "body", "field"),
-            ("field-error", "paper", "ink", "body", "field"),
+            ("field", "field", "ink", "body", "field"),
+            ("field-focus", "info-surface", "ink", "body", "field"),
+            ("field-error", "error-surface", "ink", "body", "field"),
         ]:
             parts[name + ("-dark" if mode == "dark" else "")] = part(mode, bg, fg, role, height)
         suffix = "-dark" if mode == "dark" else ""
@@ -101,10 +101,9 @@ def design():
         hover["textColor"] = "{colors.light.paper}"
         parts["button-primary-hover" + suffix] = hover
         parts["inline-link" + suffix] = dict(textColor=color+"link}", typography="{typography.body}")
-        parts["field-rule" + suffix] = dict(backgroundColor=color+"control}", height="1px")
-        parts["field-focus-rule" + suffix] = dict(backgroundColor=color+"link}", height="2px")
-        parts["field-error-rule" + suffix] = dict(backgroundColor=color+"error}", height="1px")
-        parts["table-rule" + suffix] = dict(backgroundColor=color+"border}", height="1px")
+        parts["choice" + suffix] = dict(backgroundColor=color+"control}", height="20px")
+        parts["choice-selected" + suffix] = dict(backgroundColor=color+"link}", height="20px")
+        parts["keyboard-focus" + suffix] = dict(backgroundColor=color+"link}", height="2px")
         parts["accent-mark" + suffix] = dict(backgroundColor=color+"accent}")
         parts["message-review" + suffix] = dict(
             backgroundColor=color+"surface}", textColor=color+"ink}", typography="{typography.body}",

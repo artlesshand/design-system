@@ -1,5 +1,22 @@
 (() => {
   const root = document.documentElement;
+  document.addEventListener(
+    "pointerdown",
+    () => {
+      root.dataset.pointer = "";
+    },
+    true,
+  );
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key === "Tab") delete root.dataset.pointer;
+    },
+    true,
+  );
+  window.addEventListener("blur", () => {
+    delete root.dataset.pointer;
+  });
   const system = matchMedia("(prefers-color-scheme: dark)");
   let saved;
   try {

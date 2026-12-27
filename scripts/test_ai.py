@@ -41,6 +41,19 @@ class AgentResources(unittest.TestCase):
                 lo, hi = sorted(map(luminance, (fields["textColor"], fields.get("backgroundColor", paper))))
                 self.assertGreaterEqual((hi + .05) / (lo + .05), 4.5, name)
 
+    def test_field_fills(self):
+        tokens = json.loads((AI / "tokens.json").read_text())
+        components = tokens["components"]
+        for mode, suffix in (("light", ""), ("dark", "-dark")):
+            for name, fill in (("field", "field"), ("field-focus", "info-surface"),
+                               ("field-error", "error-surface")):
+                self.assertEqual(components[name + suffix]["backgroundColor"],
+                                 "{colors." + mode + "." + fill + "}")
+                self.assertNotEqual(tokens["colors"][mode][fill], tokens["colors"][mode]["paper"])
+            self.assertEqual(components["keyboard-focus" + suffix]["height"], "2px")
+            for name in ("field-rule", "field-error-rule", "table-rule"):
+                self.assertNotIn(name + suffix, components)
+
     def test_brand(self):
         index = json.loads((AI / "manifest.json").read_text())
         self.assertEqual(index["name"], "Artless System")

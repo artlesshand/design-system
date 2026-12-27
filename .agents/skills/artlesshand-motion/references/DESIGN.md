@@ -10,12 +10,12 @@ colors:
     paper: "#FFFFFF"
     surface: "#F8F8F8"
     muted: "#555555"
-    border: "#DEDEDE"
     accent: "#FF4B00"
     error: "#AD241D"
     success: "#246344"
     link: "#0000FF"
     control: "#909090"
+    field: "#F3F3F5"
     soft: "#EDEDEE"
     info-surface: "#F2F3FF"
     error-surface: "#FFF1EF"
@@ -27,12 +27,12 @@ colors:
     paper: "#111115"
     surface: "#1D1D23"
     muted: "#BEBEC8"
-    border: "#3B3B45"
     accent: "#FF4B00"
     error: "#FF9D90"
     success: "#82DEAC"
     link: "#99ADFF"
     control: "#81818A"
+    field: "#25252D"
     soft: "#303039"
     info-surface: "#202440"
     error-surface: "#391F23"
@@ -134,8 +134,8 @@ components:
     rounded: "{rounded.control}"
     height: "50px"
   button-secondary:
-    backgroundColor: "{colors.light.paper}"
-    textColor: "{colors.light.ink}"
+    backgroundColor: "{colors.light.info-surface}"
+    textColor: "{colors.light.link}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     height: "50px"
@@ -146,19 +146,19 @@ components:
     rounded: "{rounded.control}"
     height: "50px"
   field:
-    backgroundColor: "{colors.light.paper}"
+    backgroundColor: "{colors.light.field}"
     textColor: "{colors.light.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "56px"
   field-focus:
-    backgroundColor: "{colors.light.paper}"
+    backgroundColor: "{colors.light.info-surface}"
     textColor: "{colors.light.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "56px"
   field-error:
-    backgroundColor: "{colors.light.paper}"
+    backgroundColor: "{colors.light.error-surface}"
     textColor: "{colors.light.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
@@ -172,18 +172,15 @@ components:
   inline-link:
     textColor: "{colors.light.link}"
     typography: "{typography.body}"
-  field-rule:
+  choice:
     backgroundColor: "{colors.light.control}"
-    height: "1px"
-  field-focus-rule:
+    height: "20px"
+  choice-selected:
+    backgroundColor: "{colors.light.link}"
+    height: "20px"
+  keyboard-focus:
     backgroundColor: "{colors.light.link}"
     height: "2px"
-  field-error-rule:
-    backgroundColor: "{colors.light.error}"
-    height: "1px"
-  table-rule:
-    backgroundColor: "{colors.light.border}"
-    height: "1px"
   accent-mark:
     backgroundColor: "{colors.light.accent}"
   message-review:
@@ -218,8 +215,8 @@ components:
     rounded: "{rounded.control}"
     height: "50px"
   button-secondary-dark:
-    backgroundColor: "{colors.dark.paper}"
-    textColor: "{colors.dark.ink}"
+    backgroundColor: "{colors.dark.info-surface}"
+    textColor: "{colors.dark.link}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     height: "50px"
@@ -230,19 +227,19 @@ components:
     rounded: "{rounded.control}"
     height: "50px"
   field-dark:
-    backgroundColor: "{colors.dark.paper}"
+    backgroundColor: "{colors.dark.field}"
     textColor: "{colors.dark.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "56px"
   field-focus-dark:
-    backgroundColor: "{colors.dark.paper}"
+    backgroundColor: "{colors.dark.info-surface}"
     textColor: "{colors.dark.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "56px"
   field-error-dark:
-    backgroundColor: "{colors.dark.paper}"
+    backgroundColor: "{colors.dark.error-surface}"
     textColor: "{colors.dark.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
@@ -256,18 +253,15 @@ components:
   inline-link-dark:
     textColor: "{colors.dark.link}"
     typography: "{typography.body}"
-  field-rule-dark:
+  choice-dark:
     backgroundColor: "{colors.dark.control}"
-    height: "1px"
-  field-focus-rule-dark:
+    height: "20px"
+  choice-selected-dark:
+    backgroundColor: "{colors.dark.link}"
+    height: "20px"
+  keyboard-focus-dark:
     backgroundColor: "{colors.dark.link}"
     height: "2px"
-  field-error-rule-dark:
-    backgroundColor: "{colors.dark.error}"
-    height: "1px"
-  table-rule-dark:
-    backgroundColor: "{colors.dark.border}"
-    height: "1px"
   accent-mark-dark:
     backgroundColor: "{colors.dark.accent}"
   message-review-dark:
@@ -345,7 +339,7 @@ Start with Artless System for personal work. Choose **FLS** for Fractured Light 
 
 White paper, near-black ink and saturated blue. Blue marks a decision, a link, a selected item or the largest coloured plane in a drawing. The orange detail should fit under a fingertip. Use it for a full stop or a piece of tape. Error messages have their own ink and plain-language text.
 
-Use the light or dark group as a complete set. Use **link** on **paper** for interactive text and focus. Keep **signature** for filled graphic shapes and white-on-blue actions. A dark page uses lighter link text and its own illustration. Never invert the drawing. The muted **border** separates rows. The stronger **control** marks a field boundary.
+Use the light or dark group as a complete set. Use **link** on **paper** for interactive text and focus. Keep **signature** for filled graphic shapes and white-on-blue actions. A dark page uses lighter link text and its own illustration. Never invert the drawing. Use **field** for text entry and **control** for unselected checkboxes and radio buttons.
 
 FLS uses the studio blue and warmer orange under **fls**. Its printed scenes sit on white even on the dark comparison page. The [FLS comparison](https://artlesshand.github.io/design-system/guide.html#fls) shows the same words in both identities.
 
@@ -370,11 +364,11 @@ On a phone, show each example at the available width. Keep the component picker 
 
 ## Elevation & Depth
 
-Use whitespace and changes of paper tone to group content. A fine rule can separate rows. Avoid repeated panels inside panels. Reserve a dim backdrop for a modal or sheet and return focus to its trigger on dismissal.
+Use whitespace and changes of paper tone to group content. Align related rows and leave a larger gap between groups. Omit decorative dividers. Avoid repeated panels inside panels. Reserve a dim backdrop for a modal or sheet and return focus to its trigger on dismissal.
 
 ## Shapes
 
-Keep Artless System controls square. Use a quiet rectangular action with an upright label. A link can simply be a word with an underline. Omit decorative arrows, fake browser frames, routine pills, raised card grids and ornamental gradients.
+Keep Artless System controls square. Use a quiet rectangular action with an upright label. Give text links a heavier weight. Use the info surface and link colour for secondary actions. Omit decorative arrows, fake browser frames, routine pills, raised card grids and ornamental gradients.
 
 The [FLS buttons](https://artlesshand.github.io/design-system/guide.html#fls-buttons) use two cut paper shapes behind an upright Raleway 700 label. Pair black with an outlined alternative on white. Use a white face on black or blue. On blue the white face turns black on hover. Desktop navigation uses a 15px label and the full-width form button keeps the regular 20px label.
 
@@ -407,8 +401,8 @@ Name what the reader can find or do. A download heading should identify the file
 ## Components
 
 - [Actions](https://artlesshand.github.io/design-system/library.html?view=components) use one primary per decision. Use ink on paper for the secondary action. Keep a visible focus ring outside the edge.
-- [Fields](https://artlesshand.github.io/design-system/library.html?view=fields) use a 17px Roboto Serif label above the field. Keep the field the colour of the page with a square 1px boundary on all four sides. On focus, use a 2px link-coloured inset outline. Use the error colour on the boundary and the correction below. Connect hints and errors to the field. Identify the first invalid field and preserve entered values.
-- [Data](https://artlesshand.github.io/design-system/library.html?view=data) uses aligned headers and horizontal rules. Keep sorting, row identity, units and selected state when stacking rows. A mixed checkbox describes visible rows.
+- [Fields](https://artlesshand.github.io/design-system/library.html?view=fields) use a 17px Roboto Serif label above the field. Use a flat field fill with no resting border. On focus, tint the fill and turn the label blue. Add a 2px inset ring for keyboard focus. In high contrast, show control boundaries. Mark errors with a tinted fill and a specific correction below the field. Connect hints and errors to the field. Identify the first invalid field and preserve entered values.
+- [Data](https://artlesshand.github.io/design-system/library.html?view=data) uses aligned columns, a quiet header fill and space between rows. Keep sorting, row identity, units and selected state when stacking rows. A mixed checkbox describes visible rows.
 - [Disclosures](https://artlesshand.github.io/design-system/library.html?view=structure) use a full-width summary and plus or minus sign. Preserve native keyboard operation.
 - [Mobile navigation](https://artlesshand.github.io/design-system/library.html?view=mobile) keeps a visible current destination and a way back. Menus close on Escape. Sheets expose explicit apply and cancel actions.
 - [Documents](https://artlesshand.github.io/design-system/library.html?view=document) use white paper in print. [Homepage](https://artlesshand.github.io/design-system/library.html?view=home) and [case study](https://artlesshand.github.io/design-system/library.html?view=case) show alternative editorial hierarchies.

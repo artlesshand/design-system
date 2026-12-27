@@ -4,7 +4,6 @@
   --color-paper: #ffffff;
   --color-surface: #f8f8f8;
   --color-muted: #555555;
-  --color-border: #dedede;
   --color-accent: #ff4b00;
   --color-error: #ad241d;
   --color-success: #246344;
@@ -34,6 +33,7 @@
   color-scheme: light;
   --color-link: var(--color-signature);
   --color-control: #909090;
+  --color-field: #f3f3f5;
   --color-soft: #ededee;
   --color-info-surface: #f2f3ff;
   --color-error-surface: #fff1ef;
@@ -47,8 +47,8 @@
   --color-link: #99adff;
   --color-surface: #1d1d23;
   --color-muted: #bebec8;
-  --color-border: #3b3b45;
   --color-control: #81818a;
+  --color-field: #25252d;
   --color-soft: #303039;
   --color-error: #ff9d90;
   --color-success: #82deac;

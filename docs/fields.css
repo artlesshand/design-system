@@ -1,0 +1,101 @@
+/* Shared by the guide, component browser and standalone examples. */
+:where(
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea,
+  .ah-input-group
+) {
+  background-color: var(--color-field);
+  caret-color: var(--color-link);
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+@media (hover: hover) {
+  :where(
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    select,
+    textarea,
+    .ah-input-group
+  ):hover {
+    background-color: var(--color-soft);
+  }
+}
+:where(
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea,
+  .ah-input-group
+):focus-within {
+  background-color: var(--color-info-surface);
+}
+:where(input, select, textarea, .ah-input-group)[aria-invalid="true"] {
+  background-color: var(--color-error-surface);
+}
+label:has(:is(input, select, textarea):focus) {
+  color: var(--color-link);
+}
+:is(input, select, textarea) {
+  color: var(--color-ink);
+}
+
+/* Text inputs match :focus-visible even when tapped. Keep the ring for keyboard use. */
+:is(body, #ah-system)
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    select,
+    textarea
+  ):focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: -2px;
+}
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  :root[data-pointer]
+    :is(body, #ah-system)
+    :is(
+      input:not([type="checkbox"], [type="radio"], [type="range"]),
+      select,
+      textarea
+    ):focus {
+    outline: none;
+  }
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+  :is(body, #ah-system) :is(input, select, textarea):not(:focus) {
+    outline: 1px solid currentColor;
+  }
+  :is(body, #ah-system) select {
+    appearance: auto;
+    background-image: none;
+  }
+}
+
+/* The slider thumb stays inside a full-height, keyboard-operable native input. */
+@media (forced-colors: none) {
+  input[type="range"] {
+    appearance: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    background: var(--color-control);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    margin-top: -8px;
+    width: 20px;
+    height: 20px;
+    background: var(--color-link);
+    border: 0;
+    border-radius: 0;
+  }
+  input[type="range"]::-moz-range-track {
+    height: 4px;
+    background: var(--color-control);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-link);
+  }
+}

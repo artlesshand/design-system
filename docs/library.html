@@ -4,15 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Component library — Artless System</title>
-    <script src="theme.js?v=6276f29ad28c"></script>
+    <script src="theme.js?v=d864e9620032"></script>
     <script>
       if (self !== top) document.documentElement.classList.add("embedded");
     </script>
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
-    <link rel="stylesheet" href="assets/tokens.css?v=6db6ccbbcb22" />
-    <link rel="stylesheet" href="library.css?v=4b23884d4e68" />
+    <link rel="stylesheet" href="assets/tokens.css?v=d06a138a3c3c" />
+    <link rel="stylesheet" href="library.css?v=8b7099d2829f" />
+    <link rel="stylesheet" href="fields.css?v=9ca7c49fcbbf" />
     <link rel="stylesheet" href="assets/fls-buttons.css?v=977c9427597b" />
-    <link rel="stylesheet" href="fls.css?v=97d43014b1e6" />
+    <link rel="stylesheet" href="fls.css?v=7eae17d45241" />
     <link rel="stylesheet" href="assets/identity.css?v=921785196735" />
     <link rel="icon" type="image/svg+xml" href="assets/farzan-balkani.svg" />
     <link rel="stylesheet" href="assets/icons.css?v=9e28eb590362" />
@@ -138,7 +139,7 @@
           </div>
           <form class="ah-form-body" id="ah-contact-form" novalidate>
             <div
-              class="ah-feedback error"
+              class="sr-only"
               id="ah-contact-errors"
               hidden
               role="alert"
@@ -228,7 +229,7 @@
               <b>Check these fields</b>
               <p><a href="#ah-full-email">Enter a valid email address</a></p>
             </div>
-            <div class="ah-grid">
+            <div class="ah-grid field-examples">
               <div>
                 <label class="ah-field" for="ah-full-name"
                   >Name<input
@@ -845,7 +846,7 @@
               <tr>
                 <td>Emphasis</td>
                 <td>Blue section headings</td>
-                <td>Underlined blue links</td>
+                <td>Blue links</td>
               </tr>
             </tbody>
           </table>
@@ -855,8 +856,8 @@
             </summary>
             <p>
               Reserve it for a key phrase, an actionable link or an important
-              annotation. Keep long passages in ink. Underline inline links so
-              their meaning does not depend on colour.
+              annotation. Keep long passages in ink. Give links in a sentence a heavier weight
+              so they remain distinct in greyscale.
             </p>
           </details>
           <details>
