@@ -28,12 +28,12 @@ Rebuild after changing tokens, guide text, previews or skills with `python3 scri
 
 - **[Design DNA](https://artlesshand.github.io/design-system/#dna)** — See how scale, whitespace and ink establish a reading order across print and screens.
 - **[Motion](https://artlesshand.github.io/design-system/#motion)** — Try six examples at normal speed, quarter speed or with instant changes. A system preference for reduced motion takes priority.
-- **[FLS](https://artlesshand.github.io/design-system/#fls)** — Compare a single headline in both styles and step through three frames from the [studio homepage](https://fls.ae/). Raleway, #0432FF, #FF4B23 and the 480ms entrance and 420ms crossfade belong to this variation.
+- **[FLS](https://artlesshand.github.io/design-system/#fls)** — Compare a single headline in both styles and step through three frames from the [studio homepage](https://fls.ae/). Raleway, #0432FF, #FF4B23 and the 480ms entrance and 420ms crossfade belong to this variation. Try the [six button treatments](https://artlesshand.github.io/design-system/#fls-buttons) or download the [studio CSS](docs/assets/fls-buttons.css).
 
 - **Foundations** — Copy colour values, check link contrast, typeset a sample and replay the motion timings.
-- **Components** — Search 14 views, change the preview width or open an example on its own. Try the [form controls](https://artlesshand.github.io/design-system/?view=fields#library), [project tracker](https://artlesshand.github.io/design-system/?view=data#library) and [mobile navigation](https://artlesshand.github.io/design-system/?view=mobile#library).
+- **Components** — Search 15 views, change the preview width or open an example on its own. Try the [form controls](https://artlesshand.github.io/design-system/?view=fields#library), [project tracker](https://artlesshand.github.io/design-system/?view=data#library) and [mobile navigation](https://artlesshand.github.io/design-system/?view=mobile#library).
 - **Templates** — Compare the [homepage](https://artlesshand.github.io/design-system/library.html?view=home), [case study](https://artlesshand.github.io/design-system/library.html?view=case) and [document](https://artlesshand.github.io/design-system/library.html?view=document).
-- **Illustrations** — Inspect the silhouette, grip, folds, face, shoes and accent in *Letterform*. Open a scene and download its light or dark edition. Change the theme in the header to switch editions.
+- **Illustrations** — Compare [seven paired studies](https://artlesshand.github.io/design-system/#illustrations). Toggle construction guides and thumbnails, read the [art direction notes](docs/assets/art-direction.md) or open any of the six drawings to compare and download both editions.
 
 Forms and data controls run locally as demonstrations. The theme follows the system preference until you choose one. The browser remembers that choice.
 
@@ -41,7 +41,7 @@ Forms and data controls run locally as demonstrations. The theme follows the sys
 
 Roboto Serif carries headlines and editorial emphasis. Open Sans handles reading, labels and controls. Spacing starts at 4px. Motion uses 120ms for a press, 200ms for a selection and 280ms for an entrance, with reduced motion support.
 
-Keep signature blue for graphic shapes and primary actions. Use the link token for text so links stay legible on dark paper. Orange marks a small detail. In the illustrations, give each scene one clear gesture, preserve natural hands and use a few angular changes in fabric to suggest movement. The three AI-generated scenes have separate dark editions to preserve the figures against a dark ground.
+Keep signature blue for graphic shapes and primary actions. Use the link token for text so links stay legible on dark paper. Orange marks a small detail. In the illustrations, give each scene one clear gesture, preserve natural hands and use a few angular changes in fabric to suggest movement. The six AI-generated drawings have separate dark editions to preserve the figures against a dark ground.
 
 ## Use the tokens
 

@@ -77,6 +77,16 @@ typography:
     fontSize: "48px"
     fontWeight: 600
     lineHeight: 1.06
+  studio-action:
+    fontFamily: "Raleway"
+    fontSize: "20px"
+    fontWeight: 700
+    lineHeight: 1.3
+  studio-nav:
+    fontFamily: "Raleway"
+    fontSize: "16px"
+    fontWeight: 700
+    lineHeight: 1.3
 rounded:
   control: "0px"
 spacing:
@@ -99,6 +109,12 @@ motion:
   enter:
     duration: "280ms"
     timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  fls-face:
+    duration: "160ms"
+    timingFunction: "cubic-bezier(0.2, 0, 0, 1)"
+  fls-edge:
+    duration: "240ms"
+    timingFunction: "cubic-bezier(0.2, 0, 0, 1)"
   fls-entrance:
     duration: "480ms"
     timingFunction: "cubic-bezier(0.2, 0.7, 0.2, 1)"
@@ -238,6 +254,36 @@ components:
     typography: "{typography.studio-heading}"
   studio-accent-mark:
     backgroundColor: "{colors.fls.accent}"
+  fls-button-primary:
+    backgroundColor: "{colors.light.ink}"
+    textColor: "{colors.light.paper}"
+    typography: "{typography.studio-action}"
+  fls-button-outline:
+    backgroundColor: "{colors.light.paper}"
+    textColor: "{colors.light.ink}"
+    typography: "{typography.studio-action}"
+  fls-button-white:
+    backgroundColor: "{colors.light.paper}"
+    textColor: "{colors.light.ink}"
+    typography: "{typography.studio-action}"
+  fls-button-closing:
+    backgroundColor: "{colors.light.paper}"
+    textColor: "{colors.light.ink}"
+    typography: "{typography.studio-action}"
+  fls-button-nav:
+    backgroundColor: "{colors.light.ink}"
+    textColor: "{colors.light.paper}"
+    typography: "{typography.studio-nav}"
+  fls-button-submit:
+    backgroundColor: "{colors.light.ink}"
+    textColor: "{colors.light.paper}"
+    typography: "{typography.studio-action}"
+  fls-button-hover:
+    backgroundColor: "{colors.fls.primary}"
+    textColor: "{colors.light.paper}"
+  fls-button-closing-hover:
+    backgroundColor: "{colors.light.ink}"
+    textColor: "{colors.light.paper}"
 ---
 
 ## Overview
@@ -272,7 +318,9 @@ Use whitespace and changes of paper tone to group content. A fine rule can separ
 
 ## Shapes
 
-Keep controls square. Use a quiet rectangular action with an upright label. A link can simply be a word with an underline. Omit decorative arrows, fake browser frames, routine pills, raised card grids and ornamental gradients.
+Keep Artlesshand controls square. Use a quiet rectangular action with an upright label. A link can simply be a word with an underline. Omit decorative arrows, fake browser frames, routine pills, raised card grids and ornamental gradients.
+
+The [FLS buttons](https://artlesshand.github.io/design-system/#fls-buttons) use two cut paper shapes behind an upright Raleway 700 label. Pair black with an outlined alternative on white. Use a white face on black or blue. On blue the white face turns black on hover. Compact navigation uses a 16px label and the full-width form button keeps the regular 20px label.
 
 ### Illustration
 
@@ -280,13 +328,13 @@ Begin with a gesture that would still read in silhouette. Give the hands a task.
 
 Start with a black top and blue trousers on white. Let the blue run through the leg. Cut narrow white wedges into the cloth where it bends. Keep angular folds inside a natural silhouette. Use the edge between two solid fills for most contours. Save small marks for the gaze, grip and overlaps. In a dark edition, add selective light cuts to separate the figure from the ground. Preserve the skin tone and blue.
 
-Compare [Letterform, Proofing and Critique](https://artlesshand.github.io/design-system/#illustrations). Change the action, casting and staging for a new commission. Keep the full silhouette visible when fitting art to a phone.
+Use the [seven paired studies](https://artlesshand.github.io/design-system/#illustrations) and the [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md). At 144px check the photographer’s stance. At full size compare the two grips on the film and the loss of detail in the camera body as it recedes from view. Change the action, casting and staging for a new commission. Keep the full silhouette visible when fitting art to a phone.
 
 ## Motion & Micro-interaction
 
 Give a press 120ms, a state change 200ms and a content entrance 280ms. Show the label or result immediately. Keep the trigger stationary while a disclosure opens. Let incoming content settle upward by 8px once. A new selection cancels the previous transition.
 
-FLS uses a slower entrance from 10px below and a 420ms crossfade between registered drawings. The studio comic holds each pose for three seconds and its final pose for 4.2 seconds. Apply this pace only to a sequence. Avoid bounce, parallax and permanent loops on reading surfaces.
+An FLS button changes colour over 160ms and moves its lower edge over 240ms. FLS uses a slower entrance from 10px below and a 420ms crossfade between registered drawings. The studio comic holds each pose for three seconds and its final pose for 4.2 seconds. Apply this pace only to a sequence. Avoid bounce, parallax and permanent loops on reading surfaces.
 
 With reduced motion, show the final state immediately. Keep the same text and focus destination. Offer manual steps for a comic. [Compare the six examples](https://artlesshand.github.io/design-system/#motion).
 

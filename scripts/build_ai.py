@@ -111,6 +111,14 @@ def design():
     parts["studio-emphasis"] = dict(textColor="{colors.fls.primary}", backgroundColor="{colors.light.paper}",
                                     typography="{typography.studio-heading}")
     parts["studio-accent-mark"] = dict(backgroundColor="{colors.fls.accent}")
+    for variant in ("primary", "outline", "white", "closing", "nav", "submit"):
+        white = variant in ("white", "closing", "outline")
+        parts["fls-button-" + variant] = dict(
+            backgroundColor="{colors.light.paper}" if white else "{colors.light.ink}",
+            textColor="{colors.light.ink}" if white else "{colors.light.paper}",
+            typography="{typography.studio-nav}" if variant == "nav" else "{typography.studio-action}")
+    parts["fls-button-hover"] = dict(backgroundColor="{colors.fls.primary}", textColor="{colors.light.paper}")
+    parts["fls-button-closing-hover"] = dict(backgroundColor="{colors.light.ink}", textColor="{colors.light.paper}")
     return {
         "version": "alpha",
         "name": "Artlesshand",
@@ -125,10 +133,13 @@ def design():
             "document-title": font("display", "35px", 500, 1.3),
             "document-heading": font("display", "23px", 500, 1.3),
             "studio-heading": font("fls", "48px", 600, 1.06),
+            "studio-action": font("fls", "20px", 700, 1.3),
+            "studio-nav": font("fls", "16px", 700, 1.3),
         },
         "rounded": {"control": "0px" if css["radius-control"] == "0" else css["radius-control"]},
         "spacing": {k: v for k, v in css.items() if k.startswith("space-")} | {"target-min": css["target-min"]},
         "motion": {"press": motion("fast"), "change": motion("change"), "enter": motion("enter"),
+                   "fls-face": motion("face", "ease-studio"), "fls-edge": motion("edge", "ease-studio"),
                    "fls-entrance": motion("reveal", "ease-reveal"), "fls-panel": motion("comic", "ease-comic")},
         "components": parts,
     }
@@ -169,10 +180,17 @@ def write_kit():
         for style in ("normal", "italic"):
             name = "fonts/" + family + "-latin-wght-" + style + ".woff2"
             kit["assets/" + name] = (ASSETS / name).read_bytes()
-    for scene in ("letterform", "proofs", "critique"):
+    kit["assets/fls-buttons.css"] = (ASSETS / "fls-buttons.css").read_bytes()
+    kit["assets/art-direction.md"] = (ASSETS / "art-direction.md").read_bytes()
+    index["artDirection"] = BASE + "assets/art-direction.md"
+    index["studioButtons"] = BASE + "assets/fls-buttons.css"
+    index["illustrations"] = {}
+    for scene in ("letterform", "proofs", "critique", "shoot", "frames", "camera"):
+        index["illustrations"][scene] = {}
         for variant in ("", "-dark"):
             name = scene + variant + ".webp"
             kit["assets/" + name] = (ASSETS / name).read_bytes()
+            index["illustrations"][scene]["dark" if variant else "light"] = BASE + "assets/" + name
     for path in sorted(SKILLS.glob("artlesshand-*/SKILL.md")):
         name = path.parent.name
         spec = path.read_text()
@@ -199,7 +217,9 @@ def write_kit():
              "## Start here", "", "- [DESIGN.md]("+links["guide"]+"): Design decisions, component recipes and tokens.",
              "- [Machine-readable index]("+BASE+"ai/manifest.json): Sections, previews, skills and downloads.",
              "- [Tokens]("+links["tokens"]+"): JSON equivalent of the design front matter.",
-             "- [CSS]("+links["css"]+"): Runtime variables including both themes and reduced motion.", "", "## Skills", ""]
+             "- [CSS]("+links["css"]+"): Runtime variables including both themes and reduced motion.",
+             "- [Illustration notes]("+index["artDirection"]+"): How to plan and review the six drawings.",
+             "- [FLS buttons]("+index["studioButtons"]+"): Studio action styles and interaction states.", "", "## Skills", ""]
     for name, item in index["skills"].items():
         lines.append("- [" + name + "](" + item["instructions"] + "): " + item["description"])
     lines.extend(["", "## Examples", ""])

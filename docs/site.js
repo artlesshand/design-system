@@ -139,6 +139,11 @@ const entries = [
     "Buttons & links",
     "action primary secondary disabled input message",
   ],
+  [
+    "fls",
+    "FLS buttons",
+    "studio primary outline white contact navigation form submit secondary state variations",
+  ],
   ["forms", "Contact form", "email subject message validation labels"],
   [
     "fields",
@@ -250,47 +255,6 @@ function fitPreview() {
 fitPreview();
 for (const query of [compact, medium])
   query.addEventListener("change", fitPreview);
-const illustrations = [
-  [
-    "letterform",
-    "Letterform",
-    "A designer drawing a lowercase a.",
-    "The angle of the pencil leads straight to the curve of the letter. One orange tab holds the sheet in place.",
-  ],
-  [
-    "proofs",
-    "Proofing",
-    "A designer aligning three type proofs.",
-    "A hand anchors one proof as the other moves a second sheet. Sparse white cuts describe the folds in the sleeves.",
-  ],
-  [
-    "critique",
-    "Critique",
-    "Two designers discussing a poster.",
-    "One person presents the idea while the other studies it. The shapes on the page carry the blue across the scene.",
-  ],
-];
-const dialog = get("#lightbox");
-for (const [id, label, alt, description] of illustrations) {
-  const b = document.createElement("button");
-  const img = document.createElement("img");
-  img.src = "assets/" + id + ".webp";
-  img.alt = alt;
-  img.loading = "lazy";
-  img.width = 1536;
-  img.height = 1024;
-  b.append(img, label);
-  b.onclick = () => {
-    get("#art-title").textContent = label;
-    get("#art-description").textContent = description;
-    get("dialog img").src = get("dialog a").href = img.src;
-    get("dialog img").alt = alt;
-    dialog.showModal();
-  };
-  get(".gallery").append(b);
-}
-get("#close").onclick = () => dialog.close();
-
 // Keep edited briefs in page memory only.
 (() => {
   const task = get("#task"),
@@ -305,7 +269,7 @@ get("#close").onclick = () => dialog.close();
     review:
       "Review the supplied page in light and dark at 390px and 1440px. Prioritise problems that stop someone completing a task. Report findings before making changes.",
   };
-  const drafts = new Map([["ui",promptBox.defaultValue]]);
+  const drafts = new Map([["ui", promptBox.defaultValue]]);
   function selectSkill() {
     const kind = task.value;
     const skill = "artlesshand-" + kind;

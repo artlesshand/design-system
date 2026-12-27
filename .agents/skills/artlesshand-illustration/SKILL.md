@@ -7,6 +7,8 @@ description: Direct, create or critique Artlesshand editorial drawings and FLS s
 
 Look at [Letterform](references/letterform.webp) for the silhouette and [Critique](references/critique.webp) for a conversation. Use [the dark study](references/letterform-dark.webp) for separation against dark paper. Follow [the drawing notes](references/DESIGN.md#illustration). Treat the examples as style references. Compose the requested scene from scratch unless the user asks for an edit.
 
+Read the [art direction notes](references/art-direction.md) before choosing a view. Compare the pinch in [Contact strip](references/frames.webp) with the flat palm in [Proofing](references/proofs.webp). For a low stance check the front foot and back knee in [The photographer](references/shoot.webp) and its [dark edition](references/shoot-dark.webp). For an object study see how [Still life](references/camera.webp) separates the glass from the camera body with two changes of tone.
+
 ## Art direction
 
 Name the verb, the prop and the point of contact. Plan the direction of each gaze and where the weight lands. A person passing a sheet needs a receiver, a free edge of paper and two different grips. Preserve natural proportions.

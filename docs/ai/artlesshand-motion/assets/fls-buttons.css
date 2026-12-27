@@ -1,0 +1,166 @@
+/* FLS studio actions. Load assets/fonts.css for Raleway. */
+.fls-action {
+  --face: #111;
+  --label: #fff;
+  --edge: var(--fls-orange, #ff4b23);
+  --cut: polygon(4% 7%, 98% 0, 100% 92%, 0 100%);
+  --inset: 0px;
+  --offset: 3px;
+  --hover: var(--fls-blue, #0432ff);
+  --focus: var(--fls-blue, #0432ff);
+  --lift: 0px;
+  --ease: var(--ease-studio, cubic-bezier(0.2, 0, 0, 1));
+  --fast: var(--motion-face, 160ms);
+  --shift: var(--motion-edge, 240ms);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 3.25rem;
+  max-width: 100%;
+  padding: 1.25rem 2rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  translate: 0 var(--lift);
+  touch-action: manipulation;
+  transition:
+    color var(--fast) var(--ease),
+    translate var(--shift) var(--ease);
+}
+button.fls-action,
+a.fls-action,
+#ah-system .fls-action {
+  font:
+    700 1.25rem/1.3 Raleway,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--label);
+}
+.fls-action::before,
+.fls-action::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  clip-path: var(--cut);
+}
+.fls-action::before {
+  inset: var(--inset);
+  background: var(--face);
+  z-index: -1;
+  transition: background-color var(--fast) var(--ease);
+}
+.fls-action::after {
+  inset: 0;
+  background: var(--edge);
+  transform: translate(var(--offset), var(--offset));
+  z-index: -2;
+  transition: transform var(--shift) var(--ease);
+}
+.fls-action--outline {
+  --face: #fff;
+  --label: #111;
+  --edge: #111;
+  --inset: 2px;
+  --offset: 0px;
+  --cut: polygon(0 3%, 96% 0, 100% 100%, 2% 94%);
+}
+.fls-action--white,
+.fls-action--closing {
+  --face: #fff;
+  --label: #111;
+  --focus: #fff;
+}
+.fls-action--closing {
+  --hover: #111;
+}
+.fls-action--submit {
+  width: 100%;
+}
+.fls-action.fls-action--nav,
+#ah-system .fls-action--nav {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+.fls-action--nav[aria-current="page"] {
+  --face: var(--fls-blue, #0432ff);
+}
+.fls-action:where(:hover, :focus-visible, :active):not(:disabled):not(
+    [data-preview-state]
+  ),
+.fls-action:is(
+  [data-preview-state="hover"],
+  [data-preview-state="focus"],
+  [data-preview-state="pressed"]
+) {
+  --face: var(--hover);
+  --label: #fff;
+}
+.fls-action:focus-visible,
+.fls-action[data-preview-state="focus"],
+#ah-system .fls-action:is(:focus-visible, [data-preview-state="focus"]) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fls-action:hover:not(:disabled):not(:active):not([data-preview-state]) {
+    --offset: 6px;
+    --lift: -2px;
+  }
+}
+.fls-action[data-preview-state="hover"] {
+  --offset: 6px;
+  --lift: -2px;
+}
+.fls-action:active:not(:disabled):not([data-preview-state]),
+.fls-action[data-preview-state="pressed"] {
+  --offset: 0px;
+  --lift: 0px;
+}
+.fls-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (max-width: 767px) {
+  .fls-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .fls-hero-actions .fls-action,
+  #ah-system .fls-hero-actions .fls-action {
+    font-size: 1rem;
+    padding: 0.75rem 0.5rem;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fls-action,
+  .fls-action[data-preview-state="hover"] {
+    --fast: 0ms;
+    --shift: 0ms;
+    --lift: 0px;
+    --offset: 0px;
+  }
+  .fls-action::before,
+  .fls-action::after {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .fls-action {
+    border: 2px solid ButtonText;
+    --label: ButtonText;
+  }
+  .fls-action::before,
+  .fls-action::after {
+    display: none;
+  }
+}

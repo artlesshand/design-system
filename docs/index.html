@@ -17,6 +17,8 @@
       property="og:image"
       content="https://artlesshand.github.io/design-system/assets/letterform.webp"
     />
+    <link rel="stylesheet" href="assets/fls-buttons.css?v=8f18d88a7105" />
+    <link rel="stylesheet" href="fls.css?v=17de111e8505" />
     <link rel="icon" href="assets/favicon.svg" />
     <link
       rel="alternate"
@@ -37,11 +39,11 @@
       href="assets/fonts/roboto-serif-latin-wght-normal.woff2"
       crossorigin
     />
-    <script src="theme.js?v=1118ff0837ad"></script>
-    <link rel="stylesheet" href="assets/tokens.css?v=1cb3f1f539f2" />
+    <script src="theme.js?v=f31acb778766"></script>
+    <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
     <link rel="stylesheet" href="site.css?v=b24dbf6be6cd" />
-    <link rel="stylesheet" href="studies.css?v=17752c2a5aa9" />
+    <link rel="stylesheet" href="studies.css?v=750e887a7dd4" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -99,7 +101,7 @@
           </p>
           <div class="actions">
             <a class="primary" href="#library">Explore components</a
-            ><a class="link" href="assets/tokens.css?v=1cb3f1f539f2" download
+            ><a class="link" href="assets/tokens.css?v=5bb60f8c8163" download
               >Download tokens</a
             >
           </div>
@@ -367,34 +369,49 @@ From paper to screen.</textarea>
       <section class="wrap section" id="illustrations">
         <div class="section-title">
           <h2>Illustration</h2>
+          <a class="link" href="#drawings">Browse all six drawings</a>
+        </div>
+        <div
+          id="art-topics"
+          class="tabs"
+          role="group"
+          aria-label="Art direction"
+        ></div>
+        <div class="art-header">
+          <div>
+            <h3 id="art-question" aria-live="polite"></h3>
+            <p id="art-intro"></p>
+          </div>
+          <div class="art-modes" role="group" aria-label="Drawing comparison">
+            <button
+              id="art-guides"
+              aria-pressed="false"
+              aria-controls="art-pair"
+            >
+              Guides
+            </button>
+            <button
+              id="art-small"
+              aria-pressed="false"
+              aria-controls="art-pair"
+            >
+              Thumbnails
+            </button>
+          </div>
+        </div>
+        <div id="art-pair"></div>
+        <div class="art-test">
+          <strong>Try this</strong>
+          <p id="art-test"></p>
+          <a class="link" href="assets/art-direction.md" download
+            >Download art direction</a
+          >
+        </div>
+        <div class="art-index" id="drawings">
+          <h3>Drawings</h3>
           <p>
-            I draw the gesture first. If you can tell who’s holding the pencil
-            and where it’s going, the scene needs very little else.
+            Open a drawing to compare and download its light and dark editions.
           </p>
-        </div>
-        <div class="study">
-          <div class="lens">
-            <img
-              src="assets/letterform.webp"
-              loading="lazy"
-              width="1536"
-              height="1024"
-              alt="A seated woman drawing a blue lowercase a. A small strip of orange tape holds the paper."
-            />
-          </div>
-          <div class="study-notes">
-            <h3>Inside <em>Letterform</em></h3>
-            <div
-              role="group"
-              aria-label="Drawing details"
-              id="details-list"
-            ></div>
-            <p id="detail-text" aria-live="polite"></p>
-          </div>
-        </div>
-        <div class="art-index">
-          <h3>Three scenes</h3>
-          <p>Open a drawing to download it in the current colour mode.</p>
         </div>
         <div class="gallery"></div>
         <dialog id="lightbox" aria-labelledby="art-title">
@@ -404,7 +421,13 @@ From paper to screen.</textarea>
           </div>
           <img alt="" />
           <p id="art-description"></p>
-          <a class="link" download>Download illustration</a>
+          <div class="art-editions">
+            <div class="tabs" role="group" aria-label="Drawing edition">
+              <button data-edition="light">Light</button
+              ><button data-edition="dark">Dark</button>
+            </div>
+            <a class="link" download>Download illustration</a>
+          </div>
         </dialog>
       </section>
       <section id="fls" class="band">
@@ -419,6 +442,7 @@ From paper to screen.</textarea>
             Both drawings use a blue shape, black silhouettes and a speck of
             orange. At the studio, the drawing has another job. It has to tell a
             story over time.
+            <a class="link" href="#fls-buttons">See FLS buttons</a>
           </p>
           <div class="duet">
             <article>
@@ -496,6 +520,18 @@ From paper to screen.</textarea>
             panels, holding each for three seconds and the last for 4.2 seconds.
             This excerpt uses the first three and the original headline.
           </p>
+          <section id="fls-buttons">
+            <div class="section-title">
+              <h3>FLS buttons</h3>
+              <a class="link" href="library.html?view=fls">Open full screen</a>
+            </div>
+            <p class="fls-about">
+              Two offset shapes give each studio button its edge. Only the paper
+              tilts. The Raleway label sits level, and the whole rectangle stays
+              clickable.
+            </p>
+            <div data-studio-controls></div>
+          </section>
         </div>
       </section>
       <section id="ai" class="wrap section agent-kit">
@@ -541,7 +577,8 @@ From paper to screen.</textarea>
             <option value="review">Design review</option>
           </select>
           <label for="prompt">Edit the prompt</label>
-          <textarea id="prompt" rows="7" spellcheck="false">Use $artlesshand-ui with the Artlesshand guide at https://artlesshand.github.io/design-system/DESIGN.md
+          <textarea id="prompt" rows="7" spellcheck="false">
+Use $artlesshand-ui with the Artlesshand guide at https://artlesshand.github.io/design-system/DESIGN.md
 
 Design a project enquiry form in light and dark. Show how a mistyped email is corrected. Check the form at 390px and 1440px.</textarea>
           <div class="actions">
@@ -555,7 +592,7 @@ Design a project enquiry form in light and dark. Show how a mistyped email is co
           <a href="llms.txt">llms.txt</a>
           <a href="ai/manifest.json">Agent index</a>
           <a href="ai/tokens.json" download>JSON tokens</a>
-          <a href="assets/tokens.css?v=1cb3f1f539f2" download>CSS tokens</a>
+          <a href="assets/tokens.css?v=5bb60f8c8163" download>CSS tokens</a>
           <a
             href="https://github.com/artlesshand/design-system/blob/main/AGENTS.md"
             >AGENTS.md</a
@@ -573,7 +610,9 @@ Design a project enquiry form in light and dark. Show how a mistyped email is co
       </div>
     </footer>
     <div id="notice" role="status"></div>
-    <script src="site.js?v=2d156a256efa"></script>
-    <script src="studies.js?v=5c0c8d7547ef"></script>
+    <script src="site.js?v=8bf502c1ca5e"></script>
+    <script src="studies.js?v=155234ad010d"></script>
+    <script src="plates.js?v=11195a47c29a"></script>
+    <script src="fls.js?v=068a091b637b"></script>
   </body>
 </html>

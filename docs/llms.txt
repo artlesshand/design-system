@@ -8,6 +8,8 @@
 - [Machine-readable index](https://artlesshand.github.io/design-system/ai/manifest.json): Sections, previews, skills and downloads.
 - [Tokens](https://artlesshand.github.io/design-system/ai/tokens.json): JSON equivalent of the design front matter.
 - [CSS](https://artlesshand.github.io/design-system/assets/tokens.css): Runtime variables including both themes and reduced motion.
+- [Illustration notes](https://artlesshand.github.io/design-system/assets/art-direction.md): How to plan and review the six drawings.
+- [FLS buttons](https://artlesshand.github.io/design-system/assets/fls-buttons.css): Studio action styles and interaction states.
 
 ## Skills
 
@@ -20,6 +22,7 @@
 ## Examples
 
 - [Buttons & links](https://artlesshand.github.io/design-system/library.html?view=components)
+- [FLS buttons](https://artlesshand.github.io/design-system/library.html?view=fls)
 - [Contact form](https://artlesshand.github.io/design-system/library.html?view=forms)
 - [Form controls](https://artlesshand.github.io/design-system/library.html?view=fields)
 - [Navigation](https://artlesshand.github.io/design-system/library.html?view=navigation)

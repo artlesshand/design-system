@@ -52,6 +52,21 @@ class AgentResources(unittest.TestCase):
         choices = re.findall(r'<option value="([a-z-]+)"', page.split('id="task"', 1)[1].split("</select>")[0])
         self.assertEqual({"artlesshand-" + key for key in choices}, set(index["skills"]))
 
+    def test_studio_and_illustrations(self):
+        index = json.loads((AI / "manifest.json").read_text())
+        self.assertIn("fls", index["views"])
+        self.assertEqual(set(index["illustrations"]), {"shoot", "frames", "camera", "proofs", "letterform", "critique"})
+        with ZipFile(AI / "artlesshand.zip") as bundle:
+            for resource in ("artDirection", "studioButtons"):
+                path = "assets/" + Path(index[resource]).name
+                self.assertEqual(bundle.read("artlesshand/" + path), (DOCS / path).read_bytes())
+            for editions in index["illustrations"].values():
+                self.assertEqual(set(editions), {"light", "dark"})
+                for url in editions.values():
+                    data = bundle.read("artlesshand/assets/" + Path(url).name)
+                    self.assertEqual(data[8:12], b"WEBP")
+                    self.assertEqual(data, (DOCS / "assets" / Path(url).name).read_bytes())
+
     def test_downloads(self):
         index = json.loads((AI / "manifest.json").read_text())
         with ZipFile(AI / "artlesshand.zip") as bundle:

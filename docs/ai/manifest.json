@@ -13,12 +13,17 @@
     "patterns": "https://artlesshand.github.io/design-system/#patterns",
     "illustrations": "https://artlesshand.github.io/design-system/#illustrations",
     "fls": "https://artlesshand.github.io/design-system/#fls",
+    "fls-buttons": "https://artlesshand.github.io/design-system/#fls-buttons",
     "ai": "https://artlesshand.github.io/design-system/#ai"
   },
   "views": {
     "components": {
       "title": "Buttons & links",
       "url": "https://artlesshand.github.io/design-system/library.html?view=components"
+    },
+    "fls": {
+      "title": "FLS buttons",
+      "url": "https://artlesshand.github.io/design-system/library.html?view=fls"
     },
     "forms": {
       "title": "Contact form",
@@ -98,6 +103,34 @@
       "description": "Build or restyle responsive Artlesshand or Fractured Light Studios interfaces, forms, navigation, product flows and editorial web pages. Use when the brief names this design system or one of its brands.",
       "instructions": "https://artlesshand.github.io/design-system/ai/artlesshand-ui/SKILL.md",
       "download": "https://artlesshand.github.io/design-system/ai/artlesshand-ui.zip"
+    }
+  },
+  "artDirection": "https://artlesshand.github.io/design-system/assets/art-direction.md",
+  "studioButtons": "https://artlesshand.github.io/design-system/assets/fls-buttons.css",
+  "illustrations": {
+    "letterform": {
+      "light": "https://artlesshand.github.io/design-system/assets/letterform.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/letterform-dark.webp"
+    },
+    "proofs": {
+      "light": "https://artlesshand.github.io/design-system/assets/proofs.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/proofs-dark.webp"
+    },
+    "critique": {
+      "light": "https://artlesshand.github.io/design-system/assets/critique.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/critique-dark.webp"
+    },
+    "shoot": {
+      "light": "https://artlesshand.github.io/design-system/assets/shoot.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/shoot-dark.webp"
+    },
+    "frames": {
+      "light": "https://artlesshand.github.io/design-system/assets/frames.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/frames-dark.webp"
+    },
+    "camera": {
+      "light": "https://artlesshand.github.io/design-system/assets/camera.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/camera-dark.webp"
     }
   }
 }

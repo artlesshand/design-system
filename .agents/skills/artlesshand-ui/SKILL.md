@@ -15,4 +15,6 @@ Identify the product, the decision on the page and the existing implementation. 
 - For data, start from the narrowest screen where each column still makes sense. Switch to named row values before clipping. Keep the same keys, units, sorting and selection. For navigation, mark the active page, expose expansion state, close on Escape and return focus.
 - A press takes 120ms, selection takes 200ms and a single entrance takes 280ms. Respect reduced motion and make focus immediate.
 
+For FLS load the [studio buttons](assets/fls-buttons.css) with Raleway 700. Put `fls-action` on a button or a link. Add one modifier as needed, e.g. `class="fls-action fls-action--outline"`. Use `--white` on black, `--closing` on blue, `--nav` with aria-current on the active page and `--submit` for a full-width form action. Keep the cut edges on the two background layers and leave the type level.
+
 Open the nearest [component example](https://artlesshand.github.io/design-system/#library) when useful. Exercise the primary flow, an error and recovery with keyboard and touch-sized controls. Verify both themes at 320px and a wide desktop width. Report what actually ran.

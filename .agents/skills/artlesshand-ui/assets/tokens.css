@@ -61,6 +61,9 @@
 :root {
   --fls-blue: #0432ff;
   --fls-orange: #ff4b23;
+  --motion-face: 160ms;
+  --motion-edge: 240ms;
+  --ease-studio: cubic-bezier(0.2, 0, 0, 1);
   --time-reveal: 480ms;
   --motion-reveal: var(--time-reveal);
   --time-comic: 420ms;
@@ -74,6 +77,8 @@
     --motion-change: 0ms;
     --motion-enter: 0ms;
     --motion-comic: 0ms;
+    --motion-face: 0ms;
+    --motion-edge: 0ms;
     --motion-reveal: 0ms;
   }
 }

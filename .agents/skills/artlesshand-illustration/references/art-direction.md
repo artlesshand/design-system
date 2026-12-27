@@ -1,0 +1,55 @@
+# Artlesshand illustration notes
+
+Use the [paired drawings](https://artlesshand.github.io/design-system/#illustrations) to test a brief. Switch on Guides to see the direction of the gaze, the contact points and the places where the paper shows through. Use Thumbnails to see what survives at 144px.
+
+## A brief that an illustrator can draw
+
+“Two people collaborating” leaves every visual decision open. Try “One designer holds the poster upright while the other checks the blue shape against the corner of the page.” This sets the direction of two gazes, gives each hand a job and locates the colour.
+
+Choose the view according to the question.
+
+| Question | Drawing | What must stay visible |
+| --- | --- | --- |
+| Who is carrying the weight? | The photographer | Front foot, back knee, elbow against the raised leg |
+| What is the designer looking at? | Letterform | Brow, pencil point and the edge of the letter |
+| How is the object held? | Contact strip | Thumbs in front of the film, fingertips behind it |
+| Which sheet is moving? | Proofing | A flat hand and a pinch at opposite corners |
+| Who is responding? | Critique | One open hand and one folded arm |
+| Which material catches the light? | Still life | Lens crescent, ring break, dotted grip |
+
+## Start with the silhouette
+
+Work at thumbnail size first. Place the head, pelvis and points of support. Leave an opening between the bent arm and the torso wherever the gesture needs to read separately. On a kneeling figure, put the toe and knee on the same baseline before designing the trousers. On a seated figure, draw through the stool to find both hips.
+
+Use different shoulder widths, hair masses, profiles, stances and clothing to give each person character. Let a long dark shape turn gently at a joint. Reserve a pointed end for a crease, a blade of reflected light or a corner of paper.
+
+## Resolve the contact
+
+For a pinch, place the thumb pad first. The strip disappears behind it. The index finger reappears on the other side. Let the free fingers relax in a group. One gap can explain two fingers. If a grip looks like a mitten, separate the thumb before adding nails or lines across the palm.
+
+For a shoe, start at the ankle and follow the instep. Keep the toe, heel and the small space beneath the arch. Put a flat shoe on the same plane as the other supports. Let a raised heel expose the direction of the foot. Try deleting laces, trim and the second sole.
+
+## Distribute the ink
+
+Start with black and paper. Block in one area of #0000FF. In Letterform it runs from the crossed leg to the letter. In Proofing the blue shirt leads to the pieces being arranged. Give #FF4B00 one physical purpose, such as a clip, a label or a tab. Leave the margins empty.
+
+On white, a dark mass supplies its own edge. Where white meets white, use a narrow dark cut only for the part that would disappear. A small halftone patch can identify a material at large scale. Keep it off cheeks and the broad blue planes.
+
+On black, start from the approved white composition. Keep the face, strap, lettering, crop, hands and shoes in register. Reveal a cuff, the crown of the head and the back of the shoe with short white cuts. A continuous white contour would separate every edge equally and flatten the pose.
+
+## Change scale deliberately
+
+In the full-length photographer, a cylinder and one hanging strap identify the camera. In the still life, give the glass a white crescent and interrupt the rings at the front edge. In Contact strip the wrists run off the page, but both grips remain complete. A close crop is a new composition. Choose it before rendering.
+
+A phone layout needs a choice. Use the whole kneeling figure when posture matters. Use Contact strip when the exposure is the subject. Never squeeze the figure horizontally to fit a slot. Leave room around the loaded edges of the picture.
+
+## Review the proof
+
+1. At 144px, name the action without reading the caption.
+2. Follow the gaze. Does it reach the intended object?
+3. Count the points of contact. Can the pose bear weight?
+4. Check where a line disappears into a black cuff or a white sheet. Restore just that edge.
+5. Look at both editions side by side. Check the proportions, number of fingers, accessory placement and paper gaps.
+6. Remove the warm accent mentally. If the scene stops making sense, solve the gesture first.
+
+For an FLS sequence, use studio blue #0432FF and orange #FF4B23. Register the table and props across frames. Change who acts, where they look and which hand touches the proof. Test the stills in order before timing the crossfade.
