@@ -10,8 +10,8 @@
     [
       "press",
       "Press & save",
-      "fast",
-      "Press to lower the label by 2px. The fill changes as you release.",
+      "change",
+      "Press to save. The label changes immediately as the blue fill moves across the button.",
     ],
     ["switch", "Switch", "change", "The margins appear as the switch moves."],
     [
@@ -20,7 +20,7 @@
       "change",
       "The heading stays in place as the note opens below it.",
     ],
-    ["entrance", "Page entrance", "enter", "The headline rises 4px."],
+    ["entrance", "Page entrance", "enter", "The headline rises 12px."],
     [
       "reveal",
       "FLS entrance",
@@ -67,19 +67,7 @@
     return active;
   }
   save.onclick = () => {
-    save.getAnimations().forEach((animation) => animation.cancel());
-    const old = getComputedStyle(save).backgroundColor;
-    const active = reverse(save, "aria-pressed");
-    save.textContent = active ? "Saved" : "Save proof";
-    if (document.documentElement.dataset.theme === "dark") return;
-    run(
-      save,
-      [
-        { backgroundColor: old },
-        { backgroundColor: getComputedStyle(save).backgroundColor },
-      ],
-      "fast",
-    );
+    save.textContent = reverse(save, "aria-pressed") ? "Saved" : "Save proof";
   };
   guides.onclick = () => {
     const start = getComputedStyle(guides.querySelector("span")).transform;
@@ -130,7 +118,11 @@
         [
           {
             opacity: fls ? 0 : 1,
-            transform: "translateY(" + (fls ? 10 : 4) + "px)",
+            transform: fls
+              ? "translateY(10px)"
+              : "translateY(" +
+                css.getPropertyValue("--travel-enter").trim() +
+                ")",
           },
           { opacity: 1, transform: "translateY(0)" },
         ],

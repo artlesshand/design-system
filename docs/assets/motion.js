@@ -31,9 +31,11 @@ const artlessMotion = (() => {
   // and lift a local replacement into place when it has no direction.
   function refresh(node, token = "change", direction = 0) {
     if (reduced.matches || !node.getClientRects().length) return;
+    const offset =
+      token === "fast" ? prop("travel-field") : prop("travel-feedback");
     const start = direction
-      ? "translateX(" + Math.sign(direction) * 12 + "px)"
-      : "translateY(" + (token === "fast" ? 2 : 6) + "px)";
+      ? "translateX(" + (direction < 0 ? "-" : "") + prop("travel-page") + ")"
+      : "translateY(" + offset + ")";
     const from = active.has(node) ? getComputedStyle(node).transform : start;
     run(node, [{ transform: from }, { transform: "none" }], token);
   }
@@ -110,7 +112,9 @@ const artlessMotion = (() => {
       [
         {
           opacity: !fade ? 1 : studio ? 0 : 0.7,
-          transform: studio ? "translateY(10px)" : "translateY(4px)",
+          transform: studio
+            ? "translateY(10px)"
+            : "translateY(" + prop("travel-enter") + ")",
         },
         { opacity: 1, transform: "translateY(0)" },
       ],

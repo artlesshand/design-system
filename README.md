@@ -42,7 +42,7 @@ Forms and data controls run locally as demonstrations. The theme follows the sys
 
 ## Design decisions
 
-Roboto Serif carries headlines and editorial emphasis. Open Sans handles interface copy and controls. Both document examples use Roboto Serif throughout. Spacing starts at 4px. Press feedback is immediate. Colour settles in 80ms, selection in 140ms and an entrance in 180ms, with reduced motion support.
+Roboto Serif carries headlines and editorial emphasis. Open Sans handles interface copy and controls. Both document examples use Roboto Serif throughout. Spacing starts at 4px. Press feedback is immediate. Colour settles in 100ms, selection in 180ms and an entrance in 220ms, with reduced motion support.
 
 Keep signature blue for graphic shapes and primary actions. Use the link token for text so links stay legible on dark paper. Orange marks a small detail. In the illustrations, give each scene one clear gesture, preserve natural hands and use a few angular changes in fabric to suggest movement. The six AI-generated drawings have separate dark editions to preserve the figures against a dark ground.
 

@@ -171,7 +171,7 @@ for (const px of [4, 8, 12, 16, 24, 32, 48, 64])
     '<div><i style="height:' + px + 'px"></i>' + px + "px</div>",
   );
 for (const [token, example] of [
-  ["fast", "Button press"],
+  ["fast", "Colour change"],
   ["change", "Selection and disclosure"],
   ["enter", "Content entrance"],
 ]) {

@@ -110,14 +110,14 @@ spacing:
   target-min: "44px"
 motion:
   press:
-    duration: "80ms"
-    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+    duration: "100ms"
+    timingFunction: "cubic-bezier(0.24, 0.46, 0.32, 1)"
   change:
-    duration: "140ms"
-    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
-  enter:
     duration: "180ms"
-    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+    timingFunction: "cubic-bezier(0.24, 0.46, 0.32, 1)"
+  enter:
+    duration: "220ms"
+    timingFunction: "cubic-bezier(0.24, 0.46, 0.32, 1)"
   fls-face:
     duration: "160ms"
     timingFunction: "cubic-bezier(0.2, 0, 0, 1)"
@@ -418,18 +418,18 @@ Use [Artless System icons](https://artlesshand.github.io/design-system/guide.htm
 
 Show the new state on the first frame. Turn the disclosure chevron with its content, switch the sort direction with the rows and confirm a copy only after it succeeds. Let a second tap reverse the action. Keep the same form, focus and scroll position when expanding a preview.
 
-Use the smallest movement that explains the change. Keep reading text at full opacity. A resting page stays still.
+Use the smallest movement that explains the change. Keep reading text at full opacity. A resting page stays still. Use the shared easing curve for one continuous movement with no delay, bounce or overshoot.
 
 | Interaction | What moves | Time |
 | --- | --- | --- |
-| Button or action link | The label rises 2px on hover or keyboard focus and sits 2px below rest on press. Keep the target fixed. | Press immediately, release colour in 80ms and position in 140ms |
-| Field | Show the focus ring immediately. Tint the field and lift its label 2px. Move a correction 6px into place. | 140ms |
-| Checkbox, radio or switch | Reveal the tick from the left, grow the dot from its centre or slide the thumb 22px. | 140ms |
-| Filter, page or mobile tab | Move the 6px square under the chosen label. Results enter 12px from that direction. On a wrapped row, grow the square in place. | 140ms |
-| Sort or filter rows | Keep project identity and selection. Move remaining rows from their previous positions. | 140ms |
-| Accordion, sheet or mobile menu | Measure the new height and turn the chevron. Reverse from the current height if interrupted. | 140ms |
-| Message, local preview or dialog | Lift new content 6px. A dialog moves 4px with its backdrop. Restore focus immediately on close. | 140ms |
-| Editorial entrance | Rise once by 4px. Only artwork fades from 70% opacity. | 180ms |
+| Button or action link | Reveal the blue primary fill from the left on hover or keyboard focus. Keep the type steady until press, then lower it 2px inside a fixed target. | Press immediately, settle small colour changes in 100ms and movement in 180ms |
+| Field | Show the focus ring immediately. Tint the field and lift its label 3px. Move a correction 10px into place. | 180ms |
+| Checkbox, radio or switch | Reveal the tick from the left, grow the dot from its centre or slide the thumb 22px. | 180ms |
+| Filter, page or mobile tab | Move the 6px square under the chosen label. Results enter 24px from that direction, or 16px below 480px wide. On a wrapped row, grow the square in place. | 180ms |
+| Sort or filter rows | Keep project identity and selection. Move remaining rows from their previous positions. | 180ms |
+| Accordion, sheet or mobile menu | Measure the new height and turn the chevron. Reverse from the current height if interrupted. | 180ms |
+| Message, local preview or dialog | Lift new content 10px. A dialog moves 12px with its backdrop. Restore focus immediately on close. | 180ms |
+| Editorial entrance | Rise once by 12px. Only artwork fades from 70% opacity. | 220ms |
 
 Keep inputs, filters and drafts mounted. Let the thumb and the typed value follow the user directly. Avoid replaying an entrance on a local edit. Use [Quarter speed in Components](https://artlesshand.github.io/design-system/components.html?view=navigation) to inspect a transition.
 

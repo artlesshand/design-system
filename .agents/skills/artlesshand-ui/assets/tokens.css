@@ -24,13 +24,18 @@
   --target-min: 44px;
   --height-button: 50px;
   --height-field: 56px;
-  --time-fast: 80ms;
+  --time-fast: 100ms;
   --motion-fast: var(--time-fast);
-  --time-change: 140ms;
+  --time-change: 180ms;
   --motion-change: var(--time-change);
-  --time-enter: 180ms;
+  --time-enter: 220ms;
   --motion-enter: var(--time-enter);
-  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Spend enough of each transition in motion to track the change. */
+  --motion-ease: cubic-bezier(0.24, 0.46, 0.32, 1);
+  --travel-field: 3px;
+  --travel-feedback: 10px;
+  --travel-enter: 12px;
+  --travel-page: 24px;
 }
 :root {
   color-scheme: light;

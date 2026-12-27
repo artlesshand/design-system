@@ -945,7 +945,7 @@ footer .ah-identity {
 @keyframes page-entrance {
   from {
     opacity: 0.7;
-    transform: translateY(4px);
+    transform: translateY(var(--travel-enter));
   }
   to {
     opacity: 1;
@@ -1580,14 +1580,14 @@ summary:active {
   #nav[inert],
   #choices[inert] {
     opacity: 0;
-    translate: 0 -4px;
+    translate: 0 calc(-1 * var(--travel-feedback));
     pointer-events: none;
   }
   @starting-style {
     #nav.open,
     #choices:not([hidden]) {
       opacity: 0;
-      translate: 0 -4px;
+      translate: 0 calc(-1 * var(--travel-feedback));
     }
   }
   #catalogue button,

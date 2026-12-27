@@ -33,7 +33,7 @@ The suite checks the landing page, ten guide chapters and the standalone preview
 
 ## Motion checks
 
-The [motion suite](tests/motion.spec.cjs) checks the hit area during a press, direction of travel, CSS and script timings, quarter speed and changes to reduced motion. [Catalogue tests](tests/system.spec.cjs) also inspect computed transition durations in every preview. Native range thumbs follow the pointer directly. Disabled, read-only and inline text controls have separate rules.
+At normal speed the [motion suite](tests/motion.spec.cjs) samples a real filter change at 0, 60, 100, 150 and 180ms. The results must change immediately and the movement must continue through 100ms without overshooting. The suite also checks the hit area during a press, direction of travel, CSS and script timings, quarter speed and changes to reduced motion. [Catalogue tests](tests/system.spec.cjs) also inspect computed transition durations in every preview. Native range thumbs follow the pointer directly. Disabled, read-only and inline text controls have separate rules.
 
 When adding a component, choose the corresponding [interaction in DESIGN.md](DESIGN.md) and use the shared motion tokens. Test the activation, interruption and final state. Inspect both directions using the timer in the preview toolbar. The timer leaves navigation outside the frame at normal speed.
 

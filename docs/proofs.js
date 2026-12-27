@@ -4,12 +4,12 @@
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   q("#ah-replay").onclick = () => {
     artlessMotion.enter(q("#ah-motion-piece img"));
+    const tokens = getComputedStyle(document.documentElement);
     q("#ah-motion-status").textContent = reduced()
       ? "Reduced motion is on."
-      : "4px in " +
-        getComputedStyle(document.documentElement)
-          .getPropertyValue("--motion-enter")
-          .trim() +
+      : tokens.getPropertyValue("--travel-enter").trim() +
+        " in " +
+        tokens.getPropertyValue("--motion-enter").trim() +
         ".";
   };
   const feedback = {
@@ -24,14 +24,8 @@
   options.forEach(
     (button) =>
       (button.onclick = () => {
-        const options = qa("[data-feedback]");
-        artlessMotion.select(
-          options,
-          q('[data-feedback][aria-pressed="true"]'),
-        );
-        options.forEach((choice) =>
-          choice.setAttribute("aria-pressed", String(choice === button)),
-        );
+        if (button.getAttribute("aria-pressed") === "true") return;
+        artlessMotion.select(options, button);
         const kind = button.dataset.feedback;
         const message = q("#proof-feedback");
         message.className = "ah-feedback " + kind;

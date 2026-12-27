@@ -1,4 +1,4 @@
-/* Use with tokens.css. Press immediately. Release colour in 80ms and position in 140ms. */
+/* Use with tokens.css. Press immediately. Settle colour in 100ms and position in 180ms. */
 :is(a, button, summary):not(.fls-action):where(:not(#mark, #note-trigger)) {
   transition:
     color var(--motion-fast) var(--motion-ease),
@@ -29,7 +29,7 @@ legend,
       overlay var(--motion-change) allow-discrete;
   }
   dialog {
-    translate: 0 4px;
+    translate: 0 var(--travel-enter);
   }
   dialog[open],
   dialog[open]::backdrop {
@@ -44,7 +44,7 @@ legend,
       opacity: 0;
     }
     dialog[open] {
-      translate: 0 4px;
+      translate: 0 var(--travel-enter);
     }
   }
   dialog:not([open]),
@@ -59,6 +59,13 @@ legend,
       opacity: 0.5;
       scale: 0.85;
     }
+  }
+}
+
+/* Stay within the 5.5% gutter at phone widths. */
+@media (max-width: 479px) {
+  :root {
+    --travel-page: 16px;
   }
 }
 
@@ -88,25 +95,62 @@ button:has(> .ah-selection) {
     transition:
       padding-block-start var(--motion-change) var(--motion-ease),
       padding-block-end var(--motion-change) var(--motion-ease),
-      opacity var(--motion-fast) var(--motion-ease),
-      background-color var(--ah-face-time, 0ms) var(--motion-ease);
+      opacity var(--motion-fast) var(--motion-ease);
   }
   :is(#ah-system, body) .ah-linkbutton:not(:disabled) {
     --ah-rest: 8px;
   }
-  :root[data-theme="light"]
-    :is(#ah-system, body)
-    :is(.ah-button, .primary):not(.secondary, :disabled, #mark) {
-    --ah-face-time: var(--motion-fast);
+  /* Reveal the blue face under a stationary white label. The dark theme
+     swaps its light face and dark type together before the reveal. */
+  :is(#ah-system, body) :is(.ah-button, .primary):not(.secondary, :disabled) {
+    position: relative;
+    isolation: isolate;
   }
-  @media (hover: hover) {
-    :is(#ah-system, body)
-      :is(.ah-button, .ah-linkbutton, .primary):hover:not(:disabled) {
-      --ah-press: -2px;
+  :is(#ah-system, body)
+    :is(.ah-button, .primary):not(.secondary, :disabled, #mark):is(
+      :hover,
+      :focus-visible
+    ) {
+    --reveal-face: "";
+    background-color: var(--color-signature);
+    color: #fff;
+  }
+  #mark[aria-pressed="true"] {
+    --reveal-face: "";
+  }
+  :is(#ah-system, body)
+    :is(.ah-button, .primary):not(.secondary, :disabled)::before {
+    content: var(--reveal-face, none);
+    position: absolute;
+    inset: 0;
+    background: #111;
+    z-index: -1;
+    pointer-events: none;
+    transform-origin: right;
+    animation: ah-face var(--motion-change) var(--motion-ease) both;
+  }
+  @keyframes ah-face {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
     }
   }
   :is(#ah-system, body)
-    :is(.ah-button, .ah-linkbutton, .primary):focus-visible:not(:disabled) {
+    :is(.ah-button, .primary):not(.secondary, :disabled, #mark):active {
+    background-color: var(--color-pressed);
+    color: #fff;
+  }
+  :is(.ah-button, .primary):active::before {
+    visibility: hidden;
+  }
+  @media (hover: hover) {
+    :is(#ah-system, body) .ah-linkbutton:hover:not(:disabled) {
+      --ah-press: -2px;
+    }
+  }
+  :is(#ah-system, body) .ah-linkbutton:focus-visible:not(:disabled) {
     --ah-press: -2px;
   }
   :is(#ah-system, body)

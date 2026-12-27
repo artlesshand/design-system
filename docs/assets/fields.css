@@ -140,6 +140,6 @@ input::file-selector-button {
       color var(--motion-fast) var(--motion-ease);
   }
   .ah-field:focus-within > :is(label, span:first-child) {
-    translate: 0 -2px;
+    translate: 0 calc(-1 * var(--travel-field));
   }
 }

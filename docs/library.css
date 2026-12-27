@@ -2024,7 +2024,7 @@ html[data-theme="dark"] #ah-system .work-art {
   }
   @keyframes answer {
     from {
-      translate: 0 6px;
+      translate: 0 var(--travel-feedback);
     }
   }
   #ah-system :is(.ah-skeleton, .ah-progress) {
