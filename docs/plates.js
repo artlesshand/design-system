@@ -190,7 +190,15 @@
     dialog.showModal();
   }
   all("[data-edition]").forEach(
-    (b) => (b.onclick = () => showArt(b.dataset.edition)),
+    (b) =>
+      (b.onclick = () => {
+        if (b.getAttribute("aria-pressed") === "true") return;
+        showArt(b.dataset.edition);
+        artlessMotion.run(get("#lightbox img"), [
+          { opacity: 0.25 },
+          { opacity: 1 },
+        ]);
+      }),
   );
   get("#close").onclick = () => dialog.close();
   function art(id, mode) {
@@ -243,7 +251,12 @@
     const b = document.createElement("button");
     b.dataset.topic = index;
     b.textContent = label;
-    b.onclick = () => render(index);
+    b.onclick = () => {
+      if (current === index) return;
+      render(index);
+      artlessMotion.enter(pair);
+      artlessMotion.enter(get("#art-question").parentElement);
+    };
     tabs.append(b);
   }
   for (const b of [guide, small]) {

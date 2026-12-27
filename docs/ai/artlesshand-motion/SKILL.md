@@ -16,7 +16,7 @@ Find the state change first. Read the motion section of [DESIGN.md](references/D
 | FLS entrance | Opacity 0 to 1, translateY from 10px to zero | 480ms |
 | FLS panel change | Crossfade two aligned, decoded scenes inside a fixed-size frame | 420ms |
 
-Use the CSS easing paired with each duration. For a disclosure, measure the current rendered height on reversal, cancel any older animation, animate to the new height and restore automatic sizing. Ensure a stale completion handler cannot hide reopened content. Preserve focus on the trigger. Use native keyboard behaviour where possible.
+Use the CSS easing paired with each duration. The [showcase implementation](assets/motion.js) demonstrates single entrances and interruptible disclosures. Load it after the tokens in a standalone HTML page. It handles native summary clicks across the page, so check for an existing handler before integrating it. For a disclosure, measure the current rendered height on reversal, cancel any older animation, animate to the new height and restore automatic sizing. Ensure a stale completion handler cannot hide reopened content. Preserve focus on the trigger. Use native keyboard behaviour where possible.
 
 Respect reduced motion in CSS and script. On a preference change finish active animations and clear timers. Keep manual panel controls available. Pause a playing sequence when offscreen or hidden. Show results and errors immediately.
 

@@ -15,8 +15,8 @@
   width: calc(var(--hand-size) * 2.85);
   height: auto;
 }
-[data-theme="dark"] .ah-identity:not([data-paper="light"]) .signature,
-.ah-identity[data-paper="dark"] .signature {
+[data-theme="dark"] .ah-identity:not([data-paper="light"]) img,
+.ah-identity[data-paper="dark"] img {
   filter: brightness(0) invert(1);
 }
 @media (max-width: 740px) {

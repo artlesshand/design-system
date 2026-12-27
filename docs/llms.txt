@@ -5,7 +5,7 @@
 ## Start here
 
 - [DESIGN.md](https://artlesshand.github.io/design-system/DESIGN.md): Design decisions, component recipes and tokens.
-- [Artlesshand logo](https://artlesshand.github.io/design-system/assets/artlesshand.png): Original hand mark for Artless System.
+- [Artlesshand logo](https://artlesshand.github.io/design-system/assets/hand.svg): Original hand mark for Artless System.
 - [Handwritten name](https://artlesshand.github.io/design-system/assets/farzan-balkani.svg): Farzan Balkani’s lettering, paired with the hand.
 - [Machine-readable index](https://artlesshand.github.io/design-system/ai/manifest.json): Sections, previews, skills and downloads.
 - [Tokens](https://artlesshand.github.io/design-system/ai/tokens.json): JSON equivalent of the design front matter.

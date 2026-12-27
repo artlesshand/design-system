@@ -242,9 +242,9 @@ h1 span {
   background: var(--color-ink);
   color: var(--color-paper);
 }
-.primary:hover {
+.primary:is(:hover, :active) {
   color: white;
-  background: #0000ff;
+  background: var(--color-signature);
 }
 .link {
   text-decoration: underline;
@@ -314,7 +314,6 @@ h2 {
   border-bottom: 2px solid transparent;
 }
 .tabs button[aria-pressed="true"] {
-  border-color: var(--color-link);
   color: var(--color-link);
 }
 .foundation-note,
@@ -974,12 +973,26 @@ footer .ah-identity {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero h1,
+  html {
+    scroll-behavior: smooth;
+  }
+  .hero > *,
   #lightbox[open] {
     animation: page-entrance var(--motion-enter) var(--motion-ease);
   }
-  nav.open {
+  #notice:not(:empty) {
     animation: page-entrance var(--motion-change) var(--motion-ease);
+  }
+  dialog[open]::backdrop {
+    animation: dim var(--motion-change) var(--motion-ease);
+  }
+  @keyframes dim {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 
@@ -1335,4 +1348,62 @@ footer .ah-identity {
     position: relative;
     top: 0;
   }
+}
+
+header,
+.band,
+.bar,
+.stage,
+.motion-viewport,
+.preview-paper,
+.mini,
+.brief :is(select, textarea) {
+  transition:
+    background-color var(--motion-change) var(--motion-ease),
+    border-color var(--motion-change) var(--motion-ease);
+}
+.tabs button,
+.devices button,
+#catalogue button,
+[data-motion],
+.art-modes button {
+  transition-duration: var(--motion-change);
+}
+.tabs button {
+  position: relative;
+}
+.tabs button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--color-link);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-change) var(--motion-ease);
+}
+.tabs button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+.primary:active {
+  background: #1919b0;
+  color: white;
+}
+.link:active,
+summary:active {
+  color: var(--color-link);
+}
+#catalogue summary::after,
+.timing-detail summary::after,
+.doc-specs summary::after {
+  transition: transform var(--motion-change) var(--motion-ease);
+}
+details[open]:is(.timing-detail, .doc-specs) summary::after,
+#catalogue details[open] summary::after {
+  transform: rotate(180deg);
+}
+.art-modes button::before {
+  transition:
+    background-color var(--motion-change) var(--motion-ease),
+    box-shadow var(--motion-change) var(--motion-ease);
 }

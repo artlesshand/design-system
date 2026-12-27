@@ -1,5 +1,6 @@
 """Build and check the portable Artless System kit. Python 3.9+, standard library."""
 import argparse
+from base64 import b64encode
 from hashlib import sha256
 import io
 import json
@@ -184,8 +185,22 @@ def write_kit():
     kit["assets/art-direction.md"] = (ASSETS / "art-direction.md").read_bytes()
     index["artDirection"] = BASE + "assets/art-direction.md"
     kit["assets/artlesshand.png"] = (ASSETS / "artlesshand.png").read_bytes()
-    index["logo"] = BASE + "assets/artlesshand.png"
-    for key, name in (("signature", "farzan-balkani.svg"), ("identityCSS", "identity.css")):
+    # Render only the original ink. Embed the source unchanged so downloads
+    # also work offline, without a second request or a white disc on dark paper.
+    source = b64encode(kit["assets/artlesshand.png"]).decode("ascii")
+    hand = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300">
+  <filter id="ink" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 1  -1 0 0 0 1"/>
+    <feComposite in2="SourceAlpha" operator="in"/>
+    <feComponentTransfer><feFuncA type="linear" slope="1.55"/></feComponentTransfer>
+  </filter>
+  <image width="300" height="300" filter="url(#ink)" xlink:href="data:image/png;base64,{source}"/>
+</svg>
+"""
+    emit(ASSETS / "hand.svg", hand)
+    kit["assets/hand.svg"] = hand.encode()
+    index["logo"] = BASE + "assets/hand.svg"
+    for key, name in (("signature", "farzan-balkani.svg"), ("identityCSS", "identity.css"), ("motionJS", "motion.js")):
         kit["assets/" + name] = (ASSETS / name).read_bytes()
         index[key] = BASE + "assets/" + name
     index["studioButtons"] = BASE + "assets/fls-buttons.css"

@@ -290,7 +290,7 @@ components:
 
 Artless System is Farzan Balkani’s design system for product interfaces, working papers and editorial illustration. The test is a thumbnail. Can you still see the title, the thing being discussed and the next action? Fix scale and space before adding colour.
 
-Pair the [Artlesshand mark](https://artlesshand.github.io/design-system/assets/artlesshand.png) with [Farzan Balkani’s handwritten name](https://artlesshand.github.io/design-system/assets/farzan-balkani.svg). These two images form the entire logo. Keep the lettering blue on light paper and white on dark paper. Use the hand alone for the browser icon. Artless System is the page title.
+Pair the [Artlesshand mark](https://artlesshand.github.io/design-system/assets/hand.svg) with [Farzan Balkani’s handwritten name](https://artlesshand.github.io/design-system/assets/farzan-balkani.svg). These two images form the entire logo. Use one ink for both the hand and the lettering. Both are signature blue (#0000FF) on light paper and white (#FFFFFF) on dark paper. Use the hand alone for the browser icon. Artless System is the page title.
 
 Start with Artless System for personal work. Choose **FLS** for Fractured Light Studios or an explicit studio brief. Keep the project’s content, framework, language and behaviour. The examples demonstrate a visual system. Their copy, client names, numbers and images belong to those examples.
 
@@ -341,7 +341,7 @@ Use the [seven paired studies](https://artlesshand.github.io/design-system/#illu
 
 ## Motion & Micro-interaction
 
-Give a press 120ms, a state change 200ms and a content entrance 280ms. Show the label or result immediately. Keep the trigger stationary while a disclosure opens. Let incoming content settle upward by 8px once. A new selection cancels the previous transition.
+On the landing page, introduce each section once as it enters the viewport. Apply the same motion to a newly selected preview. Give a press 120ms, a state change 200ms and a content entrance 280ms. Show the label or result immediately. Keep the trigger stationary while a disclosure opens. Let incoming content settle upward by 8px once. A new selection cancels the previous transition.
 
 An FLS button changes colour over 160ms and moves its lower edge over 240ms. FLS uses a slower entrance from 10px below and a 420ms crossfade between registered drawings. The studio comic holds each pose for three seconds and its final pose for 4.2 seconds. Apply this pace only to a sequence. Avoid bounce, parallax and permanent loops on reading surfaces.
 
@@ -349,7 +349,7 @@ With reduced motion, show the final state immediately. Keep the same text and fo
 
 ## Voice & Content Strategy
 
-Name the decision. Replace a claim like “A better journey” with the concrete question “Can a return flight and a hotel stay share a calendar?” Use sentence case, short verbs and errors that tell the reader how to recover. Preserve supplied evidence and distinguish an illustrative scenario from reported results. Remove filler and invented endorsements.
+Let the heading tell the story. Remove numbered chapter tags, slash-separated captions and labels that repeat a heading. Use numbers when they help someone follow steps, refer to a proposal clause or compare measurements. Name the decision. Replace a claim like “A better journey” with the concrete question “Can a return flight and a hotel stay share a calendar?” Use sentence case, short verbs and errors that tell the reader how to recover. Preserve supplied evidence and distinguish an illustrative scenario from reported results. Remove filler and invented endorsements.
 
 ## Components
 

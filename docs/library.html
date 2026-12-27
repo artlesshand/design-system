@@ -10,11 +10,11 @@
     </script>
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
     <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
-    <link rel="stylesheet" href="library.css?v=836f14026851" />
+    <link rel="stylesheet" href="library.css?v=dd1ef44309fb" />
     <link rel="stylesheet" href="assets/fls-buttons.css?v=8f18d88a7105" />
     <link rel="stylesheet" href="fls.css?v=17de111e8505" />
-    <link rel="stylesheet" href="assets/identity.css?v=6cf8f2968553" />
-    <link rel="icon" type="image/png" href="assets/artlesshand.png" />
+    <link rel="stylesheet" href="assets/identity.css?v=12e611ae04d6" />
+    <link rel="icon" type="image/svg+xml" href="assets/hand.svg" />
     <link rel="apple-touch-icon" href="assets/artlesshand.png" />
   </head>
   <body>
@@ -26,7 +26,7 @@
           aria-label="Farzan Balkani, Artless System home"
           ><img
             class="hand-mark"
-            src="assets/artlesshand.png"
+            src="assets/hand.svg"
             alt=""
             width="46"
             height="46" /><img
@@ -35,6 +35,8 @@
             alt="Farzan Balkani"
             width="130"
             height="60" /></a
+        ><a href="./#library" hidden class="ah-linkbutton" id="catalogue-link"
+          >Components</a
         ><select aria-label="Preview" id="preview-select">
           <option value="components">Buttons & links</option>
           <option value="forms">Contact form</option>
@@ -149,7 +151,6 @@
           aria-label="Complete contact form pattern"
         >
           <div>
-            <span class="ah-meta">Contact pattern</span>
             <h2 style="margin-top: 16px">Start a conversation.</h2>
             <p>Tell me what you’re building and where you’re stuck.</p>
             <div class="ah-form-caption">
@@ -237,7 +238,8 @@
             >
           </div>
           <p class="ah-small ah-muted">
-            Metadata / Category / Status / Field label
+            Keep the label beside the item it describes. Mark optional fields in
+            words.
           </p>
         </section>
       </section>
@@ -252,7 +254,6 @@
           <section class="ah-section">
             <div class="ah-section-head">
               <h2>Text & selection</h2>
-              <span class="ah-meta">Working controls</span>
             </div>
             <div
               id="ah-error-summary"
@@ -498,7 +499,7 @@
             <span class="ah-identity"
               ><img
                 class="hand-mark"
-                src="assets/artlesshand.png"
+                src="assets/hand.svg"
                 alt=""
                 width="46"
                 height="46" /><img
@@ -582,7 +583,7 @@
                 <span class="ah-identity"
                   ><img
                     class="hand-mark"
-                    src="assets/artlesshand.png"
+                    src="assets/hand.svg"
                     alt=""
                     width="46"
                     height="46" /><img
@@ -680,7 +681,7 @@
             <h3 style="margin-bottom: 20px">Forms & tool navigation</h3>
             <div class="ah-phone">
               <div class="ah-phone-head">
-                <span class="ah-meta">Artless System / Workspace</span>
+                <span class="ah-meta">Workspace</span>
               </div>
               <div class="ah-phone-content">
                 <h2 id="ah-tool-title">New enquiry</h2>
@@ -735,16 +736,16 @@
         <section class="ah-section">
           <div class="ah-grid">
             <div>
-              <h3>120ms / Respond</h3>
-              <p class="ah-muted">Button press, hover and field borders.</p>
+              <h3>Button press</h3>
+              <p class="ah-muted">The button changes colour in 120 ms.</p>
             </div>
             <div>
-              <h3>200ms / Change</h3>
-              <p class="ah-muted">Switches, disclosures and state changes.</p>
+              <h3>Switches and disclosures</h3>
+              <p class="ah-muted">Allow 200 ms to open or close a panel.</p>
             </div>
             <div>
-              <h3>280ms / Enter</h3>
-              <p class="ah-muted">A note arrives with 8px of travel.</p>
+              <h3>Page entrance</h3>
+              <p class="ah-muted">The headline rises 8px in 280 ms.</p>
             </div>
             <div>
               <h3>Ease out</h3>
@@ -884,7 +885,6 @@
         <section class="ah-section">
           <div class="ah-section-head">
             <h2>Tables & accordion</h2>
-            <span class="ah-meta">Spacing / tables / disclosure</span>
           </div>
           <div class="ah-space">
             <div><span style="height: 4px"></span>4</div>
@@ -906,12 +906,12 @@
             <tbody>
               <tr>
                 <td>Heading</td>
-                <td>23 / 17 / 13 pt</td>
-                <td>48–72 / 32 / 22 px</td>
+                <td>23, 17 and 13 pt</td>
+                <td>48–72, 32 and 22 px</td>
               </tr>
               <tr>
                 <td>Body</td>
-                <td>11 pt, Open Sans</td>
+                <td>11 pt, Roboto Serif</td>
                 <td>16–18 px, Open Sans</td>
               </tr>
               <tr>
@@ -953,12 +953,11 @@
       >
         <section class="ah-section">
           <div class="ah-section-head">
-            <h2>Work & evidence</h2>
+            <h2>Work &amp; metrics</h2>
           </div>
           <article class="ah-work">
             <div class="ah-thumb">Aa</div>
             <div>
-              <span class="ah-meta">Alibaba Travels / Design systems</span>
               <h3>Atlas for Alibaba Travels</h3>
               <p class="ah-muted">
                 Reusable patterns for searching and booking travel.
@@ -968,7 +967,7 @@
                 data-go="case"
                 style="margin-top: 14px"
               >
-                Explore the case-study preview
+                Read the case study
               </button>
             </div>
           </article>
@@ -984,7 +983,6 @@
               <span class="ah-tag">Design systems</span>
               <span class="ah-tag">Product leadership</span>
               <div class="ah-note">
-                <span class="ah-meta">Evidence note</span>
                 <p>Keep the scope and source beside every outcome claim.</p>
               </div>
             </div>
@@ -1039,25 +1037,27 @@
         <section class="ah-section">
           <div class="ah-section-head">
             <h2>Typography</h2>
-            <span class="ah-meta">Roboto Serif and Open Sans</span>
           </div>
           <div class="ah-type-row">
             <span class="ah-small ah-muted"
-              >Display / 48–72<br />Roboto Serif 500</span
+              >Display, 48–72px<br />Roboto Serif 500</span
             >
-            <div class="ah-serif" style="font-size: 46px; line-height: 1.15">
+            <div
+              class="ah-serif"
+              style="font-size: clamp(36px, 6vw, 56px); line-height: 1.15"
+            >
               Farzan <em class="ah-blue">Balkani.</em>
             </div>
           </div>
           <div class="ah-type-row">
             <span class="ah-small ah-muted"
-              >Heading / 32<br />Roboto Serif 500</span
+              >Heading, 32px<br />Roboto Serif 500</span
             >
             <h2>Atlas for Alibaba Travels</h2>
           </div>
           <div class="ah-type-row">
             <span class="ah-small ah-muted"
-              >Body / 16–18<br />Open Sans 400</span
+              >Body, 16–18px<br />Open Sans 400</span
             >
             <p style="font-size: 16px; max-width: 55ch">
               Choose an arrival date and a departure date. The price includes
@@ -1065,8 +1065,8 @@
             </p>
           </div>
           <div class="ah-type-row">
-            <span class="ah-small ah-muted">Label / 14<br />Open Sans 600</span
-            ><span class="ah-meta">Selected work / Product strategy</span>
+            <span class="ah-small ah-muted">Label, 14px<br />Open Sans 600</span
+            ><span class="ah-meta">Product strategy</span>
           </div>
         </section>
       </section>
@@ -1081,7 +1081,7 @@
           <span class="ah-identity"
             ><img
               class="hand-mark"
-              src="assets/artlesshand.png"
+              src="assets/hand.svg"
               alt=""
               width="46"
               height="46" /><img
@@ -1098,7 +1098,6 @@
           </div>
         </div>
         <div class="ah-hero">
-          <span class="ah-meta">Product / Design / AI · Dubai</span>
           <h1>Farzan<br /><em class="ah-blue">Balkani.</em></h1>
           <p class="ah-lead">
             I design tools for people booking trips, comparing products and
@@ -1133,15 +1132,11 @@
             src="assets/critique.webp"
           />
           <div>
-            <span class="ah-meta">Digikala / AI commerce</span>
             <h3>A shopping assistant<br />for Digikala</h3>
             <p class="ah-muted">
               How can a conversation help a shopper narrow a long list of
               products down to two or three?
             </p>
-            <span class="ah-tag" style="margin-top: 15px"
-              >Product experience strategy</span
-            >
           </div>
         </article>
         <article class="ah-work">
@@ -1151,7 +1146,6 @@
             src="assets/letterform.webp"
           />
           <div>
-            <span class="ah-meta">Alibaba Travels / Design systems</span>
             <h3>Atlas for<br />Alibaba Travels</h3>
             <p class="ah-muted">
               A library of patterns for the teams designing search and booking.
@@ -1161,7 +1155,7 @@
               data-go="case"
               style="margin-top: 14px"
             >
-              Read the case-study preview
+              Read the case study
             </button>
           </div>
         </article>
@@ -1172,16 +1166,14 @@
             src="assets/proofs.webp"
           />
           <div>
-            <span class="ah-meta">Alibaba Travels / Customer experience</span>
-            <h3>Find the drop.<br />Explain the breakdown.</h3>
+            <h3>CROX for Alibaba Travels</h3>
             <p class="ah-muted">
-              CROX connects funnel behaviour with research and service evidence
-              to guide what happens next.
+              Where do travellers abandon a booking? CROX brings together the
+              steps they took and what they told researchers.
             </p>
           </div>
         </article>
         <div class="ah-banner" id="ah-contact-preview">
-          <span class="ah-meta">Advisory / Embedded leadership</span>
           <h2>Work with me</h2>
           <p class="ah-lead">What are you working on?</p>
           <button class="ah-linkbutton" data-go="forms">
@@ -1189,7 +1181,7 @@
           </button>
         </div>
         <footer class="ah-footer">
-          <span>© 2026 Farzan Balkani</span><span>Dubai / artlesshand.com</span>
+          <span>© 2026 Farzan Balkani</span><span>Dubai</span>
         </footer>
       </section>
       <section
@@ -1203,7 +1195,7 @@
           <span class="ah-identity"
             ><img
               class="hand-mark"
-              src="assets/artlesshand.png"
+              src="assets/hand.svg"
               alt=""
               width="46"
               height="46" /><img
@@ -1215,10 +1207,10 @@
           ><button class="ah-linkbutton" data-go="home">Selected work</button>
         </div>
         <div class="ah-hero">
-          <span class="ah-meta">Alibaba Travels / 2019–2024 / Atlas</span>
           <h1>Atlas for<br /><em class="ah-blue">Alibaba Travels</em></h1>
           <p class="ah-lead">
-            A design system for the teams behind a travel booking service.
+            A shared design system for flight and hotel bookings,
+            <span style="white-space: nowrap">2019–2024.</span>
           </p>
         </div>
         <div class="ah-stats">
@@ -1234,110 +1226,49 @@
             ><span class="ah-small">Implementation effort</span>
           </div>
         </div>
-        <div class="ah-note">
-          <span class="ah-meta">About this preview</span>
+        <p class="ah-small ah-muted">
+          These figures come from
+          <a href="https://artlesshand.com/">my portfolio</a>. The calendar
+          below is an example of how a shared component could work.
+        </p>
+        <section class="case-story">
+          <h2>Can a flight and a hotel stay share a calendar?</h2>
           <p>
-            The figures above come from the portfolio. The calendar below is a
-            hypothetical example of a design decision.
+            Imagine you fly to Dubai on 12 May and return that evening. The
+            airline needs to let you select 12 May twice. A hotel that requires
+            an overnight stay has to offer 13 May as the earliest checkout.
           </p>
-        </div>
-        <div class="ah-case-grid">
-          <aside><span class="ah-meta">01 / The question</span></aside>
-          <div>
-            <h2>Can two bookings share a calendar?</h2>
-            <p>
-              Take a hotel stay and a return flight. Both ask the traveller for
-              two dates. A flight can return the same day. A hotel booking
-              usually needs at least one night.
-            </p>
-            <p>
-              What should the calendar handle for everyone, and what should each
-              booking team decide?
-            </p>
-          </div>
-        </div>
-        <div
-          class="ah-diagram"
-          aria-label="Design system structure: foundations, components, journeys"
-        >
-          <div>
-            <span class="ah-meta">01</span><b>Foundations</b
-            ><span class="ah-small">Type, colour, space</span>
-          </div>
-          <div>
-            <span class="ah-meta">02</span><b>Components</b
-            ><span class="ah-small">Shared interaction patterns</span>
-          </div>
-          <div>
-            <span class="ah-meta">03</span><b>Journeys</b
-            ><span class="ah-small">Consistent product experiences</span>
-          </div>
-        </div>
-        <div class="ah-case-grid">
-          <aside><span class="ah-meta">02 / The approach</span></aside>
-          <div>
-            <h2>One calendar, two rules</h2>
-            <p>
-              The calendar can share keyboard controls, focus order and the blue
-              highlight for a selected date. The booking flow supplies the
-              earliest valid end date.
-            </p>
-            <div class="ah-note">
-              <p
-                class="ah-serif"
-                style="font-size: 25px; line-height: 1.5; margin: 0"
-              >
-                A traveller selects 12 May. Can they select 12 May again?
-              </p>
-              <span class="ah-small ah-muted"
-                >Illustrative test for a date range</span
-              >
-            </div>
-          </div>
-        </div>
-        <div class="ah-case-grid">
-          <aside><span class="ah-meta">03 / Evidence</span></aside>
-          <div>
-            <h2>Reading the figures</h2>
-            <p>
-              Each outcome should be accompanied by its baseline, measurement
-              period and rollout scope. This keeps the story useful to people
-              assessing the work.
-            </p>
-            <table class="ah-table">
-              <thead>
-                <tr>
-                  <th>Outcome</th>
-                  <th>Context to include</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Conversion</td>
-                  <td>Journey, cohort and comparison period</td>
-                </tr>
-                <tr>
-                  <td>Design-cycle time</td>
-                  <td>Workflow and before/after definition</td>
-                </tr>
-                <tr>
-                  <td>Implementation effort</td>
-                  <td>Scope and estimation method</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="ah-banner">
-          <span class="ah-meta">Continue the conversation</span>
-          <h2>More selected work</h2>
-          <button class="ah-button" data-go="home">
-            Back to the homepage preview
-          </button>
-        </div>
+          <table class="ah-table">
+            <thead>
+              <tr>
+                <th scope="col">Booking</th>
+                <th scope="col">Start date</th>
+                <th scope="col">Earliest end date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Flight</th>
+                <td>12 May</td>
+                <td>12 May</td>
+              </tr>
+              <tr>
+                <th scope="row">Hotel</th>
+                <td>12 May</td>
+                <td>13 May</td>
+              </tr>
+            </tbody>
+          </table>
+          <h2>What belongs in the calendar?</h2>
+          <p>
+            The calendar handles the arrow keys, keeps the selected date in
+            focus and highlights it in blue. Each booking team sets the earliest
+            end date. That one setting lets both teams use the same calendar.
+          </p>
+        </section>
         <footer class="ah-footer">
-          <span>Atlas / Case study layout proposal</span
-          ><span>Farzan Balkani</span>
+          <button class="ah-linkbutton" data-go="home">More work</button>
+          <span>Farzan Balkani</span>
         </footer>
       </section>
       <section
@@ -1515,10 +1446,10 @@
               <tr>
                 <td>Motion</td>
                 <td>
-                  120 / 200 / 280ms; shared easing; entrance and state
-                  transitions
+                  Presses take 120 ms, state changes 200 ms and entrances 280
+                  ms.
                 </td>
-                <td>Same rules; reduced-motion support</td>
+                <td>Reduced motion shows the final state immediately.</td>
               </tr>
             </tbody>
           </table>
@@ -1551,7 +1482,8 @@
         </footer>
       </section>
     </main>
-    <script src="library.js?v=88f16aa0b6ce"></script>
-    <script src="fls.js?v=816be254640d"></script>
+    <script src="assets/motion.js?v=d4e781b83e1d"></script>
+    <script src="library.js?v=0c2e96438ed5"></script>
+    <script src="fls.js?v=f422813f3c50"></script>
   </body>
 </html>

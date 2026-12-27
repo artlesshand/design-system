@@ -1,0 +1,100 @@
+// Keep content visible without JavaScript. Only animate a change as it happens.
+const artlessMotion = (() => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const style = getComputedStyle(document.documentElement);
+  const active = new Map();
+  const goals = new WeakMap();
+  const prop = (key) => style.getPropertyValue("--" + key).trim();
+  function cancel(node) {
+    active.get(node)?.cancel();
+    active.delete(node);
+  }
+  function run(node, frames, token = "change", done) {
+    cancel(node);
+    const duration = parseFloat(prop("motion-" + token));
+    if (reduced.matches || !duration || !node.animate) {
+      done?.();
+      return;
+    }
+    const animation = node.animate(frames, {
+      duration,
+      easing: prop(token === "reveal" ? "ease-reveal" : "motion-ease"),
+    });
+    active.set(node, animation);
+    animation.onfinish = () => {
+      if (active.get(node) !== animation) return;
+      active.delete(node);
+      done?.();
+    };
+  }
+  function enter(node, studio = false) {
+    run(
+      node,
+      [
+        {
+          opacity: studio ? 0 : 0.25,
+          transform: studio ? "translateY(10px)" : "translateY(8px)",
+        },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      studio ? "reveal" : "enter",
+    );
+  }
+  function once(nodes) {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        enter(entry.target, entry.target.matches(".studio"));
+      }
+    });
+    nodes.forEach((node) => observer.observe(node));
+  }
+  // Measure both natural heights. A second click starts at the visible height.
+  function disclose(node, open, animate = true) {
+    const native = node.tagName === "DETAILS";
+    const display = (on) => {
+      if (native) node.open = on;
+      else node.hidden = !on;
+    };
+    const start = node.getBoundingClientRect().height;
+    cancel(node);
+    goals.delete(node);
+    node.style.overflow = "";
+    display(open);
+    if (!animate || reduced.matches) return;
+    const end = node.getBoundingClientRect().height;
+    if (Math.abs(end - start) < 1) return;
+    display(true);
+    goals.set(node, open);
+    node.style.overflow = "hidden";
+    run(
+      node,
+      [{ height: start + "px" }, { height: end + "px" }],
+      "change",
+      () => {
+        goals.delete(node);
+        display(open);
+        node.style.overflow = "";
+      },
+    );
+  }
+  document.addEventListener("click", (e) => {
+    const details = e.target.closest("summary")?.parentElement;
+    if (
+      !details ||
+      details.tagName !== "DETAILS" ||
+      e.defaultPrevented ||
+      e.target.closest("a,button,input")
+    )
+      return;
+    e.preventDefault();
+    disclose(details, !(goals.get(details) ?? details.open));
+  });
+  reduced.addEventListener("change", () => {
+    if (reduced.matches)
+      for (const animation of active.values()) animation.finish();
+  });
+  return { run, enter, once, disclose, cancel };
+})();

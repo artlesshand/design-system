@@ -3,32 +3,7 @@
     q = (s) => r.querySelector(s),
     qa = (s) => [...r.querySelectorAll(s)];
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function enter(el) {
-    if (!reduced())
-      el.animate(
-        [
-          { opacity: 0, transform: "translateY(8px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" },
-      );
-  }
-
-  qa("details").forEach((d) =>
-    d.addEventListener("toggle", () => {
-      if (d.open && !reduced()) {
-        const p = d.querySelector("p");
-        if (p)
-          p.animate(
-            [
-              { opacity: 0, transform: "translateY(-4px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" },
-          );
-      }
-    }),
-  );
+  const enter = artlessMotion.enter;
   q("#ah-reveal").onclick = () => {
     const i = q("#ah-password"),
       show = i.type === "password";
@@ -318,80 +293,8 @@
       });
     return anim;
   }
-  function arrival(el) {
-    play(
-      el,
-      [
-        { opacity: 0.25, transform: "translateY(8px)" },
-        { opacity: 1, transform: "translateY(0)" },
-      ],
-      { duration: 280 },
-    );
-  }
-  root.ahArrival = arrival;
-  root.ahReveal = (el, open) => {
-    const previous = running.get(el);
-    const start = el.hidden ? 0 : el.getBoundingClientRect().height;
-    if (previous) previous.cancel();
-    el.hidden = false;
-    el.style.height = "auto";
-    const end = open ? el.getBoundingClientRect().height : 0;
-    if (reduce.matches) {
-      el.hidden = !open;
-      el.style.height = "";
-      el.style.overflow = "";
-      return;
-    }
-    el.style.overflow = "hidden";
-    const a = play(
-      el,
-      [
-        { height: start + "px", opacity: open ? 0.35 : 1 },
-        { height: end + "px", opacity: open ? 1 : 0 },
-      ],
-      { duration: 200 },
-    );
-    a.finished
-      .then(() => {
-        el.hidden = !open;
-        el.style.height = "";
-        el.style.overflow = "";
-      })
-      .catch(() => {});
-  };
-  root.querySelectorAll("details").forEach((d) => {
-    const summary = d.querySelector("summary");
-    let goal = d.open;
-    summary.addEventListener("click", (e) => {
-      e.preventDefault();
-      goal = !goal;
-      const start = d.getBoundingClientRect().height;
-      const previous = running.get(d);
-      if (previous) previous.cancel();
-      d.open = true;
-      d.style.height = "auto";
-      const end = goal
-        ? d.getBoundingClientRect().height
-        : summary.getBoundingClientRect().height + 2;
-      if (reduce.matches) {
-        d.open = goal;
-        d.style.height = "";
-        d.style.overflow = "";
-        return;
-      }
-      d.style.overflow = "hidden";
-      const a = play(d, [{ height: start + "px" }, { height: end + "px" }], {
-        duration: 200,
-      });
-      a.finished
-        .then(() => {
-          d.open = goal;
-          d.style.height = "";
-          d.style.overflow = "";
-        })
-        .catch(() => {});
-    });
-  });
+  const arrival = artlessMotion.enter;
+  root.ahReveal = (el, open) => artlessMotion.disclose(el, open);
   root.addEventListener("change", (e) => {
     if (e.target.matches(".ah-choice input:not(.ah-switch)"))
       play(e.target, [{ transform: "scale(.85)" }, { transform: "scale(1)" }], {
@@ -503,7 +406,16 @@
   picker.value =
     new URLSearchParams(location.search).get("view") || "components";
   if (!picker.value) picker.selectedIndex = 0;
-  get("#ah-" + picker.value).hidden = false;
+  const page = get("#ah-" + picker.value);
+  page.hidden = false;
+  if (page.querySelector(".ah-site-nav .ah-identity")) {
+    get(".ah-top .ah-identity").hidden = true;
+    get("#catalogue-link").hidden = false;
+  }
+  artlessMotion.enter(page);
+  artlessMotion.once(
+    page.querySelectorAll(".case-story, .ah-work, .ah-banner"),
+  );
   document.title = picker.selectedOptions[0].textContent + " — Artless System";
   picker.onchange = () => navigate(picker.value);
   document.querySelectorAll("[data-go]").forEach(

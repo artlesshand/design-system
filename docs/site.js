@@ -5,13 +5,37 @@ const setPressed = (selector, active) =>
     button.setAttribute("aria-pressed", String(button === active)),
   );
 const menu = get("#menu");
-function openMenu(open) {
+const nav = get("#nav");
+const narrowNav = matchMedia("(max-width:1090px)");
+function openMenu(open, instant = false) {
+  if (!instant && open === (menu.getAttribute("aria-expanded") === "true"))
+    return;
   menu.setAttribute("aria-expanded", String(open));
   menu.textContent = open ? "Close" : "Menu";
-  get("#nav").classList.toggle("open", open);
+  const current = nav.classList.contains("open") ? getComputedStyle(nav) : null;
+  const from = current && {
+    opacity: current.opacity,
+    clipPath: current.clipPath === "none" ? "inset(0)" : current.clipPath,
+  };
+  artlessMotion.cancel(nav);
+  nav.inert = narrowNav.matches && !open;
+  if (instant || !narrowNav.matches) {
+    nav.classList.remove("open");
+    return;
+  }
+  nav.classList.add("open");
+  const frames = [
+    { opacity: 0, clipPath: "inset(0 0 100% 0)" },
+    { opacity: 1, clipPath: "inset(0 0 0% 0)" },
+  ];
+  artlessMotion.run(
+    nav,
+    [from || frames[0], frames[open ? 1 : 0]],
+    "change",
+    () => nav.classList.toggle("open", open),
+  );
 }
 menu.onclick = () => openMenu(menu.getAttribute("aria-expanded") !== "true");
-const nav = get("#nav");
 nav.onclick = () => openMenu(false);
 document.addEventListener("click", (event) => {
   if (!event.target.closest("header")) openMenu(false);
@@ -29,15 +53,13 @@ menu.addEventListener("keydown", (event) => {
   if (
     event.key === "Tab" &&
     !event.shiftKey &&
-    nav.classList.contains("open")
+    menu.getAttribute("aria-expanded") === "true"
   ) {
     event.preventDefault();
     nav.querySelector("a").focus();
   }
 });
-matchMedia("(min-width:1091px)").addEventListener("change", () =>
-  openMenu(false),
-);
+narrowNav.addEventListener("change", () => openMenu(false, true));
 const chapters = all("#nav a").map((link) => [link, get(link.hash)]);
 const header = get("header");
 let activeLink,
@@ -81,10 +103,12 @@ all("[data-panel]").forEach((b) => {
   b.setAttribute("aria-controls", b.dataset.panel);
   get("#" + b.dataset.panel).hidden = b.getAttribute("aria-pressed") !== "true";
   b.onclick = () => {
+    if (b.getAttribute("aria-pressed") === "true") return;
     setPressed("[data-panel]", b);
     all("[data-panel]").forEach(
       (x) => (get("#" + x.dataset.panel).hidden = x !== b),
     );
+    artlessMotion.enter(get("#" + b.dataset.panel));
   };
 });
 const palette = [
@@ -162,19 +186,23 @@ for (const px of [4, 8, 12, 16, 24, 32, 48, 64])
     "beforeend",
     '<div><i style="height:' + px + 'px"></i>' + px + "px</div>",
   );
-for (const [ms, example] of [
-  [120, "Button press"],
-  [200, "Selection and disclosure"],
-  [280, "Content entrance"],
+for (const [token, example] of [
+  ["fast", "Button press"],
+  ["change", "Selection and disclosure"],
+  ["enter", "Content entrance"],
 ]) {
   get(".timings").insertAdjacentHTML(
     "beforeend",
     "<article><b>" +
-      ms +
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--time-" + token,
+        ),
+      ) +
       " ms</b>" +
       example +
       '<i data-time="' +
-      ms +
+      token +
       '"></i></article>',
   );
 }
@@ -183,10 +211,11 @@ get("#replay").onclick = () => {
   get("#motion-note").textContent = reduce ? "Reduced motion is active." : "";
   if (!reduce)
     all("[data-time]").forEach((el) =>
-      el.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
-        duration: Number(el.dataset.time),
-        easing: "cubic-bezier(.2,.8,.2,1)",
-      }),
+      artlessMotion.run(
+        el,
+        [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+        el.dataset.time,
+      ),
     );
 };
 get("#timing").addEventListener("toggle", (e) => {
@@ -241,12 +270,14 @@ const browse = get("#browse"),
   choices = get("#choices"),
   search = get("#search");
 const compactCatalogue = matchMedia("(max-width:900px)");
-function showChoices(open) {
+function showChoices(open, animate = false) {
   browse.setAttribute("aria-expanded", String(open));
   browse.lastElementChild.textContent = open ? "Close" : "Browse";
-  choices.hidden = compactCatalogue.matches && !open;
+  choices.inert = compactCatalogue.matches && !open;
+  artlessMotion.disclose(choices, !choices.inert, animate);
 }
-browse.onclick = () => showChoices(choices.hidden);
+browse.onclick = () =>
+  showChoices(browse.getAttribute("aria-expanded") !== "true", true);
 compactCatalogue.addEventListener("change", () => showChoices(false));
 showChoices(false);
 const groups = [];
@@ -279,9 +310,11 @@ function filter() {
   for (const item of items) item.hidden = !item.dataset.terms.includes(query);
   for (const group of groups) {
     group.hidden = !group.querySelector("button:not([hidden])");
-    group.open = query
-      ? !group.hidden
-      : !!group.querySelector('[aria-pressed="true"]');
+    artlessMotion.disclose(
+      group,
+      query ? !group.hidden : !!group.querySelector('[aria-pressed="true"]'),
+      false,
+    );
   }
   get("#empty").hidden = items.some((b) => !b.hidden);
 }
@@ -290,7 +323,7 @@ choices.onkeydown = (e) => {
   search.value = "";
   filter();
   if (compactCatalogue.matches) {
-    showChoices(false);
+    showChoices(false, true);
     browse.focus();
   } else search.focus();
 };
@@ -390,7 +423,10 @@ fitPreview();
         examples[kind];
     get("#get-skill").href = "ai/" + skill + ".zip";
   }
-  task.onchange = selectSkill;
+  task.onchange = () => {
+    selectSkill();
+    artlessMotion.enter(promptBox);
+  };
   promptBox.oninput = () => drafts.set(task.value, promptBox.value);
   selectSkill();
   get("#copy-prompt").onclick = async () => {
@@ -409,3 +445,10 @@ fitPreview();
     }
   };
 })();
+
+// Observe the content, leaving sticky navigation and the preview controls stationary.
+artlessMotion.once(
+  all(
+    ".dna, .section-title, .motion-lab, .examples, .paper-pair, #art-pair, .gallery, .duet .print, #ai > div",
+  ),
+);

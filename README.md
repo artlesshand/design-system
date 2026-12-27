@@ -1,4 +1,4 @@
-<img src="docs/assets/artlesshand.png" width="46" alt=""> <img src="docs/assets/farzan-balkani.svg" width="130" alt="Farzan Balkani">
+<img src="docs/assets/hand.svg" width="46" alt=""> <img src="docs/assets/farzan-balkani.svg" width="130" alt="Farzan Balkani">
 
 # Artless System
 
@@ -32,7 +32,7 @@ Rebuild after changing tokens, guide text, previews or skills with `python3 scri
 - **[Motion](https://artlesshand.github.io/design-system/#motion)** — Try six examples at normal speed, quarter speed or with instant changes. A system preference for reduced motion takes priority.
 - **[FLS](https://artlesshand.github.io/design-system/#fls)** — Compare a single headline in both styles and step through three frames from the [studio homepage](https://fls.ae/). Raleway, #0432FF, #FF4B23 and the 480ms entrance and 420ms crossfade belong to this variation. Try the [six button treatments](https://artlesshand.github.io/design-system/#fls-buttons) or download the [studio CSS](docs/assets/fls-buttons.css).
 
-- **Foundations** — Download the [hand](docs/assets/artlesshand.png) and [handwritten name](docs/assets/farzan-balkani.svg), copy colour values, check link contrast, typeset a sample and replay the motion timings.
+- **Foundations** — Download the [hand](docs/assets/hand.svg) and [handwritten name](docs/assets/farzan-balkani.svg), copy colour values, check link contrast, and typeset a sample.
 - **Components** — Search 16 views, change the preview width or open an example on its own. Try the [form controls](https://artlesshand.github.io/design-system/?view=fields#library), [project tracker](https://artlesshand.github.io/design-system/?view=data#library) and [mobile navigation](https://artlesshand.github.io/design-system/?view=mobile#library).
 - **Templates** — Compare the [homepage](https://artlesshand.github.io/design-system/library.html?view=home), [case study](https://artlesshand.github.io/design-system/library.html?view=case) and [documents](https://artlesshand.github.io/design-system/#documents). Open the editable [working paper](docs/assets/working-paper.docx) or [proposal](docs/assets/proposal.docx) in Word or Google Docs. See the [typesetting guide](docs/assets/documents.md). Both examples use fictional content.
 - **Illustrations** — Compare [seven paired studies](https://artlesshand.github.io/design-system/#illustrations). Toggle construction guides and thumbnails, read the [art direction notes](docs/assets/art-direction.md) or open any of the six drawings to compare and download both editions.

@@ -145,4 +145,5 @@
     controls.append(b);
   }
   controls.firstElementChild.click();
+  artlessMotion.once([host.querySelector(".studio-samples")]);
 })();

@@ -7,9 +7,11 @@ description: Build or restyle responsive Artless System or Fractured Light Studi
 
 Identify the product, the decision on the page and the existing implementation. Reuse the host components and routes. Follow the [design guide](references/DESIGN.md) and map [tokens.css](assets/tokens.css) into the project’s theme layer. In a standalone HTML file, include the variables locally. Set `data-theme="dark"` on the root for dark mode.
 
-Pair the original [hand](assets/artlesshand.png) with [Farzan Balkani’s handwritten name](assets/farzan-balkani.svg) using the [identity styles](assets/identity.css). Use these two images alone in the logo. Keep Artless System as the page title. Keep the host brand on client projects.
+Pair the original [hand](assets/hand.svg) with [Farzan Balkani’s handwritten name](assets/farzan-balkani.svg) using the [identity styles](assets/identity.css). Use these two images alone in the logo. Render both in signature blue on white and both in white on dark backgrounds. The [original PNG](assets/artlesshand.png) is the source for the hand SVG. Keep Artless System as the page title. Keep the host brand on client projects.
 
 ## Build from a real task
+
+- Write a descriptive heading. Drop numbered chapter tags and slash-separated labels that repeat it.
 
 - Choose the dominant action first. Set the title in Roboto Serif 500 and body in Open Sans. Separate sections with space. Keep the secondary action quiet. An explicit FLS brief uses Raleway and the studio inks. Keep the label upright.
 - Use semantic colour pairs. A primary button uses ink as its fill and paper as text. Use white text on signature blue for hover. Link text and focus use the theme’s link token. Reserve orange for a tiny detail.

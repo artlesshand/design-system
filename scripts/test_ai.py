@@ -59,6 +59,21 @@ class AgentResources(unittest.TestCase):
             for path in (mark, signature, "assets/identity.css"):
                 self.assertEqual(bundle.read("artlesshand/" + path), (DOCS / path).read_bytes())
 
+    def test_identity_motion_and_headings(self):
+        manifest = json.loads((AI / "manifest.json").read_text())
+        hand = (DOCS / "assets/hand.svg").read_text()
+        self.assertIn("data:image/png;base64,", hand)
+        self.assertIn('data-paper="dark"] img', (DOCS / "assets/identity.css").read_text())
+        self.assertTrue(manifest["motionJS"].endswith("/assets/motion.js"))
+        for name in ("index", "library"):
+            html = (DOCS / (name + ".html")).read_text()
+            self.assertIn('src="assets/motion.js?', html)
+            self.assertNotRegex(html, r">\s*0[1-9]\s*/\s*[A-Za-z]")
+            self.assertEqual(html.count('class="hand-mark"'), html.count('src="assets/hand.svg"'))
+        with ZipFile(AI / "artlesshand.zip") as bundle:
+            for name in ("motion.js", "hand.svg"):
+                self.assertEqual(bundle.read("artlesshand/assets/" + name), (DOCS / "assets" / name).read_bytes())
+
     def test_landing_navigation(self):
         page = (DOCS / "index.html").read_text()
         index = json.loads((AI / "manifest.json").read_text())

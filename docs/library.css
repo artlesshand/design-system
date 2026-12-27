@@ -630,6 +630,19 @@
   border-bottom: 1px solid var(--color-border);
   margin-bottom: 56px;
 }
+@media (max-width: 380px) {
+  #ah-system #ah-case .ah-site-nav {
+    gap: 6px;
+    padding: 16px 0;
+    margin-bottom: 24px;
+  }
+  #ah-system #ah-case .ah-identity {
+    --hand-size: 32px;
+  }
+  #ah-system #ah-case .ah-linkbutton {
+    font-size: 14px;
+  }
+}
 #ah-system .ah-site-nav .ah-row {
   gap: 28px;
   font-size: 14px;
@@ -700,32 +713,22 @@
 #ah-system .ah-banner h2 {
   margin: 14px 0 24px;
 }
-#ah-system .ah-case-grid {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 40px;
-  margin: 50px 0;
+#ah-system #ah-case .ah-stats {
+  margin-bottom: 20px;
 }
-#ah-system .ah-case-grid h2 {
-  margin-bottom: 24px;
+#ah-system .case-story {
+  max-width: 66ch;
+  margin: 48px 0;
 }
-#ah-system .ah-case-grid p {
-  margin-bottom: 24px;
+#ah-system .case-story h2 {
+  margin: 44px 0 18px;
+  text-wrap: balance;
 }
-#ah-system .ah-diagram {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  padding: 32px;
-  background: var(--color-surface);
+#ah-system .case-story table {
+  margin-top: 24px;
 }
-#ah-system .ah-diagram > div {
-  border-top: 1px solid var(--color-control);
-  padding-top: 18px;
-}
-#ah-system .ah-diagram b {
-  display: block;
-  margin: 8px 0;
+#ah-system .case-story th {
+  overflow-wrap: normal;
 }
 #ah-system .ah-subnav {
   display: flex;
@@ -959,7 +962,6 @@
     font-size: 16px;
   }
   #ah-system .ah-grid,
-  #ah-system .ah-case-grid,
   #ah-system .ah-form-layout {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -1024,10 +1026,6 @@
   #ah-system .ah-banner {
     padding: 36px 20px;
     margin: 36px -20px 0;
-  }
-  #ah-system .ah-diagram {
-    grid-template-columns: 1fr;
-    padding: 24px;
   }
   #ah-system .ah-pagination .ah-page-numbers {
     display: none;
