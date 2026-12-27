@@ -207,7 +207,10 @@ class AgentResources(unittest.TestCase):
     def test_studio_and_illustrations(self):
         index = json.loads((AI / "manifest.json").read_text())
         self.assertIn("fls", index["views"])
-        self.assertEqual(set(index["illustrations"]), {"shoot", "frames", "camera", "proofs", "letterform", "critique"})
+        self.assertEqual(set(index["illustrations"]), {
+            "shoot", "frames", "camera", "proofs", "letterform", "critique",
+            "carry", "easel", "ink", "crease", "thread", "inspect", "glass", "hang", "reading",
+        })
         with ZipFile(AI / "artlesshand.zip") as bundle:
             for resource in ("artDirection", "studioButtons"):
                 path = "assets/" + Path(index[resource]).name

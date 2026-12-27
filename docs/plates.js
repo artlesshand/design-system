@@ -1,6 +1,51 @@
 (() => {
   // Locations use the native 1536 × 1024 artboard, independent of display size.
   const drawings = {
+    carry: [
+      "Paper delivery",
+      "A woman walks with a roll of paper in the crook of her arm.",
+      "The forearm takes the weight of the roll. The thumb rests on top while the fingers curl underneath.",
+    ],
+    easel: [
+      "The first coat",
+      "A designer steadies a board on an easel and paints a blue rectangle.",
+      "The lower hand wraps around the edge of the board. The upper hand holds the brush close to the bristles.",
+    ],
+    ink: [
+      "Blue ink",
+      "A hand grips an orange handle as a roller lays down blue ink.",
+      "Follow the thumb up the orange handle. The black frame divides the pressure between the two ends of the cylinder.",
+    ],
+    crease: [
+      "The fold",
+      "Two hands press down the flap of a blue envelope.",
+      "The fingers of the left hand spread across the sheet. Two fingertips on the right meet at the edge of the flap.",
+    ],
+    thread: [
+      "The last stitch",
+      "A bookbinder draws orange thread through the spine of a blue book.",
+      "The stitches follow the spine until the thread turns towards the fingertips. A slack curve here would change the action.",
+    ],
+    inspect: [
+      "Checking the proof",
+      "A printer steadies a black loupe over a blue halftone print.",
+      "A narrow gap separates the nose from the glass. The fingertip touches the base of the loupe just above the dots.",
+    ],
+    glass: [
+      "Through the loupe",
+      "A printer’s loupe magnifies blue dots on a proof.",
+      "The blue dots grow in the lens. A white reflection crosses the glass and a second one breaks where the barrel flares.",
+    ],
+    hang: [
+      "Hanging the print",
+      "One designer tapes a blue poster in place while another checks its top edge.",
+      "The left hand holds the corner level. The other reaches for the tape. Across the sheet, the second designer checks their alignment.",
+    ],
+    reading: [
+      "Reading copy",
+      "A woman sits on a bench with a blue booklet open in her hands.",
+      "Her elbow rests on the nearer knee. The two shoes sit flat, one a little ahead of the other.",
+    ],
     shoot: [
       "The photographer",
       "A photographer kneels, holding a camera to his eye.",
@@ -32,9 +77,8 @@
       "One figure extends her hand. The other folds his arms. Leave enough space beside the poster for both gestures to read.",
     ],
   };
-  const lessons = [
-    [
-      "Weight",
+  const studio = {
+    Weight: [
       "Foot, knee and seat",
       "Start at the floor. Check which foot is carrying weight before drawing the trouser folds.",
       [
@@ -51,8 +95,7 @@
       ],
       "Cover the stool or the photographer’s front foot. If the figure starts to float, that support belongs in the composition.",
     ],
-    [
-      "Hands",
+    Hands: [
       "The grip",
       "Place the thumb and index finger against the paper. Group the fingers that curl behind it.",
       [
@@ -69,8 +112,7 @@
       ],
       "At thumbnail size, check which side of the object the thumb is on. If it looks glued to the surface, restore the overlap before drawing a nail.",
     ],
-    [
-      "Gaze",
+    Gaze: [
       "The line of sight",
       "Draw a line from the brow to the object. If it misses, adjust the head before adding detail to the eye.",
       [
@@ -87,8 +129,7 @@
       ],
       "Cover the eyes. The tilt of the head and the direction of the hand should still tell you what matters.",
     ],
-    [
-      "Cloth & shoes",
+    "Cloth & shoes": [
       "The knee and the crease",
       "The contour follows the curve of the knee. Inside it, a long triangle marks the fold.",
       [
@@ -105,8 +146,7 @@
       ],
       "Trace the outside edge with one finger. Let it bend around the knee. Keep the hard zigzags for the creases.",
     ],
-    [
-      "Colour",
+    Colour: [
       "The clip and the film label",
       "In both drawings the only orange belongs to a small object you could pick up.",
       [
@@ -123,8 +163,7 @@
       ],
       "Cover the orange detail. You should still be able to see which sheet is moving and where the strap passes behind the film.",
     ],
-    [
-      "Scale",
+    Scale: [
       "One camera at two sizes",
       "At arm’s length the strap identifies the camera. Up close, the lens takes up much of the picture.",
       [
@@ -141,8 +180,7 @@
       ],
       "Switch to thumbnails. The lens should still read as glass even when the individual dots on the grip disappear.",
     ],
-    [
-      "Dark paper",
+    "Dark paper": [
       "White cuts on black",
       "Compare the photographer’s hair, cuff and heel. A few white marks keep them visible against black.",
       [
@@ -161,7 +199,143 @@
       ],
       "Compare the face, lens and blue trousers across both editions. A global colour inversion would change all three. Redraw only the edges that disappear.",
     ],
-  ];
+  };
+  // Each topic pairs two studies. Only the paper comparison forces an edition.
+  const printShop = {
+    Weight: [
+      "Mid-stride and at rest",
+      "Start at the heels. One figure has just taken a step. The other can keep working without moving either foot.",
+      [
+        "carry",
+        "Pushing off",
+        "The back toe still touches the ground as the front foot lands. Her free arm swings back to balance the roll.",
+        "M482 915 Q543 1004 587 1004 H665 M775 1006 H986",
+      ],
+      [
+        "easel",
+        "Standing at the easel",
+        "His hips stay between his feet. A small bend at the elbow lets him reach the paper without leaning over the stand.",
+        "M724 994 H852 M868 1011 H1005 M881 412 V980",
+      ],
+      "Hide the top half of each drawing. Which foot could you lift without changing the pose?",
+    ],
+    Hands: [
+      "Pressing and pulling",
+      "In both drawings the left hand holds the paper still. The right hand tells you what happens next.",
+      [
+        "crease",
+        "Pressure at the fold",
+        "The left hand spreads the sheet flat. On the right, the index and middle fingers press together just across the edge of the flap.",
+        "M325 342 Q484 221 658 351 M778 350 Q836 229 940 340",
+      ],
+      [
+        "thread",
+        "Tension at the stitch",
+        "The right thumb meets the tip of the index finger. The remaining fingers hang below the thread, with a gap between each tip.",
+        "M1040 250 Q963 340 1045 405 M665 297 Q606 367 731 385",
+      ],
+      "Look at the space between thumb and forefinger. It stays open as the hand presses and closes as the hand pulls.",
+    ],
+    Gaze: [
+      "From a distance and up close",
+      "The tilt of a head can point to a whole edge or a spot as small as a dot.",
+      [
+        "hang",
+        "Checking the top edge",
+        "Her chin lifts towards the tape. His gaze comes in from the opposite side. Keep the top edge clear between them.",
+        "M351 196 L760 64 L1200 133",
+      ],
+      [
+        "inspect",
+        "Checking the ink",
+        "The brow slopes down towards the loupe. Leave a sliver of space between nose and rim so the two profiles stay separate.",
+        "M949 470 L1063 607 V832",
+      ],
+      "Trace the gaze before adding a pupil. At thumbnail size the angle of the face has to do most of the work.",
+    ],
+    Colour: [
+      "Where the orange goes",
+      "A small patch of orange can locate a grip. A thinner stroke can carry the eye across a wider space.",
+      [
+        "ink",
+        "Inside the grip",
+        "A narrow strip of orange shows between the thumb and the knuckles. Keep the wrist in line with the middle of the roller.",
+        "M697 446 V636 M831 449 V573 M655 422 H886",
+      ],
+      [
+        "thread",
+        "Along the spine",
+        "The orange stitches break the blue edge at regular intervals. The final stitch leaves the book and crosses the gap to the hand.",
+        "M402 218 L708 296 H1004",
+      ],
+      "Switch to thumbnails. The orange grip on the roller should still be visible. On the book, look for the thread stretched across the gap before you count the stitches.",
+    ],
+    Scale: [
+      "What the printer sees",
+      "Follow the dots from the proof into the glass. The second view needs a different angle to show the effect of the lens.",
+      [
+        "inspect",
+        "At the desk",
+        "One fingertip steadies the loupe. A slim blue oval inside the rim tells us the lens is clear.",
+        "M947 582 Q1061 512 1187 583 M873 845 Q934 871 984 835",
+      ],
+      [
+        "glass",
+        "Through the lens",
+        "From above, the rim opens out. The small dots below the foot of the loupe become broad discs inside it.",
+        "M359 847 L645 281 M286 847 a73 52 0 1 0 146 0 a73 52 0 1 0 -146 0 M586 281 a59 50 0 1 0 118 0 a59 50 0 1 0 -118 0",
+      ],
+      "Compare the orange corner and the blue dots. The corner tells you it’s the same proof. The change in dot size tells you what the glass does.",
+    ],
+    "Dark paper": [
+      "Letting the easel disappear",
+      "The paper and the trousers hold their colour. Watch what happens to the support under the board.",
+      [
+        "easel",
+        "On white",
+        "Three black legs hold up the ledge. The gap between the two on the left makes the angle of the easel easy to see.",
+        "M375 986 L516 363 M565 541 L623 986 M680 530 L770 935",
+        "light",
+      ],
+      [
+        "easel",
+        "On black",
+        "A few white cuts pick out the stand. The hand and the white margin of the board still meet just above the ledge.",
+        "M394 944 L469 574 M445 798 H601 M683 521 L749 903",
+        "dark",
+      ],
+      "Look below the board. How much of the stand can disappear before the paper starts to float?",
+    ],
+    "Cloth & shoes": [
+      "From hip to hem",
+      "Compare the straight leg with the bent knee. The folds change direction where the fabric pulls tight.",
+      [
+        "carry",
+        "The trailing leg",
+        "A long diagonal fold follows the back calf. The cut on the front leg runs almost vertically down to the planted foot.",
+        "M565 843 L682 707 M836 717 L838 915 M537 900 L624 943",
+      ],
+      [
+        "reading",
+        "The bent knee",
+        "Two folds meet at the knee. A dark wedge under the near cuff shows its thickness just above the ankle.",
+        "M611 660 L796 521 L864 829 M723 919 Q787 892 900 874",
+      ],
+      "Compare the gap between the cuffs. It opens high on the walking figure and much lower on the reader.",
+    ],
+  };
+  // Cropped subjects should meet the frame. Keep breathing room around whole figures.
+  const fullBleed = new Set([
+    "crease",
+    "thread",
+    "inspect",
+    "glass",
+    "ink",
+    "hang",
+  ]);
+  const series = { print: printShop, studio };
+  const topics = Object.keys(studio);
+  let collection = printShop;
   const tabs = get("#art-topics"),
     pair = get("#art-pair"),
     guide = get("#art-guides"),
@@ -206,7 +380,7 @@
   }
   function render(index) {
     current = index;
-    const [, title, intro, first, second, test] = lessons[index];
+    const [title, intro, first, second, test] = collection[topics[index]];
     setPressed("[data-topic]", tabs.children[index]);
     get("#art-question").textContent = title;
     get("#art-intro").textContent = intro;
@@ -216,6 +390,7 @@
       const figure = document.createElement("figure");
       const stage = document.createElement("button");
       stage.className = "art-stage";
+      if (fullBleed.has(id)) stage.classList.add("full-bleed");
       stage.dataset.paper = mode || (dark() ? "dark" : "light");
       stage.setAttribute(
         "aria-label",
@@ -243,7 +418,17 @@
       pair.append(figure);
     }
   }
-  for (const [index, [label]] of lessons.entries()) {
+  for (const button of all("[data-series]")) {
+    button.onclick = () => {
+      const next = series[button.dataset.series];
+      if (collection === next) return;
+      collection = next;
+      setPressed("[data-series]", button);
+      render(current);
+      artlessMotion.refresh(pair);
+    };
+  }
+  for (const [index, label] of topics.entries()) {
     const b = document.createElement("button");
     b.dataset.topic = index;
     b.textContent = label;

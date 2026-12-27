@@ -29,6 +29,8 @@ Use `npm run test:browser -- --project=webkit-phone-dark -g 'wrists'` to isolate
 
 [Playwright](playwright.config.cjs) runs Chromium and WebKit with a 1440 × 960 desktop and a 390 × 820 touch viewport, each in light and dark mode. Layout checks add 320 and 768 pixels. The landing crop also runs at 741 pixels, just above the layout change. [Consistency checks](tests/consistency.spec.cjs) attach screenshots so reviewers can see where the wrists meet the edge of the section.
 
+The illustration checks switch series by keyboard in every topic, decode each study, check the guides and thumbnail state, and match both editions against the download manifest.
+
 The suite checks the landing page, ten guide chapters and the standalone previews with axe. [Browser fixtures](tests/fixtures.cjs) surface uncaught exceptions, console errors and HTTP failures. The interaction tests cover the embedded catalogue as well. Mobile runs use browser emulation. Review changed artwork, actual device input, screen reader output and printed page breaks separately when relevant. Automated checks cannot judge those reliably.
 
 ## Motion checks

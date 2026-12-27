@@ -9,6 +9,10 @@ Look at [Letterform](references/letterform.webp) for the silhouette and [Critiqu
 
 Read the [art direction notes](references/art-direction.md) before choosing a view. Compare the pinch in [Contact strip](references/frames.webp) with the flat palm in [Proofing](references/proofs.webp). For a low stance check the front foot and back knee in [The photographer](references/shoot.webp) and its [dark edition](references/shoot-dark.webp). For an object study see how [Still life](references/camera.webp) separates the glass from the camera body with two changes of tone.
 
+For a walking figure use [Paper delivery](references/carry.webp). Compare the bent knee in [Reading copy](references/reading.webp). Check the easel in [The first coat](references/easel.webp) against its [dark edition](references/easel-dark.webp) to decide which edges can disappear.
+
+For hands compare the pressure in [The fold](references/crease.webp), the pinch in [The last stitch](references/thread.webp) and the grip in [Blue ink](references/ink.webp). Follow the two gazes in [Hanging the print](references/hang.webp). To move from a portrait to an object, compare [Checking the proof](references/inspect.webp) with [Through the loupe](references/glass.webp).
+
 ## Art direction
 
 Name the verb, the prop and the point of contact. Plan the direction of each gaze and where the weight lands. A person passing a sheet needs a receiver, a free edge of paper and two different grips. Preserve natural proportions.

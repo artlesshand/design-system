@@ -447,11 +447,14 @@
   min-height: 56px;
 }
 .art-header {
-  margin: 40px 0 20px;
+  margin: 40px 0 12px;
+}
+.art-controls {
   display: flex;
   justify-content: space-between;
-  align-items: start;
-  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 0 24px;
   flex-wrap: wrap;
 }
 .art-header h3 {
@@ -507,6 +510,9 @@
   aspect-ratio: 3/2;
   padding: 3.3333% 5%;
   background: var(--color-paper);
+}
+.art-stage.full-bleed {
+  padding: 0;
 }
 .art-stage[data-paper="dark"],
 #lightbox img[data-paper="dark"] {
@@ -604,8 +610,7 @@
     min-height: 46px;
   }
   .art-header {
-    margin: 26px 0 14px;
-    gap: 8px;
+    margin: 26px 0 8px;
   }
   #art-pair {
     grid-template-columns: 1fr;

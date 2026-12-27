@@ -96,19 +96,67 @@ test("guide · all chapters fit and interactive targets meet the design tokens",
     }
   }
 });
-test("art direction · paired studies, gallery editions, download and close", async ({
+test("art direction · every topic has two distinct series and keeps its controls", async ({
   page,
+  colorScheme,
 }) => {
   await page.goto("/guide.html#illustrations");
   const topics = page.locator("#art-topics button");
+  const series = page.locator("[data-series]");
+  const pair = page.locator("#art-pair");
   await expect(topics).toHaveCount(7);
+  await expect(series).toHaveCount(2);
+  await expect(series.first()).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#art-guides").click();
+  await page.locator("#art-small").click();
+  const covered = new Set();
   for (const tab of await topics.all()) {
     await tab.click();
-    await expect(tab).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#art-pair figure")).toHaveCount(2);
-    await page.locator("#art-guides").click();
-    await page.locator("#art-small").click();
+    const papers =
+      (await tab.textContent()) === "Dark paper"
+        ? ["light", "dark"]
+        : [colorScheme, colorScheme];
+    const sources = new Set();
+    for (const button of await series.all()) {
+      await button.press("Enter");
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      await expect(tab).toHaveAttribute("aria-pressed", "true");
+      await expect(pair).toHaveClass(/marked/);
+      await expect(pair).toHaveClass(/miniature/);
+      await expect(pair.locator("figure")).toHaveCount(2);
+      await expect(
+        pair.locator(".construction path:first-child[d^='M']"),
+      ).toHaveCount(2);
+      for (const [index, image] of (
+        await pair.locator("img").all()
+      ).entries()) {
+        await image.scrollIntoViewIfNeeded();
+        const src = await image.evaluate(async (img) => {
+          await img.decode();
+          return img.getAttribute("src");
+        });
+        const id = src
+          .split("/")
+          .pop()
+          .replace(/(-dark)?\.webp$/, "");
+        expect(manifest.illustrations[id][papers[index]]).toContain(src);
+        covered.add(id);
+        sources.add(src);
+      }
+    }
+    expect(sources.size).toBe(4);
   }
+  expect([...covered].sort()).toEqual(
+    Object.keys(manifest.illustrations).sort(),
+  );
+  await page.locator("#art-guides").click();
+  await page.locator("#art-small").click();
+  await expect(pair).not.toHaveClass(/marked|miniature/);
+});
+test("art direction · gallery editions, download and close", async ({
+  page,
+}) => {
+  await page.goto("/guide.html#drawings");
   const gallery = page.locator(".gallery button");
   await expect(gallery).toHaveCount(Object.keys(manifest.illustrations).length);
   for (const button of await gallery.all()) {

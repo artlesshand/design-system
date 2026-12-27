@@ -1,6 +1,6 @@
 # Artless System illustration notes
 
-Use the [paired drawings](https://artlesshand.github.io/design-system/guide.html#illustrations) to test a brief. Switch on Guides to see the direction of the gaze, the contact points and the places where the paper shows through. Use Thumbnails to see what survives at 144px.
+Use the [paired drawings](https://artlesshand.github.io/design-system/guide.html#illustrations) to test a brief. Choose Print shop or Studio in any of the seven topics. Switch on Guides to see the direction of the gaze, the contact points and the places where the paper shows through. Use Thumbnails to see what survives at 144px.
 
 ## A brief that an illustrator can draw
 
@@ -17,6 +17,20 @@ Choose the view according to the question.
 | Who is responding? | Critique | One open hand and one folded arm |
 | Which material catches the light? | Still life | Lens crescent, ring break, dotted grip |
 
+## In the print shop
+
+| Question | Drawing | What must stay visible |
+| --- | --- | --- |
+| Which foot is pushing off? | Paper delivery | Lifted back heel and flat front shoe |
+| What steadies the brush? | The first coat | Both soles on the floor, lower hand on the board, bent elbow |
+| Where does the pressure go? | Blue ink | Thumb along the handle, bracket attached at both ends |
+| Which fingers apply pressure? | The fold | Flat left hand, two right fingertips at the edge of the flap |
+| Is the thread taut? | The last stitch | Straight run from the last hole to the pinch |
+| Where is the printer looking? | Checking the proof | Gap between nose and glass, pupil over the rim |
+| How strong is the lens? | Through the loupe | Dots both inside and outside the glass |
+| Is the sheet level? | Hanging the print | Two lifted chins, orange tape, top corners |
+| How does the cloth hang? | Reading copy | Folds at the knee, underside of the hem, two flat shoes |
+
 ## Start with the silhouette
 
 Work at thumbnail size first. Place the head, pelvis and points of support. Leave an opening between the bent arm and the torso wherever the gesture needs to read separately. On a kneeling figure, put the toe and knee on the same baseline before designing the trousers. On a seated figure, draw through the stool to find both hips.
@@ -26,6 +40,8 @@ Use different shoulder widths, hair masses, profiles, stances and clothing to gi
 ## Resolve the contact
 
 For a pinch, place the thumb pad first. The strip disappears behind it. The index finger reappears on the other side. Let the free fingers relax in a group. One gap can explain two fingers. If a grip looks like a mitten, separate the thumb before adding nails or lines across the palm.
+
+For a grip, trace each visible finger back to the palm. Hide a fingertip behind the handle if it wraps out of sight. Check that the tool connects to the surface it works on. In Blue ink, the handle meets a bracket that reaches both ends of the roller. In The last stitch, the thread needs an unbroken path from the spine to the pinch. Check these contacts again on black.
 
 For a shoe, start at the ankle and follow the instep. Keep the toe, heel and the small space beneath the arch. Put a flat shoe on the same plane as the other supports. Let a raised heel expose the direction of the foot. Try deleting laces, trim and the second sole.
 

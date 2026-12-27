@@ -46,7 +46,7 @@
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
     <link rel="stylesheet" href="site.css?v=f18f04287d72" />
     <link rel="stylesheet" href="assets/fields.css?v=41793e3f3706" />
-    <link rel="stylesheet" href="studies.css?v=067b62399af5" />
+    <link rel="stylesheet" href="studies.css?v=3d4d62e57388" />
     <link rel="stylesheet" href="assets/icons.css?v=40679c5807cf" />
     <link rel="stylesheet" href="assets/motion.css?v=67b6f82dfc72" />
     <link rel="stylesheet" href="assets/choices.css?v=fd90e0fcf9b7" />
@@ -551,9 +551,9 @@ Frame</textarea
         <div class="section-title">
           <h2>Illustration</h2>
           <p>
-            I draw the points of contact first. Turn on the guides to see where
-            the photographer rests his elbow or how the designer balances on the
-            stool. <a href="#drawings">Download illustrations</a>
+            I start where the hand meets the paper. Compare the print shop and
+            studio drawings, then turn on the guides to follow each gesture.
+            <a href="#drawings">Download illustrations</a>
           </p>
         </div>
         <div
@@ -563,9 +563,25 @@ Frame</textarea
           aria-label="Art direction"
         ></div>
         <div class="art-header">
-          <div>
-            <h3 id="art-question" aria-live="polite"></h3>
-            <p id="art-intro"></p>
+          <h3 id="art-question" aria-live="polite"></h3>
+          <p id="art-intro"></p>
+        </div>
+        <div class="art-controls">
+          <div class="tabs" role="group" aria-label="Illustration series">
+            <button
+              data-series="print"
+              aria-controls="art-pair"
+              aria-pressed="true"
+            >
+              Print shop
+            </button>
+            <button
+              data-series="studio"
+              aria-controls="art-pair"
+              aria-pressed="false"
+            >
+              Studio
+            </button>
           </div>
           <div class="art-modes" role="group" aria-label="Drawing comparison">
             <button
@@ -816,7 +832,7 @@ Build a project enquiry form. Keep the draft when someone corrects their email a
     <script src="site.js?v=507013bcdc91"></script>
     <script src="guide.js?v=2e48eee2fa32"></script>
     <script src="studies.js?v=d5395041cd49"></script>
-    <script src="plates.js?v=881e98703efe"></script>
+    <script src="plates.js?v=5fdb47ca5d3f"></script>
     <script src="fls.js?v=03ac13d753e9"></script>
     <script src="strip.js?v=1ec1430d34e9"></script>
   </body>

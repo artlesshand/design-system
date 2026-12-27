@@ -152,6 +152,42 @@
     "camera": {
       "light": "https://artlesshand.github.io/design-system/assets/camera.webp",
       "dark": "https://artlesshand.github.io/design-system/assets/camera-dark.webp"
+    },
+    "carry": {
+      "light": "https://artlesshand.github.io/design-system/assets/carry.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/carry-dark.webp"
+    },
+    "easel": {
+      "light": "https://artlesshand.github.io/design-system/assets/easel.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/easel-dark.webp"
+    },
+    "ink": {
+      "light": "https://artlesshand.github.io/design-system/assets/ink.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/ink-dark.webp"
+    },
+    "crease": {
+      "light": "https://artlesshand.github.io/design-system/assets/crease.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/crease-dark.webp"
+    },
+    "thread": {
+      "light": "https://artlesshand.github.io/design-system/assets/thread.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/thread-dark.webp"
+    },
+    "inspect": {
+      "light": "https://artlesshand.github.io/design-system/assets/inspect.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/inspect-dark.webp"
+    },
+    "glass": {
+      "light": "https://artlesshand.github.io/design-system/assets/glass.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/glass-dark.webp"
+    },
+    "hang": {
+      "light": "https://artlesshand.github.io/design-system/assets/hang.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/hang-dark.webp"
+    },
+    "reading": {
+      "light": "https://artlesshand.github.io/design-system/assets/reading.webp",
+      "dark": "https://artlesshand.github.io/design-system/assets/reading-dark.webp"
     }
   }
 }

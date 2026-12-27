@@ -408,7 +408,7 @@ Begin with a gesture that would still read in silhouette. Give the hands a task.
 
 Start with a black top and blue trousers on white. Let the blue run through the leg. Cut narrow white wedges into the cloth where it bends. Keep angular folds inside a natural silhouette. Use the edge between two solid fills for most contours. Save small marks for the gaze, grip and overlaps. In a dark edition, add selective light cuts to separate the figure from the ground. Preserve the skin tone and blue.
 
-Use the [seven paired studies](https://artlesshand.github.io/design-system/guide.html#illustrations) and the [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md). At 144px check the photographer’s stance. At full size compare the two grips on the film and the loss of detail in the camera body as it recedes from view. Change the action, casting and staging for a new commission. Keep the full silhouette visible when fitting art to a phone.
+Use the [print shop and studio studies](https://artlesshand.github.io/design-system/guide.html#illustrations) and the [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md). At 144px compare the stride in Paper delivery with the planted foot in The first coat. Switch to Studio to check the photographer’s stance. At full size compare the two grips on the film and the loss of detail in the camera body as it recedes from view. Change the action, casting and staging for a new commission. Keep the full silhouette visible when fitting art to a phone.
 
 ## Icons
 
