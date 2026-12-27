@@ -11,16 +11,32 @@
     q("#ah-reveal").textContent = show ? "Hide" : "Show";
     q("#ah-reveal").setAttribute("aria-pressed", String(show));
   };
-  q("#ah-search").oninput = (e) => {
-    const found = ["Forms", "Navigation", "Feedback", "Motion"].filter((x) =>
-      x.toLowerCase().includes(e.target.value.toLowerCase()),
-    );
-    q("#ah-search-result").textContent = found.length
-      ? found.join(", ")
-      : "No matching components.";
+
+  const searchComponents = () => {
+    const term = q("#ah-search").value.trim().toLowerCase();
+    const names = qa("#preview-select option")
+      .map((o) => o.textContent.trim())
+      .filter((name) => name.toLowerCase().includes(term));
+    q("#ah-search-result").textContent = term
+      ? names.join(", ") || "No components found."
+      : "Search all " + names.length + " previews.";
   };
+  q("#ah-search").oninput = searchComponents;
+  searchComponents();
   q("#ah-message").oninput = (e) =>
-    (q("#ah-count").textContent = e.target.value.length + " / 300 characters");
+    (q("#ah-count").textContent =
+      300 - e.target.value.length + " characters left");
+  qa("[data-email-state]").forEach((input) => {
+    input.oninput = () => {
+      const valid = input.validity.valid;
+      const hint = q("#" + input.getAttribute("aria-describedby"));
+      input.setAttribute("aria-invalid", String(!valid));
+      hint.className = valid ? "ah-success" : "ah-error";
+      hint.textContent = valid
+        ? "Valid email address."
+        : "Enter a complete email address.";
+    };
+  });
   q("#ah-range").oninput = (e) =>
     (q("#ah-range-out").textContent = e.target.value + " hours");
 
@@ -46,30 +62,44 @@
       email.focus();
       return;
     }
+    if (!form.reportValidity()) return;
     q("#ah-submit-status").textContent =
-      "Valid example. Nothing was sent or saved.";
+      "The fields are valid. Nothing was sent.";
   }
-  q("#ah-submit").addEventListener("click", submitExample);
+  form.oninput = () => (q("#ah-submit-status").textContent = "");
   form.addEventListener("submit", submitExample);
   form.onreset = () => {
     email.removeAttribute("aria-invalid");
     q("#ah-email-error").hidden = true;
     q("#ah-error-summary").hidden = true;
     q("#ah-submit-status").textContent = "";
-    q("#ah-count").textContent = "0 / 300 characters";
+    q("#ah-count").textContent = "300 characters left";
     q("#ah-range-out").textContent = "12 hours";
-    q("#ah-search-result").textContent = "Forms, navigation, feedback, motion";
+    requestAnimationFrame(searchComponents);
     q("#ah-password").type = "password";
     q("#ah-reveal").textContent = "Show";
     q("#ah-reveal").setAttribute("aria-pressed", "false");
   };
   const items = [
-    ["Atlas", "Systems", "Shared design foundations"],
-    ["AI shopping assistant", "Product", "Conversational discovery"],
-    ["CROX", "Systems", "Research and conversion"],
-    ["Fractured Light Studios", "Product", "Games and AI workflows"],
-    ["Design principles", "Systems", "An illustrative library entry"],
-    ["Product discovery", "Product", "An illustrative library entry"],
+    [
+      "Atlas",
+      "Systems",
+      "Flight and hotel bookings at Alibaba Travels",
+      "case-study-atlas",
+    ],
+    [
+      "Shopping assistant",
+      "Product",
+      "Product recommendations at Digikala",
+      "case-study-ai-assistant",
+    ],
+    ["CROX", "Systems", "Research into abandoned bookings", "case-study-crox"],
+    [
+      "Fractured Light Studios",
+      "Product",
+      "Building a mobile games studio",
+      "case-study-studio",
+    ],
   ];
   let page = 1,
     filter = "All";
@@ -82,7 +112,12 @@
       const a = document.createElement("article");
       a.className = "ah-list-item";
       const h = document.createElement("h3");
-      h.textContent = x[0];
+      const link = document.createElement("a");
+      link.href = "https://artlesshand.com/" + x[3] + ".html";
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = x[0];
+      h.append(link);
       const p = document.createElement("p");
       p.className = "ah-muted";
       p.textContent = x[2];
@@ -102,6 +137,7 @@
       b.onclick = () => {
         page = i;
         renderPages();
+        q("#ah-page-numbers [aria-current]").focus({ preventScroll: true });
       };
       q("#ah-page-numbers").append(b);
     }
@@ -135,30 +171,61 @@
   }
   toggle.onclick = () =>
     menuState(toggle.getAttribute("aria-expanded") !== "true");
-  menu.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
+  q("#ah-mobile").addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
       menuState(false);
       toggle.focus();
     }
   });
-  const originalMobile = q("#ah-mobile-body").innerHTML;
+  const work = q("#ah-mobile-body"),
+    records = [...work.children],
+    sheet = q("#ah-mobile-sheet"),
+    filterButton = q("#ah-sheet-open");
+  let applied = "All";
+  function showWork() {
+    work.replaceChildren(
+      ...records.filter(
+        (item, i) =>
+          applied === "All" || applied === ["Systems", "Research"][i],
+      ),
+    );
+    filterButton.textContent =
+      applied === "All"
+        ? "Filter work"
+        : applied === "Systems"
+          ? "Filter · Design systems"
+          : "Filter · Research";
+  }
   qa("[data-mobile-page]").forEach(
     (b) =>
       (b.onclick = () => {
         const name = b.dataset.mobilePage;
         q("#ah-mobile-title").textContent =
           name === "Work" ? "Selected work" : name;
-        if (name === "Work") q("#ah-mobile-body").innerHTML = originalMobile;
-        else
-          q("#ah-mobile-body").textContent =
-            name === "About"
-              ? "Farzan Balkani works across product, design and AI."
-              : "Discuss a product, a team or a difficult decision.";
+        qa("[data-mobile-page]").forEach((entry) =>
+          entry === b
+            ? entry.setAttribute("aria-current", "page")
+            : entry.removeAttribute("aria-current"),
+        );
+        if (!sheet.hidden) q("#ah-sheet-cancel").click();
+        filterButton.hidden = name !== "Work";
+        if (name === "Work") showWork();
+        if (name === "About")
+          work.textContent =
+            "I’m Farzan Balkani, a product designer in Dubai. I’ve worked on travel bookings at Alibaba Travels and shopping at Digikala.";
+        if (name === "Contact") {
+          work.textContent =
+            "Tell me about your project and the deadline you have in mind.";
+          const action = document.createElement("button");
+          action.className = "ah-linkbutton";
+          action.textContent = "Project enquiry";
+          action.onclick = () => q('[data-go="forms"]').click();
+          work.append(document.createElement("br"), action);
+        }
         menuState(false);
         toggle.focus();
       }),
   );
-  let applied = "All";
   function closeSheet() {
     r.ahReveal(q("#ah-mobile-sheet"), false);
     q("#ah-sheet-open").setAttribute("aria-expanded", "false");
@@ -167,7 +234,7 @@
   q("#ah-sheet-open").onclick = () => {
     r.ahReveal(q("#ah-mobile-sheet"), true);
     q("#ah-sheet-open").setAttribute("aria-expanded", "true");
-    q("#ah-mobile-sheet input").focus();
+    q("#ah-mobile-sheet input:checked").focus();
   };
   q("#ah-sheet-cancel").onclick = () => {
     qa("[name=mobile-filter]").forEach(
@@ -177,15 +244,14 @@
   };
   q("#ah-sheet-apply").onclick = () => {
     applied = q("[name=mobile-filter]:checked").value;
-    q("#ah-mobile-title").textContent = "Selected work";
-    q("#ah-mobile-body").innerHTML = originalMobile;
-    if (applied === "Systems") q("#ah-mobile-body").lastElementChild.remove();
+    showWork();
     closeSheet();
   };
   q("#ah-mobile-sheet").addEventListener("keydown", (e) => {
     if (e.key === "Escape") q("#ah-sheet-cancel").click();
   });
-  let saved = false;
+  let saved,
+    showAddress = true;
   const toolContent = q("#ah-tool-content"),
     toolNodes = [...toolContent.childNodes];
   qa("[data-tool]").forEach(
@@ -199,18 +265,41 @@
           name === "Enquiry" ? "New enquiry" : name;
         toolContent.replaceChildren();
         if (name === "Enquiry") toolContent.append(...toolNodes);
-        else if (name === "Saved")
-          toolContent.textContent = saved
-            ? "Your example enquiry is saved for this session."
-            : "No saved enquiries yet.";
-        else {
+        else if (name === "Saved") {
+          if (!saved)
+            toolContent.textContent =
+              "No drafts yet. Write an enquiry to save it here.";
+          else {
+            const title = document.createElement("h3"),
+              address = document.createElement("p"),
+              edit = document.createElement("button");
+            title.textContent = saved.service;
+            address.textContent = showAddress ? saved.email : "Email hidden";
+            edit.className = "ah-linkbutton";
+            edit.textContent = "Edit draft";
+            edit.onclick = () => {
+              q('[data-tool="Enquiry"]').click();
+              q("#ah-mobile-email").value = saved.email;
+              q("#ah-mobile-service").value = saved.service;
+              q("#ah-mobile-save-status").textContent = "";
+              q("#ah-mobile-email").removeAttribute("aria-invalid");
+              q("#ah-mobile-email").focus();
+            };
+            toolContent.append(title, address, edit);
+          }
+        } else {
           const label = document.createElement("label");
           label.className = "ah-choice";
           const input = document.createElement("input");
           input.type = "checkbox";
           input.className = "ah-switch";
           input.setAttribute("role", "switch");
-          label.append(input, document.createTextNode("Email updates"));
+          input.checked = showAddress;
+          input.onchange = () => (showAddress = input.checked);
+          label.append(
+            input,
+            document.createTextNode("Show email in saved drafts"),
+          );
           toolContent.append(label);
         }
       }),
@@ -223,17 +312,41 @@
       input.focus();
     } else {
       input.removeAttribute("aria-invalid");
-      saved = true;
-      q("#ah-mobile-save-status").textContent =
-        "Example saved for this session.";
+      saved = { email: input.value, service: q("#ah-mobile-service").value };
+      q("#ah-mobile-save-status").textContent = "Draft saved.";
     }
   };
+  q("#ah-mobile-email").oninput = (e) => {
+    q("#ah-mobile-save-status").textContent = "";
+    if (e.target.validity.valid) e.target.removeAttribute("aria-invalid");
+  };
+  q("#ah-mobile-service").onchange = () =>
+    (q("#ah-mobile-save-status").textContent = "");
   q("#ah-replay").onclick = () => {
     enter(q("#ah-motion-piece"));
     q("#ah-motion-status").textContent = reduced()
-      ? "Reduced motion is active: no movement."
-      : "Entrance: 280ms, 8px, ease out.";
+      ? "Reduced motion is on."
+      : "The proof rose 8px in 280 ms.";
   };
+  const feedback = {
+    info: "The print includes a 5 cm white border.",
+    warm: "The paper is 40 cm tall. It won’t fit a 30 cm frame.",
+    error:
+      "The image is too small for this print size. Choose a smaller print or a larger file.",
+    success: "The contact strip is in your saved proofs.",
+  };
+  qa("[data-feedback]").forEach(
+    (button) =>
+      (button.onclick = () => {
+        qa("[data-feedback]").forEach((choice) =>
+          choice.setAttribute("aria-pressed", String(choice === button)),
+        );
+        const kind = button.dataset.feedback;
+        const message = q("#proof-feedback");
+        message.className = "ah-feedback " + kind;
+        message.textContent = feedback[kind];
+      }),
+  );
   const dialog = q("#ah-dialog");
   q("#ah-open-dialog").onclick = () => {
     dialog.showModal();
@@ -241,35 +354,71 @@
     enter(dialog);
   };
   q("#ah-dialog-close").onclick = () => r.ahCloseDialog();
+  const area = q("#ah-loading-area"),
+    load = q("#ah-load"),
+    progress = q("#ah-progress");
+  const proofs = new Set();
+  function listProofs() {
+    area.replaceChildren();
+    for (const name of proofs) {
+      const row = document.createElement("div");
+      row.className = "proof-row";
+      row.textContent = name;
+      const remove = document.createElement("button");
+      remove.className = "ah-linkbutton";
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", "Remove " + name);
+      remove.onclick = () => {
+        proofs.delete(name);
+        listProofs();
+        q("#ah-motion-status").textContent = name + " removed.";
+        (area.querySelector("button") || load).focus({ preventScroll: true });
+      };
+      row.append(remove);
+      area.append(row);
+    }
+    if (!proofs.size)
+      area.textContent = "Save the contact strip above to add it here.";
+    q("#ah-open-dialog").disabled = proofs.has("Contact strip");
+    q("#ah-open-dialog").textContent = proofs.has("Contact strip")
+      ? "Saved"
+      : "Save proof";
+  }
   q("#ah-dialog-confirm").onclick = () => {
     r.ahCloseDialog();
-    q("#ah-motion-status").textContent =
-      "Example saved. Nothing was published.";
+    proofs.add("Contact strip");
+    listProofs();
+    q("#ah-motion-status").textContent = "Contact strip saved.";
   };
-  dialog.addEventListener("close", () => q("#ah-open-dialog").focus());
-  q("#ah-load").onclick = () => {
-    const b = q("#ah-load"),
-      area = q("#ah-loading-area");
-    b.disabled = true;
-    b.textContent = "Loading…";
+  dialog.addEventListener("close", () => {
+    (q("#ah-open-dialog").disabled
+      ? area.querySelector("button")
+      : q("#ah-open-dialog")
+    ).focus();
+  });
+  load.onclick = () => {
+    const samples = ["Letterform", "Proofing", "Critique"];
+    load.disabled = true;
+    load.textContent = "Loading…";
     area.setAttribute("aria-busy", "true");
-    area.replaceChildren();
-    const label = document.createElement("p");
-    label.textContent = "Loading example";
-    area.append(label);
-    for (let i = 0; i < 3; i++) {
-      const sk = document.createElement("div");
-      sk.className = "ah-skeleton";
-      sk.setAttribute("aria-hidden", "true");
-      area.append(sk);
-    }
-    setTimeout(() => {
-      area.removeAttribute("aria-busy");
-      area.textContent = "Example loaded. Your work is ready to review.";
-      b.disabled = false;
-      b.textContent = "Simulate loading";
-      q("#ah-motion-status").textContent = "Loading complete.";
-    }, 1000);
+    q("#proof-progress").hidden = false;
+    progress.value = 0;
+    const skeleton = document.createElement("div");
+    skeleton.className = "ah-skeleton";
+    skeleton.setAttribute("aria-hidden", "true");
+    area.append(skeleton);
+    const timer = setInterval(() => {
+      proofs.add(samples[progress.value]);
+      progress.value++;
+      listProofs();
+      if (progress.value === samples.length) {
+        clearInterval(timer);
+        area.removeAttribute("aria-busy");
+        q("#proof-progress").hidden = true;
+        load.disabled = false;
+        load.textContent = "Reload sample proofs";
+      }
+    }, 350);
   };
 })();
 (() => {
@@ -367,16 +516,31 @@
       if (bad && !first) first = el;
     });
     r.querySelector("#ah-contact-errors").hidden = !first;
-    if (first) {
-      first.focus();
-      r.querySelector("#ah-contact-result").textContent = "";
-    } else {
-      r.querySelector("#ah-contact-result").textContent =
-        "Your message is ready. This preview does not send it.";
+    const preview = r.querySelector("#ah-contact-result");
+    preview.hidden = !!first;
+    if (first) first.focus();
+    else {
+      const value = (key) => r.querySelector("#ah-contact-" + key).value.trim();
+      r.querySelector("#review-from").textContent = [
+        value("name"),
+        value("company"),
+        value("email"),
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      r.querySelector("#review-subject").textContent = value("subject");
+      r.querySelector("#review-message").textContent = value("message");
+      preview.focus();
     }
     return !first;
   }
-  r.querySelector("#ah-contact-submit").addEventListener("click", validate);
+  r.querySelector("#edit-message").onclick = () => {
+    r.querySelector("#ah-contact-result").hidden = true;
+    r.querySelector("#ah-contact-message").focus();
+  };
+  f.oninput = () => {
+    r.querySelector("#ah-contact-result").hidden = true;
+  };
   f.addEventListener("submit", (e) => {
     e.preventDefault();
     validate();
@@ -390,6 +554,8 @@
       ) {
         e.target.setAttribute("aria-invalid", "false");
         r.querySelector("#ah-contact-" + name + "-error").hidden = true;
+        if (!f.querySelector('[aria-invalid="true"]'))
+          r.querySelector("#ah-contact-errors").hidden = true;
       }
     }),
   );
@@ -458,9 +624,9 @@
   const projects = [
     ["Atlas", "In review"],
     ["CROX", "Published"],
-    ["Design research", "Draft"],
-    ["Interface library", "Published"],
-    ["Mobile guidelines", "In review"],
+    ["Print shop redesign", "Draft"],
+    ["Fractured Light Studios", "Published"],
+    ["Shopping assistant", "In review"],
   ];
   const saved = new Set(),
     selected = new Set();
@@ -479,9 +645,15 @@
     select.indeterminate = count > 0 && count < visible.length;
     select.disabled = !visible.length;
     save.disabled = !selected.size;
+    save.textContent =
+      selected.size && [...selected].every((name) => saved.has(name))
+        ? "Remove from shortlist"
+        : "Add to shortlist";
     summary.textContent = visible.length
-      ? selected.size + " selected · " + saved.size + " saved"
-      : "No projects found. " + selected.size + " selected.";
+      ? selected.size + " selected · " + saved.size + " on shortlist"
+      : !saved.size && show.getAttribute("aria-pressed") === "true"
+        ? "Your shortlist is empty. Choose Show all to add projects."
+        : "No matching projects.";
   }
   function render() {
     visible = projects
@@ -538,13 +710,46 @@
   show.onclick = () => {
     const active = show.getAttribute("aria-pressed") === "false";
     show.setAttribute("aria-pressed", String(active));
-    show.textContent = active ? "Show all" : "Show saved";
+    show.textContent = active ? "Show all" : "Shortlist";
     render();
   };
   save.onclick = () => {
-    selected.forEach((name) => saved.add(name));
+    const remove = [...selected].every((name) => saved.has(name));
+    selected.forEach((name) => (remove ? saved.delete(name) : saved.add(name)));
     selected.clear();
     render();
   };
   render();
+})();
+
+(() => {
+  const palette = document.querySelector("#theme-inks");
+  const style = getComputedStyle(document.documentElement);
+  function showPalette() {
+    palette.replaceChildren();
+    for (const [name, key] of [
+      ["Signature blue", "signature"],
+      ["Ink", "ink"],
+      ["Signal orange", "accent"],
+      ["Surface", "surface"],
+      ["Muted text", "muted"],
+      ["Paper", "paper"],
+    ]) {
+      const hex = style
+        .getPropertyValue("--color-" + key)
+        .trim()
+        .toUpperCase();
+      const item = document.createElement("div");
+      item.innerHTML =
+        '<div class="ah-swatch"></div><b>' +
+        name +
+        '</b><div class="ah-small">' +
+        hex +
+        "</div>";
+      item.firstChild.style.backgroundColor = hex;
+      palette.append(item);
+    }
+  }
+  document.addEventListener("themechange", showPalette);
+  showPalette();
 })();

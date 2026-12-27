@@ -60,33 +60,61 @@ menu.addEventListener("keydown", (event) => {
   }
 });
 narrowNav.addEventListener("change", () => openMenu(false, true));
-const chapters = all("#nav a").map((link) => [link, get(link.hash)]);
-const header = get("header");
-let activeLink,
-  queued = false;
-function trackChapter() {
-  queued = false;
-  const edge = header.offsetHeight + 80;
-  const last =
-    window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  const current = chapters
-    .filter(
-      ([, section]) => last || section.getBoundingClientRect().top <= edge,
-    )
-    .pop()?.[0];
-  if (current === activeLink) return;
-  activeLink?.removeAttribute("aria-current");
-  current?.setAttribute("aria-current", "location");
-  activeLink = current;
+// Keep each subject on its own spread. Existing section URLs still work.
+const sectionsByPage = [
+  ["library"],
+  ["foundations", "dna"],
+  ["motion"],
+  ["patterns", "documents"],
+  ["illustrations"],
+  ["fls"],
+  ["ai"],
+];
+const pages = all("main > section");
+const cover = get(".hero");
+function showPage(initial = false) {
+  const anchor = document.getElementById(location.hash.slice(1));
+  const section = pages.find((node) => node.contains(anchor));
+  const ids =
+    sectionsByPage.find((group) => group.includes(section?.id)) ||
+    sectionsByPage[0];
+  const home = ids === sectionsByPage[0];
+  for (const page of pages)
+    page.hidden = page !== cover && !ids.includes(page.id);
+  cover.hidden = !home;
+  const current = get('#nav a[href="#' + ids[0] + '"]');
+  const next =
+    sectionsByPage[
+      (sectionsByPage.indexOf(ids) + 1) % sectionsByPage.length
+    ][0];
+  const nextPage = get("#next-page");
+  nextPage.href = "#" + next;
+  nextPage.textContent = get('#nav a[href="#' + next + '"]').textContent;
+  for (const link of all("#nav a")) {
+    if (link === current) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  get(".skip").href = home ? "#main" : "#" + ids[0];
+  document.title = home
+    ? "Artless System"
+    : current.textContent + " — Artless System";
+  const destination = anchor && section ? anchor : cover;
+  if (
+    section &&
+    destination.hidden === false &&
+    !destination.closest("[hidden]")
+  ) {
+    destination.scrollIntoView({ block: "start", behavior: "instant" });
+  } else if (!initial) window.scrollTo({ top: 0, behavior: "instant" });
+  if (!initial) {
+    destination.tabIndex = -1;
+    destination.focus({ preventScroll: true });
+    const title = destination.querySelector("h1, h2, h3");
+    if (title && !title.closest(".section-title")) artlessMotion.enter(title);
+  }
 }
-function scheduleTrack() {
-  if (queued) return;
-  queued = true;
-  requestAnimationFrame(trackChapter);
-}
-window.addEventListener("scroll", scheduleTrack, { passive: true });
-new ResizeObserver(scheduleTrack).observe(document.body);
-scheduleTrack();
+showPage(true);
+window.addEventListener("hashchange", () => showPage());
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
     openMenu(false);
@@ -228,11 +256,11 @@ const entries = [
     "Buttons & links",
     "action primary secondary disabled input message",
   ],
-  ["forms", "Contact form", "email subject message validation labels"],
+  ["forms", "Contact form", "email subject message validation review"],
   [
     "fields",
     "Form controls",
-    "password phone url search date time number select file upload suggestions checkbox radio range toggle switch states invalid",
+    "labels password phone url search date time number select file upload suggestions checkbox radio range toggle switch states invalid",
   ],
   [
     "navigation",
@@ -248,21 +276,22 @@ const entries = [
   ["Content"],
   ["data", "Data table", "sort select rows search filter status"],
   ["structure", "Tables & accordion", "spacing disclosure details"],
-  ["work", "Work & metrics", "cards tags labels statistics"],
+  ["work", "Work & metrics", "atlas interviews statistics"],
   ["type", "Type & colour", "typography palette text colours"],
   ["Templates"],
   ["home", "Homepage", "portfolio"],
   ["case", "Case study", "atlas"],
   ["document", "Working paper", "document print google docs word brief letter"],
   ["proposal", "Proposal", "document print google docs word scope fees table"],
-  ["Studio variation"],
+
+  ["FLS and review"],
   [
     "fls",
     "FLS buttons",
     "studio primary outline white contact navigation form submit secondary state variations",
   ],
-  ["Reference"],
-  ["audit", "Coverage", "accessibility benchmark guidelines"],
+
+  ["audit", "Component checks", "coverage accessibility benchmark guidelines"],
 ];
 const catalogue = get("#catalogue"),
   frame = get("#frame");
@@ -284,8 +313,8 @@ const groups = [];
 let group;
 for (const [id, label, tags] of entries) {
   if (!label) {
-    group = document.createElement("details");
-    const summary = document.createElement("summary");
+    group = document.createElement("div");
+    const summary = document.createElement("h3");
     summary.textContent = id;
     group.append(summary);
     groups.push(group);
@@ -310,11 +339,6 @@ function filter() {
   for (const item of items) item.hidden = !item.dataset.terms.includes(query);
   for (const group of groups) {
     group.hidden = !group.querySelector("button:not([hidden])");
-    artlessMotion.disclose(
-      group,
-      query ? !group.hidden : !!group.querySelector('[aria-pressed="true"]'),
-      false,
-    );
   }
   get("#empty").hidden = items.some((b) => !b.hidden);
 }
@@ -338,6 +362,10 @@ function choose(view, load = true, scroll = true) {
   const url = "library.html?view=" + item.dataset.view;
   setPressed("[data-view]", item);
   get("#current").textContent = item.textContent;
+  get("#full").setAttribute(
+    "aria-label",
+    "Open preview of " + item.textContent,
+  );
   get("#full").href = url;
   frame.title = item.textContent + " preview";
   if (load && frame.getAttribute("src") !== url) frame.src = url;
@@ -349,7 +377,7 @@ function choose(view, load = true, scroll = true) {
   if (focusBack) browse.focus({ preventScroll: true });
   if (scroll) {
     history.replaceState(null, "", "?view=" + item.dataset.view + "#library");
-    get(".workbench").scrollIntoView({ block: "start", behavior: "instant" });
+    get("#library").scrollIntoView({ block: "start", behavior: "instant" });
   }
 }
 items.forEach((b) => (b.onclick = () => choose(b.dataset.view)));
@@ -371,6 +399,7 @@ const scrollNote = get("#scroll-note");
 // Fit the available column until the reader requests a specific viewport.
 function fitPreview() {
   const width = stage.clientWidth;
+  if (!width) return;
   if (!stage.dataset.size) {
     const device = width < 640 ? "phone" : width < 900 ? "tablet" : "wide";
     setPressed("[data-width]", get("[data-width=" + device + "]"));
@@ -419,7 +448,7 @@ fitPreview();
       drafts.get(kind) ??
       "Use $" +
         skill +
-        " with the Artless System guide at https://artlesshand.github.io/design-system/DESIGN.md\n\n" +
+        " with https://artlesshand.github.io/design-system/DESIGN.md\n\n" +
         examples[kind];
     get("#get-skill").href = "ai/" + skill + ".zip";
   }

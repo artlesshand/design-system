@@ -57,6 +57,11 @@ typography:
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.6
+  field-label:
+    fontFamily: "Roboto Serif"
+    fontSize: "17px"
+    fontWeight: 550
+    lineHeight: 1.4
   label:
     fontFamily: "Open Sans"
     fontSize: "14px"
@@ -84,7 +89,7 @@ typography:
     lineHeight: 1.3
   studio-nav:
     fontFamily: "Raleway"
-    fontSize: "16px"
+    fontSize: "15px"
     fontWeight: 700
     lineHeight: 1.3
 rounded:
@@ -141,20 +146,20 @@ components:
     rounded: "{rounded.control}"
     height: "50px"
   field:
-    backgroundColor: "{colors.light.surface}"
+    backgroundColor: "{colors.light.paper}"
     textColor: "{colors.light.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "56px"
   field-focus:
-    backgroundColor: "{colors.light.info-surface}"
+    backgroundColor: "{colors.light.paper}"
     textColor: "{colors.light.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "56px"
   field-error:
-    backgroundColor: "{colors.light.error-surface}"
-    textColor: "{colors.light.error}"
+    backgroundColor: "{colors.light.paper}"
+    textColor: "{colors.light.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "56px"
@@ -170,11 +175,22 @@ components:
   field-rule:
     backgroundColor: "{colors.light.control}"
     height: "1px"
+  field-focus-rule:
+    backgroundColor: "{colors.light.link}"
+    height: "2px"
+  field-error-rule:
+    backgroundColor: "{colors.light.error}"
+    height: "1px"
   table-rule:
     backgroundColor: "{colors.light.border}"
     height: "1px"
   accent-mark:
     backgroundColor: "{colors.light.accent}"
+  message-review:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.ink}"
+    typography: "{typography.body}"
+    padding: "{spacing.space-6}"
   feedback-success:
     backgroundColor: "{colors.light.success-surface}"
     textColor: "{colors.light.success}"
@@ -183,6 +199,16 @@ components:
   feedback-warm:
     backgroundColor: "{colors.light.warm-surface}"
     textColor: "{colors.light.ink}"
+    typography: "{typography.body}"
+    padding: "{spacing.space-4}"
+  feedback-info:
+    backgroundColor: "{colors.light.info-surface}"
+    textColor: "{colors.light.ink}"
+    typography: "{typography.body}"
+    padding: "{spacing.space-4}"
+  feedback-error:
+    backgroundColor: "{colors.light.error-surface}"
+    textColor: "{colors.light.error}"
     typography: "{typography.body}"
     padding: "{spacing.space-4}"
   button-primary-dark:
@@ -204,20 +230,20 @@ components:
     rounded: "{rounded.control}"
     height: "50px"
   field-dark:
-    backgroundColor: "{colors.dark.surface}"
+    backgroundColor: "{colors.dark.paper}"
     textColor: "{colors.dark.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "56px"
   field-focus-dark:
-    backgroundColor: "{colors.dark.info-surface}"
+    backgroundColor: "{colors.dark.paper}"
     textColor: "{colors.dark.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "56px"
   field-error-dark:
-    backgroundColor: "{colors.dark.error-surface}"
-    textColor: "{colors.dark.error}"
+    backgroundColor: "{colors.dark.paper}"
+    textColor: "{colors.dark.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "56px"
@@ -233,11 +259,22 @@ components:
   field-rule-dark:
     backgroundColor: "{colors.dark.control}"
     height: "1px"
+  field-focus-rule-dark:
+    backgroundColor: "{colors.dark.link}"
+    height: "2px"
+  field-error-rule-dark:
+    backgroundColor: "{colors.dark.error}"
+    height: "1px"
   table-rule-dark:
     backgroundColor: "{colors.dark.border}"
     height: "1px"
   accent-mark-dark:
     backgroundColor: "{colors.dark.accent}"
+  message-review-dark:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.ink}"
+    typography: "{typography.body}"
+    padding: "{spacing.space-6}"
   feedback-success-dark:
     backgroundColor: "{colors.dark.success-surface}"
     textColor: "{colors.dark.success}"
@@ -246,6 +283,16 @@ components:
   feedback-warm-dark:
     backgroundColor: "{colors.dark.warm-surface}"
     textColor: "{colors.dark.ink}"
+    typography: "{typography.body}"
+    padding: "{spacing.space-4}"
+  feedback-info-dark:
+    backgroundColor: "{colors.dark.info-surface}"
+    textColor: "{colors.dark.ink}"
+    typography: "{typography.body}"
+    padding: "{spacing.space-4}"
+  feedback-error-dark:
+    backgroundColor: "{colors.dark.error-surface}"
+    textColor: "{colors.dark.error}"
     typography: "{typography.body}"
     padding: "{spacing.space-4}"
   studio-emphasis:
@@ -317,7 +364,7 @@ Keep the source beside the claim. Preserve local type and script in a supplied t
 
 ## Layout
 
-Space starts at 4px. Allow 8px between a label and its field, 24px between related controls and 64px between major sections. A wide showcase uses up to 1344px with 6% side margins. The opening uses a 45/55 text and image split. Stack it below 741px, putting the heading before the image. Adjust those proportions to suit the subject.
+Space starts at 4px. Allow 8px between a label and its field, 24px between related controls and 64px between major sections. A wide showcase uses up to 1344px with 6% side margins. The library cover sets the title beside a drawing that occupies 37% of the width. Stack it below 741px, putting the heading before the image. Adjust those proportions to suit the subject.
 
 On a phone, keep the reading order intact. Collapse a crowded header into a labelled menu. Give actions at least 44px of height and keep field text at 16px. Check at 320px, 390px, 768px and a wide desktop size. Keep long words, keyboard focus, open errors and the last row in view.
 
@@ -329,7 +376,7 @@ Use whitespace and changes of paper tone to group content. A fine rule can separ
 
 Keep Artless System controls square. Use a quiet rectangular action with an upright label. A link can simply be a word with an underline. Omit decorative arrows, fake browser frames, routine pills, raised card grids and ornamental gradients.
 
-The [FLS buttons](https://artlesshand.github.io/design-system/#fls-buttons) use two cut paper shapes behind an upright Raleway 700 label. Pair black with an outlined alternative on white. Use a white face on black or blue. On blue the white face turns black on hover. Compact navigation uses a 16px label and the full-width form button keeps the regular 20px label.
+The [FLS buttons](https://artlesshand.github.io/design-system/#fls-buttons) use two cut paper shapes behind an upright Raleway 700 label. Pair black with an outlined alternative on white. Use a white face on black or blue. On blue the white face turns black on hover. Desktop navigation uses a 15px label and the full-width form button keeps the regular 20px label.
 
 ### Illustration
 
@@ -349,12 +396,12 @@ With reduced motion, show the final state immediately. Keep the same text and fo
 
 ## Voice & Content Strategy
 
-Let the heading tell the story. Remove numbered chapter tags, slash-separated captions and labels that repeat a heading. Use numbers when they help someone follow steps, refer to a proposal clause or compare measurements. Name the decision. Replace a claim like “A better journey” with the concrete question “Can a return flight and a hotel stay share a calendar?” Use sentence case, short verbs and errors that tell the reader how to recover. Preserve supplied evidence and distinguish an illustrative scenario from reported results. Remove filler and invented endorsements.
+Name what the reader can find or do. A download heading should identify the files. Leave counts to results and progress indicators. Remove numbered chapter tags, slash-separated captions and labels that repeat a heading. Use numbers when they help someone follow steps, refer to a proposal clause or compare measurements. Name the decision. Replace a claim like “A better journey” with the concrete question “Can a return flight and a hotel stay share a calendar?” Use sentence case, short verbs and errors that tell the reader how to recover. Preserve supplied evidence and distinguish an illustrative scenario from reported results. Write examples as working pages. Keep design advice outside the example. Show one outcome at a time. A preview that offers to save a draft must let the reader retrieve it.
 
 ## Components
 
 - [Actions](https://artlesshand.github.io/design-system/library.html?view=components) use one primary per decision. Use ink on paper for the secondary action. Keep a visible focus ring outside the edge.
-- [Fields](https://artlesshand.github.io/design-system/library.html?view=fields) use persistent labels, a quiet surface and a bottom rule. Connect hints and errors to the field. Identify the first invalid field and preserve entered values.
+- [Fields](https://artlesshand.github.io/design-system/library.html?view=fields) use a 17px Roboto Serif label above the field. Keep the field the colour of the page with a square 1px boundary on all four sides. On focus, use a 2px link-coloured inset outline. Use the error colour on the boundary and the correction below. Connect hints and errors to the field. Identify the first invalid field and preserve entered values.
 - [Data](https://artlesshand.github.io/design-system/library.html?view=data) uses aligned headers and horizontal rules. Keep sorting, row identity, units and selected state when stacking rows. A mixed checkbox describes visible rows.
 - [Disclosures](https://artlesshand.github.io/design-system/library.html?view=structure) use a full-width summary and plus or minus sign. Preserve native keyboard operation.
 - [Mobile navigation](https://artlesshand.github.io/design-system/library.html?view=mobile) keeps a visible current destination and a way back. Menus close on Escape. Sheets expose explicit apply and cancel actions.

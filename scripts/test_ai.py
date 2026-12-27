@@ -98,6 +98,17 @@ class AgentResources(unittest.TestCase):
         for view in re.findall(r'library.html\?view=([a-z]+)', page):
             self.assertIn(view, labels)
 
+    def test_preview_destinations(self):
+        library = (DOCS / "library.html").read_text()
+        ids = re.findall(r'\bid="([^"]+)"', library)
+        self.assertEqual(len(ids), len(set(ids)))
+        views = set(json.loads((AI / "manifest.json").read_text())["views"])
+        self.assertFalse(set(re.findall(r'data-go="([^"]+)"', library)) - views)
+        index = (DOCS / "index.html").read_text()
+        self.assertIn("Illustration downloads", index)
+        self.assertNotIn("All six drawings", index)
+        self.assertNotIn("Example saved.", library)
+
     def test_discovery(self):
         index = json.loads((AI / "manifest.json").read_text())
         page = (DOCS / "index.html").read_text()

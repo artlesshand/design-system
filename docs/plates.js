@@ -4,7 +4,7 @@
     shoot: [
       "The photographer",
       "A photographer kneels, holding a camera to his eye.",
-      "The strap hangs vertically. That quiet vertical makes the tilt of the back and the bend in the leg easier to see.",
+      "The strap hangs straight down beside the photographer’s bent knee. It shows how far he’s leaning forward.",
     ],
     frames: [
       "Contact strip",
@@ -14,7 +14,7 @@
     camera: [
       "Still life",
       "A rangefinder camera, a blue strap and one roll of film.",
-      "Follow the strap from the left lug to the right. Where it disappears behind the canister, a flat drawing acquires depth.",
+      "Follow the strap from the left lug to the right. The strap disappears behind the canister, placing the film closer to us.",
     ],
     letterform: [
       "Letterform",
@@ -24,7 +24,7 @@
     proofs: [
       "Proofing",
       "A designer aligns letter proofs on a table.",
-      "One palm keeps the paper flat. The other hand lifts a corner. The difference between those grips carries the scene.",
+      "One palm keeps the paper flat. The other hand lifts a corner. The lifted corner tells us which sheet is moving.",
     ],
     critique: [
       "Critique",
@@ -35,8 +35,8 @@
   const lessons = [
     [
       "Weight",
-      "Where does the weight land?",
-      "Draw the support points before the clothes. A convincing pose needs a place for the body to rest.",
+      "Foot, knee and seat",
+      "Start at the floor. Check which foot is carrying weight before drawing the trouser folds.",
       [
         "shoot",
         "Three points on the floor",
@@ -45,7 +45,7 @@
       ],
       [
         "letterform",
-        "A different kind of balance",
+        "Sitting with crossed legs",
         "The seat takes most of her weight. One shoe reaches the floor while the other hangs back. The open space beneath the crossed leg keeps the two feet separate.",
         "M1106 673 H1373 M301 1008 H575 M818 956 H1003",
       ],
@@ -53,8 +53,8 @@
     ],
     [
       "Hands",
-      "Which fingers do the work?",
-      "The object determines the shape of the hand. Draw the touch first, then decide which fingers can share a silhouette.",
+      "The grip",
+      "Place the thumb and index finger against the paper. Group the fingers that curl behind it.",
       [
         "frames",
         "Pinch the edge",
@@ -71,17 +71,17 @@
     ],
     [
       "Gaze",
-      "How does the eye cross the page?",
-      "Choose a destination for the gaze. A small change in the angle of an eyebrow can redirect a whole scene.",
+      "The line of sight",
+      "Draw a line from the brow to the object. If it misses, adjust the head before adding detail to the eye.",
       [
         "critique",
-        "An exchange",
+        "Looking at the poster",
         "She looks across the top of the sheet. He looks down at the blue shape. Her open hand brings us back to the same spot. The empty band above the poster leaves room for that exchange.",
         "M553 141 L855 119 M869 142 L737 256 M640 301 L719 270",
       ],
       [
         "letterform",
-        "A single point of focus",
+        "Following the pencil",
         "The lowered brow and the angle of the pencil meet on the letter. One dark mass of hair frames the white cheek. The face needs very few marks once that angle is right.",
         "M868 153 L584 351 L787 268",
       ],
@@ -89,8 +89,8 @@
     ],
     [
       "Cloth & shoes",
-      "Where should a shape turn sharp?",
-      "Keep the joints human. Put the sharpest cuts inside the fabric, where they describe tension.",
+      "The knee and the crease",
+      "The contour follows the curve of the knee. Inside it, a long triangle marks the fold.",
       [
         "letterform",
         "Hanging fabric",
@@ -107,26 +107,26 @@
     ],
     [
       "Colour",
-      "What earns a spot of orange?",
-      "Colour can link distant parts of a drawing. Spend the warm ink on something with a physical job.",
+      "The clip and the film label",
+      "In both drawings the only orange belongs to a small object you could pick up.",
       [
         "proofs",
-        "Follow the work",
+        "The paper clip",
         "The blue moves from the bent shoulder, down the sleeve and into the type proofs. The little orange clip sits just beyond the last sheet. It gives the eye a place to stop.",
         "M589 155 L877 325 L967 484 L963 596 M1106 490 a62 55 0 1 0 124 0 a62 55 0 1 0 -124 0",
       ],
       [
         "camera",
-        "Close the loop",
+        "The film canister",
         "The lens and strap share one blue. The orange film label breaks the loop at the front of the drawing and separates the canister from the camera body.",
         "M234 403 C-117 1121 360 883 747 839 Q889 809 1059 828 M1144 711 a94 78 0 1 0 188 0 a94 78 0 1 0 -188 0",
       ],
-      "Remove the warm mark in your mind. The action should survive. If orange carries the whole idea, revisit the black and blue shapes.",
+      "Cover the orange detail. You should still be able to see which sheet is moving and where the strap passes behind the film.",
     ],
     [
       "Scale",
-      "How much camera is enough?",
-      "The same object appears twice. Its size on the page changes which details deserve ink.",
+      "One camera at two sizes",
+      "At arm’s length the strap identifies the camera. Up close, the lens takes up much of the picture.",
       [
         "shoot",
         "When it’s a prop",
@@ -143,8 +143,8 @@
     ],
     [
       "Dark paper",
-      "Which edges need light?",
-      "Keep the pigments steady. Change the small shapes that separate the subject from the paper.",
+      "White cuts on black",
+      "Compare the photographer’s hair, cuff and heel. A few white marks keep them visible against black.",
       [
         "shoot",
         "On white",
@@ -155,7 +155,7 @@
       [
         "shoot",
         "On black",
-        "Short white cuts pick out the curls, cuff and heel. The strap needs two glints. Parts of the back can disappear into the ground because the collar and waist already tell us where the body turns.",
+        "Short white cuts pick out the curls, cuff and heel. Two small highlights trace the strap. Parts of the back can disappear into the ground because the collar and waist already tell us where the body turns.",
         "M538 112 Q632 -29 775 42 M483 331 L478 453 M1101 835 Q1192 794 1248 982",
         "dark",
       ],
@@ -268,9 +268,24 @@
   }
   for (const [id, [label]] of Object.entries(drawings)) {
     const b = document.createElement("button");
+    const figure = document.createElement("figure");
+    const caption = document.createElement("figcaption");
     b.append(art(id), label);
+    b.setAttribute("aria-label", "Preview " + label);
+    for (const mode of ["light", "dark"]) {
+      const link = document.createElement("a");
+      link.href = file(id, mode);
+      link.download = id + "-" + mode + ".webp";
+      link.textContent = mode === "light" ? "Light" : "Dark";
+      link.setAttribute(
+        "aria-label",
+        "Download " + label + " for " + mode + " backgrounds",
+      );
+      caption.append(link);
+    }
+    figure.append(b, caption);
     b.onclick = () => enlarge(id);
-    get(".gallery").append(b);
+    get(".gallery").append(figure);
   }
   document.addEventListener("themechange", () => render(current));
   render(0);

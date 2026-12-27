@@ -15,7 +15,7 @@ Pair the original [hand](assets/hand.svg) with [Farzan Balkani’s handwritten n
 
 - Choose the dominant action first. Set the title in Roboto Serif 500 and body in Open Sans. Separate sections with space. Keep the secondary action quiet. An explicit FLS brief uses Raleway and the studio inks. Keep the label upright.
 - Use semantic colour pairs. A primary button uses ink as its fill and paper as text. Use white text on signature blue for hover. Link text and focus use the theme’s link token. Reserve orange for a tiny detail.
-- Start a form with the label, then the input, hint and recoverable error. Use native types, 16px text, 56px minimum height, square corners, a surface fill and a bottom rule. Use autocomplete where appropriate. Keep visible input values after errors. A form demonstration must identify a simulated success.
+- Start a form with the label, then the input, hint and recoverable error. Use native types, 16px text, 56px minimum height, square corners, a paper background and a 1px boundary on all sides. Set the persistent label in Roboto Serif at 17px. Use an inset 2px focus outline and keep switches square. Use autocomplete where appropriate. Keep visible input values after errors. A demo should explain what is stored or sent. A review step should show the actual draft.
 - For data, start from the narrowest screen where each column still makes sense. Switch to named row values before clipping. Keep the same keys, units, sorting and selection. For navigation, mark the active page, expose expansion state, close on Escape and return focus.
 - A press takes 120ms, selection takes 200ms and a single entrance takes 280ms. Respect reduced motion and make focus immediate.
 

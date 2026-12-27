@@ -10,8 +10,8 @@
     </script>
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
     <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
-    <link rel="stylesheet" href="library.css?v=dd1ef44309fb" />
-    <link rel="stylesheet" href="assets/fls-buttons.css?v=8f18d88a7105" />
+    <link rel="stylesheet" href="library.css?v=21f62612ccfb" />
+    <link rel="stylesheet" href="assets/fls-buttons.css?v=977c9427597b" />
     <link rel="stylesheet" href="fls.css?v=17de111e8505" />
     <link rel="stylesheet" href="assets/identity.css?v=12e611ae04d6" />
     <link rel="icon" type="image/svg+xml" href="assets/hand.svg" />
@@ -53,7 +53,7 @@
           <option value="document">Working paper</option>
           <option value="proposal">Proposal</option>
           <option value="fls">FLS buttons</option>
-          <option value="audit">Coverage</option></select
+          <option value="audit">Component checks</option></select
         ><button
           class="ah-linkbutton"
           data-theme-toggle
@@ -76,14 +76,14 @@
             <div>
               <div>
                 <h3>Primary</h3>
-                <p>A solid fill draws attention to the next step.</p>
+                <p>Use a solid fill for the main action.</p>
               </div>
               <button class="ah-button" data-go="forms">Get in touch</button>
             </div>
             <div>
               <div>
                 <h3>Secondary</h3>
-                <p>An outline gives the reader a second option.</p>
+                <p>Keep the same height and padding. Leave the centre open.</p>
               </div>
               <button class="ah-button secondary" data-go="work">
                 View work
@@ -93,24 +93,21 @@
               <div>
                 <h3>Text link</h3>
                 <p>
-                  Use the destination as the link text. Keep the underline
-                  visible.
+                  Underline the destination so it reads as a link in either
+                  theme.
                 </p>
               </div>
               <a
                 href="library.html?view=case"
                 class="ah-linkbutton"
                 data-go="case"
-                >Read the case study</a
+                >Read about Atlas</a
               >
             </div>
             <div>
               <div>
                 <h3>Disabled</h3>
-                <p>
-                  Explain why the action is unavailable. For example, “Enter an
-                  email address to send your enquiry.”
-                </p>
+                <p>Keep the label legible while the action is unavailable.</p>
               </div>
               <button class="ah-button" disabled>Send enquiry</button>
             </div>
@@ -130,8 +127,8 @@
         <section class="ah-section">
           <h2>FLS buttons</h2>
           <p class="fls-about">
-            Fractured Light Studios uses Raleway 700 over two cut shapes. Colour
-            changes in 160ms. The edge moves in 240ms.
+            The face changes colour in 160 ms. The lower edge takes 240 ms to
+            move. The label stays level in Raleway 700.
           </p>
           <div data-studio-controls></div>
           <button class="ah-linkbutton" data-go="components">
@@ -150,35 +147,28 @@
           class="ah-form-layout"
           aria-label="Complete contact form pattern"
         >
-          <div>
-            <h2 style="margin-top: 16px">Start a conversation.</h2>
-            <p>Tell me what you’re building and where you’re stuck.</p>
-            <div class="ah-form-caption">
-              <strong>Based in</strong>Dubai, United Arab Emirates
-            </div>
-            <div class="ah-form-caption">
-              <strong>Form anatomy</strong>Persistent labels, quiet field
-              surfaces, bottom rules and generous vertical spacing.
-            </div>
-            <div class="ah-form-caption">
-              <strong>Interaction</strong>Blue focus, inline validation and one
-              primary action. Preview only.
-            </div>
+          <div class="contact-copy">
+            <h2>Project enquiry</h2>
+            <p>
+              What are you working on? A link to the current product and a rough
+              deadline help me understand the scope.
+            </p>
+            <p class="ah-small">
+              You can review the message here. Nothing will be sent.
+            </p>
           </div>
           <form class="ah-form-body" id="ah-contact-form" novalidate>
-            <h2>Send a message</h2>
             <div
               class="ah-feedback error"
               id="ah-contact-errors"
               hidden
               role="alert"
             >
-              <b>Check the highlighted fields.</b>
-              <p>Name, email and message are required.</p>
+              Check the marked fields before reviewing your message.
             </div>
             <div class="ah-grid">
               <label class="ah-field" for="ah-contact-name"
-                >Name *<input
+                >Name<input
                   id="ah-contact-name"
                   autocomplete="off"
                   required
@@ -187,7 +177,7 @@
                   >Enter your name.</small
                 ></label
               ><label class="ah-field" for="ah-contact-email"
-                >Email *<input
+                >Email<input
                   id="ah-contact-email"
                   type="email"
                   autocomplete="off"
@@ -202,45 +192,40 @@
               >Subject<select id="ah-contact-subject">
                 <option>Product strategy</option>
                 <option>Design systems</option>
-                <option>AI workflows</option>
+                <option>AI products</option>
                 <option>Something else</option>
               </select></label
             ><label class="ah-field" for="ah-contact-message"
-              >Message *<small
-                >What would you like to build or improve? Include any timing or
-                constraints you have in mind.</small
-              ><textarea
+              >Message<textarea
                 id="ah-contact-message"
                 rows="5"
                 required
                 aria-describedby="ah-contact-message-error"
               ></textarea
               ><small class="ah-error" id="ah-contact-message-error" hidden
-                >Tell me a little about the project.</small
+                >Enter a message.</small
               ></label
             ><label class="ah-field" for="ah-contact-company"
               ><span>Company <span class="ah-optional">Optional</span></span
               ><input id="ah-contact-company" autocomplete="off" /></label
-            ><button class="ah-button" type="button" id="ah-contact-submit">
-              Preview submission
+            ><button class="ah-button" type="submit" id="ah-contact-submit">
+              Review message
             </button>
-            <p class="ah-status" id="ah-contact-result" role="status"></p>
-          </form>
-        </section>
-        <section class="ah-section">
-          <h2>Labels</h2>
-          <div class="ah-label-samples">
-            <span class="ah-meta">Product strategy</span
-            ><span class="ah-tag">Design systems</span
-            ><span class="ah-label-status">In review</span
-            ><label style="font-weight: 600"
-              >Company <span class="ah-optional">Optional</span></label
+            <section
+              class="message-review"
+              id="ah-contact-result"
+              tabindex="-1"
+              hidden
             >
-          </div>
-          <p class="ah-small ah-muted">
-            Keep the label beside the item it describes. Mark optional fields in
-            words.
-          </p>
+              <h3>Message preview</h3>
+              <p id="review-from"></p>
+              <strong id="review-subject"></strong>
+              <p id="review-message"></p>
+              <button type="button" class="ah-linkbutton" id="edit-message">
+                Edit message
+              </button>
+            </section>
+          </form>
         </section>
       </section>
       <section
@@ -253,7 +238,7 @@
         <form id="ah-complete-form" novalidate>
           <section class="ah-section">
             <div class="ah-section-head">
-              <h2>Text & selection</h2>
+              <h2>Form controls</h2>
             </div>
             <div
               id="ah-error-summary"
@@ -270,7 +255,6 @@
                   >Name<input
                     id="ah-full-name"
                     type="text"
-                    placeholder="Your name"
                     autocomplete="off" /></label
                 ><label class="ah-field" for="ah-full-email"
                   >Email
@@ -282,7 +266,7 @@
                     aria-describedby="ah-email-help ah-email-error"
                     autocomplete="off"
                   /><small id="ah-email-help"
-                    >Used only in this local preview.</small
+                    >Required. Use a sample address.</small
                   ><small id="ah-email-error" class="ah-error" hidden
                     >Enter an email address in the format
                     name@example.com.</small
@@ -319,18 +303,18 @@
                       Show
                     </button>
                   </div>
-                  <small>Example value; do not enter a real password.</small>
+                  <small>Use a sample password here.</small>
                 </div>
                 <label class="ah-field" for="ah-search"
-                  >Search components<input
+                  >Find a component<input
                     id="ah-search"
                     type="search"
                     placeholder="Try navigation"
-                    aria-describedby="ah-search-result"
-                  /><small id="ah-search-result" aria-live="polite"
-                    >Forms, navigation, feedback, motion</small
-                  ></label
-                >
+                    aria-describedby="ah-search-result" /><small
+                    id="ah-search-result"
+                    aria-live="polite"
+                  ></small
+                ></label>
               </div>
               <div>
                 <label class="ah-field" for="ah-service"
@@ -338,10 +322,10 @@
                     <option value="">Choose a service</option>
                     <option>Product strategy</option>
                     <option>Design systems</option>
-                    <option>AI experience design</option>
+                    <option>AI products</option>
                   </select></label
                 ><label class="ah-field" for="ah-topic"
-                  >Topic suggestions<input
+                  >Topic<input
                     id="ah-topic"
                     list="ah-topics"
                     placeholder="Type or choose a topic" /><datalist
@@ -349,7 +333,7 @@
                   >
                     <option value="Design systems"></option>
                     <option value="Product strategy"></option>
-                    <option value="AI experience"></option></datalist
+                    <option value="AI products"></option></datalist
                 ></label>
                 <div class="ah-grid" style="gap: 16px">
                   <label class="ah-field" for="ah-date"
@@ -366,14 +350,14 @@
                     max="100"
                     value="5" /></label
                 ><label class="ah-field" for="ah-message"
-                  >Project context<textarea
+                  >Project brief<textarea
                     id="ah-message"
                     maxlength="300"
                     rows="4"
                     aria-describedby="ah-count"
                     placeholder="What would you like to improve?"
                   ></textarea
-                  ><small id="ah-count">0 / 300 characters</small></label
+                  ><small id="ah-count">300 characters left</small></label
                 ><label class="ah-field" for="ah-files"
                   ><span
                     >Supporting document
@@ -397,21 +381,24 @@
                 <fieldset>
                   <legend>Areas of interest</legend>
                   <label class="ah-choice"
+                    ><input type="checkbox" id="ah-mixed" />Select all</label
+                  >
+                  <label class="ah-choice"
                     ><input type="checkbox" checked />Product strategy</label
                   ><label class="ah-choice"
                     ><input type="checkbox" />Design systems</label
                   ><label class="ah-choice"
-                    ><input type="checkbox" />AI experience</label
+                    ><input type="checkbox" />AI products</label
                   >
                 </fieldset>
                 <fieldset>
-                  <legend>Engagement</legend>
+                  <legend>How often?</legend>
                   <label class="ah-choice"
-                    ><input type="radio" name="engagement" checked />Focused
+                    ><input type="radio" name="engagement" checked />One
                     project</label
                   ><label class="ah-choice"
-                    ><input type="radio" name="engagement" />Ongoing
-                    advisory</label
+                    ><input type="radio" name="engagement" />Monthly
+                    reviews</label
                   >
                 </fieldset>
               </div>
@@ -434,57 +421,62 @@
                     step="4"
                     value="12" /></label
                 ><label class="ah-choice"
-                  ><input type="checkbox" disabled />Unavailable option</label
-                ><label class="ah-choice"
-                  ><input type="checkbox" id="ah-mixed" />Select all
-                  disciplines</label
-                ><small class="ah-muted">Mixed state example</small>
+                  ><input type="checkbox" disabled />Weekend sessions</label
+                ><small class="ah-muted">Weekdays only</small>
               </div>
             </div>
           </section>
-          <section class="ah-section">
-            <h2 style="margin-bottom: 24px">States</h2>
-            <div class="ah-grid">
-              <label class="ah-field" for="ah-readonly"
-                >Read only<input
-                  id="ah-readonly"
-                  value="Dubai, UAE"
-                  readonly
-                /><small
-                  >Selectable and readable, but not editable.</small
-                ></label
-              ><label class="ah-field" for="ah-disabled"
-                >Disabled<input
-                  id="ah-disabled"
-                  value="Not available"
-                  disabled /></label
-              ><label class="ah-field" for="ah-invalid"
-                >Error example<input
-                  id="ah-invalid"
-                  value="name@"
-                  aria-invalid="true"
-                  aria-describedby="ah-invalid-help"
-                /><small id="ah-invalid-help" class="ah-error"
-                  >Enter a complete email address.</small
-                ></label
-              ><label class="ah-field" for="ah-valid"
-                >Valid example<input
-                  id="ah-valid"
-                  value="hello@example.com"
-                  aria-describedby="ah-valid-help"
-                /><small class="ah-success" id="ah-valid-help"
-                  >Email format is valid.</small
-                ></label
-              >
-            </div>
-            <div class="ah-row">
-              <button class="ah-button" type="submit" id="ah-submit">
-                Validate example</button
-              ><button class="ah-button secondary" type="reset">Reset</button>
-            </div>
-            <p class="ah-status" id="ah-submit-status" role="status"></p>
-          </section>
+          <div class="ah-row">
+            <button class="ah-button" type="submit" id="ah-submit">
+              Check fields</button
+            ><button class="ah-linkbutton" type="reset">Reset</button>
+          </div>
+          <p class="ah-status" id="ah-submit-status" role="status"></p>
         </form>
+        <section class="ah-section">
+          <h2>Field states</h2>
+          <div class="ah-grid state-samples">
+            <label class="ah-field"
+              >Location (read only)<input readonly value="Dubai, UAE"
+            /></label>
+            <label class="ah-field"
+              >Discount code<input
+                disabled
+                placeholder="No discounts available"
+            /></label>
+            <label class="ah-field"
+              >Email<input
+                type="email"
+                required
+                value="name@"
+                aria-invalid="true"
+                aria-describedby="email-state"
+                data-email-state
+              /><small id="email-state" class="ah-error"
+                >Enter a complete email address.</small
+              ></label
+            >
+            <label class="ah-field"
+              >Reply address<input
+                type="email"
+                required
+                value="hello@example.com"
+                aria-describedby="reply-state"
+                data-email-state
+              /><small class="ah-success" id="reply-state"
+                >Valid email address.</small
+              ></label
+            >
+          </div>
+        </section>
+        <section class="ah-section">
+          <h2>Labels</h2>
+          <div class="ah-label-samples">
+            <strong>Print shop redesign</strong>
+            <span class="ah-tag">Proposal</span>
+            <span class="ah-label-status">In review</span>
+          </div>
+        </section>
       </section>
       <section
         id="ah-navigation"
@@ -511,14 +503,14 @@
             /></span>
             <div class="ah-row">
               <button class="ah-linkbutton" data-go="home">Home</button
-              ><button class="ah-linkbutton" data-go="case">Work</button
+              ><button class="ah-linkbutton" data-go="work">Work</button
               ><button class="ah-button" data-go="forms">Contact</button>
             </div>
           </div>
-          <nav class="ah-breadcrumb" aria-label="Breadcrumb example">
+          <nav class="ah-breadcrumb" aria-label="Breadcrumb">
             <button class="ah-linkbutton" data-go="home">Home</button
             ><span aria-hidden="true">/</span
-            ><button class="ah-linkbutton" data-go="case">Work</button
+            ><button class="ah-linkbutton" data-go="work">Work</button
             ><span aria-hidden="true">/</span
             ><span aria-current="page">Atlas</span>
           </nav>
@@ -541,31 +533,6 @@
             <span id="ah-page-label" class="ah-small" aria-live="polite"></span
             ><button id="ah-next" type="button">Next</button>
           </nav>
-        </section>
-        <section class="ah-section">
-          <h2>Disclosure & page sections</h2>
-          <details>
-            <summary>What does an engagement include?</summary>
-            <p>
-              A shared definition of the problem, a clear scope, and an agreed
-              way to review the work.
-            </p>
-          </details>
-          <details>
-            <summary>How do we measure progress?</summary>
-            <p>
-              Agree on evidence and checkpoints at the start. Keep outcomes and
-              limitations together.
-            </p>
-          </details>
-          <div class="ah-feedback warm">
-            <b>Warm accent</b>
-            <p>
-              Signal orange #FF4B00 adds a vivid warm accent to notes and
-              interaction details. It does not replace the blue used for links
-              and actions.
-            </p>
-          </div>
         </section>
       </section>
       <section
@@ -606,12 +573,11 @@
                 aria-label="Mobile portfolio"
                 hidden
               >
-                <button data-mobile-page="Work">Work</button
+                <button data-mobile-page="Work" aria-current="page">Work</button
                 ><button data-mobile-page="About">About</button
                 ><button data-mobile-page="Contact">Contact</button>
               </nav>
               <div class="ah-phone-content">
-                <span class="ah-meta">Product, design and AI</span>
                 <h2 id="ah-mobile-title" style="margin-top: 18px">
                   Selected work
                 </h2>
@@ -667,6 +633,12 @@
                       name="mobile-filter"
                       value="Systems"
                     />Design systems</label
+                  ><label class="ah-choice"
+                    ><input
+                      type="radio"
+                      name="mobile-filter"
+                      value="Research"
+                    />Research</label
                   >
                 </fieldset>
                 <button class="ah-button" id="ah-sheet-apply">
@@ -678,10 +650,10 @@
             </div>
           </div>
           <div>
-            <h3 style="margin-bottom: 20px">Forms & tool navigation</h3>
+            <h3 style="margin-bottom: 20px">Drafts & bottom navigation</h3>
             <div class="ah-phone">
               <div class="ah-phone-head">
-                <span class="ah-meta">Workspace</span>
+                <span class="ah-meta">Project enquiries</span>
               </div>
               <div class="ah-phone-content">
                 <h2 id="ah-tool-title">New enquiry</h2>
@@ -702,7 +674,7 @@
                     id="ah-mobile-save"
                     style="width: 100%"
                   >
-                    Save example
+                    Save draft
                   </button>
                   <p
                     class="ah-status"
@@ -720,8 +692,7 @@
               </nav>
             </div>
             <p class="ah-small ah-muted" style="margin-top: 18px">
-              The tool navigation is a reusable system pattern, not a proposed
-              addition to the portfolio.
+              Drafts stay in this preview until you leave it.
             </p>
           </div>
         </div>
@@ -734,95 +705,67 @@
         hidden
       >
         <section class="ah-section">
-          <div class="ah-grid">
-            <div>
-              <h3>Button press</h3>
-              <p class="ah-muted">The button changes colour in 120 ms.</p>
-            </div>
-            <div>
-              <h3>Switches and disclosures</h3>
-              <p class="ah-muted">Allow 200 ms to open or close a panel.</p>
-            </div>
-            <div>
-              <h3>Page entrance</h3>
-              <p class="ah-muted">The headline rises 8px in 280 ms.</p>
-            </div>
-            <div>
-              <h3>Ease out</h3>
-              <p class="ah-muted">cubic-bezier(.2, .8, .2, 1)</p>
-            </div>
-          </div>
+          <h2>Print proof</h2>
           <div class="ah-motion-stage">
             <div class="ah-motion-piece" id="ah-motion-piece">
-              First <em class="ah-blue">proof.</em>
+              <img
+                class="work-art"
+                src="assets/frames.webp"
+                alt="Hands holding a film strip"
+              />
+              <div>Contact strip <span class="ah-small">30 × 40 cm</span></div>
             </div>
           </div>
           <div class="ah-row">
-            <button class="ah-button secondary" id="ah-replay">
-              Replay entrance</button
-            ><button class="ah-button secondary" id="ah-open-dialog">
-              Open dialog</button
-            ><button class="ah-button secondary" id="ah-load">
-              Simulate loading
+            <button class="ah-button" id="ah-open-dialog">Save proof</button
+            ><button class="ah-linkbutton" id="ah-replay">
+              Replay entrance
             </button>
           </div>
           <p id="ah-motion-status" class="ah-status" role="status"></p>
         </section>
         <section class="ah-section">
-          <h2>Feedback & system states</h2>
-          <div class="ah-grid" style="margin-top: 24px">
-            <div>
-              <div class="ah-feedback">
-                <b>Information</b>
-                <p>Your changes stay in this preview.</p>
-              </div>
-              <div class="ah-feedback warm">
-                <b>Review needed</b>
-                <p>Confirm the project scope before sharing.</p>
-              </div>
-              <div class="ah-feedback error">
-                <b>Something needs attention</b>
-                <p>Check the email field and try again.</p>
-              </div>
-              <div class="ah-feedback success">
-                <b>Saved</b>
-                <p>Your example is ready to review.</p>
-              </div>
-            </div>
-            <div>
-              <div id="ah-loading-area">
-                <h3>No saved items yet</h3>
-                <p class="ah-muted" style="margin-top: 12px">
-                  Save a piece of work to find it here.
-                </p>
-              </div>
-              <div style="margin-top: 30px">
-                <label for="ah-progress">Example progress</label
-                ><progress
-                  class="ah-progress"
-                  id="ah-progress"
-                  value="60"
-                  max="100"
-                >
-                  60%</progress
-                ><span class="ah-small">60% complete</span>
-              </div>
-            </div>
+          <h2>Saved proofs</h2>
+          <div id="ah-loading-area" aria-live="polite">
+            <p class="ah-muted">Save the contact strip above to add it here.</p>
           </div>
+          <div id="proof-progress" hidden>
+            <label for="ah-progress">Loading proofs</label
+            ><progress
+              class="ah-progress"
+              id="ah-progress"
+              max="3"
+              value="0"
+            ></progress>
+          </div>
+          <button id="ah-load" class="ah-linkbutton">Load sample proofs</button>
+        </section>
+        <section class="ah-section">
+          <h2>Messages</h2>
+          <div class="ah-subnav" aria-label="Message type" role="group">
+            <button data-feedback="info" aria-pressed="true">Info</button
+            ><button data-feedback="warm" aria-pressed="false">Warning</button
+            ><button data-feedback="error" aria-pressed="false">Error</button
+            ><button data-feedback="success" aria-pressed="false">
+              Success
+            </button>
+          </div>
+          <p class="ah-feedback" id="proof-feedback" role="status">
+            The print includes a 5 cm white border.
+          </p>
         </section>
         <dialog
           class="ah-dialog"
           id="ah-dialog"
           aria-labelledby="ah-dialog-title"
         >
-          <h2 id="ah-dialog-title">Save this direction?</h2>
+          <h2 id="ah-dialog-title">Save this proof?</h2>
           <p>
-            This example demonstrates a confirmation dialog. Nothing will be
-            published.
+            The contact strip will stay in this list until you leave the
+            preview.
           </p>
           <div class="ah-row">
-            <button class="ah-button" id="ah-dialog-confirm">
-              Save example</button
+            <button class="ah-button" id="ah-dialog-confirm">Save proof</button
             ><button class="ah-button secondary" id="ah-dialog-close">
               Cancel
             </button>
@@ -839,8 +782,8 @@
         <section class="ah-section">
           <h2>Project tracker</h2>
           <p class="ah-muted">
-            Filter projects, sort by name or status, and save selected rows
-            while this example is open.
+            Select projects to make a shortlist. It clears when you leave this
+            preview.
           </p>
           <label class="ah-field"
             >Search projects<input
@@ -868,9 +811,9 @@
           </table>
           <p id="selection" class="ah-status" role="status"></p>
           <div class="ah-row">
-            <button class="ah-button" id="save-rows">Save selection</button
+            <button class="ah-button" id="save-rows">Add to shortlist</button
             ><button class="ah-linkbutton" id="show-saved" aria-pressed="false">
-              Show saved
+              Shortlist
             </button>
           </div>
         </section>
@@ -886,20 +829,11 @@
           <div class="ah-section-head">
             <h2>Tables & accordion</h2>
           </div>
-          <div class="ah-space">
-            <div><span style="height: 4px"></span>4</div>
-            <div><span style="height: 8px"></span>8</div>
-            <div><span style="height: 16px"></span>16</div>
-            <div><span style="height: 24px"></span>24</div>
-            <div><span style="height: 32px"></span>32</div>
-            <div><span style="height: 48px"></span>48</div>
-            <div><span style="height: 64px"></span>64</div>
-          </div>
           <table class="ah-table" style="margin-top: 30px">
             <thead>
               <tr>
                 <th>Pattern</th>
-                <th>Document</th>
+                <th>Working paper</th>
                 <th>Website</th>
               </tr>
             </thead>
@@ -915,14 +849,14 @@
                 <td>16–18 px, Open Sans</td>
               </tr>
               <tr>
-                <td>Reading measure</td>
-                <td>Comfortable page margins</td>
+                <td>Reading width</td>
+                <td>1 inch on each side</td>
                 <td>55–70 characters</td>
               </tr>
               <tr>
                 <td>Emphasis</td>
-                <td>Blue heading & left rule</td>
-                <td>Blue action & left rule</td>
+                <td>Blue section headings</td>
+                <td>Underlined blue links</td>
               </tr>
             </tbody>
           </table>
@@ -937,9 +871,8 @@
           <details>
             <summary>What changes on smaller screens?</summary>
             <p>
-              Columns become a single reading sequence. Display type reduces to
-              38px, margins to 22px, and controls retain comfortable touch
-              targets.
+              Stack the columns in reading order. Keep field text at 16px and
+              leave at least 44px of height for each action.
             </p>
           </details>
         </section>
@@ -952,41 +885,52 @@
         hidden
       >
         <section class="ah-section">
-          <div class="ah-section-head">
-            <h2>Work &amp; metrics</h2>
-          </div>
+          <h2>Selected work</h2>
           <article class="ah-work">
-            <div class="ah-thumb">Aa</div>
+            <img
+              class="work-art"
+              src="assets/letterform.webp"
+              alt="A designer drawing a letter"
+            />
             <div>
               <h3>Atlas for Alibaba Travels</h3>
-              <p class="ah-muted">
-                Reusable patterns for searching and booking travel.
+              <p>
+                Flight and hotel teams used the same components to build
+                different booking flows.
               </p>
-              <button
-                class="ah-linkbutton"
-                data-go="case"
-                style="margin-top: 14px"
-              >
+              <button class="ah-linkbutton" data-go="case">
                 Read the case study
               </button>
             </div>
-          </article>
-          <div class="ah-grid">
             <div class="ah-metric">
-              <strong>−60%</strong>
-              <p>Design-cycle time</p>
-              <span class="ah-small ah-muted"
-                >Reported on the current portfolio.</span
+              <strong>−60%</strong
+              ><span class="ah-small">Design time in the Atlas comparison</span>
+            </div>
+          </article>
+          <article class="ah-work">
+            <img
+              class="work-art"
+              src="assets/proofs.webp"
+              alt="A designer comparing proofs"
+            />
+            <div>
+              <h3>CROX for Alibaba Travels</h3>
+              <p>
+                We compared booking records with interviews to find out why
+                travellers left before paying.
+              </p>
+              <a
+                href="https://artlesshand.com/case-study-crox.html"
+                target="_blank"
+                rel="noopener"
+                >Read about the research</a
               >
             </div>
-            <div>
-              <span class="ah-tag">Design systems</span>
-              <span class="ah-tag">Product leadership</span>
-              <div class="ah-note">
-                <p>Keep the scope and source beside every outcome claim.</p>
-              </div>
+            <div class="ah-metric">
+              <strong>20</strong
+              ><span class="ah-small">In-depth interviews</span>
             </div>
-          </div>
+          </article>
         </section>
       </section>
       <section
@@ -999,49 +943,15 @@
         <section class="ah-section">
           <div class="ah-section-head">
             <h2>Colour</h2>
-            <span class="ah-meta">Light theme palette</span>
           </div>
-          <div class="ah-colors">
-            <div>
-              <div class="ah-swatch" style="background: #ff4b00"></div>
-              <b>Signal orange</b>
-              <div class="ah-small">#FF4B00</div>
-            </div>
-            <div>
-              <div class="ah-swatch" style="background: #0000ff"></div>
-              <b>Signature</b>
-              <div class="ah-small">#0000FF</div>
-            </div>
-            <div>
-              <div class="ah-swatch" style="background: #111111"></div>
-              <b>Ink</b>
-              <div class="ah-small">#111111</div>
-            </div>
-            <div>
-              <div class="ah-swatch" style="background: #555555"></div>
-              <b>Secondary</b>
-              <div class="ah-small">#555555</div>
-            </div>
-            <div>
-              <div class="ah-swatch" style="background: #f8f8f8"></div>
-              <b>Surface</b>
-              <div class="ah-small">#F8F8F8</div>
-            </div>
-            <div>
-              <div class="ah-swatch" style="background: white"></div>
-              <b>Paper</b>
-              <div class="ah-small">#FFFFFF</div>
-            </div>
-          </div>
+          <div class="ah-colors" id="theme-inks"></div>
         </section>
         <section class="ah-section">
           <div class="ah-section-head">
             <h2>Typography</h2>
           </div>
           <div class="ah-type-row">
-            <span class="ah-small ah-muted"
-              >Display, 48–72px<br />Roboto Serif 500</span
-            >
+            <span class="ah-small ah-muted">Display<br />Roboto Serif 500</span>
             <div
               class="ah-serif"
               style="font-size: clamp(36px, 6vw, 56px); line-height: 1.15"
@@ -1050,15 +960,11 @@
             </div>
           </div>
           <div class="ah-type-row">
-            <span class="ah-small ah-muted"
-              >Heading, 32px<br />Roboto Serif 500</span
-            >
+            <span class="ah-small ah-muted">Heading<br />Roboto Serif 500</span>
             <h2>Atlas for Alibaba Travels</h2>
           </div>
           <div class="ah-type-row">
-            <span class="ah-small ah-muted"
-              >Body, 16–18px<br />Open Sans 400</span
-            >
+            <span class="ah-small ah-muted">Body<br />Open Sans 400</span>
             <p style="font-size: 16px; max-width: 55ch">
               Choose an arrival date and a departure date. The price includes
               all nights between them.
@@ -1100,26 +1006,12 @@
         <div class="ah-hero">
           <h1>Farzan<br /><em class="ah-blue">Balkani.</em></h1>
           <p class="ah-lead">
-            I design tools for people booking trips, comparing products and
-            building games. I also lead design and research teams.
+            I’m a product designer in Dubai. I’ve led teams at Alibaba Travels
+            and worked on a shopping assistant for Digikala.
           </p>
           <div class="ah-row">
             <a class="ah-button" href="#ah-contact-preview">Get in touch</a
             ><a href="#ah-selected-work">See selected work</a>
-          </div>
-        </div>
-        <div class="ah-stats">
-          <div class="ah-metric">
-            <strong>16+</strong
-            ><span class="ah-small">Years solving product problems</span>
-          </div>
-          <div class="ah-metric">
-            <strong>20+</strong
-            ><span class="ah-small">Designers and researchers led</span>
-          </div>
-          <div class="ah-metric">
-            <strong>5</strong
-            ><span class="ah-small">Founder-led products shipped</span>
           </div>
         </div>
         <div class="ah-section-head" id="ah-selected-work">
@@ -1134,9 +1026,15 @@
           <div>
             <h3>A shopping assistant<br />for Digikala</h3>
             <p class="ah-muted">
-              How can a conversation help a shopper narrow a long list of
-              products down to two or three?
+              When a shopper asks for a laptop for school, what should the
+              assistant ask before it recommends one?
             </p>
+            <a
+              href="https://artlesshand.com/case-study-ai-assistant.html"
+              target="_blank"
+              rel="noopener"
+              >Read about the shopping assistant</a
+            >
           </div>
         </article>
         <article class="ah-work">
@@ -1148,13 +1046,10 @@
           <div>
             <h3>Atlas for<br />Alibaba Travels</h3>
             <p class="ah-muted">
-              A library of patterns for the teams designing search and booking.
+              A flight can start and end on the same day. A hotel stay usually
+              can’t. How much of the calendar can the two teams share?
             </p>
-            <button
-              class="ah-linkbutton"
-              data-go="case"
-              style="margin-top: 14px"
-            >
+            <button class="ah-linkbutton" data-go="case">
               Read the case study
             </button>
           </div>
@@ -1168,17 +1063,20 @@
           <div>
             <h3>CROX for Alibaba Travels</h3>
             <p class="ah-muted">
-              Where do travellers abandon a booking? CROX brings together the
-              steps they took and what they told researchers.
+              To understand where people gave up on a booking, we compared 782
+              records with 20 interviews.
             </p>
+            <a
+              href="https://artlesshand.com/case-study-crox.html"
+              target="_blank"
+              rel="noopener"
+              >Read about the research</a
+            >
           </div>
         </article>
         <div class="ah-banner" id="ah-contact-preview">
-          <h2>Work with me</h2>
-          <p class="ah-lead">What are you working on?</p>
-          <button class="ah-linkbutton" data-go="forms">
-            Open contact form
-          </button>
+          <h2>What are you working on?</h2>
+          <button class="ah-linkbutton" data-go="forms">Get in touch</button>
         </div>
         <footer class="ah-footer">
           <span>© 2026 Farzan Balkani</span><span>Dubai</span>
@@ -1204,19 +1102,19 @@
               alt="Farzan Balkani"
               width="130"
               height="60" /></span
-          ><button class="ah-linkbutton" data-go="home">Selected work</button>
+          ><button class="ah-linkbutton" data-go="work">Selected work</button>
         </div>
         <div class="ah-hero">
           <h1>Atlas for<br /><em class="ah-blue">Alibaba Travels</em></h1>
           <p class="ah-lead">
-            A shared design system for flight and hotel bookings,
-            <span style="white-space: nowrap">2019–2024.</span>
+            From 2019 to 2024, I led the design of Atlas, a shared library for
+            the teams building Alibaba’s travel products.
           </p>
         </div>
         <div class="ah-stats">
           <div class="ah-metric">
             <strong>+52%</strong
-            ><span class="ah-small">Conversion lift in a measured rollout</span>
+            ><span class="ah-small">Conversion after one rollout</span>
           </div>
           <div class="ah-metric">
             <strong>−60%</strong><span class="ah-small">Design-cycle time</span>
@@ -1227,16 +1125,22 @@
           </div>
         </div>
         <p class="ah-small ah-muted">
-          These figures come from
-          <a href="https://artlesshand.com/">my portfolio</a>. The calendar
-          below is an example of how a shared component could work.
+          These figures come from separate comparisons. They don’t isolate the
+          effect of Atlas.
+          <a
+            href="https://artlesshand.com/case-study-atlas.html"
+            target="_blank"
+            rel="noopener"
+            >Read the full case study</a
+          >
         </p>
         <section class="case-story">
           <h2>Can a flight and a hotel stay share a calendar?</h2>
           <p>
-            Imagine you fly to Dubai on 12 May and return that evening. The
-            airline needs to let you select 12 May twice. A hotel that requires
-            an overnight stay has to offer 13 May as the earliest checkout.
+            Take a simple example. You fly to Dubai on 12 May and return that
+            evening. The airline needs to let you select 12 May twice. A hotel
+            that requires an overnight stay has to offer 13 May as the earliest
+            checkout.
           </p>
           <table class="ah-table">
             <thead>
@@ -1259,15 +1163,16 @@
               </tr>
             </tbody>
           </table>
-          <h2>What belongs in the calendar?</h2>
+          <h2>What the booking team decides</h2>
           <p>
-            The calendar handles the arrow keys, keeps the selected date in
-            focus and highlights it in blue. Each booking team sets the earliest
-            end date. That one setting lets both teams use the same calendar.
+            I’d give the calendar one setting for the earliest end date. The
+            hotel team would set it to the next day. The flight team would allow
+            the same day. Both could use the same keyboard controls, focus order
+            and selection colour.
           </p>
         </section>
         <footer class="ah-footer">
-          <button class="ah-linkbutton" data-go="home">More work</button>
+          <button class="ah-linkbutton" data-go="work">More work</button>
           <span>Farzan Balkani</span>
         </footer>
       </section>
@@ -1287,34 +1192,33 @@
         <div class="doc-desk">
           <article class="manuscript">
             <h1>Print Orders<br /><em>Choosing the Right Size</em></h1>
-            <h2>What Should We Change?</h2>
+            <h2>Show Both Sizes</h2>
             <p>
-              I’d show the size of the printed image and the size of the paper
-              as soon as someone selects a photograph. A buyer with a frame at
-              home needs both measurements.
+              List the image size and the paper size beside the price. A buyer
+              with a frame at home needs both measurements.
             </p>
-            <h2>Where the Confusion Starts</h2>
+            <h2>A 20 × 30 cm Photo May Need a Larger Frame</h2>
             <p>
               Take a 20 × 30 cm photograph printed on a 30 × 40 cm sheet. If we
               list only the image size, a buyer could order a frame ten
               centimetres too short.
             </p>
-            <h3>What the buyer should see</h3>
+            <h3>On the product page</h3>
             <ul>
-              <li>Show the image and paper sizes next to the price.</li>
+              <li>Label the photograph “Image” and the full sheet “Paper”.</li>
               <li>
                 Draw the border to scale. Keep the crop fixed when the paper
                 size changes.
               </li>
               <li>Repeat the outer dimensions in the basket.</li>
             </ul>
-            <h2>How We’ll Check</h2>
+            <h2>Test the Order With a Real Frame</h2>
             <p>
               Give five people a 30 × 40 cm frame and ask them to choose a
               print. Before checkout, ask what they expect to arrive and which
               edge they measured.
             </p>
-            <h3>Decision</h3>
+            <h3>When to revise the labels</h3>
             <p>
               Keep the two measurements if all five choose a sheet that fits. If
               anyone still chooses by image size alone, test a label that starts
@@ -1339,24 +1243,23 @@
           <article class="manuscript">
             <h1>Print Shop Redesign</h1>
             <p class="subtitle">Design &amp; Usability Testing</p>
-            <h2>1. The Opportunity</h2>
+            <h2>1. Choosing a Print That Fits</h2>
             <p>
-              People buying a print for an existing frame need to know whether
-              it fits. I propose a two-week trial on the product page and in the
-              basket before we change the rest of the shop.
+              Your customers often know their frame size before they choose a
+              photograph. Over two weeks, I’ll test whether showing the paper
+              size beside the price helps them order the right print.
             </p>
             <h2>2. Scope of Work</h2>
             <h3>Week one</h3>
             <p>
-              I’ll use three photographs from your catalogue to build a mobile
-              prototype. Each will show the image, paper and border at the same
-              scale.
+              Send me three photographs and their print sizes. I’ll build a
+              mobile prototype that shows the paper, border and crop to scale.
+              We’ll review it together on Friday.
             </p>
             <h3>Week two</h3>
             <p>
-              I’ll test the prototype with five buyers, revise the size selector
-              and hand over the designs and test notes. Your team will supply
-              the photographs and recruit the buyers.
+              Your team will recruit five buyers. I’ll run the sessions, revise
+              the size selector and send you the designs and test notes.
             </p>
             <h2>3. Fees and Approval</h2>
             <table>
@@ -1370,7 +1273,7 @@
               <tbody>
                 <tr>
                   <td>Prototype</td>
-                  <td>At kickoff</td>
+                  <td>At the start of week one</td>
                   <td>50%</td>
                 </tr>
                 <tr>
@@ -1381,9 +1284,10 @@
               </tbody>
             </table>
             <p>
-              The design fee is [amount and currency]. Development and
-              participant costs are separate. To start, please confirm the fee
-              and the date the photographs will be ready.
+              We still need to agree on the fee. It will cover design and
+              testing. Your team will pay for development and participant costs
+              separately. Please confirm the budget and the date you can send
+              the photographs.
             </p>
           </article>
         </div>
@@ -1392,80 +1296,102 @@
         id="ah-audit"
         class="ah-page"
         data-preview="audit"
-        aria-label="Coverage"
+        aria-label="Component checks"
         hidden
       >
         <section class="ah-section">
-          <h2>Component coverage</h2>
-          <table class="ah-table" style="margin-top: 24px">
-            <thead>
-              <tr>
-                <th>Family</th>
-                <th>Added or revised</th>
-                <th>Mobile treatment</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Labels</td>
-                <td>
-                  Sentence case; separate metadata, tags, statuses and field
-                  labels
-                </td>
-                <td>Readable labels; no reliance on placeholders</td>
-              </tr>
-              <tr>
-                <td>Forms</td>
-                <td>
-                  Text, email, phone, URL, password, search, select,
-                  suggestions, number, date, time, textarea, upload, checkbox,
-                  radio, switch, range
-                </td>
-                <td>16px inputs, appropriate keyboards, stacked fields</td>
-              </tr>
-              <tr>
-                <td>States</td>
-                <td>
-                  Focus, error, success, read-only, disabled, mixed selection,
-                  loading, empty, progress
-                </td>
-                <td>Inline feedback and visible text</td>
-              </tr>
-              <tr>
-                <td>Navigation</td>
-                <td>
-                  Header, breadcrumbs, filters, pagination, disclosure, tabs
-                </td>
-                <td>Menu, previous/next paging, bottom navigation</td>
-              </tr>
-              <tr>
-                <td>Overlays</td>
-                <td>Native modal dialog and confirmation</td>
-                <td>Contained filter sheet with apply/cancel</td>
-              </tr>
-              <tr>
-                <td>Motion</td>
-                <td>
-                  Presses take 120 ms, state changes 200 ms and entrances 280
-                  ms.
-                </td>
-                <td>Reduced motion shows the final state immediately.</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-        <section class="ah-section">
-          <h2>Accessibility</h2>
-          <p>
-            Use the keyboard to follow focus through each example. Escape closes
-            dialogs and menus. The motion examples respect reduced motion. Date,
-            time and file pickers use your device’s controls.
+          <h2>Component checks</h2>
+          <p class="ah-muted">
+            Open a preview and try the task with a keyboard. Repeat it at phone
+            width.
           </p>
-          <p>
-            Compare the colour contrast readout in Foundations across both
-            themes. Test the reading order and input labels with assistive
-            technology when adapting examples.
-          </p>
+          <div class="review-links">
+            <div>
+              <button class="ah-linkbutton" data-go="components">
+                Buttons &amp; links
+              </button>
+              <p>
+                Tab through the actions. The disabled button should be skipped.
+              </p>
+            </div>
+            <div>
+              <button class="ah-linkbutton" data-go="forms">
+                Contact form
+              </button>
+              <p>
+                Leave the message blank. Review the draft, correct the error and
+                check that the other fields kept their values.
+              </p>
+            </div>
+            <div>
+              <button class="ah-linkbutton" data-go="fields">
+                Form controls
+              </button>
+              <p>
+                Select all interests, then clear one. The first checkbox should
+                show a partial selection.
+              </p>
+            </div>
+            <div>
+              <button class="ah-linkbutton" data-go="navigation">
+                Navigation
+              </button>
+              <p>
+                Move to page two, then choose a category. Results should start
+                on page one.
+              </p>
+            </div>
+            <div>
+              <button class="ah-linkbutton" data-go="mobile">
+                Mobile patterns
+              </button>
+              <p>
+                Apply a filter. Open it again and cancel a different choice. The
+                first filter should still apply.
+              </p>
+            </div>
+            <div>
+              <button class="ah-linkbutton" data-go="motion">
+                Motion &amp; feedback
+              </button>
+              <p>
+                Open the save dialog and press Escape. Focus should return to
+                Save proof. With reduced motion on, the proof should appear
+                immediately.
+              </p>
+            </div>
+            <div>
+              <button class="ah-linkbutton" data-go="data">Data table</button>
+              <p>
+                Select a project, then sort by status. The same project should
+                stay selected.
+              </p>
+            </div>
+            <div>
+              <button class="ah-linkbutton" data-go="structure">
+                Accordion
+              </button>
+              <p>
+                Press Enter twice on a question. Its answer should return to its
+                starting state.
+              </p>
+            </div>
+            <div>
+              <button class="ah-linkbutton" data-go="type">
+                Type &amp; colour
+              </button>
+              <p>
+                Switch themes. The paper and text values should change together.
+              </p>
+            </div>
+            <div>
+              <button class="ah-linkbutton" data-go="fls">FLS buttons</button>
+              <p>
+                Compare hover with keyboard focus. The label should stay level
+                in both states.
+              </p>
+            </div>
+          </div>
         </section>
         <footer class="ah-footer">
           <a
@@ -1483,7 +1409,7 @@
       </section>
     </main>
     <script src="assets/motion.js?v=d4e781b83e1d"></script>
-    <script src="library.js?v=0c2e96438ed5"></script>
-    <script src="fls.js?v=f422813f3c50"></script>
+    <script src="library.js?v=ae7149dd2501"></script>
+    <script src="fls.js?v=fa66d332b1fb"></script>
   </body>
 </html>

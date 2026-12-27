@@ -10,6 +10,8 @@ Read [the guide](references/DESIGN.md) and identify the requested surface and br
 ## Review in context
 
 - At thumbnail size, identify the title, action and reading order. Flag competing primary actions, ornamental arrows, generic slogans, excess labels, repeated cards and decorative shadows where they obstruct that order. Suggest the smallest effective removal.
+- Check what each heading promises. Replace inventory counts with useful names, remove repeated instructions and verify the source of each published result. Exercise any action that claims to save, review or remove something.
+- Test actual pointer hover and keyboard focus as well as simulated states. Read the label against its new background in both themes.
 - Verify real typefaces, semantic contrast and brand separation. FLS uses a different blue, Raleway and slower entrances. Check the dark treatment of graphics and links independently.
 - For interfaces inspect 320px, 390px, 768px and a wide desktop when available. Try a long title, keyboard focus, selected navigation, empty data, a validation error and recovery. Watch for clipped rows, missing labels, focus loss, overflow and stale animation callbacks. Verify reduced motion separately from a slow playback setting.
 - For documents inspect print breaks, sources, table units and native heading structure. For drawings inspect gaze, grip, leg silhouette, arch, crop and colour continuity.

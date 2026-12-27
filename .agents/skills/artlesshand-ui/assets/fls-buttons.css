@@ -34,6 +34,9 @@
     color var(--fast) var(--ease),
     translate var(--shift) var(--ease);
 }
+:is(button, a).fls-action:is(:hover, :active, :focus-visible) {
+  color: var(--label);
+}
 button.fls-action,
 a.fls-action,
 #ah-system .fls-action {
@@ -86,8 +89,9 @@ a.fls-action,
 }
 .fls-action.fls-action--nav,
 #ah-system .fls-action--nav {
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
+  padding: 13px 26px;
+  font-size: 15px;
+  min-height: 48px;
 }
 .fls-action--nav[aria-current="page"] {
   --face: var(--fls-blue, #0432ff);
@@ -102,6 +106,7 @@ a.fls-action,
 ) {
   --face: var(--hover);
   --label: #fff;
+  color: var(--label);
 }
 .fls-action:focus-visible,
 .fls-action[data-preview-state="focus"],

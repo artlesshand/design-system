@@ -91,9 +91,9 @@ def design():
             ("button-primary", "ink", "paper", "label", "button"),
             ("button-secondary", "paper", "ink", "label", "button"),
             ("button-disabled", "soft", "muted", "label", "button"),
-            ("field", "surface", "ink", "body", "field"),
-            ("field-focus", "info-surface", "ink", "body", "field"),
-            ("field-error", "error-surface", "error", "body", "field"),
+            ("field", "paper", "ink", "body", "field"),
+            ("field-focus", "paper", "ink", "body", "field"),
+            ("field-error", "paper", "ink", "body", "field"),
         ]:
             parts[name + ("-dark" if mode == "dark" else "")] = part(mode, bg, fg, role, height)
         suffix = "-dark" if mode == "dark" else ""
@@ -103,9 +103,14 @@ def design():
         parts["button-primary-hover" + suffix] = hover
         parts["inline-link" + suffix] = dict(textColor=color+"link}", typography="{typography.body}")
         parts["field-rule" + suffix] = dict(backgroundColor=color+"control}", height="1px")
+        parts["field-focus-rule" + suffix] = dict(backgroundColor=color+"link}", height="2px")
+        parts["field-error-rule" + suffix] = dict(backgroundColor=color+"error}", height="1px")
         parts["table-rule" + suffix] = dict(backgroundColor=color+"border}", height="1px")
         parts["accent-mark" + suffix] = dict(backgroundColor=color+"accent}")
-        for kind, ink in (("success","success"),("warm","ink")):
+        parts["message-review" + suffix] = dict(
+            backgroundColor=color+"surface}", textColor=color+"ink}", typography="{typography.body}",
+            padding="{spacing.space-6}")
+        for kind, ink in (("success","success"),("warm","ink"),("info","ink"),("error","error")):
             parts["feedback-" + kind + suffix] = dict(
                 backgroundColor=color+kind+"-surface}", textColor=color+ink+"}",
                 typography="{typography.body}", padding="{spacing.space-4}")
@@ -130,12 +135,13 @@ def design():
             "display": font("display", "96px", 500, 0.98),
             "heading": font("display", "32px", 500, 1.3),
             "body": font("body", "16px", 400, 1.6),
+            "field-label": font("display", "17px", 550, 1.4),
             "label": font("body", "14px", 600, 1.4),
             "document-title": font("display", "35px", 500, 1.3),
             "document-heading": font("display", "23px", 500, 1.3),
             "studio-heading": font("fls", "48px", 600, 1.06),
             "studio-action": font("fls", "20px", 700, 1.3),
-            "studio-nav": font("fls", "16px", 700, 1.3),
+            "studio-nav": font("fls", "15px", 700, 1.3),
         },
         "rounded": {"control": "0px" if css["radius-control"] == "0" else css["radius-control"]},
         "spacing": {k: v for k, v in css.items() if k.startswith("space-")} | {"target-min": css["target-min"]},
@@ -247,7 +253,7 @@ def write_kit():
              "- [Typesetting]("+index["documents"]["guide"]+"): Print hierarchy, page sizes and proposal tables.",
              "- [Working paper]("+index["documents"]["document"]+"): Editable DOCX.",
              "- [Proposal]("+index["documents"]["proposal"]+"): Editable DOCX.",
-             "- [Illustration notes]("+index["artDirection"]+"): How to plan and review the six drawings.",
+             "- [Illustration notes]("+index["artDirection"]+"): Gesture, colour, framing and the two background editions.",
              "- [FLS buttons]("+index["studioButtons"]+"): Studio action styles and interaction states.", "", "## Skills", ""]
     for name, item in index["skills"].items():
         lines.append("- [" + name + "](" + item["instructions"] + "): " + item["description"])

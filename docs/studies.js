@@ -17,13 +17,13 @@
       "disclosure",
       "Disclosure",
       "change",
-      "Open the note in place. Its heading stays put while the paper makes room for the text.",
+      "The heading stays in place as the note opens below it.",
     ],
     [
       "entrance",
       "Page entrance",
       "enter",
-      "A headline rises 8px as it appears. Let it settle once, then leave it still.",
+      "The headline moves up 8px as it fades in.",
     ],
     [
       "reveal",
@@ -157,11 +157,8 @@
         : duration(token) * factor + " ms  ·  " + easing(token);
     get("#again").disabled = still && ["entrance", "reveal"].includes(selected);
     const toggle = ["press", "switch", "disclosure"].includes(selected);
-    get("#again").textContent = toggle
-      ? "Toggle state"
-      : selected === "panel"
-        ? "Next panel"
-        : "Replay";
+    get("#again").hidden = toggle;
+    get("#again").textContent = selected === "panel" ? "Next panel" : "Replay";
     all("[data-speed]").forEach((b) => {
       b.disabled = reduced.matches;
       b.setAttribute(
@@ -183,7 +180,7 @@
         (el) => (el.hidden = el.dataset.demoStage !== id),
       );
       spec();
-      play();
+      if (!get("#again").hidden) play();
     };
     get(index < 3 ? "#micro" : "#transitions").append(b);
   });
@@ -193,7 +190,7 @@
       (b.onclick = () => {
         factor = Number(b.dataset.speed);
         spec();
-        play();
+        if (!get("#again").hidden) play();
       }),
   );
   const cells = all("#strip img"),
@@ -206,7 +203,7 @@
     cells.forEach((img, i) =>
       img.setAttribute("aria-hidden", String(i !== step)),
     );
-    get("#panel-count").textContent = step + 1 + " / " + cells.length;
+    get("#panel-count").textContent = step + 1 + " of " + cells.length;
   }
   function stop(pause = false) {
     paused = pause;

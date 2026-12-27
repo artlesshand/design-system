@@ -4,13 +4,13 @@
       "primary",
       "Primary",
       "Explore our games",
-      "Use once for the next step. The orange plate sits 3px down and right behind the black face.",
+      "The orange edge moves from 3px to 6px on hover.",
     ],
     [
       "outline",
       "Outline",
       "View services",
-      "A second cut leans the other way. The white face sits 2px inside a black plate.",
+      "The 2px outline separates into a black shadow when the face turns blue.",
     ],
     [
       "white",
@@ -28,22 +28,21 @@
       "nav",
       "Navigation",
       "Let’s talk",
-      "In the header, 16px type and shorter padding save space. The current contact page keeps a blue face.",
+      "The desktop header uses 15px type. On the contact page the button stays blue.",
     ],
     [
       "submit",
       "Form submit",
       "Send message",
-      "The primary cut fills the form column. Keep a clear margin for its offset and focus ring.",
+      "The button fills the form column.",
     ],
   ];
   const states = {
-    live: "Try the buttons with a pointer, touch or keyboard. Select one to see its markup.",
-    hover:
-      "The face lifts 2px. The back plate shifts to 6px, leaving the label upright.",
+    live: "Select a button to see its HTML.",
+    hover: "The button rises 2px. The edge moves to 6px.",
     focus:
       "A 3px ring sits 4px outside the rectangular target. The surface colour changes without a lift.",
-    pressed: "The two plates align as the button meets the page.",
+    pressed: "The two layers line up while you hold the button down.",
     disabled: "Disabled buttons use 50% opacity and leave the tab order.",
   };
   const host = document.querySelector("[data-studio-controls]");
@@ -112,15 +111,14 @@
         if (on) b.setAttribute("aria-current", "page");
         else b.removeAttribute("aria-current");
         current.setAttribute("aria-pressed", String(on));
-        current.textContent = on ? "Show other pages" : "Show current page";
+        current.textContent = on ? "Clear current page" : "Show current page";
         inspect(b);
       };
       box.append(current);
     }
     b.onclick = () => {
       inspect(b);
-      note.textContent =
-        label + " selected. Its markup appears below the examples.";
+      note.textContent = label + " selected. The HTML below has changed.";
     };
     examples.push(b);
     host.querySelector(".studio-samples").append(box);

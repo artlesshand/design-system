@@ -6,9 +6,9 @@
   "kit": "https://artlesshand.github.io/design-system/ai/artlesshand.zip",
   "source": "https://github.com/artlesshand/design-system",
   "sections": {
-    "dna": "https://artlesshand.github.io/design-system/#dna",
-    "foundations": "https://artlesshand.github.io/design-system/#foundations",
     "library": "https://artlesshand.github.io/design-system/#library",
+    "foundations": "https://artlesshand.github.io/design-system/#foundations",
+    "dna": "https://artlesshand.github.io/design-system/#dna",
     "motion": "https://artlesshand.github.io/design-system/#motion",
     "patterns": "https://artlesshand.github.io/design-system/#patterns",
     "documents": "https://artlesshand.github.io/design-system/#documents",
@@ -79,7 +79,7 @@
       "url": "https://artlesshand.github.io/design-system/library.html?view=fls"
     },
     "audit": {
-      "title": "Coverage",
+      "title": "Component checks",
       "url": "https://artlesshand.github.io/design-system/library.html?view=audit"
     }
   },
