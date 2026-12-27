@@ -24,7 +24,9 @@
   ];
   let page = 1,
     filter = "All";
-  function renderPages() {
+  const filters = qa("[data-filter]");
+  artlessMotion.select(filters, filters[0]);
+  function renderPages(direction = 0) {
     const results = q("#ah-results");
     const list = items.filter((x) => filter === "All" || x[1] === filter),
       total = Math.max(1, Math.ceil(list.length / 2));
@@ -46,47 +48,52 @@
       a.append(h, p);
       results.append(a);
     });
-    artlessMotion.refresh(results);
+    artlessMotion.refresh(results, "change", direction);
     q(".ah-pagination").hidden = total < 2;
     q("#ah-page-label").textContent = "Page " + page + " of " + total;
     q("#ah-prev").disabled = page === 1;
     q("#ah-next").disabled = page === total;
-    q("#ah-page-numbers").replaceChildren();
+    const numbers = q("#ah-page-numbers");
+    while (numbers.children.length > total) numbers.lastElementChild.remove();
     for (let i = 1; i <= total; i++) {
+      if (numbers.children[i - 1]) continue;
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = String(i);
       b.setAttribute("aria-label", "Page " + i);
-      if (i === page) b.setAttribute("aria-current", "page");
+
       b.onclick = () => {
         if (page === i) return;
+        const delta = i - page;
         page = i;
-        renderPages();
+        renderPages(delta);
         q("#ah-page-numbers [aria-current]").focus({ preventScroll: true });
       };
-      q("#ah-page-numbers").append(b);
+      numbers.append(b);
     }
+    artlessMotion.select(
+      numbers.children,
+      numbers.children[page - 1],
+      "aria-current",
+    );
   }
   q("#ah-prev").onclick = () => {
     page--;
-    renderPages();
+    renderPages(-1);
     if (page === 1) q("#ah-page-numbers [aria-current]").focus();
   };
   q("#ah-next").onclick = () => {
     page++;
-    renderPages();
+    renderPages(1);
     if (q("#ah-next").disabled) q("#ah-page-numbers [aria-current]").focus();
   };
-  qa("[data-filter]").forEach(
+  filters.forEach(
     (b) =>
       (b.onclick = () => {
         if (filter === b.dataset.filter && page === 1) return;
         filter = b.dataset.filter;
         page = 1;
-        qa("[data-filter]").forEach((x) =>
-          x.setAttribute("aria-pressed", String(x === b)),
-        );
-        renderPages();
+        renderPages(artlessMotion.select(filters, b));
       }),
   );
   renderPages();
@@ -222,6 +229,7 @@
       (count === 1 ? " project" : " projects") +
       (remove ? " removed from shortlist. " : " added to shortlist. ") +
       summary.textContent;
+    artlessMotion.refresh(summary);
     show.focus({ preventScroll: true });
   };
   render();

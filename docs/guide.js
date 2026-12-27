@@ -60,17 +60,19 @@ function notice(text) {
   get("#notice").textContent = text;
   timer = setTimeout(() => (get("#notice").textContent = ""), 2300);
 }
-all("[data-panel]").forEach((b) => {
+const foundations = all("[data-panel]");
+artlessMotion.select(foundations, foundations[0]);
+foundations.forEach((b) => {
   b.setAttribute("aria-controls", b.dataset.panel);
   get("#" + b.dataset.panel).hidden = b.getAttribute("aria-pressed") !== "true";
   b.onclick = (event) => {
     if (b.getAttribute("aria-pressed") === "true") return;
-    setPressed("[data-panel]", b);
+    const direction = artlessMotion.select(foundations, b);
     all("[data-panel]").forEach(
       (x) => (get("#" + x.dataset.panel).hidden = x !== b),
     );
     if (event.isTrusted) {
-      artlessMotion.refresh(get("#" + b.dataset.panel));
+      artlessMotion.refresh(get("#" + b.dataset.panel), "change", direction);
       history.replaceState(null, "", "#" + b.dataset.panel);
     }
   };

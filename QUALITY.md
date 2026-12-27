@@ -31,6 +31,12 @@ Use `npm run test:browser -- --project=webkit-phone-dark -g 'wrists'` to isolate
 
 The suite checks the landing page, ten guide chapters and the standalone previews with axe. [Browser fixtures](tests/fixtures.cjs) surface uncaught exceptions, console errors and HTTP failures. The interaction tests cover the embedded catalogue as well. Mobile runs use browser emulation. Review changed artwork, actual device input, screen reader output and printed page breaks separately when relevant. Automated checks cannot judge those reliably.
 
+## Motion checks
+
+The [motion suite](tests/motion.spec.cjs) checks the hit area during a press, direction of travel, CSS and script timings, quarter speed and changes to reduced motion. [Catalogue tests](tests/system.spec.cjs) also inspect computed transition durations in every preview. Native range thumbs follow the pointer directly. Disabled, read-only and inline text controls have separate rules.
+
+When adding a component, choose the corresponding [interaction in DESIGN.md](DESIGN.md) and use the shared motion tokens. Test the activation, interruption and final state. Inspect both directions using the timer in the preview toolbar. The timer leaves navigation outside the frame at normal speed.
+
 ## Usability regressions
 
 The numbers match the original audit. Search the test titles in [interactions](tests/interactions.spec.cjs) and [system](tests/system.spec.cjs) to reproduce a finding.

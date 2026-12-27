@@ -1623,3 +1623,54 @@ summary:active {
 :is(.agent-links a, #next-page, .credit a):is(:hover, :focus-visible) {
   color: var(--color-ink);
 }
+
+#slow-preview {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  flex: none;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+#slow-preview:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: var(--color-link);
+}
+#slow-preview[aria-pressed="true"] {
+  background: var(--color-info-surface);
+}
+@media (min-width: 600px) {
+  #slow-preview {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 599px) {
+  #slow-preview span {
+    display: none;
+  }
+  #library aside,
+  #current {
+    min-width: 0;
+  }
+  #current {
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #catalogue button {
+    transition:
+      padding-inline-start var(--motion-change) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease);
+  }
+  #catalogue button:is(:focus-visible, [aria-pressed="true"]) {
+    padding-inline-start: 8px;
+  }
+  @media (hover: hover) {
+    #catalogue button:hover {
+      padding-inline-start: 8px;
+    }
+  }
+}

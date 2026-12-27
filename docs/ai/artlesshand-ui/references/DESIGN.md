@@ -418,9 +418,20 @@ Use [Artless System icons](https://artlesshand.github.io/design-system/guide.htm
 
 Show the new state on the first frame. Turn the disclosure chevron with its content, switch the sort direction with the rows and confirm a copy only after it succeeds. Let a second tap reverse the action. Keep the same form, focus and scroll position when expanding a preview.
 
-Press feedback starts on contact and settles in 80ms. A check appears in its box or a dot appears in its ring in 140ms. A switch or disclosure takes the same time. Keep the trigger still.
+Use the smallest movement that explains the change. Keep reading text at full opacity. A resting page stays still.
 
-When a tab, filter or preview changes, show the new content immediately and bring it to full opacity over 140ms. Move sorted rows from their previous positions. Keep focus, filters and drafts. Tint an invalid field and show its correction together. Open and close dialogs over 140ms. On the landing page a new section can rise 4px once in 180ms. Keep text at full opacity throughout the rise, especially on blue paper.
+| Interaction | What moves | Time |
+| --- | --- | --- |
+| Button or action link | The label rises 2px on hover or keyboard focus and sits 2px below rest on press. Keep the target fixed. | Press immediately, release colour in 80ms and position in 140ms |
+| Field | Show the focus ring immediately. Tint the field and lift its label 2px. Move a correction 6px into place. | 140ms |
+| Checkbox, radio or switch | Reveal the tick from the left, grow the dot from its centre or slide the thumb 22px. | 140ms |
+| Filter, page or mobile tab | Move the 6px square under the chosen label. Results enter 12px from that direction. On a wrapped row, grow the square in place. | 140ms |
+| Sort or filter rows | Keep project identity and selection. Move remaining rows from their previous positions. | 140ms |
+| Accordion, sheet or mobile menu | Measure the new height and turn the chevron. Reverse from the current height if interrupted. | 140ms |
+| Message, local preview or dialog | Lift new content 6px. A dialog moves 4px with its backdrop. Restore focus immediately on close. | 140ms |
+| Editorial entrance | Rise once by 4px. Only artwork fades from 70% opacity. | 180ms |
+
+Keep inputs, filters and drafts mounted. Let the thumb and the typed value follow the user directly. Avoid replaying an entrance on a local edit. Use [Quarter speed in Components](https://artlesshand.github.io/design-system/components.html?view=navigation) to inspect a transition.
 
 An FLS button moves its lower edge over 240ms. Allow 160ms for a face change when the label stays light. When foreground and background exchange lightness, swap both colours in one frame. Keep the edge moving. FLS uses a slower entrance from 10px below and a 420ms crossfade between registered drawings. The studio comic holds each pose for three seconds and its final pose for 4.2 seconds. Apply this pace only to a sequence. Avoid bounce, parallax and permanent loops on reading surfaces.
 

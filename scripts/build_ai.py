@@ -51,7 +51,7 @@ def read_css():
         dest = overrides if "dark" in selector else light
         dest.update(re.findall(r"--([\w-]+):\s*([^;]+);", body))
     reduced = dict(re.findall(r"--([\w-]+):\s*([^;]+);", reduce))
-    for name in ("fast", "change", "enter", "comic", "reveal"):
+    for name in ("fast", "change", "enter", "face", "edge", "comic", "reveal"):
         if reduced["motion-" + name] != "0ms":
             raise ValueError("Missing reduced motion for " + name)
 

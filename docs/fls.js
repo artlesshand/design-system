@@ -122,8 +122,7 @@
     b.onclick = () => {
       if (state === key && b.hasAttribute("aria-pressed")) return;
       state = key;
-      for (const other of controls.children)
-        other.setAttribute("aria-pressed", String(b === other));
+      artlessMotion.select(controls.children, b);
       for (const item of examples) {
         item.disabled = state === "disabled";
         if (state === "live") delete item.dataset.previewState;

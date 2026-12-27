@@ -7,7 +7,9 @@
 ) {
   background-color: var(--color-field);
   caret-color: var(--color-link);
-  transition: background-color var(--motion-fast) var(--motion-ease);
+  transition:
+    background-color var(--motion-change) var(--motion-ease),
+    box-shadow var(--motion-change) var(--motion-ease);
 }
 @media (hover: hover) {
   :where(
@@ -127,4 +129,17 @@ input::file-selector-button {
 }
 #ah-system input:is(:hover, :focus-visible)::file-selector-button {
   color: var(--color-ink);
+}
+
+/* The keyboard ring is immediate. Only the pointer accent and fill ease in. */
+@media (prefers-reduced-motion: no-preference) {
+  .ah-field > label,
+  .ah-field > span:first-child {
+    transition:
+      translate var(--motion-change) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease);
+  }
+  .ah-field:focus-within > :is(label, span:first-child) {
+    translate: 0 -2px;
+  }
 }

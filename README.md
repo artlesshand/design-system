@@ -29,7 +29,7 @@ Rebuild after changing tokens, guide text, previews or skills with `python3 scri
 ## Explore
 
 - **[Design DNA](https://artlesshand.github.io/design-system/guide.html#dna)** — See how scale, whitespace and ink establish a reading order across print and screens.
-- **[Motion](https://artlesshand.github.io/design-system/guide.html#motion)** — Try checkboxes, disclosures and page transitions at normal speed, quarter speed or with instant changes. A system preference for reduced motion takes priority.
+- **[Motion](https://artlesshand.github.io/design-system/guide.html#motion)** — Use the timer in the [component toolbar](https://artlesshand.github.io/design-system/components.html?view=navigation) to see real interactions at quarter speed. Compare the same movements at normal speed or with instant changes in the guide. A system preference for reduced motion takes priority.
 - **[FLS](https://artlesshand.github.io/design-system/guide.html#fls)** — Compare a single headline in both styles and step through three frames from the [studio homepage](https://fls.ae/). Raleway, #0432FF, #FF4B23 and the 480ms entrance and 420ms crossfade belong to this variation. Try the [six button treatments](https://artlesshand.github.io/design-system/guide.html#fls-buttons) or download the [studio CSS](docs/assets/fls-buttons.css).
 
 - **[Icons](https://artlesshand.github.io/design-system/guide.html#icons)** — Copy the SVG for a control. The [local set](docs/assets/icons.js) adapts [Lucide Animated](https://github.com/pqoqubbw/icons) to [CSS transitions](docs/assets/icons.css). [Licence notices](docs/assets/icons-LICENSE.txt).
@@ -42,7 +42,7 @@ Forms and data controls run locally as demonstrations. The theme follows the sys
 
 ## Design decisions
 
-Roboto Serif carries headlines and editorial emphasis. Open Sans handles interface copy and controls. Both document examples use Roboto Serif throughout. Spacing starts at 4px. Motion uses 80ms for a press, 140ms for a selection and 180ms for an entrance, with reduced motion support.
+Roboto Serif carries headlines and editorial emphasis. Open Sans handles interface copy and controls. Both document examples use Roboto Serif throughout. Spacing starts at 4px. Press feedback is immediate. Colour settles in 80ms, selection in 140ms and an entrance in 180ms, with reduced motion support.
 
 Keep signature blue for graphic shapes and primary actions. Use the link token for text so links stay legible on dark paper. Orange marks a small detail. In the illustrations, give each scene one clear gesture, preserve natural hands and use a few angular changes in fabric to suggest movement. The six AI-generated drawings have separate dark editions to preserve the figures against a dark ground.
 
@@ -74,7 +74,7 @@ Set `data-theme="dark"` on the root HTML element for the dark palette. See [them
 
 ## Run locally
 
-From the repository root, run `python3 -m http.server 8767 --bind 127.0.0.1 --directory docs` and visit [localhost](http://127.0.0.1:8767/).
+From the repository root, run `python3 scripts/serve_tests.py` and visit [localhost](http://127.0.0.1:8769/). Stop the preview before running the browser suite so it can start its own server on the same port.
 
 The showcase uses plain HTML, CSS and JavaScript. The illustrated introduction lives in `docs/index.html` and `cover.css`. The reference sections live in `guide.html` and `guide.js`. The searchable catalogue lives in `components.html` and `components.js`. Each uses `site.css` and `site.js` for shared styles and navigation. The examples live in `docs/library.html`, `library.css` and `library.js`.
 

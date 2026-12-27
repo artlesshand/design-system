@@ -22,7 +22,7 @@ function showFieldError(field, error, invalid, hint = null) {
       show = i.type === "password";
     i.type = show ? "text" : "password";
     passwordControl(show);
-    artlessMotion.refresh(i, "fast");
+    artlessMotion.refresh(q("#ah-reveal svg"));
   };
 
   function concealPassword() {
@@ -81,6 +81,8 @@ function showFieldError(field, error, invalid, hint = null) {
     input.oninput = () => {
       const valid = input.validity.valid;
       const hint = q("#" + input.getAttribute("aria-describedby"));
+      const wasValid = input.getAttribute("aria-invalid") !== "true";
+      if (valid === wasValid) return;
       input.setAttribute("aria-invalid", String(!valid));
       hint.className = valid ? "ah-success" : "ah-error";
       hint.textContent = valid

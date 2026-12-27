@@ -28,7 +28,10 @@ const motion = vm.runInNewContext(
   {
     matchMedia: () => preference,
     document,
-    getComputedStyle: () => ({ getPropertyValue, opacity: "0.85" }),
+    getComputedStyle: () => ({
+      getPropertyValue,
+      transform: "translateY(1px)",
+    }),
   },
 );
 const timeline = [];
@@ -150,7 +153,12 @@ const flash = timeline.at(-1);
 assert.equal(flash.duration, 80);
 motion.refresh(atlas);
 assert(flash.cancelled);
-assert.equal(timeline.at(-1).frames[0].opacity, "0.85");
+assert.equal(flash.frames[0].transform, "translateY(2px)");
+assert.equal(timeline.at(-1).frames[0].transform, "translateY(1px)");
+timeline.at(-1).finish();
+motion.refresh(atlas, "change", -1);
+assert.equal(timeline.at(-1).frames[0].transform, "translateX(-12px)");
+assert.equal(timeline.at(-1).frames[1].transform, "none");
 const beforeReduce = timeline.length;
 preference.matches = true;
 preference.change();

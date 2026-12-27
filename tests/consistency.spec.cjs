@@ -144,7 +144,7 @@ test("theme persistence, icon names and AI draft retention", async ({
     "data-theme",
     colorScheme === "dark" ? "light" : "dark",
   );
-  await expect(page.locator("#icon-list button")).toHaveCount(21);
+  await expect(page.locator("#icon-list button")).toHaveCount(22);
   for (const button of await page.locator("#icon-list button").all())
     await expect(button).toHaveAccessibleName(/Copy .+ SVG/i);
   await page.goto("/guide.html#ai");

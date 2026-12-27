@@ -1,4 +1,4 @@
-/* Use with tokens.css. A press is immediate, its release takes 80ms. */
+/* Use with tokens.css. Press immediately. Release colour in 80ms and position in 140ms. */
 :is(a, button, summary):not(.fls-action):where(:not(#mark, #note-trigger)) {
   transition:
     color var(--motion-fast) var(--motion-ease),
@@ -8,7 +8,7 @@
 :is(a, button, summary):not(.fls-action, :disabled):where(
     :not(#mark, #note-trigger)
   ):active {
-  opacity: 0.72;
+  opacity: 0.88;
   transition-duration: 0s;
 }
 label,
@@ -59,5 +59,60 @@ legend,
       opacity: 0.5;
       scale: 0.85;
     }
+  }
+}
+
+/* The square travels between real targets without affecting button width. */
+button:has(> .ah-selection) {
+  position: relative;
+}
+.ah-selection {
+  position: absolute;
+  pointer-events: none;
+  bottom: 2px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  background: var(--color-link);
+}
+
+/* Opposite padding keeps the hit area and focus ring stationary.
+   A label can switch polarity only in the same frame as its face. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(#ah-system, body)
+    :is(.ah-button, .ah-linkbutton, .primary):not(:disabled) {
+    --ah-rest: 14px;
+    --ah-press: 0px;
+    padding-block: calc(var(--ah-rest) + var(--ah-press))
+      calc(var(--ah-rest) - var(--ah-press));
+    transition:
+      padding-block-start var(--motion-change) var(--motion-ease),
+      padding-block-end var(--motion-change) var(--motion-ease),
+      opacity var(--motion-fast) var(--motion-ease),
+      background-color var(--ah-face-time, 0ms) var(--motion-ease);
+  }
+  :is(#ah-system, body) .ah-linkbutton:not(:disabled) {
+    --ah-rest: 8px;
+  }
+  :root[data-theme="light"]
+    :is(#ah-system, body)
+    :is(.ah-button, .primary):not(.secondary, :disabled, #mark) {
+    --ah-face-time: var(--motion-fast);
+  }
+  @media (hover: hover) {
+    :is(#ah-system, body)
+      :is(.ah-button, .ah-linkbutton, .primary):hover:not(:disabled) {
+      --ah-press: -2px;
+    }
+  }
+  :is(#ah-system, body)
+    :is(.ah-button, .ah-linkbutton, .primary):focus-visible:not(:disabled) {
+    --ah-press: -2px;
+  }
+  :is(#ah-system, body)
+    :is(.ah-button, .ah-linkbutton, .primary):active:not(:disabled) {
+    --ah-press: 2px;
+    transition-duration: 0s;
+    opacity: 1;
   }
 }

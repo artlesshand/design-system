@@ -103,3 +103,46 @@
     cursor: not-allowed;
   }
 }
+
+/* Both the form and the mobile settings use the same native switch. */
+.ah-choice input.ah-switch {
+  flex: none;
+  width: 46px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+@media (forced-colors: none) {
+  .ah-choice input.ah-switch {
+    appearance: none;
+    position: relative;
+    background: var(--color-muted);
+    border: 0;
+    border-radius: 0;
+    transition: background-color var(--motion-fast) var(--motion-ease);
+  }
+  .ah-choice input.ah-switch::after {
+    content: "";
+    position: absolute;
+    background: var(--color-paper);
+    width: 16px;
+    height: 16px;
+    top: 4px;
+    left: 4px;
+    transition:
+      transform var(--motion-change) var(--motion-ease),
+      scale var(--motion-fast) var(--motion-ease);
+  }
+  .ah-choice input.ah-switch:checked {
+    background: var(--color-link);
+  }
+  .ah-choice input.ah-switch:checked::after {
+    transform: translateX(22px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ah-choice:active input.ah-switch:enabled::after {
+    scale: 0.8;
+  }
+}

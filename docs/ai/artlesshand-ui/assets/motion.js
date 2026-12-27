@@ -27,12 +27,57 @@ const artlessMotion = (() => {
       done?.();
     };
   }
-  // Content is already current. Never delay a new value, move focus or restart
-  // a page entrance to acknowledge a local change.
-  function refresh(node, token = "change") {
+  // Keep text fully legible. Page through adjacent results horizontally,
+  // and lift a local replacement into place when it has no direction.
+  function refresh(node, token = "change", direction = 0) {
     if (reduced.matches || !node.getClientRects().length) return;
-    const opacity = active.has(node) ? getComputedStyle(node).opacity : 0.64;
-    run(node, [{ opacity }, { opacity: 1 }], token);
+    const start = direction
+      ? "translateX(" + Math.sign(direction) * 12 + "px)"
+      : "translateY(" + (token === "fast" ? 2 : 6) + "px)";
+    const from = active.has(node) ? getComputedStyle(node).transform : start;
+    run(node, [{ transform: from }, { transform: "none" }], token);
+  }
+
+  // A single ink mark belongs to the current control. Measure its visible
+  // position before reparenting, including a partially completed journey.
+  function select(buttons, next, attribute = "aria-pressed") {
+    const group = Array.from(buttons);
+    const current = attribute === "aria-current" ? "page" : "true";
+    const previous = group.find((b) => b.getAttribute(attribute) === current);
+    const direction = previous
+      ? Math.sign(group.indexOf(next) - group.indexOf(previous))
+      : 0;
+    const mark =
+      previous?.querySelector(".ah-selection") ||
+      document.createElement("span");
+    if (previous === next && mark.isConnected) return 0;
+    const origin =
+      !reduced.matches && mark.getClientRects().length
+        ? mark.getBoundingClientRect()
+        : null;
+    cancel(mark);
+    for (const button of group) {
+      if (attribute === "aria-current") {
+        if (button === next) button.setAttribute(attribute, "page");
+        else button.removeAttribute(attribute);
+      } else button.setAttribute(attribute, String(button === next));
+    }
+    mark.className = "ah-selection";
+    mark.setAttribute("aria-hidden", "true");
+    next.append(mark);
+    if (origin && mark.getClientRects().length) {
+      const end = mark.getBoundingClientRect();
+      const dx = origin.left - end.left;
+      const dy = origin.top - end.top;
+      // A wrapped row should never sweep through the labels above it.
+      run(mark, [
+        {
+          transform: Math.abs(dy) > 1 ? "scale(0)" : "translateX(" + dx + "px)",
+        },
+        { transform: "none" },
+      ]);
+    }
+    return direction;
   }
   // Reuse keyed rows. Measure before cancelling so a rapid reversal continues
   // from the positions the reader can actually see.
@@ -132,5 +177,5 @@ const artlessMotion = (() => {
     if (reduced.matches)
       for (const animation of active.values()) animation.finish();
   });
-  return { run, enter, once, refresh, reorder, disclose, cancel };
+  return { run, enter, once, refresh, select, reorder, disclose, cancel };
 })();

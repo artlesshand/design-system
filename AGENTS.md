@@ -14,7 +14,7 @@ For design work read [DESIGN.md](DESIGN.md). Use Artless System by default. Use 
 
 ## Maintaining the showcase
 
-- The public site lives in `docs/`. Run `python3 -m http.server 8767 --bind 127.0.0.1 --directory docs` from the repository root. The preview catalogue uses `library.html?view=fields` and the other IDs listed in [manifest.json](docs/ai/manifest.json).
+- The public site lives in `docs/`. Run `python3 scripts/serve_tests.py` from the repository root. Stop the manual preview before starting browser tests. The preview catalogue uses `library.html?view=fields` and the other IDs listed in [manifest.json](docs/ai/manifest.json).
 - Edit CSS variables in `docs/assets/tokens.css`, narrative in the body of `DESIGN.md`, skill instructions in `.agents/skills/*/SKILL.md` and the export mappings in `scripts/build_ai.py`. The build regenerates the guide frontmatter, skill references, public downloads and discovery files.
 - Run `python3 scripts/build_ai.py` after relevant changes. Verify with `python3 scripts/build_ai.py --check`. Include updated generated outputs with their sources.
 - Check the affected views on a phone and desktop in both themes. Confirm keyboard control, content overflow, reduced motion and honest demo states. Report any untested checks.

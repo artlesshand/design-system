@@ -64,8 +64,10 @@
 :root {
   --fls-blue: #0432ff;
   --fls-orange: #ff4b23;
-  --motion-face: 160ms;
-  --motion-edge: 240ms;
+  --time-face: 160ms;
+  --motion-face: var(--time-face);
+  --time-edge: 240ms;
+  --motion-edge: var(--time-edge);
   --ease-studio: cubic-bezier(0.2, 0, 0, 1);
   --time-reveal: 480ms;
   --motion-reveal: var(--time-reveal);

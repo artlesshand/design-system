@@ -245,6 +245,16 @@ test("16 · catalogue layouts, themes and target sizes at all four breakpoints",
           const failures = [];
           if (document.documentElement.scrollWidth > innerWidth + 1)
             failures.push("preview overflow");
+          const root = getComputedStyle(document.documentElement);
+          const times = [
+            "fast",
+            "change",
+            "enter",
+            "face",
+            "edge",
+            "reveal",
+            "comic",
+          ].map((key) => parseFloat(root.getPropertyValue("--time-" + key)));
           for (const el of section.querySelectorAll(
             "button,summary,select,input,textarea,a[href]",
           )) {
@@ -257,6 +267,30 @@ test("16 · catalogue layouts, themes and target sizes at all four breakpoints",
               (el.closest("p") && el.matches("a"))
             )
               continue;
+            // Check the cascade as rendered, including native choice marks.
+            if (!el.matches(":disabled, [readonly], [type=range]")) {
+              const style = getComputedStyle(el);
+              const durations = style.transitionDuration
+                .split(",")
+                .map((t) => Math.round(parseFloat(t) * 1000));
+              const label =
+                el.id ||
+                el.textContent.trim().slice(0, 32) ||
+                el.outerHTML.slice(0, 75);
+              if (!durations.some(Boolean))
+                failures.push(label + " has no transition");
+              if (durations.some((ms) => ms && !times.includes(ms)))
+                failures.push(label + " uses an unknown duration");
+              if (el.matches("[role=switch]") && !el.matches(".ah-switch"))
+                failures.push(label + " lacks the sliding thumb");
+              if (
+                el.matches("[type=checkbox],[type=radio]") &&
+                !getComputedStyle(el, "::after")
+                  .transitionDuration.split(",")
+                  .some((t) => Math.round(parseFloat(t) * 1000) === times[1])
+              )
+                failures.push(label + " has an untimed mark");
+            }
             if (target.offsetWidth < 44 || target.offsetHeight < 44)
               failures.push(
                 (el.id || el.textContent.trim().slice(0, 32)) +

@@ -144,3 +144,11 @@ details[open]:not([data-closing]) > summary .ah-icon[data-icon="down"],
     transition: none;
   }
 }
+
+.ah-icon[data-icon="timer"] path:last-child {
+  transform-origin: center bottom;
+  transform: rotate(calc(var(--engage, 0) * 45deg));
+}
+[aria-pressed="true"] > .ah-icon[data-icon="timer"] path:last-child {
+  transform: rotate(90deg);
+}

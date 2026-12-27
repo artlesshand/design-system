@@ -121,7 +121,7 @@ for (const toggle of all("[data-expand]")) {
     toggle.replaceChildren(artlessIcons.create(open ? "minimize" : "maximize"));
     if (open) panel.scrollTop = 0;
     else window.scrollTo({ top, behavior: "instant" });
-    artlessMotion.refresh(panel);
+    artlessMotion.refresh(frame || panel);
     toggle.focus({ preventScroll: true });
   }
   toggle.onclick = () => expand(!panel.classList.contains("expanded"));

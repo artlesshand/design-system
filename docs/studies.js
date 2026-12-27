@@ -11,7 +11,7 @@
       "press",
       "Press & save",
       "fast",
-      "The label changes immediately. The fill follows when the text stays light.",
+      "Press to lower the label by 2px. The fill changes as you release.",
     ],
     ["switch", "Switch", "change", "The margins appear as the switch moves."],
     [
@@ -129,7 +129,7 @@
         get('[data-demo-stage="' + selected + '"] .print-title'),
         [
           {
-            opacity: fls ? 0 : 0.7,
+            opacity: fls ? 0 : 1,
             transform: "translateY(" + (fls ? 10 : 4) + "px)",
           },
           { opacity: 1, transform: "translateY(0)" },
@@ -156,6 +156,7 @@
         (still ? 0 : duration(token) * factor) + "ms",
       );
     }
+    get(".motion-viewport").toggleAttribute("data-still", still);
     get("#instruction").textContent = still ? stillCopy[selected] : copy;
     get("#curve").textContent = reduced.matches
       ? "Reduced motion is on."

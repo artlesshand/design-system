@@ -133,18 +133,20 @@
     Saved: q("#ah-drafts"),
     Settings: q("#ah-settings"),
   };
+  const tools = qa("[data-tool]");
+  artlessMotion.select(tools, tools[0]);
   function openPanel(name) {
-    qa("[data-tool]").forEach((button) =>
-      button.setAttribute("aria-pressed", String(button.dataset.tool === name)),
-    );
+    const next = tools.find((b) => b.dataset.tool === name);
+    if (next.getAttribute("aria-pressed") === "true") return;
+    const direction = artlessMotion.select(tools, next);
     for (const [key, panel] of Object.entries(panels))
       panel.hidden = key !== name;
     q("#ah-tool-title").textContent =
       name === "Enquiry" ? (saved ? "Edit enquiry" : "New enquiry") : name;
     if (name === "Saved") showSaved();
-    artlessMotion.refresh(panels[name]);
+    artlessMotion.refresh(panels[name], "change", direction);
   }
-  qa("[data-tool]").forEach(
+  tools.forEach(
     (button) => (button.onclick = () => openPanel(button.dataset.tool)),
   );
   resume.onclick = () => {

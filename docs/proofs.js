@@ -3,12 +3,12 @@
   const qa = (selector) => [...document.querySelectorAll(selector)];
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   q("#ah-replay").onclick = () => {
-    artlessMotion.enter(q("#ah-motion-piece"));
+    artlessMotion.enter(q("#ah-motion-piece img"));
     q("#ah-motion-status").textContent = reduced()
       ? "Reduced motion is on."
       : "4px in " +
         getComputedStyle(document.documentElement)
-          .getPropertyValue("--time-enter")
+          .getPropertyValue("--motion-enter")
           .trim() +
         ".";
   };
@@ -19,10 +19,17 @@
       "The image is too small for this print size. Choose a smaller print or a larger file.",
     success: "The file is ready to print.",
   };
-  qa("[data-feedback]").forEach(
+  const options = qa("[data-feedback]");
+  artlessMotion.select(options, q('[data-feedback][aria-pressed="true"]'));
+  options.forEach(
     (button) =>
       (button.onclick = () => {
-        qa("[data-feedback]").forEach((choice) =>
+        const options = qa("[data-feedback]");
+        artlessMotion.select(
+          options,
+          q('[data-feedback][aria-pressed="true"]'),
+        );
+        options.forEach((choice) =>
           choice.setAttribute("aria-pressed", String(choice === button)),
         );
         const kind = button.dataset.feedback;

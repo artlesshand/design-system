@@ -155,9 +155,41 @@ function revealFocus(event) {
     }
   });
 }
+// Change only the preview clock. Toolbar and keyboard controls stay immediate.
+const slow = get("#slow-preview");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function previewSpeed(on) {
+  const enabled = on && !reducedMotion.matches;
+  slow.hidden = reducedMotion.matches;
+  slow.setAttribute("aria-pressed", String(enabled));
+  const root = frame.contentDocument?.documentElement;
+  if (!root || !frame.hasAttribute("data-ready")) return;
+  const tokens = getComputedStyle(root);
+  for (const key of [
+    "fast",
+    "change",
+    "enter",
+    "face",
+    "edge",
+    "comic",
+    "reveal",
+  ]) {
+    const prop = "--motion-" + key;
+    if (enabled)
+      root.style.setProperty(
+        prop,
+        4 * parseFloat(tokens.getPropertyValue("--time-" + key)) + "ms",
+      );
+    else root.style.removeProperty(prop);
+  }
+}
+slow.onclick = () => previewSpeed(slow.getAttribute("aria-pressed") !== "true");
+reducedMotion.addEventListener("change", () => previewSpeed(false));
+previewSpeed(false);
 frame.addEventListener("preview-ready", () => {
   frame.contentDocument.addEventListener("focusin", revealFocus);
   frame.dataset.ready = "";
+  previewSpeed(slow.getAttribute("aria-pressed") === "true");
   sizeOptions();
   frame.contentWindow.showPreview(current.dataset.view);
 });
