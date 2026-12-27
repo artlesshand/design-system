@@ -15,8 +15,8 @@ svg.ah-icon {
 .ah-icon,
 .ah-icon path {
   transition:
-    transform var(--motion-change, 200ms) var(--motion-ease, ease-out),
-    opacity var(--motion-fast, 120ms);
+    transform var(--motion-change, 140ms) var(--motion-ease, ease-out),
+    opacity var(--motion-fast, 80ms);
 }
 [aria-expanded="true"] .ah-icon[data-icon="menu"] path:first-child {
   transform: translateY(6px) rotate(45deg);
@@ -125,7 +125,7 @@ details[open]:not([data-closing]) > summary .ah-icon[data-icon="down"],
     transform: translateX(var(--shift));
   }
   .ah-icon[data-icon="check"] {
-    animation: ah-check var(--motion-change, 200ms) ease-out;
+    animation: ah-check var(--motion-change, 140ms) ease-out;
   }
   @keyframes ah-check {
     from {

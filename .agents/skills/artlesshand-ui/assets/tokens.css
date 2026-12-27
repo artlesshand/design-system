@@ -22,11 +22,11 @@
   --target-min: 44px;
   --height-button: 50px;
   --height-field: 56px;
-  --time-fast: 120ms;
+  --time-fast: 80ms;
   --motion-fast: var(--time-fast);
-  --time-change: 200ms;
+  --time-change: 140ms;
   --motion-change: var(--time-change);
-  --time-enter: 280ms;
+  --time-enter: 180ms;
   --motion-enter: var(--time-enter);
   --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

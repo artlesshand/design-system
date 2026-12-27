@@ -136,6 +136,20 @@ class AgentResources(unittest.TestCase):
             for name in ("icons.js", "icons.css", "icons-LICENSE.txt"):
                 self.assertEqual(bundle.read("artlesshand/assets/" + name), (DOCS / "assets" / name).read_bytes())
 
+    def test_preview_behavior(self):
+        # Selection changes must reuse the original document and preserve edits.
+        catalogue = (DOCS / "components.js").read_text()
+        library = (DOCS / "library.js").read_text()
+        self.assertEqual(catalogue.count("frame.src ="), 1)
+        self.assertIn('!frame.hasAttribute("src")', catalogue)
+        self.assertIn('addEventListener("popstate"', catalogue)
+        self.assertIn('get(".devices").hidden = compact', catalogue)
+        self.assertNotIn("setInterval(", library)
+        self.assertNotIn("location.search =", library)
+        self.assertNotIn("scroll-note", (DOCS / "components.html").read_text())
+        for image in re.findall(r'<img[^>]+class="work-art"[^>]*>', (DOCS / "library.html").read_text()):
+            self.assertIn('loading="lazy"', image)
+
     def test_preview_destinations(self):
         library = (DOCS / "library.html").read_text()
         ids = re.findall(r'\bid="([^"]+)"', library)

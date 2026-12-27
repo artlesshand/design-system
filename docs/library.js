@@ -63,13 +63,11 @@
   function submitExample(e) {
     e.preventDefault();
     if (!validate()) {
-      q("#ah-submit-status").textContent = "Please correct the email field.";
       email.focus();
       return;
     }
     if (!form.reportValidity()) return;
-    q("#ah-submit-status").textContent =
-      "The fields are valid. Nothing was sent.";
+    q("#ah-submit-status").textContent = "Fields checked. Nothing sent.";
   }
   form.oninput = () => (q("#ah-submit-status").textContent = "");
   form.addEventListener("submit", submitExample);
@@ -128,6 +126,7 @@
       a.append(h, p);
       q("#ah-results").append(a);
     });
+    q(".ah-pagination").hidden = total < 2;
     q("#ah-page-label").textContent = "Page " + page + " of " + total;
     q("#ah-prev").disabled = page === 1;
     q("#ah-next").disabled = page === total;
@@ -149,10 +148,12 @@
   q("#ah-prev").onclick = () => {
     page--;
     renderPages();
+    if (page === 1) q("#ah-next").focus({ preventScroll: true });
   };
   q("#ah-next").onclick = () => {
     page++;
     renderPages();
+    if (q("#ah-next").disabled) q("#ah-prev").focus({ preventScroll: true });
   };
   qa("[data-filter]").forEach(
     (b) =>
@@ -169,13 +170,22 @@
   const menu = q("#ah-mobile-menu"),
     toggle = q("#ah-menu-toggle");
   function menuState(open) {
-    r.ahReveal(menu, open);
+    if (open && filterButton.getAttribute("aria-expanded") === "true")
+      q("#ah-sheet-cancel").click();
+    artlessMotion.disclose(menu, open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
   }
   toggle.onclick = () =>
     menuState(toggle.getAttribute("aria-expanded") !== "true");
   q("#ah-mobile").addEventListener("keydown", (e) => {
+    if (
+      e.key === "Escape" &&
+      q("#ah-sheet-open").getAttribute("aria-expanded") === "true"
+    ) {
+      q("#ah-sheet-cancel").click();
+      return;
+    }
     if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
       menuState(false);
       toggle.focus();
@@ -231,12 +241,14 @@
       }),
   );
   function closeSheet() {
-    r.ahReveal(q("#ah-mobile-sheet"), false);
+    artlessMotion.disclose(q("#ah-mobile-sheet"), false);
     q("#ah-sheet-open").setAttribute("aria-expanded", "false");
     q("#ah-sheet-open").focus();
   }
   q("#ah-sheet-open").onclick = () => {
-    r.ahReveal(q("#ah-mobile-sheet"), true);
+    if (filterButton.getAttribute("aria-expanded") === "true")
+      return q("#ah-sheet-cancel").click();
+    artlessMotion.disclose(q("#ah-mobile-sheet"), true);
     q("#ah-sheet-open").setAttribute("aria-expanded", "true");
     q("#ah-mobile-sheet input:checked").focus();
   };
@@ -251,9 +263,7 @@
     showWork();
     closeSheet();
   };
-  q("#ah-mobile-sheet").addEventListener("keydown", (e) => {
-    if (e.key === "Escape") q("#ah-sheet-cancel").click();
-  });
+
   let saved,
     showAddress = true;
   const toolContent = q("#ah-tool-content"),
@@ -321,6 +331,11 @@
     }
   };
   q("#ah-mobile-email").oninput = (e) => {
+    if (
+      e.target.getAttribute("aria-invalid") === "true" &&
+      !e.target.validity.valid
+    )
+      return;
     q("#ah-mobile-save-status").textContent = "";
     if (e.target.validity.valid) e.target.removeAttribute("aria-invalid");
   };
@@ -330,7 +345,11 @@
     enter(q("#ah-motion-piece"));
     q("#ah-motion-status").textContent = reduced()
       ? "Reduced motion is on."
-      : "The proof rose 8px in 280 ms.";
+      : "4px in " +
+        getComputedStyle(document.documentElement)
+          .getPropertyValue("--time-enter")
+          .trim() +
+        ".";
   };
   const feedback = {
     info: "The print includes a 5 cm white border.",
@@ -348,19 +367,20 @@
         const kind = button.dataset.feedback;
         const message = q("#proof-feedback");
         message.className = "ah-feedback " + kind;
-        message.textContent = feedback[kind];
+        const loading = kind === "loading";
+        message.hidden = loading;
+        q("#proof-progress").hidden = !loading;
+        if (!loading) message.textContent = feedback[kind];
       }),
   );
   const dialog = q("#ah-dialog");
   q("#ah-open-dialog").onclick = () => {
     dialog.showModal();
-    dialog.scrollIntoView({ block: "center" });
-    enter(dialog);
+    dialog.scrollIntoView({ block: "center", behavior: "instant" });
   };
-  q("#ah-dialog-close").onclick = () => r.ahCloseDialog();
+  q("#ah-dialog-close").onclick = () => dialog.close();
   const area = q("#ah-loading-area"),
-    load = q("#ah-load"),
-    progress = q("#ah-progress");
+    load = q("#ah-load");
   const proofs = new Set();
   function listProofs() {
     area.replaceChildren();
@@ -381,130 +401,34 @@
       row.append(remove);
       area.append(row);
     }
-    if (!proofs.size)
-      area.textContent = "Save the contact strip above to add it here.";
+    if (!proofs.size) area.textContent = "No saved proofs.";
+    load.textContent = samples.every((name) => proofs.has(name))
+      ? "Remove sample proofs"
+      : "Add sample proofs";
     q("#ah-open-dialog").disabled = proofs.has("Contact strip");
     q("#ah-open-dialog").textContent = proofs.has("Contact strip")
       ? "Saved"
       : "Save proof";
   }
   q("#ah-dialog-confirm").onclick = () => {
-    r.ahCloseDialog();
+    dialog.close();
     proofs.add("Contact strip");
     listProofs();
     q("#ah-motion-status").textContent = "Contact strip saved.";
   };
   dialog.addEventListener("close", () => {
+    if (dialog.closest("[hidden]")) return;
     (q("#ah-open-dialog").disabled
       ? area.querySelector("button")
       : q("#ah-open-dialog")
     ).focus();
   });
+  const samples = ["Letterform", "Proofing", "Critique"];
   load.onclick = () => {
-    const samples = ["Letterform", "Proofing", "Critique"];
-    load.disabled = true;
-    load.textContent = "Loading";
-    area.setAttribute("aria-busy", "true");
-    q("#proof-progress").hidden = false;
-    progress.value = 0;
-    const skeleton = document.createElement("div");
-    skeleton.className = "ah-skeleton";
-    skeleton.setAttribute("aria-hidden", "true");
-    area.append(skeleton);
-    const timer = setInterval(() => {
-      proofs.add(samples[progress.value]);
-      progress.value++;
-      listProofs();
-      if (progress.value === samples.length) {
-        clearInterval(timer);
-        area.removeAttribute("aria-busy");
-        q("#proof-progress").hidden = true;
-        load.disabled = false;
-        load.textContent = "Reload sample proofs";
-      }
-    }, 350);
+    const remove = samples.every((name) => proofs.has(name));
+    for (const name of samples) remove ? proofs.delete(name) : proofs.add(name);
+    listProofs();
   };
-})();
-(() => {
-  const root = document.getElementById("ah-system"),
-    reduce = matchMedia("(prefers-reduced-motion: reduce)"),
-    running = new Map();
-  function play(el, frames, options) {
-    if (!el || reduce.matches) return null;
-    const prior = running.get(el);
-    if (prior) prior.cancel();
-    const anim = el.animate(frames, {
-      duration: 200,
-      easing: "cubic-bezier(.2,.8,.2,1)",
-      ...options,
-    });
-    running.set(el, anim);
-    anim.finished
-      .catch(() => {})
-      .finally(() => {
-        if (running.get(el) === anim) running.delete(el);
-      });
-    return anim;
-  }
-  const arrival = artlessMotion.enter;
-  root.ahReveal = (el, open) => artlessMotion.disclose(el, open);
-  root.addEventListener("change", (e) => {
-    if (e.target.matches(".ah-choice input:not(.ah-switch)"))
-      play(e.target, [{ transform: "scale(.85)" }, { transform: "scale(1)" }], {
-        duration: 120,
-      });
-  });
-  root
-    .querySelectorAll("#ah-results,#ah-tool-content,#ah-mobile-body")
-    .forEach((el) =>
-      new MutationObserver(() => arrival(el)).observe(el, { childList: true }),
-    );
-  root
-    .querySelectorAll(".ah-status,#ah-email-error,#ah-error-summary")
-    .forEach((el) =>
-      new MutationObserver(() => {
-        if (el.textContent && !el.hidden)
-          play(
-            el,
-            [
-              { opacity: 0, transform: "translateY(4px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            { duration: 120 },
-          );
-      }).observe(el, {
-        childList: true,
-        attributes: true,
-        attributeFilter: ["hidden"],
-      }),
-    );
-  root.ahCloseDialog = () => {
-    const d = root.querySelector("#ah-dialog");
-    if (!d.open) return;
-    if (reduce.matches) {
-      d.close();
-      return;
-    }
-    const a = play(
-      d,
-      [
-        { opacity: 1, transform: "translateY(0)" },
-        { opacity: 0, transform: "translateY(8px)" },
-      ],
-      { duration: 120 },
-    );
-    a.finished.then(() => d.close()).catch(() => {});
-  };
-  const d = root.querySelector("#ah-dialog");
-  d.addEventListener("cancel", (e) => {
-    e.preventDefault();
-    root.ahCloseDialog();
-  });
-  reduce.addEventListener("change", () => {
-    if (reduce.matches) {
-      for (const a of running.values()) a.finish();
-    }
-  });
 })();
 (() => {
   const r = document.getElementById("ah-system");
@@ -538,7 +462,6 @@
       r.querySelector("#review-subject").textContent = value("subject");
       r.querySelector("#review-message").textContent = value("message");
       preview.focus();
-      artlessMotion.enter(preview);
     }
     return !first;
   }
@@ -572,45 +495,68 @@
   const get = (s) => document.querySelector(s);
   const picker = get("#preview-select");
   const embedded = parent !== window;
-  function navigate(view) {
-    if (embedded)
-      parent.postMessage({ type: "navigate", view }, location.origin);
-    else location.search = "?view=" + view;
+  const host = embedded && window.frameElement;
+  let active;
+  function showPreview(id, moveFocus = false) {
+    const page = document.getElementById("ah-" + id);
+    if (!page?.matches("[data-preview]"))
+      return showPreview("components", moveFocus);
+    if (active === page) return;
+    if (active) {
+      active.querySelector("dialog[open]")?.close();
+      active.hidden = true;
+    }
+    active = page;
+    picker.value = id;
+    page.hidden = false;
+    document.title =
+      picker.selectedOptions[0].textContent + " — Artless System";
+    if (!embedded) {
+      const branded = !!page.querySelector(".ah-site-nav .ah-identity");
+      get(".ah-top .ah-identity").hidden = branded;
+      get("#catalogue-link").hidden = !branded;
+    }
+    if (moveFocus) {
+      page.tabIndex = -1;
+      page.focus({ preventScroll: true });
+    }
+    if (host) fitFrame();
+    else window.scrollTo({ top: 0, behavior: "instant" });
   }
-  picker.value =
+  function fitFrame() {
+    const height = Math.ceil(document.body.getBoundingClientRect().height);
+    if (height && height !== Number(host.height)) host.height = height;
+  }
+  function navigate(view, focus = true) {
+    if (host)
+      host.dispatchEvent(new CustomEvent("preview-navigate", { detail: view }));
+    else {
+      if (active?.dataset.preview !== view)
+        history.pushState(null, "", "?view=" + view);
+      showPreview(view, focus);
+    }
+  }
+  const requested = () =>
     new URLSearchParams(location.search).get("view") || "components";
-  if (!picker.value) picker.selectedIndex = 0;
-  const page = get("#ah-" + picker.value);
-  page.hidden = false;
-  if (page.querySelector(".ah-site-nav .ah-identity")) {
-    get(".ah-top .ah-identity").hidden = true;
-    get("#catalogue-link").hidden = false;
-  }
-  artlessMotion.enter(page);
-  artlessMotion.once(
-    page.querySelectorAll(".case-story, .ah-work, .ah-banner"),
-  );
-  document.title = picker.selectedOptions[0].textContent + " — Artless System";
-  picker.onchange = () => navigate(picker.value);
-  document.querySelectorAll("[data-go]").forEach(
-    (button) =>
-      (button.onclick = (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-          return;
-        event.preventDefault();
-        navigate(button.dataset.go);
-      }),
-  );
-  if (embedded)
-    new ResizeObserver(() =>
-      parent.postMessage(
-        {
-          type: "artlesshand-size",
-          height: document.body.getBoundingClientRect().height,
-        },
-        location.origin,
-      ),
-    ).observe(document.body);
+  if (host) {
+    window.showPreview = showPreview;
+    host.dispatchEvent(new Event("preview-ready"));
+    new ResizeObserver(fitFrame).observe(document.body);
+  } else
+    window.addEventListener("popstate", () => showPreview(requested(), true));
+  if (!active) showPreview(requested());
+  picker.onchange = () => navigate(picker.value, false);
+  document.querySelectorAll("[data-go]").forEach((button) => {
+    button.onclick = (event) => {
+      if (
+        button.matches("a") &&
+        (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      )
+        return;
+      event.preventDefault();
+      navigate(button.dataset.go);
+    };
+  });
   const master = get("#ah-mixed"),
     disciplines = [
       ...document.querySelectorAll(
@@ -686,7 +632,9 @@
         else selected.delete(name);
         update();
       };
-      row.insertCell().append(input);
+      const label = document.createElement("label");
+      label.append(input);
+      row.insertCell().append(label);
       row.insertCell().textContent = name;
       row.insertCell().textContent = status;
     }

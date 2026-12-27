@@ -47,8 +47,8 @@ const catalogue = get("#catalogue"),
 const browse = get("#browse"),
   choices = get("#choices"),
   search = get("#search");
-frame.addEventListener("load", () => frame.removeAttribute("aria-busy"));
-const compactCatalogue = matchMedia("(max-width:900px)");
+
+const compactCatalogue = matchMedia("(max-width:1023px)");
 function showChoices(open, animate = false) {
   browse.setAttribute("aria-expanded", String(open));
   browse.setAttribute(
@@ -57,13 +57,47 @@ function showChoices(open, animate = false) {
       ", " +
       get("#current").textContent,
   );
+
   choices.inert = compactCatalogue.matches && !open;
-  artlessMotion.disclose(choices, !choices.inert, animate);
+  if (choices.hidden === choices.inert) return;
+  choices.hidden = choices.inert;
+  if (open && animate) {
+    choices.scrollTop = 0;
+    artlessMotion.run(choices, [{ opacity: 0.75 }, { opacity: 1 }], "fast");
+  }
 }
 browse.onclick = () =>
   showChoices(browse.getAttribute("aria-expanded") !== "true", true);
-compactCatalogue.addEventListener("change", () => showChoices(false));
-showChoices(false);
+const sidebar = browse.parentElement;
+const bar = get(".bar");
+const stage = get(".stage");
+function arrangeCatalogue() {
+  if (get(".preview.expanded")) get("[data-expand]").click();
+  if (compactCatalogue.matches) bar.prepend(sidebar);
+  else get(".workbench").prepend(sidebar);
+  showChoices(false);
+  sizeOptions();
+}
+compactCatalogue.addEventListener("change", arrangeCatalogue);
+arrangeCatalogue();
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && browse.getAttribute("aria-expanded") === "true") {
+    showChoices(false);
+    browse.focus({ preventScroll: true });
+  }
+});
+function dismissChoices(e) {
+  if (
+    browse.getAttribute("aria-expanded") === "true" &&
+    !browse.parentElement.contains(e.target)
+  )
+    showChoices(false);
+}
+document.addEventListener("pointerdown", dismissChoices);
+document.addEventListener("focusin", dismissChoices);
+window.addEventListener("blur", () => {
+  if (compactCatalogue.matches) showChoices(false);
+});
 const groups = [];
 let group;
 for (const [id, label, tags] of entries) {
@@ -99,6 +133,7 @@ function filter() {
 }
 choices.onkeydown = (e) => {
   if (e.key !== "Escape") return;
+  e.stopPropagation();
   search.value = "";
   filter();
   if (compactCatalogue.matches) {
@@ -108,82 +143,89 @@ choices.onkeydown = (e) => {
 };
 get("#search").oninput = filter;
 get("#search").onkeydown = (e) => {
-  if (e.key !== "Enter") return;
+  if (e.key !== "Enter" || e.isComposing) return;
   e.preventDefault();
   items.find((b) => !b.hidden)?.click();
 };
-function choose(view, load = true, scroll = true) {
+const preview = get("#preview");
+let current;
+function choose(view, push = true, fromPreview = false) {
   const item = items.find((b) => b.dataset.view === view) || items[0];
-  const url = "library.html?view=" + item.dataset.view;
-  setPressed("[data-view]", item);
-  get("#current").textContent = item.textContent;
-  document.title = item.textContent + " — Artless System";
-  frame.title = item.textContent + " preview";
-  if (load && frame.getAttribute("src") !== url) {
-    frame.setAttribute("aria-busy", "true");
-    frame.src = url;
+  const changed = current !== item;
+  current = item;
+  if (changed) {
+    const id = item.dataset.view;
+    if (push) history.pushState(null, "", "?view=" + id);
+    setPressed("[data-view]", item);
+    get("#current").textContent = item.textContent;
+    document.title = item.textContent + " — Artless System";
+    frame.title = item.textContent + " preview";
+    // Mount the catalogue once. A selection never navigates the iframe.
+    if (!frame.hasAttribute("src")) frame.src = "library.html?view=" + id;
+    else frame.contentWindow.showPreview?.(id, fromPreview);
   }
-  search.value = "";
-  filter();
-  const focusBack =
-    compactCatalogue.matches && choices.contains(document.activeElement);
-  showChoices(false);
-  if (focusBack) browse.focus({ preventScroll: true });
-  if (scroll) {
-    history.replaceState(null, "", "?view=" + item.dataset.view);
-    if (get("#preview").classList.contains("expanded"))
-      get("#preview").scrollTop = 0;
-    else
-      get("#library").scrollIntoView({ block: "start", behavior: "instant" });
+  if (search.value) {
+    search.value = "";
+    filter();
+  }
+  const returnFocus = choices.contains(document.activeElement);
+  if (compactCatalogue.matches) {
+    showChoices(false);
+    if (returnFocus) browse.focus({ preventScroll: true });
+  } else if (returnFocus && document.activeElement === search)
+    item.focus({ preventScroll: true });
+  if (push || (changed && frame.hasAttribute("data-ready"))) {
+    if (preview.classList.contains("expanded")) preview.scrollTop = 0;
+    else window.scrollTo({ top: 0, behavior: "instant" });
   }
 }
 items.forEach((b) => (b.onclick = () => choose(b.dataset.view)));
-
-choose(new URLSearchParams(location.search).get("view"), true, false);
-window.addEventListener("message", (e) => {
-  if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
-  if (e.data?.type === "navigate") choose(e.data.view);
-  if (
-    e.data?.type === "artlesshand-size" &&
-    Number.isFinite(e.data.height) &&
-    e.data.height > 0 &&
-    e.data.height < 30000
-  )
-    frame.height = Math.ceil(e.data.height);
-});
-const stage = get(".stage");
-const scrollNote = get("#scroll-note");
-// Fit the available column until the reader requests a specific viewport.
-function fitPreview() {
-  const width = stage.clientWidth;
-  if (!width) return;
-  if (!stage.dataset.size) {
-    const device = width < 640 ? "phone" : width < 900 ? "tablet" : "wide";
-    setPressed("[data-width]", get("[data-width=" + device + "]"));
-  }
-  const pixels = frame.offsetWidth;
-  const readout = get("#preview-width");
-  if (readout.textContent !== pixels + " px")
-    readout.textContent = pixels + " px";
-  const clipped = pixels > width + 1;
-  scrollNote.hidden = !clipped;
-  if (clipped) {
-    stage.tabIndex = 0;
-    stage.setAttribute("aria-describedby", "scroll-note");
-  } else {
-    stage.removeAttribute("tabindex");
-    stage.removeAttribute("aria-describedby");
-  }
+function restoreView() {
+  choose(new URLSearchParams(location.search).get("view"), false);
 }
-all("[data-width]").forEach((b) => {
-  b.onclick = () => {
-    setPressed("[data-width]", b);
-    stage.dataset.size = b.dataset.width;
-    stage.scrollLeft = 0;
-    fitPreview();
+window.addEventListener("popstate", restoreView);
+frame.addEventListener("preview-ready", () => {
+  frame.dataset.ready = "";
+  sizeOptions();
+  frame.contentWindow.showPreview(current.dataset.view);
+});
+frame.addEventListener("preview-navigate", (e) => choose(e.detail, true, true));
+restoreView();
+
+// A preview is never wider than the space that contains it.
+function sizeOptions() {
+  const available = stage.clientWidth;
+  const tablet = get("[data-width=tablet]");
+  const wide = get("[data-width=wide]");
+  const compact = compactCatalogue.matches;
+  get(".devices").hidden = compact;
+  tablet.hidden = available <= 768;
+  const label = available >= 960 ? "Desktop" : "Full width";
+  if (wide.title !== label) {
+    wide.setAttribute("aria-label", label);
+    wide.title = label;
+    wide.querySelector("span").textContent = label;
+  }
+  if (compact || (tablet.hidden && stage.dataset.size === "tablet"))
+    delete stage.dataset.size;
+  setPressed(
+    "[data-width]",
+    stage.dataset.size ? get("[data-width=" + stage.dataset.size + "]") : wide,
+  );
+  frame.contentDocument?.documentElement.classList.toggle(
+    "compact-catalogue",
+    compact,
+  );
+}
+all("[data-width]").forEach((button) => {
+  button.onclick = () => {
+    stage.dataset.size = button.dataset.width;
+    sizeOptions();
   };
 });
-const previewObserver = new ResizeObserver(fitPreview);
-previewObserver.observe(stage);
-previewObserver.observe(frame);
-fitPreview();
+let columnWidth = 0;
+new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width === columnWidth) return;
+  columnWidth = entry.contentRect.width;
+  sizeOptions();
+}).observe(stage);

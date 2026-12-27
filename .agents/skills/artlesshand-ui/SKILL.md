@@ -19,7 +19,8 @@ Use [Farzan Balkani’s handwritten name](assets/farzan-balkani.svg) alone as th
 - For data, start from the narrowest screen where each column still makes sense. Switch to named row values before clipping. Keep the same keys, units, sorting and selection. For navigation, mark the active page, expose expansion state, close on Escape and return focus.
 - Load [local SVGs](assets/icons.js) after the markup and include the [icon styles](assets/icons.css) and [licences](assets/icons-LICENSE.txt). Put `<span data-icon="down"></span>` in a disclosure. Use 20px icons inside 44px controls. Name icon-only buttons. Keep text symbols out of controls.
 - Respond immediately to press, selection and validation. Preserve form edits and focus. Use one local state change for feedback and keep it visible with reduced motion.
-- A press takes 120ms, selection takes 200ms and a single entrance takes 280ms. Respect reduced motion and make focus immediate.
+- On a phone, use the available width. Omit viewport controls. Show only presets that fit on larger screens. Keep the same example mounted when the user changes its width.
+- A press takes 80ms, selection takes 140ms and a single entrance takes 180ms. Respect reduced motion and make focus immediate.
 
 For FLS load the [studio buttons](assets/fls-buttons.css) with Raleway 700. Put `fls-action` on a button or a link. Add one modifier as needed, e.g. `class="fls-action fls-action--outline"`. Use `--white` on black, `--closing` on blue, `--nav` with aria-current on the active page and `--submit` for a full-width form action. Keep the cut edges on the two background layers and leave the type level.
 

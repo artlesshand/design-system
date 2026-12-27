@@ -16,28 +16,11 @@ function openMenu(open, instant = false) {
     return;
   menu.setAttribute("aria-expanded", String(open));
   menu.setAttribute("aria-label", open ? "Close menu" : "Menu");
-  const current = nav.classList.contains("open") ? getComputedStyle(nav) : null;
-  const from = current && {
-    opacity: current.opacity,
-    clipPath: current.clipPath === "none" ? "inset(0)" : current.clipPath,
-  };
   artlessMotion.cancel(nav);
   nav.inert = narrowNav.matches && !open;
-  if (instant || !narrowNav.matches) {
-    nav.classList.remove("open");
-    return;
-  }
-  nav.classList.add("open");
-  const frames = [
-    { opacity: 0, clipPath: "inset(0 0 100% 0)" },
-    { opacity: 1, clipPath: "inset(0 0 0% 0)" },
-  ];
-  artlessMotion.run(
-    nav,
-    [from || frames[0], frames[open ? 1 : 0]],
-    "change",
-    () => nav.classList.toggle("open", open),
-  );
+  nav.classList.toggle("open", open && narrowNav.matches);
+  if (open && !instant && narrowNav.matches)
+    artlessMotion.run(nav, [{ opacity: 0.8 }, { opacity: 1 }], "fast");
 }
 menu.onclick = () => openMenu(menu.getAttribute("aria-expanded") !== "true");
 nav.onclick = () => openMenu(false);
@@ -117,24 +100,6 @@ for (const toggle of all("[data-expand]")) {
     if (open) panel.scrollTop = 0;
     else window.scrollTo({ top, behavior: "instant" });
     toggle.focus({ preventScroll: true });
-    const inset = (n) => Math.max(0, Math.min(n, 64)) + "px";
-    const mask = open
-      ? "inset(" +
-        inset(rect.top) +
-        " " +
-        inset(innerWidth - rect.right) +
-        " 0 " +
-        inset(rect.left) +
-        ")"
-      : "inset(0)";
-    artlessMotion.run(
-      panel,
-      [
-        { clipPath: mask, opacity: 0.8 },
-        { clipPath: "inset(0)", opacity: 1 },
-      ],
-      "change",
-    );
   }
   toggle.onclick = () => expand(!panel.classList.contains("expanded"));
   function escape(e) {
@@ -146,7 +111,7 @@ for (const toggle of all("[data-expand]")) {
       return;
     if (
       e.target.ownerDocument.querySelector(
-        "dialog[open], [data-preview]:not([hidden]) [aria-expanded=true]",
+        "dialog[open], #browse[aria-expanded=true], [data-preview]:not([hidden]) :is(#ah-menu-toggle,#ah-sheet-open)[aria-expanded=true]",
       )
     )
       return;
@@ -156,6 +121,7 @@ for (const toggle of all("[data-expand]")) {
   document.addEventListener("keydown", escape, true);
   const bindFrame = () =>
     frame?.contentDocument?.addEventListener("keydown", escape, true);
+  frame?.addEventListener("preview-ready", bindFrame);
   frame?.addEventListener("load", bindFrame);
   bindFrame();
   window.addEventListener("hashchange", () => expand(false));

@@ -4,32 +4,17 @@
       "primary",
       "Primary",
       "Explore our games",
-      "The orange edge moves from 3px to 6px on hover.",
+      "The orange edge grows from 3px to 6px.",
     ],
-    [
-      "outline",
-      "Outline",
-      "View services",
-      "The 2px outline separates into a black shadow when the face turns blue.",
-    ],
-    [
-      "white",
-      "White",
-      "View the work",
-      "On dark ink the face starts white. Hover or focus changes it to studio blue.",
-    ],
+    ["outline", "Outline", "View services", "The outline becomes the shadow."],
+    ["white", "White", "View the work", "White turns blue on hover or focus."],
     [
       "closing",
       "Closing action",
       "Get in touch",
-      "On a blue closing panel the white face changes to black. A blue hover would lose its edge.",
+      "On blue, white turns black.",
     ],
-    [
-      "nav",
-      "Navigation",
-      "Let’s talk",
-      "The desktop header uses 15px type. On the contact page the button stays blue.",
-    ],
+    ["nav", "Navigation", "Let’s talk", "The current page stays blue."],
     [
       "submit",
       "Form submit",
@@ -38,19 +23,18 @@
     ],
   ];
   const states = {
-    live: "Select a button to see its HTML.",
-    hover: "The button rises 2px. The edge moves to 6px.",
-    focus:
-      "A 3px ring sits 4px outside the rectangular target. The surface colour changes without a lift.",
-    pressed: "The two layers line up while you hold the button down.",
-    disabled: "Disabled buttons use 50% opacity and leave the tab order.",
+    live: "Select a button for its HTML.",
+    hover: "A 2px lift reveals the edge.",
+    focus: "A 3px ring sits 4px outside the target.",
+    pressed: "The two layers line up.",
+    disabled: "Disabled buttons leave the tab order.",
   };
   const host = document.querySelector("[data-studio-controls]");
   host.innerHTML =
-    '<div class="studio-tabs" role="group" aria-label="Preview button state"></div><p class="studio-explain" aria-live="polite"></p><div class="studio-samples"></div><div class="studio-inspect"><code></code><a href="assets/fls-buttons.css" download>Download button CSS</a></div>';
+    '<div class="studio-tabs" role="group" aria-label="Preview button state"></div><p class="studio-explain" aria-live="polite"></p><div class="studio-samples"></div><div class="studio-inspect"><a href="assets/fls-buttons.css" download>Download button CSS</a></div>';
   const controls = host.querySelector(".studio-tabs");
   const examples = [];
-  const markup = host.querySelector("code");
+  const snippets = new Map();
   const note = host.querySelector(".studio-explain");
   let state = "live";
   function inspect(button) {
@@ -69,6 +53,7 @@
     const attr = submit
       ? 'type="submit"'
       : 'href="https://fls.ae/' + target + '"';
+    const markup = snippets.get(button);
     markup.textContent =
       "<" +
       tag +
@@ -116,9 +101,17 @@
       };
       box.append(current);
     }
+    const code = document.createElement("code");
+    code.hidden = true;
+    code.id = "studio-code-" + key;
+    snippets.set(b, code);
+    box.append(code);
+    b.setAttribute("aria-controls", code.id);
+    b.setAttribute("aria-expanded", "false");
     b.onclick = () => {
       inspect(b);
-      note.textContent = label + " selected. The HTML below has changed.";
+      code.hidden = !code.hidden;
+      b.setAttribute("aria-expanded", String(!code.hidden));
     };
     examples.push(b);
     host.querySelector(".studio-samples").append(box);
@@ -138,10 +131,10 @@
       }
       host.querySelector(".studio-current").disabled = state === "disabled";
       note.textContent = copy;
-      inspect(examples[state === "disabled" ? 5 : 0]);
+      for (const item of examples)
+        if (!snippets.get(item).hidden) inspect(item);
     };
     controls.append(b);
   }
   controls.firstElementChild.click();
-  artlessMotion.once([host.querySelector(".studio-samples")]);
 })();

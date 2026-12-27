@@ -6,13 +6,13 @@
     <title>Components — Artless System</title>
     <meta
       name="description"
-      content="Search the Artless System components and compare working examples at desktop, tablet and phone widths."
+      content="Browse and try Artless System components, forms and templates."
     />
     <meta property="og:title" content="Components — Artless System" />
     <meta property="og:site_name" content="Artless System" />
     <meta
       property="og:description"
-      content="Search the Artless System components and compare working examples at desktop, tablet and phone widths."
+      content="Browse and try Artless System components, forms and templates."
     />
     <meta
       property="og:image"
@@ -39,11 +39,11 @@
       href="assets/fonts/roboto-serif-latin-wght-normal.woff2"
       crossorigin
     />
-    <script src="theme.js?v=f1fbcb664a81"></script>
-    <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
+    <script src="theme.js?v=6276f29ad28c"></script>
+    <link rel="stylesheet" href="assets/tokens.css?v=6db6ccbbcb22" />
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
-    <link rel="stylesheet" href="site.css?v=33ad6405c3ae" />
-    <link rel="stylesheet" href="assets/icons.css?v=f424f8ece329" />
+    <link rel="stylesheet" href="site.css?v=a21fa3b4e359" />
+    <link rel="stylesheet" href="assets/icons.css?v=9e28eb590362" />
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -109,6 +109,7 @@
               <input
                 type="search"
                 id="search"
+                autocomplete="off"
                 placeholder="Search components"
                 aria-label="Search components"
               />
@@ -142,8 +143,7 @@
                   <span data-icon="phone"></span><span>Mobile</span>
                 </button>
               </div>
-              <span id="preview-width"></span
-              ><button
+              <button
                 type="button"
                 data-expand
                 aria-label="Expand preview"
@@ -154,14 +154,10 @@
                 <span data-icon="maximize"></span>
               </button>
             </div>
-            <p id="scroll-note" hidden>
-              Scroll sideways to see the full preview.
-            </p>
             <div class="stage">
               <iframe
                 title="Interactive component preview"
                 id="frame"
-                src="library.html?view=components"
                 height="520"
               ></iframe>
             </div>
@@ -188,8 +184,8 @@
     </footer>
     <div id="notice" role="status"></div>
     <script src="assets/icons.js?v=b2c62c2b7183"></script>
-    <script src="assets/motion.js?v=9c2d032bcb66"></script>
-    <script src="site.js?v=aeec72255e14"></script>
-    <script src="components.js?v=24ce7a451767"></script>
+    <script src="assets/motion.js?v=c18ec633bd4d"></script>
+    <script src="site.js?v=8d94be99183e"></script>
+    <script src="components.js?v=e68f593083a3"></script>
   </body>
 </html>

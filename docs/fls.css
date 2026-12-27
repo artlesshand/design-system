@@ -97,11 +97,10 @@
   gap: 8px 24px;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid var(--color-border);
-  padding-block: 16px;
+  padding-block: 0;
   flex-wrap: wrap;
 }
-.studio-inspect code {
+.studio-item code {
   font:
     14px/1.65 ui-monospace,
     monospace;
@@ -131,7 +130,7 @@
   .studio-item strong {
     margin: 12px 0 6px;
   }
-  .studio-inspect code {
+  .studio-item code {
     font-size: 13px;
   }
 }
@@ -148,4 +147,12 @@
     padding: 0.75rem 0.75rem;
     font-size: 1rem;
   }
+}
+.studio-item code:not([hidden]) {
+  display: block;
+  margin-top: 10px;
+  user-select: all;
+}
+.studio-item {
+  min-width: 0;
 }

@@ -47,8 +47,6 @@ function showPage(initial = false) {
   if (!initial) {
     destination.tabIndex = -1;
     destination.focus({ preventScroll: true });
-    const title = destination.querySelector("h1, h2, h3");
-    if (title && !title.closest(".section-title")) artlessMotion.enter(title);
   }
 }
 
@@ -62,13 +60,13 @@ function notice(text) {
 all("[data-panel]").forEach((b) => {
   b.setAttribute("aria-controls", b.dataset.panel);
   get("#" + b.dataset.panel).hidden = b.getAttribute("aria-pressed") !== "true";
-  b.onclick = () => {
+  b.onclick = (event) => {
     if (b.getAttribute("aria-pressed") === "true") return;
     setPressed("[data-panel]", b);
     all("[data-panel]").forEach(
       (x) => (get("#" + x.dataset.panel).hidden = x !== b),
     );
-    artlessMotion.enter(get("#" + b.dataset.panel));
+    if (event.isTrusted) history.replaceState(null, "", "#" + b.dataset.panel);
   };
 });
 const palette = [
@@ -210,7 +208,6 @@ get("#timing").addEventListener("toggle", (e) => {
   }
   task.onchange = () => {
     selectSkill();
-    artlessMotion.enter(promptBox);
   };
   promptBox.oninput = () => drafts.set(task.value, promptBox.value);
   selectSkill();
@@ -231,13 +228,6 @@ get("#timing").addEventListener("toggle", (e) => {
     }
   };
 })();
-
-// Observe the content, leaving sticky navigation and the preview controls stationary.
-artlessMotion.once(
-  all(
-    ".dna, .section-title, .motion-lab, .examples, .paper-pair, #art-pair, .gallery, .duet .print, #ai > div",
-  ),
-);
 
 const copied = new WeakMap();
 function confirmCopy(button) {

@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Component library — Artless System</title>
-    <script src="theme.js?v=f1fbcb664a81"></script>
+    <script src="theme.js?v=6276f29ad28c"></script>
     <script>
       if (self !== top) document.documentElement.classList.add("embedded");
     </script>
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
-    <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
-    <link rel="stylesheet" href="library.css?v=75a801805eae" />
+    <link rel="stylesheet" href="assets/tokens.css?v=6db6ccbbcb22" />
+    <link rel="stylesheet" href="library.css?v=4b23884d4e68" />
     <link rel="stylesheet" href="assets/fls-buttons.css?v=977c9427597b" />
-    <link rel="stylesheet" href="fls.css?v=40c4c99020b1" />
+    <link rel="stylesheet" href="fls.css?v=97d43014b1e6" />
     <link rel="stylesheet" href="assets/identity.css?v=921785196735" />
     <link rel="icon" type="image/svg+xml" href="assets/farzan-balkani.svg" />
-    <link rel="stylesheet" href="assets/icons.css?v=f424f8ece329" />
+    <link rel="stylesheet" href="assets/icons.css?v=9e28eb590362" />
   </head>
   <body>
     <main id="ah-system">
@@ -71,32 +71,20 @@
         hidden
       >
         <section class="ah-section">
-          <h2>Buttons &amp; links</h2>
+          <h2 class="preview-title">Buttons &amp; links</h2>
           <div class="action-list">
             <div>
-              <div>
-                <h3>Primary</h3>
-                <p>Use a solid fill for the main action.</p>
-              </div>
+              <h3>Primary</h3>
               <button class="ah-button" data-go="forms">Get in touch</button>
             </div>
             <div>
-              <div>
-                <h3>Secondary</h3>
-                <p>Keep the same height and padding. Leave the centre open.</p>
-              </div>
+              <h3>Secondary</h3>
               <button class="ah-button secondary" data-go="work">
                 View work
               </button>
             </div>
             <div>
-              <div>
-                <h3>Text link</h3>
-                <p>
-                  Underline the destination so it reads as a link in either
-                  theme.
-                </p>
-              </div>
+              <h3>Text link</h3>
               <a
                 href="library.html?view=case"
                 class="ah-linkbutton"
@@ -105,10 +93,7 @@
               >
             </div>
             <div>
-              <div>
-                <h3>Disabled</h3>
-                <p>Keep the label legible while the action is unavailable.</p>
-              </div>
+              <h3>Disabled</h3>
               <button class="ah-button" disabled>Send enquiry</button>
             </div>
           </div>
@@ -125,14 +110,13 @@
         hidden
       >
         <section class="ah-section">
-          <h2>FLS buttons</h2>
+          <h2 class="preview-title">FLS buttons</h2>
           <p class="fls-about">
-            The face changes colour in 160 ms. The lower edge takes 240 ms to
-            move. The label stays level in Raleway 700.
+            The face takes 160 ms to change colour. The edge moves in 240 ms.
           </p>
           <div data-studio-controls></div>
           <button class="ah-linkbutton" data-go="components">
-            Back to Artless System buttons
+            Artless buttons
           </button>
         </section>
       </section>
@@ -149,13 +133,8 @@
         >
           <div class="contact-copy">
             <h2>Project enquiry</h2>
-            <p>
-              What are you working on? A link to the current product and a rough
-              deadline help me understand the scope.
-            </p>
-            <p class="ah-small">
-              You can review the message here. Nothing will be sent.
-            </p>
+            <p>Tell me what you’re building and when you need it.</p>
+            <p class="ah-small">This preview doesn’t send email.</p>
           </div>
           <form class="ah-form-body" id="ah-contact-form" novalidate>
             <div
@@ -237,7 +216,7 @@
       >
         <form id="ah-complete-form" novalidate>
           <section class="ah-section">
-            <div class="ah-section-head">
+            <div class="ah-section-head preview-title">
               <h2>Form controls</h2>
             </div>
             <div
@@ -488,7 +467,7 @@
       >
         <section class="ah-section">
           <h2>Header & breadcrumbs</h2>
-          <div class="ah-site-nav" style="margin: 24px 0">
+          <div class="ah-site-nav">
             <span class="ah-identity"
               ><img
                 class="signature"
@@ -662,6 +641,8 @@
                   <label class="ah-field" for="ah-mobile-email"
                     >Email<input
                       id="ah-mobile-email"
+                      aria-describedby="ah-mobile-save-status"
+                      required
                       type="email"
                       placeholder="you@company.com"
                       inputmode="email" /></label
@@ -693,7 +674,7 @@
               </nav>
             </div>
             <p class="ah-small ah-muted" style="margin-top: 18px">
-              Drafts stay in this preview until you leave it.
+              Reloading clears the draft.
             </p>
           </div>
         </div>
@@ -711,6 +692,8 @@
             <div class="ah-motion-piece" id="ah-motion-piece">
               <img
                 class="work-art"
+                loading="lazy"
+                decoding="async"
                 src="assets/frames.webp"
                 alt="Hands holding a film strip"
               />
@@ -728,28 +711,32 @@
         <section class="ah-section">
           <h2>Saved proofs</h2>
           <div id="ah-loading-area" aria-live="polite">
-            <p class="ah-muted">Save the contact strip above to add it here.</p>
+            <p class="ah-muted">No saved proofs.</p>
           </div>
-          <div id="proof-progress" hidden>
-            <label for="ah-progress">Loading proofs</label
-            ><progress
-              class="ah-progress"
-              id="ah-progress"
-              max="3"
-              value="0"
-            ></progress>
-          </div>
-          <button id="ah-load" class="ah-linkbutton">Load sample proofs</button>
+          <button id="ah-load" class="ah-linkbutton">Add sample proofs</button>
         </section>
         <section class="ah-section">
           <h2>Messages</h2>
           <div class="ah-subnav" aria-label="Message type" role="group">
+            <button data-feedback="loading" aria-pressed="false">
+              Loading
+            </button>
             <button data-feedback="info" aria-pressed="true">Info</button
             ><button data-feedback="warm" aria-pressed="false">Warning</button
             ><button data-feedback="error" aria-pressed="false">Error</button
             ><button data-feedback="success" aria-pressed="false">
               Success
             </button>
+          </div>
+          <div id="proof-progress" hidden>
+            <label for="ah-progress">Loading proofs</label>
+            <progress
+              class="ah-progress"
+              id="ah-progress"
+              max="3"
+              value="2"
+            ></progress>
+            <div class="ah-skeleton" aria-hidden="true"></div>
           </div>
           <p class="ah-feedback" id="proof-feedback" role="status">
             The print includes a 5 cm white border.
@@ -761,10 +748,7 @@
           aria-labelledby="ah-dialog-title"
         >
           <h2 id="ah-dialog-title">Save this proof?</h2>
-          <p>
-            The contact strip will stay in this list until you leave the
-            preview.
-          </p>
+          <p>Reloading clears saved proofs.</p>
           <div class="ah-row">
             <button class="ah-button" id="ah-dialog-confirm">Save proof</button
             ><button class="ah-button secondary" id="ah-dialog-close">
@@ -782,10 +766,7 @@
       >
         <section class="ah-section">
           <h2>Project tracker</h2>
-          <p class="ah-muted">
-            Select projects to make a shortlist. It clears when you leave this
-            preview.
-          </p>
+          <p class="ah-muted">Reloading clears the shortlist.</p>
           <label class="ah-field"
             >Search projects<input
               id="find-project"
@@ -796,11 +777,12 @@
             <thead>
               <tr>
                 <th>
-                  <input
-                    type="checkbox"
-                    aria-label="Select visible projects"
-                    id="select-visible"
-                  />
+                  <label
+                    ><input
+                      type="checkbox"
+                      aria-label="Select visible projects"
+                      id="select-visible"
+                  /></label>
                 </th>
                 <th aria-sort="ascending">
                   <button data-sort="0">
@@ -833,7 +815,7 @@
         hidden
       >
         <section class="ah-section">
-          <div class="ah-section-head">
+          <div class="ah-section-head preview-title">
             <h2>Tables & accordion</h2>
           </div>
           <table class="ah-table" style="margin-top: 30px">
@@ -900,6 +882,8 @@
           <article class="ah-work">
             <img
               class="work-art"
+              loading="lazy"
+              decoding="async"
               src="assets/letterform.webp"
               alt="A designer drawing a letter"
             />
@@ -921,6 +905,8 @@
           <article class="ah-work">
             <img
               class="work-art"
+              loading="lazy"
+              decoding="async"
               src="assets/proofs.webp"
               alt="A designer comparing proofs"
             />
@@ -1005,8 +991,7 @@
           /></span>
           <div class="ah-row">
             <a href="#ah-selected-work">Work</a
-            ><button class="ah-linkbutton" data-go="document">Writing</button
-            ><a href="#ah-contact-preview">Let’s talk</a>
+            ><button class="ah-linkbutton" data-go="document">Writing</button>
           </div>
         </div>
         <div class="ah-hero">
@@ -1016,8 +1001,9 @@
             and worked on a shopping assistant for Digikala.
           </p>
           <div class="ah-row">
-            <a class="ah-button" href="#ah-contact-preview">Get in touch</a
-            ><a href="#ah-selected-work">See selected work</a>
+            <a class="ah-button" href="library.html?view=forms" data-go="forms"
+              >Get in touch</a
+            >
           </div>
         </div>
         <div class="ah-section-head" id="ah-selected-work">
@@ -1026,6 +1012,8 @@
         <article class="ah-work">
           <img
             class="work-art"
+            loading="lazy"
+            decoding="async"
             alt="Design review"
             src="assets/critique.webp"
           />
@@ -1046,6 +1034,8 @@
         <article class="ah-work">
           <img
             class="work-art"
+            loading="lazy"
+            decoding="async"
             alt="Exploring a letterform"
             src="assets/letterform.webp"
           />
@@ -1063,6 +1053,8 @@
         <article class="ah-work">
           <img
             class="work-art"
+            loading="lazy"
+            decoding="async"
             alt="Checking proofs"
             src="assets/proofs.webp"
           />
@@ -1080,10 +1072,6 @@
             >
           </div>
         </article>
-        <div class="ah-banner" id="ah-contact-preview">
-          <h2>What are you working on?</h2>
-          <button class="ah-linkbutton" data-go="forms">Get in touch</button>
-        </div>
         <footer class="ah-footer">
           <span>© 2026 Farzan Balkani</span><span>Dubai</span>
         </footer>
@@ -1301,11 +1289,8 @@
         hidden
       >
         <section class="ah-section">
-          <h2>Component checks</h2>
-          <p class="ah-muted">
-            Open a preview and try the task with a keyboard. Repeat it at phone
-            width.
-          </p>
+          <h2 class="preview-title">Component checks</h2>
+          <p class="ah-muted">Try each task with a keyboard and on a phone.</p>
           <div class="review-links">
             <div>
               <button class="ah-linkbutton" data-go="components">
@@ -1410,8 +1395,8 @@
       </section>
     </main>
     <script src="assets/icons.js?v=b2c62c2b7183"></script>
-    <script src="assets/motion.js?v=9c2d032bcb66"></script>
-    <script src="library.js?v=3eeb64dcfa41"></script>
-    <script src="fls.js?v=fa66d332b1fb"></script>
+    <script src="assets/motion.js?v=c18ec633bd4d"></script>
+    <script src="library.js?v=1854f89bc91e"></script>
+    <script src="fls.js?v=90c206808745"></script>
   </body>
 </html>

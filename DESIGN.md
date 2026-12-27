@@ -106,13 +106,13 @@ spacing:
   target-min: "44px"
 motion:
   press:
-    duration: "120ms"
+    duration: "80ms"
     timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
   change:
-    duration: "200ms"
+    duration: "140ms"
     timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
   enter:
-    duration: "280ms"
+    duration: "180ms"
     timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
   fls-face:
     duration: "160ms"
@@ -366,7 +366,7 @@ Keep the source beside the claim. Preserve local type and script in a supplied t
 
 Space starts at 4px. Allow 8px between a label and its field, 24px between related controls and 64px between major sections. A wide showcase uses up to 1344px with 6% side margins. The illustrated landing page opens with a full-width title. At phone sizes, break the title between words and keep the whole drawing below the introduction. Give the [component catalogue](https://artlesshand.github.io/design-system/components.html) its own page so the reading order stays intact.
 
-On a phone, keep the reading order intact. Collapse a crowded header into a labelled menu. Give actions at least 44px of height and keep field text at 16px. Check at 320px, 390px, 768px and a wide desktop size. Keep long words, keyboard focus, open errors and the last row in view.
+On a phone, show each example at the available width. Keep the component picker and expand control in one row. Offer size presets only on a wide screen and only when they fit. Keep the reading order intact. Collapse a crowded header into a labelled menu. Give actions at least 44px of height and keep field text at 16px. Check at 320px, 390px, 768px and a wide desktop size. Keep long words, keyboard focus, open errors and the last row in view.
 
 ## Elevation & Depth
 
@@ -394,7 +394,7 @@ Use [Artless System icons](https://artlesshand.github.io/design-system/guide.htm
 
 Show the new state on the first frame. Turn the disclosure chevron with its content, switch the sort direction with the rows and confirm a copy only after it succeeds. Let a second tap reverse the action. Keep the same form, focus and scroll position when expanding a preview.
 
-On the landing page, introduce each section once as it enters the viewport. Apply the same motion to a newly selected preview. Give a press 120ms, a state change 200ms and a content entrance 280ms. Show the label or result immediately. Keep the trigger stationary while a disclosure opens. Let incoming content settle upward by 8px once. A new selection cancels the previous transition.
+Show the result immediately. Keep focus, filters and drafts when switching examples. Press feedback starts on contact and settles in 80ms. Use 140ms for a switch or disclosure and keep the trigger still. On the landing page a new section can rise 4px once in 180ms. Skip the entrance for tabs, results, validation and preview changes. A second action interrupts the first.
 
 An FLS button changes colour over 160ms and moves its lower edge over 240ms. FLS uses a slower entrance from 10px below and a 420ms crossfade between registered drawings. The studio comic holds each pose for three seconds and its final pose for 4.2 seconds. Apply this pace only to a sequence. Avoid bounce, parallax and permanent loops on reading surfaces.
 

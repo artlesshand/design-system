@@ -5,37 +5,27 @@
       "press",
       "Press & save",
       "fast",
-      "The label changes as soon as you press. Watch the background change colour just after it.",
+      "The label changes first. The fill follows.",
     ],
-    [
-      "switch",
-      "Switch",
-      "change",
-      "Slide the thumb between two fixed positions. The margins appear as soon as the switch is on.",
-    ],
+    ["switch", "Switch", "change", "The margins appear as the switch moves."],
     [
       "disclosure",
       "Disclosure",
       "change",
       "The heading stays in place as the note opens below it.",
     ],
-    [
-      "entrance",
-      "Page entrance",
-      "enter",
-      "The headline moves up 8px as it fades in.",
-    ],
+    ["entrance", "Page entrance", "enter", "The headline rises 4px."],
     [
       "reveal",
       "FLS entrance",
       "reveal",
-      "At Fractured Light Studios (FLS), the headline rises 10px. Compare its slower arrival with the 8px page entrance.",
+      "The studio headline rises 10px, more slowly.",
     ],
     [
       "panel",
       "FLS crossfade",
       "comic",
-      "Both drawings occupy the same frame. One fades into the other while the surrounding page stays still.",
+      "The drawing changes while the frame stays still.",
     ],
   ];
   const lab = get(".motion-lab"),
@@ -129,8 +119,8 @@
         get('[data-demo-stage="' + selected + '"] .print-title'),
         [
           {
-            opacity: fls ? 0 : 0.25,
-            transform: "translateY(" + (fls ? 10 : 8) + "px)",
+            opacity: fls ? 0 : 0.7,
+            transform: "translateY(" + (fls ? 10 : 4) + "px)",
           },
           { opacity: 1, transform: "translateY(0)" },
         ],

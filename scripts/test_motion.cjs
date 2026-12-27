@@ -64,12 +64,12 @@ const click = () =>
     preventDefault() {},
   });
 motion.enter(details);
-assert.equal(timeline.at(-1).duration, 280);
+assert.equal(timeline.at(-1).duration, 180);
 motion.enter(details, true);
 assert.equal(timeline.at(-1).duration, 480);
 click();
 const start = timeline.at(-1);
-assert.equal(start.duration, 200);
+assert.equal(start.duration, 140);
 details.visible = 137;
 click();
 const reverse = timeline.at(-1);

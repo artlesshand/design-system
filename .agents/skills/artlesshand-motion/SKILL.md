@@ -9,9 +9,9 @@ Find the state change first. Read the motion section of [DESIGN.md](references/D
 
 | Trigger | Visible response | Duration |
 | --- | --- | --- |
-| Press | Immediate label or selection, fill changes in place | 120ms |
-| Switch or disclosure | One thumb travels between endpoints or the content grows below a stationary summary | 200ms |
-| Artless System entrance | Opacity 0.25 to 1, translateY from 8px to zero | 280ms |
+| Press | Immediate label or selection, fill changes in place | 80ms |
+| Switch or disclosure | One thumb travels between endpoints or the content grows below a stationary summary | 140ms |
+| Artless System entrance | Opacity 0.7 to 1, translateY from 4px to zero | 180ms |
 | FLS action | [Studio buttons](assets/fls-buttons.css) change face colour while the lower layer shifts beneath the label | 160ms face, 240ms edge |
 | FLS entrance | Opacity 0 to 1, translateY from 10px to zero | 480ms |
 | FLS panel change | Crossfade two aligned, decoded scenes inside a fixed-size frame | 420ms |

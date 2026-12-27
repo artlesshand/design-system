@@ -566,10 +566,9 @@ iframe {
   border: 0;
   margin: auto;
   background: var(--color-paper);
-  transition: width var(--motion-change) var(--motion-ease);
 }
 [data-size="tablet"] iframe {
-  width: 768px;
+  width: min(768px, 100%);
 }
 .gallery button {
   text-align: left;
@@ -653,6 +652,11 @@ dialog img {
 dialog h3 {
   font-size: 26px;
 }
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 footer {
   border-top: 1px solid var(--color-border);
 }
@@ -729,7 +733,7 @@ footer .ah-identity {
     position: absolute;
     inset: 100% 0 auto;
     background: var(--color-paper);
-    padding: 20px 5%;
+    padding: 8px 5%;
     border-block: 1px solid var(--color-border);
   }
   nav.open {
@@ -737,33 +741,76 @@ footer .ah-identity {
     overflow: auto;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .workbench {
     display: block;
   }
   #library aside {
     position: static;
+    flex: 1;
     overflow: visible;
-    padding-bottom: 0;
     max-height: none;
-    margin-bottom: 16px;
+    padding: 0;
+    margin: 0;
+  }
+  #library .devices {
+    display: none;
+  }
+  #library .bar {
+    position: sticky;
+    top: var(--mast);
+    padding: 0;
+    z-index: 4;
+  }
+  #library .preview.expanded .bar {
+    top: 0;
+    padding-inline: 5.5vw;
+  }
+  #library aside h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   #browse {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     width: 100%;
     background: var(--color-paper);
     border: none;
     font-size: 15px;
-    padding: 12px 0;
-    min-height: 52px;
+    padding: 8px 0;
+    min-height: 50px;
     font-weight: 600;
-    border-bottom: 1px solid var(--color-control);
+    gap: 10px;
+    justify-content: flex-start;
   }
   #choices {
-    padding: 12px 0;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - var(--mast) - 52px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--color-paper);
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--color-control);
   }
+  #search {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    font-size: 16px;
+  }
+  #catalogue {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+  #catalogue button {
+    font-size: 14px;
+  }
+
   .section-title {
     margin-bottom: 26px;
   }
@@ -901,18 +948,6 @@ footer .ah-identity {
 [data-size="phone"] iframe {
   width: min(390px, 100%);
 }
-[data-size="wide"] iframe {
-  min-width: 960px;
-}
-.stage {
-  overscroll-behavior-x: contain;
-}
-#scroll-note {
-  color: var(--color-muted);
-  font-size: 14px;
-  padding: 10px 14px;
-  background: var(--color-surface);
-}
 @media (max-width: 900px) {
   .bar {
     position: static;
@@ -934,8 +969,8 @@ footer .ah-identity {
 
 @keyframes page-entrance {
   from {
-    opacity: 0.25;
-    transform: translateY(8px);
+    opacity: 0.7;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -943,10 +978,7 @@ footer .ah-identity {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-  .cover > *,
+  .cover .feature,
   #lightbox[open] {
     animation: page-entrance var(--motion-enter) var(--motion-ease);
   }
@@ -1325,7 +1357,7 @@ header,
 #catalogue button,
 [data-motion],
 .art-modes button {
-  transition-duration: var(--motion-change);
+  transition-duration: var(--motion-fast);
 }
 .tabs button {
   position: relative;
@@ -1381,9 +1413,9 @@ input[type="range"] {
   padding-left: 4px;
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1024px) {
   .workbench {
-    min-height: min(72vh, 720px);
+    min-height: calc(100dvh - var(--mast));
   }
 }
 
@@ -1400,11 +1432,6 @@ input[type="range"] {
   footer .ah-identity {
     flex-basis: 100%;
     margin-bottom: 10px;
-  }
-  footer a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
   }
 }
 
@@ -1477,13 +1504,6 @@ summary .ah-icon {
 #library .bar {
   flex-wrap: nowrap;
   gap: 8px;
-}
-#preview-width {
-  margin-left: auto;
-  color: var(--color-muted);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 .devices {
   gap: 8px;
@@ -1562,15 +1582,6 @@ summary .ah-icon {
 #fls-buttons.expanded .section-title {
   padding-block: 24px;
 }
-@media (max-width: 740px) and (min-height: 491px) {
-  #library .bar {
-    position: sticky;
-  }
-}
-/* Leave the current example visible until the next one is ready. */
-.preview:has(iframe[aria-busy]) #preview-width {
-  color: var(--color-link);
-}
 #search {
   transition: border-color var(--motion-fast) var(--motion-ease);
 }
@@ -1594,4 +1605,76 @@ summary:active {
 /* Native fragment navigation runs after the selected panel becomes visible. */
 #foundations :is(#icons, #logo, #type, #space, #colour) {
   scroll-margin-top: 230px;
+}
+:is(button, a, summary, input, select, label) {
+  touch-action: manipulation;
+}
+button:active:not(:disabled, .fls-action),
+a:active,
+summary:active {
+  transition-duration: 0s;
+}
+#nav a:active::after,
+.tabs button:active::after,
+.devices button:active::after {
+  transition-duration: 0s;
+  transform: scaleX(1);
+}
+#nav a:active::after {
+  background: var(--color-link);
+}
+@media (max-width: 900px) {
+  #nav a[aria-current] {
+    color: var(--color-link);
+  }
+  #nav.open a:after {
+    display: none;
+  }
+  #nav.open a {
+    min-height: 44px;
+    padding-block: 10px;
+  }
+  #browse {
+    line-height: 1.25;
+  }
+
+  #catalogue h3 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 1023px) {
+  #library {
+    width: 100%;
+    padding-block: 0;
+  }
+  #library .bar {
+    padding: 0 5.5vw;
+  }
+  #library .preview.expanded .stage {
+    min-height: calc(100dvh - 51px);
+    background: var(--color-paper);
+  }
+  #library .preview.expanded .bar {
+    padding-block: 0;
+  }
+  #library #choices {
+    padding: 0 5.5vw 12px;
+  }
+  #library #search {
+    margin: 8px 0;
+  }
+  #library .bar,
+  #library .workbench {
+    overflow-anchor: none;
+  }
+}
+:is(#illustrations, #fls, #patterns) .section-title p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+#library
+  .preview.expanded:not(:has([data-size="phone"], [data-size="tablet"]))
+  .stage {
+  background: var(--color-paper);
 }

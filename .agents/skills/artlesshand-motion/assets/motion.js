@@ -32,8 +32,8 @@ const artlessMotion = (() => {
       node,
       [
         {
-          opacity: studio ? 0 : 0.25,
-          transform: studio ? "translateY(10px)" : "translateY(8px)",
+          opacity: studio ? 0 : 0.7,
+          transform: studio ? "translateY(10px)" : "translateY(4px)",
         },
         { opacity: 1, transform: "translateY(0)" },
       ],
@@ -58,13 +58,14 @@ const artlessMotion = (() => {
       if (native) node.open = on;
       else node.hidden = !on;
     };
-    const start = node.getBoundingClientRect().height;
+    const motion = animate && !reduced.matches;
+    const start = motion ? node.getBoundingClientRect().height : 0;
     cancel(node);
     goals.delete(node);
     if (native) delete node.dataset.closing;
     node.style.overflow = "";
     display(open);
-    if (!animate || reduced.matches) return;
+    if (!motion) return;
     const end = node.getBoundingClientRect().height;
     if (Math.abs(end - start) < 1) return;
     display(true);

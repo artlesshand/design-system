@@ -5,8 +5,12 @@
   try {
     saved = localStorage.getItem("ah-theme");
   } catch {}
-  function apply(theme) {
-    root.dataset.theme = theme || (system.matches ? "dark" : "light");
+  const resolve = (theme) => theme || (system.matches ? "dark" : "light");
+  root.dataset.theme = resolve(saved);
+  function apply(theme, initial = false) {
+    const nextTheme = resolve(theme);
+    if (!initial && root.dataset.theme === nextTheme) return;
+    root.dataset.theme = nextTheme;
     const dark = root.dataset.theme === "dark";
     document
       .querySelectorAll(":is(.feature, .gallery) img[src], img.work-art")
@@ -22,11 +26,10 @@
       button.setAttribute("aria-pressed", String(dark));
       button.title = dark ? "Use light mode" : "Use dark mode";
     });
-    document.dispatchEvent(new Event("themechange"));
+    if (!initial) document.dispatchEvent(new Event("themechange"));
   }
-  apply(saved);
   document.addEventListener("DOMContentLoaded", () => {
-    apply(saved);
+    apply(saved, true);
     document.querySelectorAll("[data-theme-toggle]").forEach((button) =>
       button.addEventListener("click", () => {
         saved = root.dataset.theme === "dark" ? "light" : "dark";

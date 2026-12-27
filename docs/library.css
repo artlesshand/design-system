@@ -662,14 +662,6 @@
   max-width: 500px;
 }
 
-#ah-system .ah-banner {
-  padding: 48px 36px;
-  background: var(--color-surface);
-  margin: 48px -36px 0;
-}
-#ah-system .ah-banner h2 {
-  margin: 14px 0 24px;
-}
 #ah-system #ah-case .ah-stats {
   margin-bottom: 20px;
 }
@@ -947,11 +939,12 @@
     font-size: 13px;
   }
   #ah-system .ah-site-nav {
-    margin-bottom: 36px;
-    padding: 24px 0;
+    margin-bottom: 24px;
+    padding: 14px 0;
+    gap: 4px 16px;
   }
   #ah-system .ah-site-nav .ah-row {
-    gap: 20px;
+    gap: 4px 16px;
   }
   #ah-system .ah-stats {
     gap: 16px;
@@ -967,13 +960,6 @@
     gap: 20px;
   }
 
-  #ah-system .ah-banner {
-    padding: 36px 20px;
-    margin: 36px -20px 0;
-  }
-  #ah-system .ah-pagination .ah-page-numbers {
-    display: none;
-  }
   #ah-system summary {
     font-size: 17px;
   }
@@ -1178,11 +1164,11 @@ html[data-theme="dark"] #ah-system .work-art {
     padding: 12px 6px;
   }
   #ah-system .tracker th:first-child {
-    width: 36px;
+    width: 44px;
   }
   #ah-system .tracker tbody tr {
     display: grid;
-    grid-template-columns: 36px 1fr;
+    grid-template-columns: 44px 1fr;
     align-items: center;
     border-bottom: 1px solid var(--color-border);
     padding: 8px 0;
@@ -1457,26 +1443,22 @@ html[data-theme="dark"] #ah-system .work-art {
   font: 600 19px/1.4 var(--font-display);
   letter-spacing: -0.025em;
 }
-#ah-system .action-list p {
-  color: var(--color-muted);
-  font-size: 15px;
-  line-height: 1.6;
-  max-width: 50ch;
-  margin-top: 6px;
-}
 #ah-system .action-list :is(button, a) {
-  justify-self: center;
+  justify-self: end;
   display: inline-flex;
   align-items: center;
 }
-@media (max-width: 560px) {
+@media (max-width: 440px) {
   #ah-system .action-list > div {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding-block: 18px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding-block: 14px;
   }
-  #ah-system .action-list :is(button, a) {
-    justify-self: start;
+  #ah-system .action-list h3 {
+    font-size: 16px;
+  }
+  #ah-system .action-list .ah-button {
+    padding-inline: 14px;
   }
 }
 #ah-system .contact-copy p {
@@ -1846,31 +1828,24 @@ html[data-theme="dark"] #ah-system .work-art {
   }
 }
 
-.embedded
-  #ah-system
-  :is(
-    #ah-components,
-    #ah-forms,
-    #ah-fields,
-    #ah-data,
-    #ah-structure,
-    #ah-motion,
-    #ah-type,
-    #ah-work,
-    #ah-fls,
-    #ah-audit
-  ) {
-  padding-inline: clamp(5px, 1vw, 12px);
-}
-.embedded #ah-system .action-list :is(button, a) {
-  justify-self: end;
-}
-@media (max-width: 560px) {
-  .embedded #ah-system .action-list :is(button, a) {
-    justify-self: start;
+@media (min-width: 769px) {
+  .embedded:not(.compact-catalogue)
+    #ah-system
+    :is(
+      #ah-components,
+      #ah-forms,
+      #ah-fields,
+      #ah-data,
+      #ah-structure,
+      #ah-motion,
+      #ah-type,
+      #ah-work,
+      #ah-fls,
+      #ah-audit
+    ) {
+    padding-inline: clamp(5px, 1vw, 12px);
   }
 }
-
 #ah-system .theme,
 #ah-system #ah-menu-toggle,
 #ah-system #ah-reveal {
@@ -1920,4 +1895,142 @@ html[data-theme="dark"] #ah-system .work-art {
   .ah-field
   :is(input, select, textarea)[aria-invalid="true"]:not(:disabled) {
   border-color: var(--color-error);
+}
+
+#ah-system :is(button, a, summary, label, input, select) {
+  touch-action: manipulation;
+}
+#ah-system :is(button, a, summary):not(.fls-action):active:not(:disabled) {
+  transition-duration: 0s;
+}
+#ah-system
+  :is(
+    .ah-pagination,
+    .ah-subnav,
+    .ah-bottomnav,
+    .ah-phone-head,
+    .ah-mobile-menu
+  )
+  button:not(:disabled):is(:focus-visible, :active):not([aria-current]) {
+  color: var(--color-link);
+}
+#ah-system .ah-page:focus {
+  outline: none;
+}
+#ah-system .ah-pagination {
+  gap: 4px;
+  justify-content: center;
+}
+#ah-system #ah-page-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#ah-system .ah-pagination button[aria-current] {
+  background: none;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#ah-system .tracker :is(th, td):first-child label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px 0;
+  cursor: pointer;
+}
+#ah-system .ah-choice {
+  min-height: 44px;
+}
+#ah-system .ah-progress {
+  display: block;
+  margin: 10px 0;
+}
+#ah-system #proof-progress {
+  padding-block: 16px;
+}
+#ah-system .ah-motion-stage img {
+  aspect-ratio: 3/2;
+}
+.compact-catalogue #ah-system .preview-title {
+  display: none;
+}
+.compact-catalogue #ah-system .ah-page > .ah-section:first-child,
+.compact-catalogue
+  #ah-system
+  .ah-page
+  > form:first-child
+  > .ah-section:first-child,
+.compact-catalogue #ah-system .ah-page > .ah-form-layout {
+  padding-top: 22px;
+}
+.compact-catalogue #ah-system #ah-components .ah-section {
+  padding-top: 4px;
+}
+.compact-catalogue #ah-system .action-list {
+  margin-top: 0;
+}
+#ah-system :is(.ah-site-nav, .ah-list-item, .ah-footer, .ah-hero) a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+#ah-system #ah-home .ah-site-nav :is(a, button) {
+  color: var(--color-ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+#ah-system
+  #ah-home
+  .ah-site-nav
+  :is(a, button):is(:hover, :focus-visible, :active) {
+  color: var(--color-link);
+}
+#ah-system .ah-list-item {
+  padding-block: 14px 22px;
+}
+#ah-system .ah-footer {
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+@media (max-width: 520px) {
+  #ah-system .ah-page:not(.ah-print) .ah-section {
+    padding-block: 28px;
+  }
+  #ah-system .ah-hero {
+    margin-bottom: 36px;
+  }
+  #ah-system .ah-hero h1 {
+    margin-block: 0 14px;
+  }
+  #ah-system .ah-hero .ah-row {
+    margin-top: 18px;
+  }
+  #ah-system .ah-site-nav .ah-row {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  #ah-system .ah-site-nav {
+    padding-block: 8px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .embedded #ah-system .ah-page:not(.ah-print) {
+    padding-inline: 5.5vw;
+  }
+}
+.compact-catalogue #ah-system .ah-page:not(.ah-print) {
+  padding-inline: 5.5vw;
+}
+#ah-system #ah-case .ah-stats + p a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
 }

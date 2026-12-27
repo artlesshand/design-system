@@ -194,10 +194,6 @@
       (b.onclick = () => {
         if (b.getAttribute("aria-pressed") === "true") return;
         showArt(b.dataset.edition);
-        artlessMotion.run(get("#lightbox img"), [
-          { opacity: 0.25 },
-          { opacity: 1 },
-        ]);
       }),
   );
   get("#close").onclick = () => dialog.close();
@@ -254,8 +250,7 @@
     b.onclick = () => {
       if (current === index) return;
       render(index);
-      artlessMotion.enter(pair);
-      artlessMotion.enter(get("#art-question").parentElement);
+
     };
     tabs.append(b);
   }
