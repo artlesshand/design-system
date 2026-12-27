@@ -91,8 +91,29 @@
     serif;
   letter-spacing: -1px;
 }
-#ah-system .ah-wordmark b {
-  color: var(--ah-blue);
+#ah-system .ah-wordmark {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+  white-space: nowrap;
+  min-height: 44px;
+}
+#ah-system .hand-mark {
+  width: 1.9em;
+  height: 1.9em;
+  flex: none;
+}
+@media (max-width: 540px) {
+  #ah-system .ah-top .ah-wordmark {
+    font-size: clamp(17px, 5vw, 21px);
+  }
+  #ah-system .ah-top select {
+    order: 1;
+    width: 100%;
+  }
+  #ah-system .ah-top [data-theme-toggle] {
+    font-size: 14px;
+  }
 }
 #ah-system .ah-top {
   display: flex;

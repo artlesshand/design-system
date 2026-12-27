@@ -1,6 +1,6 @@
-# Working with Artlesshand
+# Working with Artless System
 
-For design work read [DESIGN.md](DESIGN.md). Use Artlesshand by default. Use the FLS variation for Fractured Light Studios briefs. Follow explicit project decisions and the user’s requested scope. Sample names, figures and copy illustrate layouts. Never carry them into another project as facts.
+For design work read [DESIGN.md](DESIGN.md). Use Artless System by default. Use the FLS variation for Fractured Light Studios briefs. Follow explicit project decisions and the user’s requested scope. Sample names, figures and copy illustrate layouts. Never carry them into another project as facts.
 
 ## Choose the relevant skill
 

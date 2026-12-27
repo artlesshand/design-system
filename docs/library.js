@@ -504,7 +504,7 @@
     new URLSearchParams(location.search).get("view") || "components";
   if (!picker.value) picker.selectedIndex = 0;
   get("#ah-" + picker.value).hidden = false;
-  document.title = picker.selectedOptions[0].textContent + " — Artlesshand";
+  document.title = picker.selectedOptions[0].textContent + " — Artless System";
   picker.onchange = () => navigate(picker.value);
   document
     .querySelectorAll("[data-go]")

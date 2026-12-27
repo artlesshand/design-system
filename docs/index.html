@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Artlesshand — Design system</title>
+    <title>Artless System</title>
     <meta
       name="description"
       content="Farzan Balkani’s design system for documents and digital products. Explore responsive components, typography, colour, motion and editorial illustrations."
     />
-    <meta property="og:title" content="Artlesshand Design System" />
+    <meta property="og:title" content="Artless System" />
+    <meta property="og:site_name" content="Artless System" />
     <meta
       property="og:description"
       content="An interactive library of components, page layouts and illustrations by Farzan Balkani."
@@ -19,7 +20,8 @@
     />
     <link rel="stylesheet" href="assets/fls-buttons.css?v=8f18d88a7105" />
     <link rel="stylesheet" href="fls.css?v=17de111e8505" />
-    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="icon" type="image/png" href="assets/artlesshand.png" />
+    <link rel="apple-touch-icon" href="assets/artlesshand.png" />
     <link
       rel="alternate"
       type="text/markdown"
@@ -42,14 +44,22 @@
     <script src="theme.js?v=f31acb778766"></script>
     <link rel="stylesheet" href="assets/tokens.css?v=5bb60f8c8163" />
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
-    <link rel="stylesheet" href="site.css?v=3f8c6d7b5f9c" />
+    <link rel="stylesheet" href="site.css?v=57ae0d7ca146" />
     <link rel="stylesheet" href="studies.css?v=750e887a7dd4" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap mast">
-        <a class="brand" href="#main">artlesshand<span>.</span></a>
+        <a class="brand" href="#main"
+          ><img
+            class="hand-mark"
+            src="assets/artlesshand.png"
+            alt=""
+            width="46"
+            height="46"
+          />Artless System</a
+        >
         <nav id="nav" aria-label="Main">
           <a href="#dna">DNA</a><a href="#foundations">Foundations</a
           ><a href="#library">Components</a><a href="#motion">Motion</a
@@ -94,7 +104,7 @@
     <main id="main">
       <section class="wrap hero">
         <div>
-          <h1>Design<br /><em>system</em><span>.</span></h1>
+          <h1>Artless<br /><em>System</em><span>.</span></h1>
           <p>
             The type, colour, illustrations and interactions I use across
             documents, websites and games.
@@ -138,10 +148,42 @@
           <div class="section-title">
             <h2>Foundations</h2>
             <div class="tabs" aria-label="Foundations" role="group">
-              <button aria-pressed="true" data-panel="colour">Colour</button
+              <button aria-pressed="false" data-panel="logo">Logo</button
+              ><button aria-pressed="true" data-panel="colour">Colour</button
               ><button aria-pressed="false" data-panel="type">Typography</button
               ><button aria-pressed="false" data-panel="space">Spacing</button
               ><button aria-pressed="false" data-panel="timing">Motion</button>
+            </div>
+          </div>
+          <div id="logo" hidden>
+            <div class="logo-pair">
+              <div>
+                <img
+                  src="assets/artlesshand.png"
+                  alt="Artlesshand logo, an open hand with a bent wrist"
+                  width="136"
+                  height="136"
+                />
+              </div>
+              <div>
+                <span class="brand"
+                  ><img
+                    class="hand-mark"
+                    src="assets/artlesshand.png"
+                    alt=""
+                    width="46"
+                    height="46"
+                  />Artless System</span
+                >
+              </div>
+            </div>
+            <div class="meta">
+              <span
+                >Keep the white circle intact on dark backgrounds. Pair the hand
+                with Artless System in Roboto Serif.</span
+              ><a class="link" href="assets/artlesshand.png" download
+                >Download logo (PNG)</a
+              >
             </div>
           </div>
           <div id="colour">
@@ -540,7 +582,7 @@ From paper to screen.</textarea>
           </p>
           <div class="duet">
             <article>
-              <h3>Artlesshand</h3>
+              <h3>Artless System</h3>
               <div class="print">
                 <p>A different <em>angle</em><br />on play<span>.</span></p>
                 <img
@@ -637,7 +679,10 @@ From paper to screen.</textarea>
             project.
           </p>
           <div class="actions">
-            <a href="ai/artlesshand.zip" download class="primary"
+            <a
+              href="ai/artlesshand.zip"
+              download="artless-system.zip"
+              class="primary"
               >Download kit</a
             >
             <a href="DESIGN.md" download class="link">DESIGN.md</a>
@@ -672,7 +717,7 @@ From paper to screen.</textarea>
           </select>
           <label for="prompt">Edit the prompt</label>
           <textarea id="prompt" rows="7" spellcheck="false">
-Use $artlesshand-ui with the Artlesshand guide at https://artlesshand.github.io/design-system/DESIGN.md
+Use $artlesshand-ui with the Artless System guide at https://artlesshand.github.io/design-system/DESIGN.md
 
 Design a project enquiry form in light and dark. Show how a mistyped email is corrected. Check the form at 390px and 1440px.</textarea>
           <div class="actions">
@@ -696,7 +741,14 @@ Design a project enquiry form in light and dark. Show how a mistyped email is co
     </main>
     <footer>
       <div class="wrap">
-        <a href="#main" class="brand">artlesshand<span>.</span></a
+        <a href="#main" class="brand"
+          ><img
+            class="hand-mark"
+            src="assets/artlesshand.png"
+            alt=""
+            width="46"
+            height="46"
+          />Artless System</a
         ><a href="https://artlesshand.com">Farzan Balkani</a
         ><a href="#ai">AI kit</a
         ><a href="https://github.com/artlesshand/design-system">GitHub</a
@@ -704,8 +756,8 @@ Design a project enquiry form in light and dark. Show how a mistyped email is co
       </div>
     </footer>
     <div id="notice" role="status"></div>
-    <script src="site.js?v=8f55d23b80e8"></script>
-    <script src="studies.js?v=155234ad010d"></script>
+    <script src="site.js?v=5f8ebaf969dd"></script>
+    <script src="studies.js?v=33ca7276afe4"></script>
     <script src="plates.js?v=11195a47c29a"></script>
     <script src="fls.js?v=068a091b637b"></script>
   </body>

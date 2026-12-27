@@ -1,4 +1,4 @@
-# Artlesshand documents
+# Artless System documents
 
 Use the [working paper and proposal](https://artlesshand.github.io/design-system/#documents) to compare two ways of laying out the same project. Both start on US Letter (612 × 792 pt). Keep the page size, script, brand and language of a supplied template.
 

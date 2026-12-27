@@ -1,9 +1,9 @@
 ---
 name: artlesshand-documents
-description: Create or typeset Artlesshand working papers, proposals, case studies, Google Docs, Word documents and print layouts using Farzan Balkani’s editorial hierarchy.
+description: Create or typeset Artless System working papers, proposals, case studies, Google Docs, Word documents and print layouts using Farzan Balkani’s editorial hierarchy.
 ---
 
-# Artlesshand documents
+# Artless System documents
 
 Read the [typesetting guide](references/documents.md) for page geometry, spacing, native styles, partnership pitches, audits and Persian text. Use [DESIGN.md](references/DESIGN.md) for the wider design system.
 

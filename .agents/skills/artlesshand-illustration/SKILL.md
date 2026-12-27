@@ -1,9 +1,9 @@
 ---
 name: artlesshand-illustration
-description: Direct, create or critique Artlesshand editorial drawings and FLS studio scenes. Use for the signature black, blue and orange illustration style, including matching light and dark editions.
+description: Direct, create or critique Artless System editorial drawings and FLS studio scenes. Use for the signature black, blue and orange illustration style, including matching light and dark editions.
 ---
 
-# Artlesshand illustration
+# Artless System illustration
 
 Look at [Letterform](references/letterform.webp) for the silhouette and [Critique](references/critique.webp) for a conversation. Use [the dark study](references/letterform-dark.webp) for separation against dark paper. Follow [the drawing notes](references/DESIGN.md#illustration). Treat the examples as style references. Compose the requested scene from scratch unless the user asks for an edit.
 

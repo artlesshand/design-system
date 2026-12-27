@@ -1,10 +1,11 @@
-# Artlesshand
+# Artless System
 
 > Farzan Balkani’s design system for documents, websites and illustrations. FLS is the studio variation.
 
 ## Start here
 
 - [DESIGN.md](https://artlesshand.github.io/design-system/DESIGN.md): Design decisions, component recipes and tokens.
+- [Artlesshand logo](https://artlesshand.github.io/design-system/assets/artlesshand.png): Original hand mark for Artless System.
 - [Machine-readable index](https://artlesshand.github.io/design-system/ai/manifest.json): Sections, previews, skills and downloads.
 - [Tokens](https://artlesshand.github.io/design-system/ai/tokens.json): JSON equivalent of the design front matter.
 - [CSS](https://artlesshand.github.io/design-system/assets/tokens.css): Runtime variables including both themes and reduced motion.
@@ -16,11 +17,11 @@
 
 ## Skills
 
-- [artlesshand-documents](https://artlesshand.github.io/design-system/ai/artlesshand-documents/SKILL.md): Create or typeset Artlesshand working papers, proposals, case studies, Google Docs, Word documents and print layouts using Farzan Balkani’s editorial hierarchy.
-- [artlesshand-illustration](https://artlesshand.github.io/design-system/ai/artlesshand-illustration/SKILL.md): Direct, create or critique Artlesshand editorial drawings and FLS studio scenes. Use for the signature black, blue and orange illustration style, including matching light and dark editions.
-- [artlesshand-motion](https://artlesshand.github.io/design-system/ai/artlesshand-motion/SKILL.md): Implement or review Artlesshand and FLS animations, micro-interactions and transitions, including interruptible keyboard, touch and reduced-motion states.
-- [artlesshand-review](https://artlesshand.github.io/design-system/ai/artlesshand-review/SKILL.md): Review an Artlesshand or FLS design, implementation, illustration or document against its intended identity. Use for preflight audits, consistency checks and removing generic AI styling.
-- [artlesshand-ui](https://artlesshand.github.io/design-system/ai/artlesshand-ui/SKILL.md): Build or restyle responsive Artlesshand or Fractured Light Studios interfaces, forms, navigation, product flows and editorial web pages. Use when the brief names this design system or one of its brands.
+- [artlesshand-documents](https://artlesshand.github.io/design-system/ai/artlesshand-documents/SKILL.md): Create or typeset Artless System working papers, proposals, case studies, Google Docs, Word documents and print layouts using Farzan Balkani’s editorial hierarchy.
+- [artlesshand-illustration](https://artlesshand.github.io/design-system/ai/artlesshand-illustration/SKILL.md): Direct, create or critique Artless System editorial drawings and FLS studio scenes. Use for the signature black, blue and orange illustration style, including matching light and dark editions.
+- [artlesshand-motion](https://artlesshand.github.io/design-system/ai/artlesshand-motion/SKILL.md): Implement or review Artless System and FLS animations, micro-interactions and transitions, including interruptible keyboard, touch and reduced-motion states.
+- [artlesshand-review](https://artlesshand.github.io/design-system/ai/artlesshand-review/SKILL.md): Review an Artless System or FLS design, implementation, illustration or document against its intended identity. Use for preflight audits, consistency checks and removing generic AI styling.
+- [artlesshand-ui](https://artlesshand.github.io/design-system/ai/artlesshand-ui/SKILL.md): Build or restyle responsive Artless System or Fractured Light Studios interfaces, forms, navigation, product flows and editorial web pages. Use when the brief names this design system or one of its brands.
 
 ## Examples
 

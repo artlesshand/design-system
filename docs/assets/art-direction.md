@@ -1,4 +1,4 @@
-# Artlesshand illustration notes
+# Artless System illustration notes
 
 Use the [paired drawings](https://artlesshand.github.io/design-system/#illustrations) to test a brief. Switch on Guides to see the direction of the gaze, the contact points and the places where the paper shows through. Use Thumbnails to see what survives at 144px.
 

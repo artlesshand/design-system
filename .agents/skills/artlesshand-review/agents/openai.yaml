@@ -1,4 +1,4 @@
 interface:
-  display_name: "Artlesshand · Design review"
-  short_description: "Audit an Artlesshand design across devices and themes"
+  display_name: "Artless System · Design review"
+  short_description: "Audit an Artless System design across devices and themes"
   default_prompt: "Use $artlesshand-review for this task. Review the supplied page in light and dark at phone and desktop widths."

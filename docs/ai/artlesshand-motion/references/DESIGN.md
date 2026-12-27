@@ -1,6 +1,6 @@
 ---
 version: "alpha"
-name: "Artlesshand"
+name: "Artless System"
 description: "Editorial design for print and screen with a Fractured Light Studios variation."
 colors:
   primary: "#0000FF"
@@ -288,9 +288,11 @@ components:
 
 ## Overview
 
-Artlesshand is Farzan Balkani’s design system for product interfaces, working papers and editorial illustration. The test is a thumbnail. Can you still see the title, the thing being discussed and the next action? Fix scale and space before adding colour.
+Artless System is Farzan Balkani’s design system for product interfaces, working papers and editorial illustration. The test is a thumbnail. Can you still see the title, the thing being discussed and the next action? Fix scale and space before adding colour.
 
-Start with Artlesshand for personal work. Choose **FLS** for Fractured Light Studios or an explicit studio brief. Keep the project’s content, framework, language and behaviour. The examples demonstrate a visual system. Their copy, client names, numbers and images belong to those examples.
+Use the [Artlesshand logo](https://artlesshand.github.io/design-system/assets/artlesshand.png) beside the name **Artless System**. Keep its proportions, black hand and white circle intact in both themes. Use the hand alone for the browser icon.
+
+Start with Artless System for personal work. Choose **FLS** for Fractured Light Studios or an explicit studio brief. Keep the project’s content, framework, language and behaviour. The examples demonstrate a visual system. Their copy, client names, numbers and images belong to those examples.
 
 ## Colors
 
@@ -325,7 +327,7 @@ Use whitespace and changes of paper tone to group content. A fine rule can separ
 
 ## Shapes
 
-Keep Artlesshand controls square. Use a quiet rectangular action with an upright label. A link can simply be a word with an underline. Omit decorative arrows, fake browser frames, routine pills, raised card grids and ornamental gradients.
+Keep Artless System controls square. Use a quiet rectangular action with an upright label. A link can simply be a word with an underline. Omit decorative arrows, fake browser frames, routine pills, raised card grids and ornamental gradients.
 
 The [FLS buttons](https://artlesshand.github.io/design-system/#fls-buttons) use two cut paper shapes behind an upright Raleway 700 label. Pair black with an outlined alternative on white. Use a white face on black or blue. On blue the white face turns black on hover. Compact navigation uses a 16px label and the full-width form button keeps the regular 20px label.
 

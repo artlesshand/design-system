@@ -1,4 +1,4 @@
 interface:
-  display_name: "Artlesshand · Motion"
-  short_description: "Implement motion for Artlesshand and FLS"
+  display_name: "Artless System · Motion"
+  short_description: "Implement motion for Artless System and FLS"
   default_prompt: "Use $artlesshand-motion for this task. Add an accessible transition to the project accordion."

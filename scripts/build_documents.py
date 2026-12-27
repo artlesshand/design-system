@@ -23,7 +23,7 @@ def build(article, proposal):
     doc = Document()
     slug = "proposal" if proposal else "working-paper"
     meta = doc.core_properties
-    meta.title = "Artlesshand " + slug.replace("-", " ")
+    meta.title = "Artless System " + slug.replace("-", " ")
     meta.author = "Artlesshand"
     meta.comments = ""
     section = doc.sections[0]

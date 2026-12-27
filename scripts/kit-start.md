@@ -1,4 +1,4 @@
-# Use Artlesshand in another project
+# Use Artless System in another project
 
 1. Place `DESIGN.md` at the project root or attach it with a brief. If the project already has a design guide, keep both and tell the agent which applies.
 2. For Codex, copy the desired folders from `skills/` into the project’s `.agents/skills/` directory. Keep each folder intact. Start a fresh session if the new skills do not appear. In other tools, attach the relevant SKILL.md and its references.

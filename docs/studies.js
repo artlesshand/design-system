@@ -23,13 +23,13 @@
       "entrance",
       "Page entrance",
       "enter",
-      "Artlesshand moves the headline up 8px as it appears. Use this once when new content arrives.",
+      "Artless System moves the headline up 8px as it appears. Use this once when new content arrives.",
     ],
     [
       "reveal",
       "FLS entrance",
       "reveal",
-      "FLS starts 10px lower and takes 480ms to settle. Compare the same headline in the Artlesshand entrance.",
+      "FLS starts 10px lower and takes 480ms to settle. Compare the same headline in the Artless System entrance.",
     ],
     [
       "panel",

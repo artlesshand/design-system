@@ -1,11 +1,13 @@
 ---
 name: artlesshand-ui
-description: Build or restyle responsive Artlesshand or Fractured Light Studios interfaces, forms, navigation, product flows and editorial web pages. Use when the brief names this design system or one of its brands.
+description: Build or restyle responsive Artless System or Fractured Light Studios interfaces, forms, navigation, product flows and editorial web pages. Use when the brief names this design system or one of its brands.
 ---
 
-# Artlesshand interfaces
+# Artless System interfaces
 
 Identify the product, the decision on the page and the existing implementation. Reuse the host components and routes. Follow the [design guide](references/DESIGN.md) and map [tokens.css](assets/tokens.css) into the project’s theme layer. In a standalone HTML file, include the variables locally. Set `data-theme="dark"` on the root for dark mode.
+
+Use the original [Artlesshand hand](assets/artlesshand.png) beside the name Artless System when branding the system itself. Keep the host brand on client projects.
 
 ## Build from a real task
 

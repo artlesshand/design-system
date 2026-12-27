@@ -93,12 +93,51 @@ dialog > div {
   gap: 2vw;
 }
 .brand {
-  font: 650 29px/1 var(--font-display);
-  letter-spacing: -0.065em;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 10px;
+  font: 620 24px/1 var(--font-display);
+  letter-spacing: -0.055em;
 }
-.brand span {
-  color: var(--color-link);
+.hand-mark {
+  width: 1.9em;
+  height: 1.9em;
+  flex: none;
 }
+.logo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.logo-pair > div {
+  display: grid;
+  place-items: center;
+  min-height: clamp(220px, 24vw, 320px);
+  background: #fff;
+}
+.logo-pair > div + div {
+  background: #111;
+  color: white;
+}
+.logo-pair .brand {
+  font-size: clamp(24px, 2.7vw, 40px);
+}
+#logo .meta {
+  margin-top: 0;
+  flex-wrap: wrap;
+}
+#logo .meta span {
+  max-width: 66ch;
+}
+@media (max-width: 740px) {
+  .logo-pair {
+    grid-template-columns: 1fr;
+  }
+  .logo-pair > div {
+    min-height: 188px;
+  }
+}
+
 nav {
   margin-left: auto;
   gap: clamp(16px, 1.8vw, 32px);
@@ -708,7 +747,9 @@ footer .brand {
     width: 89%;
   }
   .brand {
-    font-size: 25px;
+    font-size: clamp(18px, 5.5vw, 23px);
+    gap: 7px;
+    min-height: 44px;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -822,6 +863,9 @@ footer .brand {
   }
 }
 @media (max-width: 380px) {
+  #foundations .tabs {
+    gap: 0 12px;
+  }
   .tabs {
     gap: 10px;
   }

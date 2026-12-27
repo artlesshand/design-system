@@ -278,7 +278,7 @@ for (const query of [compact, medium])
       drafts.get(kind) ??
       "Use $" +
         skill +
-        " with the Artlesshand guide at https://artlesshand.github.io/design-system/DESIGN.md\n\n" +
+        " with the Artless System guide at https://artlesshand.github.io/design-system/DESIGN.md\n\n" +
         examples[kind];
     get("#get-skill").href = "ai/" + skill + ".zip";
   }

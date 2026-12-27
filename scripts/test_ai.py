@@ -41,6 +41,19 @@ class AgentResources(unittest.TestCase):
                 lo, hi = sorted(map(luminance, (fields["textColor"], fields.get("backgroundColor", paper))))
                 self.assertGreaterEqual((hi + .05) / (lo + .05), 4.5, name)
 
+    def test_brand(self):
+        index = json.loads((AI / "manifest.json").read_text())
+        self.assertEqual(index["name"], "Artless System")
+        self.assertEqual(json.loads((AI / "tokens.json").read_text())["name"], index["name"])
+        mark = "assets/" + Path(index["logo"]).name
+        for filename in ("index.html", "library.html"):
+            source = (DOCS / filename).read_text()
+            self.assertIn("Artless System</title>", source)
+            self.assertIn('href="' + mark + '"', source)
+            self.assertIn('src="' + mark + '"', source)
+        with ZipFile(AI / "artlesshand.zip") as bundle:
+            self.assertEqual(bundle.read("artlesshand/" + mark), (DOCS / mark).read_bytes())
+
     def test_discovery(self):
         index = json.loads((AI / "manifest.json").read_text())
         page = (DOCS / "index.html").read_text()

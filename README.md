@@ -1,4 +1,4 @@
-# Artlesshand Design System
+# <img src="docs/assets/artlesshand.png" width="44" alt=""> Artless System
 
 [Open the showcase](https://artlesshand.github.io/design-system/) · [Browse components](https://artlesshand.github.io/design-system/#library) · [Explore illustrations](https://artlesshand.github.io/design-system/#illustrations)
 
@@ -30,7 +30,7 @@ Rebuild after changing tokens, guide text, previews or skills with `python3 scri
 - **[Motion](https://artlesshand.github.io/design-system/#motion)** — Try six examples at normal speed, quarter speed or with instant changes. A system preference for reduced motion takes priority.
 - **[FLS](https://artlesshand.github.io/design-system/#fls)** — Compare a single headline in both styles and step through three frames from the [studio homepage](https://fls.ae/). Raleway, #0432FF, #FF4B23 and the 480ms entrance and 420ms crossfade belong to this variation. Try the [six button treatments](https://artlesshand.github.io/design-system/#fls-buttons) or download the [studio CSS](docs/assets/fls-buttons.css).
 
-- **Foundations** — Copy colour values, check link contrast, typeset a sample and replay the motion timings.
+- **Foundations** — Download the [Artlesshand mark](docs/assets/artlesshand.png), copy colour values, check link contrast, typeset a sample and replay the motion timings.
 - **Components** — Search 16 views, change the preview width or open an example on its own. Try the [form controls](https://artlesshand.github.io/design-system/?view=fields#library), [project tracker](https://artlesshand.github.io/design-system/?view=data#library) and [mobile navigation](https://artlesshand.github.io/design-system/?view=mobile#library).
 - **Templates** — Compare the [homepage](https://artlesshand.github.io/design-system/library.html?view=home), [case study](https://artlesshand.github.io/design-system/library.html?view=case) and [documents](https://artlesshand.github.io/design-system/#documents). Open the editable [working paper](docs/assets/working-paper.docx) or [proposal](docs/assets/proposal.docx) in Word or Google Docs. See the [typesetting guide](docs/assets/documents.md). Both examples use fictional content.
 - **Illustrations** — Compare [seven paired studies](https://artlesshand.github.io/design-system/#illustrations). Toggle construction guides and thumbnails, read the [art direction notes](docs/assets/art-direction.md) or open any of the six drawings to compare and download both editions.
@@ -76,4 +76,4 @@ From the repository root, run `python3 -m http.server 8767 --bind 127.0.0.1 --di
 The showcase uses plain HTML, CSS and JavaScript. Edit `docs/index.html`, `site.css` and `site.js` for the landing page. The examples live in `docs/library.html`, `library.css` and `library.js`. GitHub Pages serves the `docs` directory on `main` directly.
 
 
-The interactive studies live in `docs/studies.js` and `docs/studies.css`. The FLS comparison uses the studio’s headline and the first three panels of its homepage comic. Those assets are separate from the downloadable Artlesshand scenes.
+The interactive studies live in `docs/studies.js` and `docs/studies.css`. The FLS comparison uses the studio’s headline and the first three panels of its homepage comic. Those assets are separate from the downloadable Artless System scenes.

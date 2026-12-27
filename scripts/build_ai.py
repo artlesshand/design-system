@@ -1,4 +1,4 @@
-"""Build and check the portable Artlesshand kit. Python 3.9+, standard library."""
+"""Build and check the portable Artless System kit. Python 3.9+, standard library."""
 import argparse
 from hashlib import sha256
 import io
@@ -121,7 +121,7 @@ def design():
     parts["fls-button-closing-hover"] = dict(backgroundColor="{colors.light.ink}", textColor="{colors.light.paper}")
     return {
         "version": "alpha",
-        "name": "Artlesshand",
+        "name": "Artless System",
         "description": "Editorial design for print and screen with a Fractured Light Studios variation.",
         "colors": {"primary": colors(css)["signature"], "light": colors(css), "dark": colors(dark),
                    "fls": {"primary": css["fls-blue"].upper(), "accent": css["fls-orange"].upper()}},
@@ -183,6 +183,8 @@ def write_kit():
     kit["assets/fls-buttons.css"] = (ASSETS / "fls-buttons.css").read_bytes()
     kit["assets/art-direction.md"] = (ASSETS / "art-direction.md").read_bytes()
     index["artDirection"] = BASE + "assets/art-direction.md"
+    kit["assets/artlesshand.png"] = (ASSETS / "artlesshand.png").read_bytes()
+    index["logo"] = BASE + "assets/artlesshand.png"
     index["studioButtons"] = BASE + "assets/fls-buttons.css"
     index["documents"] = {}
     for key, name in (("guide", "documents.md"), ("document", "working-paper.docx"), ("proposal", "proposal.docx")):
@@ -217,8 +219,9 @@ def write_kit():
                                     download=BASE+"ai/"+archive_name)
     if len(index["skills"]) != 5:
         raise ValueError("Check expected skill set")
-    lines = ["# Artlesshand", "", "> Farzan Balkani’s design system for documents, websites and illustrations. FLS is the studio variation.", "",
+    lines = ["# Artless System", "", "> Farzan Balkani’s design system for documents, websites and illustrations. FLS is the studio variation.", "",
              "## Start here", "", "- [DESIGN.md]("+links["guide"]+"): Design decisions, component recipes and tokens.",
+             "- [Artlesshand logo]("+index["logo"]+"): Original hand mark for Artless System.",
              "- [Machine-readable index]("+BASE+"ai/manifest.json): Sections, previews, skills and downloads.",
              "- [Tokens]("+links["tokens"]+"): JSON equivalent of the design front matter.",
              "- [CSS]("+links["css"]+"): Runtime variables including both themes and reduced motion.",
@@ -254,4 +257,4 @@ if __name__ == "__main__":
             path.write_bytes(content)
     if stale:
         raise SystemExit("Run python3 scripts/build_ai.py to refresh " + ", ".join(stale))
-    print("Checked" if args.check else "Built", len(outputs), "files for Artlesshand.")
+    print("Checked" if args.check else "Built", len(outputs), "files for Artless System.")

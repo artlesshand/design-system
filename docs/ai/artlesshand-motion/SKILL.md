@@ -1,9 +1,9 @@
 ---
 name: artlesshand-motion
-description: Implement or review Artlesshand and FLS animations, micro-interactions and transitions, including interruptible keyboard, touch and reduced-motion states.
+description: Implement or review Artless System and FLS animations, micro-interactions and transitions, including interruptible keyboard, touch and reduced-motion states.
 ---
 
-# Artlesshand motion
+# Artless System motion
 
 Find the state change first. Read the motion section of [DESIGN.md](references/DESIGN.md) and use the motion properties in [tokens.css](assets/tokens.css). Compare [the live studies](https://artlesshand.github.io/design-system/#motion). For a static brief, deliver specifications only.
 
@@ -11,7 +11,7 @@ Find the state change first. Read the motion section of [DESIGN.md](references/D
 | --- | --- | --- |
 | Press | Immediate label or selection, fill changes in place | 120ms |
 | Switch or disclosure | One thumb travels between endpoints or the content grows below a stationary summary | 200ms |
-| Artlesshand entrance | Opacity 0.25 to 1, translateY from 8px to zero | 280ms |
+| Artless System entrance | Opacity 0.25 to 1, translateY from 8px to zero | 280ms |
 | FLS action | [Studio buttons](assets/fls-buttons.css) change face colour while the lower layer shifts beneath the label | 160ms face, 240ms edge |
 | FLS entrance | Opacity 0 to 1, translateY from 10px to zero | 480ms |
 | FLS panel change | Crossfade two aligned, decoded scenes inside a fixed-size frame | 420ms |

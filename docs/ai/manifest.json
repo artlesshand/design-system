@@ -1,5 +1,5 @@
 {
-  "name": "Artlesshand",
+  "name": "Artless System",
   "guide": "https://artlesshand.github.io/design-system/DESIGN.md",
   "tokens": "https://artlesshand.github.io/design-system/ai/tokens.json",
   "css": "https://artlesshand.github.io/design-system/assets/tokens.css",
@@ -85,32 +85,33 @@
   },
   "skills": {
     "artlesshand-documents": {
-      "description": "Create or typeset Artlesshand working papers, proposals, case studies, Google Docs, Word documents and print layouts using Farzan Balkani’s editorial hierarchy.",
+      "description": "Create or typeset Artless System working papers, proposals, case studies, Google Docs, Word documents and print layouts using Farzan Balkani’s editorial hierarchy.",
       "instructions": "https://artlesshand.github.io/design-system/ai/artlesshand-documents/SKILL.md",
       "download": "https://artlesshand.github.io/design-system/ai/artlesshand-documents.zip"
     },
     "artlesshand-illustration": {
-      "description": "Direct, create or critique Artlesshand editorial drawings and FLS studio scenes. Use for the signature black, blue and orange illustration style, including matching light and dark editions.",
+      "description": "Direct, create or critique Artless System editorial drawings and FLS studio scenes. Use for the signature black, blue and orange illustration style, including matching light and dark editions.",
       "instructions": "https://artlesshand.github.io/design-system/ai/artlesshand-illustration/SKILL.md",
       "download": "https://artlesshand.github.io/design-system/ai/artlesshand-illustration.zip"
     },
     "artlesshand-motion": {
-      "description": "Implement or review Artlesshand and FLS animations, micro-interactions and transitions, including interruptible keyboard, touch and reduced-motion states.",
+      "description": "Implement or review Artless System and FLS animations, micro-interactions and transitions, including interruptible keyboard, touch and reduced-motion states.",
       "instructions": "https://artlesshand.github.io/design-system/ai/artlesshand-motion/SKILL.md",
       "download": "https://artlesshand.github.io/design-system/ai/artlesshand-motion.zip"
     },
     "artlesshand-review": {
-      "description": "Review an Artlesshand or FLS design, implementation, illustration or document against its intended identity. Use for preflight audits, consistency checks and removing generic AI styling.",
+      "description": "Review an Artless System or FLS design, implementation, illustration or document against its intended identity. Use for preflight audits, consistency checks and removing generic AI styling.",
       "instructions": "https://artlesshand.github.io/design-system/ai/artlesshand-review/SKILL.md",
       "download": "https://artlesshand.github.io/design-system/ai/artlesshand-review.zip"
     },
     "artlesshand-ui": {
-      "description": "Build or restyle responsive Artlesshand or Fractured Light Studios interfaces, forms, navigation, product flows and editorial web pages. Use when the brief names this design system or one of its brands.",
+      "description": "Build or restyle responsive Artless System or Fractured Light Studios interfaces, forms, navigation, product flows and editorial web pages. Use when the brief names this design system or one of its brands.",
       "instructions": "https://artlesshand.github.io/design-system/ai/artlesshand-ui/SKILL.md",
       "download": "https://artlesshand.github.io/design-system/ai/artlesshand-ui.zip"
     }
   },
   "artDirection": "https://artlesshand.github.io/design-system/assets/art-direction.md",
+  "logo": "https://artlesshand.github.io/design-system/assets/artlesshand.png",
   "studioButtons": "https://artlesshand.github.io/design-system/assets/fls-buttons.css",
   "documents": {
     "guide": "https://artlesshand.github.io/design-system/assets/documents.md",
