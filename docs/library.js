@@ -306,7 +306,7 @@
     const prior = running.get(el);
     if (prior) prior.cancel();
     const anim = el.animate(frames, {
-      duration: 240,
+      duration: 200,
       easing: "cubic-bezier(.2,.8,.2,1)",
       ...options,
     });
@@ -322,7 +322,7 @@
     play(
       el,
       [
-        { opacity: 0.25, transform: "translateY(10px)" },
+        { opacity: 0.25, transform: "translateY(8px)" },
         { opacity: 1, transform: "translateY(0)" },
       ],
       { duration: 280 },
@@ -349,7 +349,7 @@
         { height: start + "px", opacity: open ? 0.35 : 1 },
         { height: end + "px", opacity: open ? 1 : 0 },
       ],
-      { duration: 240 },
+      { duration: 200 },
     );
     a.finished
       .then(() => {
@@ -381,7 +381,7 @@
       }
       d.style.overflow = "hidden";
       const a = play(d, [{ height: start + "px" }, { height: end + "px" }], {
-        duration: 240,
+        duration: 200,
       });
       a.finished
         .then(() => {
@@ -395,7 +395,7 @@
   root.addEventListener("change", (e) => {
     if (e.target.matches(".ah-choice input:not(.ah-switch)"))
       play(e.target, [{ transform: "scale(.85)" }, { transform: "scale(1)" }], {
-        duration: 180,
+        duration: 120,
       });
   });
   root
@@ -414,7 +414,7 @@
               { opacity: 0, transform: "translateY(4px)" },
               { opacity: 1, transform: "translateY(0)" },
             ],
-            { duration: 180 },
+            { duration: 120 },
           );
       }).observe(el, {
         childList: true,
@@ -435,7 +435,7 @@
         { opacity: 1, transform: "translateY(0)" },
         { opacity: 0, transform: "translateY(8px)" },
       ],
-      { duration: 160 },
+      { duration: 120 },
     );
     a.finished.then(() => d.close()).catch(() => {});
   };

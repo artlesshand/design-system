@@ -22,9 +22,12 @@
   --target-min: 44px;
   --height-button: 50px;
   --height-field: 56px;
-  --motion-fast: 120ms;
-  --motion-change: 200ms;
-  --motion-enter: 280ms;
+  --time-fast: 120ms;
+  --motion-fast: var(--time-fast);
+  --time-change: 200ms;
+  --motion-change: var(--time-change);
+  --time-enter: 280ms;
+  --motion-enter: var(--time-enter);
   --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 :root {
@@ -54,10 +57,23 @@
   --color-success-surface: #163529;
   --color-warm-surface: #39261e;
 }
+/* FLS studio variation */
+:root {
+  --fls-blue: #0432ff;
+  --fls-orange: #ff4b23;
+  --time-reveal: 480ms;
+  --motion-reveal: var(--time-reveal);
+  --time-comic: 420ms;
+  --motion-comic: var(--time-comic);
+  --ease-comic: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-reveal: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-fast: 0ms;
     --motion-change: 0ms;
     --motion-enter: 0ms;
+    --motion-comic: 0ms;
+    --motion-reveal: 0ms;
   }
 }

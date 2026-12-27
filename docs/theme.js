@@ -8,16 +8,20 @@
   function apply(theme) {
     root.dataset.theme = theme || (system.matches ? "dark" : "light");
     const dark = root.dataset.theme === "dark";
-    document.querySelectorAll("img[src$='.webp']").forEach((image) => {
-      const source = image.getAttribute("src");
-      const next = source.replace(
-        /(?:-dark)?\.webp$/,
-        dark ? "-dark.webp" : ".webp",
-      );
-      if (next !== source) image.setAttribute("src", next);
-      const download = image.closest("dialog")?.querySelector("a[download]");
-      if (download) download.href = next;
-    });
+    document
+      .querySelectorAll(
+        ":is(.feature, .lens, .gallery, #lightbox) img[src], img.work-art",
+      )
+      .forEach((image) => {
+        const source = image.getAttribute("src");
+        const next = source.replace(
+          /(?:-dark)?\.webp$/,
+          dark ? "-dark.webp" : ".webp",
+        );
+        if (next !== source) image.setAttribute("src", next);
+        const download = image.closest("dialog")?.querySelector("a[download]");
+        if (download) download.href = next;
+      });
     document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
       button.setAttribute("aria-pressed", String(dark));
       button.title = dark ? "Use light mode" : "Use dark mode";

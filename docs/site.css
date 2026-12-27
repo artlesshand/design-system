@@ -3,7 +3,6 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 16px;
 }
 body,
@@ -19,8 +18,8 @@ body {
   color: var(--color-ink);
   font: 400 16px/1.6 var(--font-body);
   transition:
-    background 0.2s,
-    color 0.2s;
+    background var(--motion-change) var(--motion-ease),
+    color var(--motion-change) var(--motion-ease);
 }
 a,
 button,
@@ -34,9 +33,9 @@ button,
 a {
   touch-action: manipulation;
   transition:
-    background 0.18s,
-    color 0.18s,
-    border-color 0.18s;
+    background var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
 }
 a {
   text-decoration: none;
@@ -92,7 +91,7 @@ dialog > div {
 }
 .mast {
   min-height: 88px;
-  gap: 4vw;
+  gap: 2vw;
 }
 .brand {
   font: 650 29px/1 var(--font-display);
@@ -103,7 +102,7 @@ dialog > div {
 }
 nav {
   margin-left: auto;
-  gap: clamp(18px, 2.5vw, 44px);
+  gap: clamp(16px, 1.8vw, 32px);
 }
 nav a,
 .github,
@@ -125,9 +124,9 @@ nav a:after {
   background: var(--color-link);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.2s;
+  transition: transform var(--motion-change) var(--motion-ease);
 }
-nav a:hover:after {
+nav a:is(:hover, :focus-visible):after {
   transform: scaleX(1);
 }
 .tools {
@@ -293,7 +292,7 @@ h2 {
   height: clamp(100px, 10.5vw, 162px);
   border: 1px solid #80808030;
   margin-bottom: 12px;
-  transition: transform 0.2s;
+  transition: transform var(--motion-change) var(--motion-ease);
 }
 .swatches button:hover i {
   transform: scaleY(0.94);
@@ -477,7 +476,7 @@ iframe {
   border: 0;
   margin: auto;
   background: var(--color-paper);
-  transition: width 0.28s var(--motion-ease);
+  transition: width var(--motion-enter) var(--motion-ease) var(--motion-ease);
 }
 [data-size="tablet"] iframe {
   width: min(768px, 100%);
@@ -552,8 +551,8 @@ iframe {
   padding-bottom: 18px;
   border-bottom: 2px solid var(--color-border);
   transition:
-    border-color 0.2s,
-    color 0.2s;
+    border-color var(--motion-change) var(--motion-ease),
+    color var(--motion-change) var(--motion-ease);
 }
 .gallery button:hover,
 .examples button:hover {
@@ -635,7 +634,7 @@ footer .brand {
     gap: 10px;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 1090px) {
   .mast {
     min-height: 72px;
   }
@@ -658,6 +657,12 @@ footer .brand {
     padding: 20px 5%;
     border-block: 1px solid var(--color-border);
   }
+  nav.open {
+    max-height: calc(100dvh - 72px);
+    overflow: auto;
+  }
+}
+@media (max-width: 900px) {
   .workbench {
     display: block;
   }
@@ -884,5 +889,25 @@ footer .brand {
   }
   .preview {
     margin-inline: -3vw;
+  }
+}
+
+@keyframes page-entrance {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1,
+  #lightbox[open] {
+    animation: page-entrance var(--motion-enter) var(--motion-ease);
+  }
+  nav.open {
+    animation: page-entrance var(--motion-change) var(--motion-ease);
   }
 }

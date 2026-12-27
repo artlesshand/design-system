@@ -28,6 +28,7 @@
     <script src="theme.js"></script>
     <link rel="stylesheet" href="assets/tokens.css" />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="studies.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -35,9 +36,10 @@
       <div class="wrap mast">
         <a class="brand" href="#main">artlesshand<span>.</span></a>
         <nav id="nav" aria-label="Main">
-          <a href="#foundations">Foundations</a><a href="#library">Components</a
+          <a href="#dna">DNA</a><a href="#foundations">Foundations</a
+          ><a href="#library">Components</a><a href="#motion">Motion</a
           ><a href="#patterns">Templates</a
-          ><a href="#illustrations">Illustrations</a>
+          ><a href="#illustrations">Illustration</a><a href="#fls">FLS</a>
         </nav>
         <div class="tools">
           <button
@@ -78,8 +80,8 @@
         <div>
           <h1>Design<br /><em>system</em><span>.</span></h1>
           <p>
-            Artlesshand’s library of visual foundations, interactive components
-            and page templates for the web and print.
+            The type, colour, illustrations and interactions I use across
+            documents, websites and games.
           </p>
           <div class="actions">
             <a class="primary" href="#library">Explore components</a
@@ -97,6 +99,23 @@
             fetchpriority="high"
           />
         </figure>
+      </section>
+      <section id="dna" class="wrap dna">
+        <h2>Design DNA</h2>
+        <div>
+          <p class="manifesto">What survives <em>at a glance?</em></p>
+          <p>
+            I start with a page in black and white and shrink it until I can
+            barely read the words. If the heading and the next action disappear
+            into the text, I change the scale or the space around them.
+          </p>
+          <p>
+            Then I add blue. In a document it marks the argument. In a form it
+            follows the cursor. In the drawing above, it connects the designer
+            to the letter she’s drawing. I save orange for a detail small enough
+            to cover with a fingertip.
+          </p>
+        </div>
       </section>
       <section id="foundations" class="band">
         <div class="wrap">
@@ -156,7 +175,8 @@ From paper to screen.</textarea>
           <div id="timing" hidden>
             <div class="timings"></div>
             <button class="primary" id="replay">Replay motion</button
-            ><span role="status" id="motion-note"></span>
+            ><span role="status" id="motion-note"></span
+            ><a class="link" href="#motion">Try the interactions</a>
           </div>
         </div>
       </section>
@@ -217,21 +237,105 @@ From paper to screen.</textarea>
           </div>
         </div>
       </section>
+      <section class="wrap section" id="motion">
+        <div class="section-title">
+          <h2>Motion</h2>
+          <p>
+            Try saving a proof, opening a note or changing a scene. Slow each
+            movement to a quarter of its speed to see where it starts and stops.
+          </p>
+        </div>
+        <div class="motion-lab">
+          <div>
+            <h3>Micro-interactions</h3>
+            <div role="group" aria-label="Micro-interactions" id="micro"></div>
+            <h3>Transitions &amp; animation</h3>
+            <div
+              role="group"
+              aria-label="Transitions and animation"
+              id="transitions"
+            ></div>
+          </div>
+          <div class="motion-example">
+            <div class="motion-viewport">
+              <div data-demo-stage="press">
+                <button id="mark" class="primary" aria-pressed="false">
+                  Save proof
+                </button>
+              </div>
+              <div data-demo-stage="switch" hidden>
+                <button role="switch" aria-checked="false" id="guides">
+                  Show margins <span></span>
+                </button>
+                <div class="guide-sheet" aria-hidden="true">Aa</div>
+              </div>
+              <div data-demo-stage="disclosure" hidden>
+                <div class="unfold">
+                  <button
+                    aria-expanded="false"
+                    aria-controls="note-body"
+                    id="note-trigger"
+                  >
+                    Printer’s note
+                  </button>
+                  <div id="note-body" hidden>
+                    Leave 3 mm of bleed on each side of the page.
+                  </div>
+                </div>
+              </div>
+              <div data-demo-stage="entrance" hidden>
+                <div class="print-title">First <em>proof.</em></div>
+              </div>
+              <div data-demo-stage="reveal" hidden>
+                <div class="print-title fls-type">First <em>proof.</em></div>
+              </div>
+              <div data-demo-stage="panel" class="panel-preview" hidden>
+                <img
+                  width="1536"
+                  height="1024"
+                  loading="lazy"
+                  src="assets/fls/01-white-v2.webp"
+                  alt="First panel of the FLS studio sequence"
+                /><img
+                  width="1536"
+                  height="1024"
+                  loading="lazy"
+                  src="assets/fls/02-white-v2.webp"
+                  alt="Second panel of the FLS studio sequence"
+                />
+              </div>
+            </div>
+            <div class="motion-bar">
+              <button class="link" id="again">Replay</button>
+              <div class="tabs" role="group" aria-label="Example playback">
+                <button data-speed="1" aria-pressed="true">1×</button
+                ><button data-speed="4" aria-pressed="false">¼×</button
+                ><button data-speed="0" aria-pressed="false">Still</button>
+              </div>
+            </div>
+            <p id="instruction" aria-live="polite"></p>
+            <p id="curve"></p>
+          </div>
+        </div>
+        <p class="motion-rule">
+          With reduced motion enabled, the controls change instantly. The comic
+          advances by hand.
+        </p>
+      </section>
       <section class="band" id="patterns">
         <div class="wrap">
           <div class="section-title"><h2>Page templates</h2></div>
           <div class="examples">
             <button data-page="home">
               <span class="mini homepage"
-                ><small>Farzan Balkani.</small
-                ><b>Complexity,<br /><i>made clear.</i></b
+                ><small>Farzan Balkani.</small><b>Farzan<br /><i>Balkani.</i></b
                 ><u></u></span
               >Homepage
             </button>
             <button data-page="case">
               <span class="mini case"
                 ><small>Alibaba Travels / Atlas</small
-                ><b>One system.<br />Better journeys.</b
+                ><b>Atlas for<br />Alibaba Travels</b
                 ><strong>+52% &nbsp; −60% &nbsp; −40%</strong></span
               >Case study
             </button>
@@ -239,8 +343,8 @@ From paper to screen.</textarea>
               <span class="mini"
                 ><span class="paper"
                   ><small>Working paper</small
-                  ><b>A shared foundation<br />for clearer decisions.</b><u></u
-                  ><u></u><u></u></span></span
+                  ><b>How I lay out<br />a working paper</b><u></u><u></u
+                  ><u></u></span></span
               >Document
             </button>
           </div>
@@ -248,11 +352,35 @@ From paper to screen.</textarea>
       </section>
       <section class="wrap section" id="illustrations">
         <div class="section-title">
-          <h2>Illustrations</h2>
+          <h2>Illustration</h2>
           <p>
-            Each scene follows a single gesture. Black defines the figures, blue
-            leads the eye and orange marks a detail.
+            I draw the gesture first. If you can tell who’s holding the pencil
+            and where it’s going, the scene needs very little else.
           </p>
+        </div>
+        <div class="study">
+          <div class="lens">
+            <img
+              src="assets/letterform.webp"
+              loading="lazy"
+              width="1536"
+              height="1024"
+              alt="A seated woman drawing a blue lowercase a. A small strip of orange tape holds the paper."
+            />
+          </div>
+          <div class="study-notes">
+            <h3>Inside <em>Letterform</em></h3>
+            <div
+              role="group"
+              aria-label="Drawing details"
+              id="details-list"
+            ></div>
+            <p id="detail-text" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="art-index">
+          <h3>Three scenes</h3>
+          <p>Open a drawing to download it in the current colour mode.</p>
         </div>
         <div class="gallery"></div>
         <dialog id="lightbox" aria-labelledby="art-title">
@@ -264,6 +392,97 @@ From paper to screen.</textarea>
           <p id="art-description"></p>
           <a class="link" download>Download illustration</a>
         </dialog>
+      </section>
+      <section id="fls" class="band">
+        <div class="wrap">
+          <div class="section-title">
+            <h2>The FLS variation</h2>
+            <a class="link" href="https://fls.ae/"
+              >Visit Fractured Light Studios</a
+            >
+          </div>
+          <p class="intro">
+            Both drawings use a blue shape, black silhouettes and a speck of
+            orange. At the studio, the drawing has another job. It has to tell a
+            story over time.
+          </p>
+          <div class="duet">
+            <article>
+              <h3>Artlesshand</h3>
+              <div class="print">
+                <p>A different <em>angle</em><br />on play<span>.</span></p>
+                <img
+                  loading="lazy"
+                  width="1536"
+                  height="1024"
+                  src="assets/critique.webp"
+                  alt="Two designers considering a poster"
+                />
+              </div>
+              <div class="ink-key">
+                <span>#0000FF</span><span>#FF4B00</span>
+              </div>
+              <p>
+                The blue italic in Roboto Serif points to the angle on the
+                poster. The woman holds it up. Her colleague pauses to consider
+                it. That pause is the whole scene.
+              </p>
+            </article>
+            <article>
+              <h3>Fractured Light Studios</h3>
+              <div class="print studio">
+                <p class="fls-type">A different <em>angle</em><br />on play.</p>
+                <div
+                  id="strip"
+                  aria-label="First three panels of the FLS homepage comic"
+                >
+                  <img
+                    width="1536"
+                    height="1024"
+                    loading="lazy"
+                    src="assets/fls/01-white-v2.webp"
+                    alt="A man points to the proof while a woman studies it."
+                    aria-hidden="false"
+                  />
+                  <img
+                    width="1536"
+                    height="1024"
+                    loading="lazy"
+                    src="assets/fls/02-white-v2.webp"
+                    alt="The woman points to the paper as the man rests his chin on his hand."
+                    aria-hidden="true"
+                  />
+                  <img
+                    width="1536"
+                    height="1024"
+                    loading="lazy"
+                    src="assets/fls/03-white-v2.webp"
+                    alt="Both designers rest their chins on their hands as they study the proof."
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+              <div class="ink-key">
+                <span>#0432FF</span><span>#FF4B23</span>
+              </div>
+              <p>
+                FLS keeps the blue italic and sets it in Raleway. Watch who
+                points at the paper. The table stays put as the designers take
+                turns leading the discussion.
+              </p>
+              <div class="strip-controls">
+                <button class="link" id="play-strip">Play excerpt</button
+                ><button id="next-panel">Next panel</button
+                ><span id="panel-count" role="status">1 / 3</span>
+              </div>
+            </article>
+          </div>
+          <p class="credit">
+            The <a href="https://fls.ae/">FLS homepage</a> runs through ten
+            panels, holding each for three seconds and the last for 4.2 seconds.
+            This excerpt uses the first three and the original headline.
+          </p>
+        </div>
       </section>
     </main>
     <footer>
@@ -277,5 +496,6 @@ From paper to screen.</textarea>
     </footer>
     <div id="notice" role="status"></div>
     <script src="site.js"></script>
+    <script src="studies.js"></script>
   </body>
 </html>
