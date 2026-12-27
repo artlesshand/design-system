@@ -1,5 +1,6 @@
 """Build and check the portable Artlesshand kit. Python 3.9+, standard library."""
 import argparse
+from hashlib import sha256
 import io
 import json
 from pathlib import Path
@@ -134,6 +135,16 @@ def design():
 
 
 def write_kit():
+    # Existing visitors may have scripts and styles from a previous Pages release.
+    def version(match):
+        attr, file = match.groups()
+        key = sha256((SITE / file).read_bytes()).hexdigest()[:12]
+        return f'{attr}="{file}?v={key}"'
+
+    for path in (SITE / "index.html", SITE / "library.html"):
+        html = re.sub(r'(href|src)="((?:assets/)?[\w-]+\.(?:js|css))(?:\?v=[\da-f]+)?"',
+                      version, path.read_text())
+        emit(path, html)
     tokens = design()
     prose = (ROOT / "DESIGN.md").read_text().split("\n---\n", 1)[-1].lstrip()
     guide = "---\n" + "\n".join(as_yaml(tokens)) + "\n---\n\n" + prose

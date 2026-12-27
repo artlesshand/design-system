@@ -296,7 +296,6 @@ get("#close").onclick = () => dialog.close();
   const task = get("#task"),
     promptBox = get("#prompt");
   const examples = {
-    ui: "Design a project enquiry form in light and dark. Show how a mistyped email is corrected. Check the form at 390px and 1440px.",
     documents:
       "Typeset my attached brief as a working paper. Preserve the wording, numbers and source links. Check the page breaks in print.",
     illustration:
@@ -306,7 +305,7 @@ get("#close").onclick = () => dialog.close();
     review:
       "Review the supplied page in light and dark at 390px and 1440px. Prioritise problems that stop someone completing a task. Report findings before making changes.",
   };
-  const drafts = new Map();
+  const drafts = new Map([["ui",promptBox.defaultValue]]);
   function selectSkill() {
     const kind = task.value;
     const skill = "artlesshand-" + kind;
