@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Artlesshand — Design system</title>
+    <meta
+      name="description"
+      content="Farzan Balkani’s design system for documents and digital products. Explore responsive components, typography, colour, motion and editorial illustrations."
+    />
+    <meta property="og:title" content="Artlesshand Design System" />
+    <meta
+      property="og:description"
+      content="An interactive library of components, page layouts and illustrations by Farzan Balkani."
+    />
+    <meta
+      property="og:image"
+      content="https://artlesshand.github.io/design-system/assets/letterform.webp"
+    />
+    <link rel="icon" href="assets/favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/roboto-serif-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="#main">artlesshand<span>.</span></a>
+        <nav id="nav" aria-label="Main">
+          <a href="#foundations">Foundations</a><a href="#library">Components</a
+          ><a href="#patterns">Templates</a
+          ><a href="#illustrations">Illustrations</a>
+        </nav>
+        <div class="tools">
+          <button
+            class="theme"
+            data-theme-toggle
+            aria-label="Dark mode"
+            aria-pressed="false"
+            title="Dark mode"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              />
+            </svg>
+          </button>
+          <a
+            class="github"
+            href="https://github.com/artlesshand/design-system"
+            aria-label="GitHub repository"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.12 11.12 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.15v3.2c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"
+              /></svg
+            >GitHub</a
+          >
+          <button id="menu" aria-expanded="false" aria-controls="nav">
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="wrap hero">
+        <div>
+          <h1>Design<br /><em>system</em><span>.</span></h1>
+          <p>
+            Artlesshand’s library of visual foundations, interactive components
+            and page templates for the web and print.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#library">Explore components</a
+            ><a class="link" href="assets/tokens.css" download
+              >Download tokens</a
+            >
+          </div>
+        </div>
+        <figure class="feature">
+          <img
+            src="assets/letterform.webp"
+            alt="A designer refining a blue serif a at a drafting easel"
+            width="1536"
+            height="1024"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+      <section id="foundations" class="band">
+        <div class="wrap">
+          <div class="section-title">
+            <h2>Foundations</h2>
+            <div class="tabs" aria-label="Foundations" role="group">
+              <button aria-pressed="true" data-panel="colour">Colour</button
+              ><button aria-pressed="false" data-panel="type">Typography</button
+              ><button aria-pressed="false" data-panel="space">Spacing</button
+              ><button aria-pressed="false" data-panel="timing">Motion</button>
+            </div>
+          </div>
+          <div id="colour">
+            <div class="swatches"></div>
+            <div class="meta">
+              <span id="colour-note">Select a swatch to copy its value.</span
+              ><span id="contrast"></span>
+            </div>
+          </div>
+          <div id="type" hidden>
+            <div class="specimen">
+              <label
+                >Family<select id="family">
+                  <option>Roboto Serif</option>
+                  <option>Open Sans</option>
+                </select></label
+              ><label
+                >Weight<select id="weight">
+                  <option>400</option>
+                  <option selected>500</option>
+                  <option>600</option>
+                  <option>700</option>
+                </select></label
+              ><label
+                >Size <output id="size-value">64px</output
+                ><input id="size" type="range" min="16" max="112" value="64"
+              /></label>
+            </div>
+            <label class="sample"
+              >Edit the sample<textarea id="tester" rows="2" spellcheck="false">
+From paper to screen.</textarea>
+            </label>
+            <p>
+              Roboto Serif for titles and editorial emphasis. Open Sans for body
+              copy, labels and controls. Keep long passages between 55 and 70
+              characters per line.
+            </p>
+          </div>
+          <div id="space" hidden>
+            <div class="scale"></div>
+            <p>
+              Start with a 4px unit. Allow 8px between a label and its field,
+              24px between related controls and 64px between sections. Keep
+              touch targets at least 44px tall.
+            </p>
+          </div>
+          <div id="timing" hidden>
+            <div class="timings"></div>
+            <button class="primary" id="replay">Replay motion</button
+            ><span role="status" id="motion-note"></span>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section" id="library">
+        <div class="section-title">
+          <h2>Component library</h2>
+          <a
+            class="link"
+            id="full"
+            href="library.html?view=components"
+            target="_blank"
+            rel="noopener"
+            >Open full screen</a
+          >
+        </div>
+        <div class="workbench">
+          <aside>
+            <input
+              type="search"
+              id="search"
+              placeholder="Find a component"
+              aria-label="Find a component"
+            />
+            <div id="catalogue"></div>
+            <p id="empty" hidden>No matches. Try “button” or “table”.</p>
+          </aside>
+          <div class="preview">
+            <div class="bar">
+              <strong id="current">Buttons & links</strong>
+              <div class="devices" role="group" aria-label="Preview width">
+                <button data-width="wide" aria-pressed="true" title="Desktop">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 3h20v14H2zM12 17v4M7 21h10" /></svg
+                  >Desktop
+                </button>
+                <button data-width="tablet" aria-pressed="false" title="Tablet">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="2" width="16" height="20" rx="1" />
+                    <path d="M10 19h4" /></svg
+                  >Tablet
+                </button>
+                <button data-width="phone" aria-pressed="false" title="Mobile">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6" y="2" width="12" height="20" rx="1" />
+                    <path d="M11 19h2" /></svg
+                  >Mobile
+                </button>
+              </div>
+            </div>
+            <div class="stage" data-size="wide">
+              <iframe
+                title="Interactive component preview"
+                id="frame"
+                src="library.html?view=components"
+                height="520"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band" id="patterns">
+        <div class="wrap">
+          <div class="section-title"><h2>Page templates</h2></div>
+          <div class="examples">
+            <button data-page="home">
+              <span class="mini homepage"
+                ><small>Farzan Balkani.</small
+                ><b>Complexity,<br /><i>made clear.</i></b
+                ><u></u></span
+              >Homepage
+            </button>
+            <button data-page="case">
+              <span class="mini case"
+                ><small>Alibaba Travels / Atlas</small
+                ><b>One system.<br />Better journeys.</b
+                ><strong>+52% &nbsp; −60% &nbsp; −40%</strong></span
+              >Case study
+            </button>
+            <button data-page="document">
+              <span class="mini"
+                ><span class="paper"
+                  ><small>Working paper</small
+                  ><b>A shared foundation<br />for clearer decisions.</b><u></u
+                  ><u></u><u></u></span></span
+              >Document
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section" id="illustrations">
+        <div class="section-title">
+          <h2>Illustrations</h2>
+          <p>
+            Each scene follows a single gesture. Black defines the figures, blue
+            leads the eye and orange marks a detail.
+          </p>
+        </div>
+        <div class="gallery"></div>
+        <dialog id="lightbox" aria-labelledby="art-title">
+          <div>
+            <h3 id="art-title"></h3>
+            <button id="close">Close</button>
+          </div>
+          <img alt="" />
+          <p id="art-description"></p>
+          <a class="link" download>Download illustration</a>
+        </dialog>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="#main" class="brand">artlesshand<span>.</span></a
+        ><a href="https://artlesshand.com">Farzan Balkani</a
+        ><a href="assets/tokens.css" download>CSS tokens</a
+        ><a href="https://github.com/artlesshand/design-system">GitHub</a
+        ><a href="#main">Back to top</a>
+      </div>
+    </footer>
+    <div id="notice" role="status"></div>
+    <script src="site.js"></script>
+  </body>
+</html>
