@@ -28,8 +28,8 @@
     ],
     inspect: [
       "Checking the proof",
-      "A printer steadies a black loupe over a blue halftone print.",
-      "A narrow gap separates the nose from the glass. The fingertip touches the base of the loupe just above the dots.",
+      "A printmaker holds a blue proof at arm’s length. A black loupe sits on the table.",
+      "The sheet bows above and below her thumb. The straight edge of the table makes the bend in the paper easier to see.",
     ],
     glass: [
       "Through the loupe",
@@ -237,8 +237,8 @@
       "Look at the space between thumb and forefinger. It stays open as the hand presses and closes as the hand pulls.",
     ],
     Gaze: [
-      "From a distance and up close",
-      "The tilt of a head can point to a whole edge or a spot as small as a dot.",
+      "Where the eye lands",
+      "A lifted chin sends the eye up. A level one takes it straight across the page.",
       [
         "hang",
         "Checking the top edge",
@@ -247,9 +247,9 @@
       ],
       [
         "inspect",
-        "Checking the ink",
-        "The brow slopes down towards the loupe. Leave a sliver of space between nose and rim so the two profiles stay separate.",
-        "M949 470 L1063 607 V832",
+        "At arm’s length",
+        "The printmaker looks across an open stretch of paper. Her raised arm follows the same path a little lower down.",
+        "M469 95 L859 95 M509 270 Q608 230 704 185",
       ],
       "Trace the gaze before adding a pupil. At thumbnail size the angle of the face has to do most of the work.",
     ],
@@ -275,9 +275,9 @@
       "Follow the dots from the proof into the glass. The second view needs a different angle to show the effect of the lens.",
       [
         "inspect",
-        "At the desk",
-        "One fingertip steadies the loupe. A slim blue oval inside the rim tells us the lens is clear.",
-        "M947 582 Q1061 512 1187 583 M873 845 Q934 871 984 835",
+        "The whole sheet",
+        "At arm’s length the dots form a triangle. The loupe on the table is barely wider than the printmaker’s hand.",
+        "M623 375 L726 245 L821 346 Z M959 502 a65 63 0 1 0 130 0 a65 63 0 1 0 -130 0",
       ],
       [
         "glass",
@@ -325,14 +325,7 @@
     ],
   };
   // Cropped subjects should meet the frame. Keep breathing room around whole figures.
-  const fullBleed = new Set([
-    "crease",
-    "thread",
-    "inspect",
-    "glass",
-    "ink",
-    "hang",
-  ]);
+  const fullBleed = new Set(["crease", "thread", "glass", "ink", "hang"]);
   const series = { print: printShop, studio };
   const topics = Object.keys(studio);
   let collection = printShop;
@@ -351,7 +344,7 @@
     current = 0;
   function showArt(mode) {
     const [, alt] = drawings[opened];
-    get("#lightbox img").src = get("#lightbox a").href = file(opened, mode);
+    get("#lightbox img").src = file(opened, mode);
     get("#lightbox img").alt = alt;
     setPressed("[data-edition]", get('[data-edition="' + mode + '"]'));
     get("#lightbox img").dataset.paper = mode;
@@ -371,51 +364,43 @@
       }),
   );
   get("#close").onclick = () => dialog.close();
-  function art(id, mode) {
-    const img = new Image(1536, 1024);
-    img.loading = "lazy";
-    img.src = file(id, mode);
-    img.alt = drawings[id][1];
-    return img;
+  // Keep the same focus targets while a topic, series or paper changes.
+  const template = get("#art-study");
+  pair.append(
+    template.content.cloneNode(true),
+    template.content.cloneNode(true),
+  );
+  function updateStudy(figure, [id, heading, body, path, mode]) {
+    const stage = figure.querySelector("button");
+    const image = stage.querySelector("img");
+    stage.classList.toggle("full-bleed", fullBleed.has(id));
+    stage.dataset.paper = mode || (dark() ? "dark" : "light");
+    stage.setAttribute(
+      "aria-label",
+      "Open " + drawings[id][0] + ", " + heading,
+    );
+    stage.onclick = () => enlarge(id, mode);
+    image.src = file(id, mode);
+    image.alt = drawings[id][1];
+    for (const line of stage.querySelectorAll("path"))
+      line.setAttribute("d", path);
+    figure.querySelector("h4").textContent = heading;
+    figure.querySelector("p").textContent = body;
   }
-  function render(index) {
+  function render(index, animate = false) {
     current = index;
     const [title, intro, first, second, test] = collection[topics[index]];
     setPressed("[data-topic]", tabs.children[index]);
     get("#art-question").textContent = title;
     get("#art-intro").textContent = intro;
     get("#art-test").textContent = test;
-    pair.replaceChildren();
-    for (const [id, heading, body, path, mode] of [first, second]) {
-      const figure = document.createElement("figure");
-      const stage = document.createElement("button");
-      stage.className = "art-stage";
-      if (fullBleed.has(id)) stage.classList.add("full-bleed");
-      stage.dataset.paper = mode || (dark() ? "dark" : "light");
-      stage.setAttribute(
-        "aria-label",
-        "Open " + drawings[id][0] + ", " + heading,
-      );
-      stage.onclick = () => enlarge(id, mode);
-      const sheet = document.createElement("span");
-      sheet.append(art(id, mode));
-      sheet.insertAdjacentHTML(
-        "beforeend",
-        '<svg class="construction" viewBox="0 0 1536 1024" aria-hidden="true"><path d="' +
-          path +
-          '"/><path d="' +
-          path +
-          '"/></svg>',
-      );
-      stage.append(sheet);
-      const cap = document.createElement("figcaption");
-      const h = document.createElement("h4");
-      h.textContent = heading;
-      const p = document.createElement("p");
-      p.textContent = body;
-      cap.append(h, p);
-      figure.append(stage, cap);
-      pair.append(figure);
+    updateStudy(pair.children[0], first);
+    updateStudy(pair.children[1], second);
+    // Keep the hit targets still while the new drawings enter.
+    if (animate) {
+      for (const sheet of pair.querySelectorAll(".art-stage > span")) {
+        artlessMotion.refresh(sheet);
+      }
     }
   }
   for (const button of all("[data-series]")) {
@@ -424,8 +409,7 @@
       if (collection === next) return;
       collection = next;
       setPressed("[data-series]", button);
-      render(current);
-      artlessMotion.refresh(pair);
+      render(current, true);
     };
   }
   for (const [index, label] of topics.entries()) {
@@ -434,8 +418,7 @@
     b.textContent = label;
     b.onclick = () => {
       if (current === index) return;
-      render(index);
-      artlessMotion.refresh(pair);
+      render(index, true);
     };
     tabs.append(b);
   }
@@ -446,27 +429,7 @@
       pair.classList.toggle(b === guide ? "marked" : "miniature", on);
     };
   }
-  for (const [id, [label]] of Object.entries(drawings)) {
-    const b = document.createElement("button");
-    const figure = document.createElement("figure");
-    const caption = document.createElement("figcaption");
-    b.append(art(id), label);
-    b.setAttribute("aria-label", "Preview " + label);
-    for (const mode of ["light", "dark"]) {
-      const link = document.createElement("a");
-      link.href = file(id, mode);
-      link.download = id + "-" + mode + ".webp";
-      link.textContent = mode === "light" ? "Light" : "Dark";
-      link.setAttribute(
-        "aria-label",
-        "Download " + label + " for " + mode + " backgrounds",
-      );
-      caption.append(link);
-    }
-    figure.append(b, caption);
-    b.onclick = () => enlarge(id);
-    get(".gallery").append(figure);
-  }
+  get(".art-lead").onclick = () => enlarge("letterform");
   document.addEventListener("themechange", () => render(current));
   render(0);
 })();

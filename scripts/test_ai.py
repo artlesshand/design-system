@@ -189,7 +189,10 @@ class AgentResources(unittest.TestCase):
         views = set(json.loads((AI / "manifest.json").read_text())["views"])
         self.assertFalse(set(re.findall(r'data-go="([^"]+)"', library)) - views)
         index = (DOCS / "guide.html").read_text()
-        self.assertIn("Illustration downloads", index)
+        illustration = index.split('id="illustrations"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('id="drawings"', illustration)
+        self.assertIn('assets/letterform.webp', illustration)
+        self.assertNotIn("download", illustration.lower())
         self.assertNotIn("All six drawings", index)
         self.assertNotIn("Example saved.", library)
 

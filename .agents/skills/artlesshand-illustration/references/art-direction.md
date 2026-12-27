@@ -1,6 +1,6 @@
 # Artless System illustration notes
 
-Use the [paired drawings](https://artlesshand.github.io/design-system/guide.html#illustrations) to test a brief. Choose Print shop or Studio in any of the seven topics. Switch on Guides to see the direction of the gaze, the contact points and the places where the paper shows through. Use Thumbnails to see what survives at 144px.
+Use the [paired drawings](https://artlesshand.github.io/design-system/guide.html#illustrations) to test a brief. Start with Letterform. Follow the pencil to the blue stroke, then look at the gap between the arms. The outside of the knee stays rounded while the folds inside it taper to a point. Choose Print shop or Studio in any of the seven topics. Switch on Guides to see the direction of the gaze, the contact points and the places where the paper shows through. Use Thumbnails to see what survives at 144px.
 
 ## A brief that an illustrator can draw
 
@@ -26,7 +26,7 @@ Choose the view according to the question.
 | Where does the pressure go? | Blue ink | Thumb along the handle, bracket attached at both ends |
 | Which fingers apply pressure? | The fold | Flat left hand, two right fingertips at the edge of the flap |
 | Is the thread taut? | The last stitch | Straight run from the last hole to the pinch |
-| Where is the printer looking? | Checking the proof | Gap between nose and glass, pupil over the rim |
+| Where is the printer looking? | Checking the proof | Level chin, open space between face and sheet, raised forearm |
 | How strong is the lens? | Through the loupe | Dots both inside and outside the glass |
 | Is the sheet level? | Hanging the print | Two lifted chins, orange tape, top corners |
 | How does the cloth hang? | Reading copy | Folds at the knee, underside of the hem, two flat shoes |

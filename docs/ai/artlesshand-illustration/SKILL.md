@@ -11,7 +11,7 @@ Read the [art direction notes](references/art-direction.md) before choosing a vi
 
 For a walking figure use [Paper delivery](references/carry.webp). Compare the bent knee in [Reading copy](references/reading.webp). Check the easel in [The first coat](references/easel.webp) against its [dark edition](references/easel-dark.webp) to decide which edges can disappear.
 
-For hands compare the pressure in [The fold](references/crease.webp), the pinch in [The last stitch](references/thread.webp) and the grip in [Blue ink](references/ink.webp). Follow the two gazes in [Hanging the print](references/hang.webp). To move from a portrait to an object, compare [Checking the proof](references/inspect.webp) with [Through the loupe](references/glass.webp).
+For hands compare the pressure in [The fold](references/crease.webp), the pinch in [The last stitch](references/thread.webp) and the grip in [Blue ink](references/ink.webp). Follow the two gazes in [Hanging the print](references/hang.webp). To move from a full figure to an object, compare [Checking the proof](references/inspect.webp) with [Through the loupe](references/glass.webp).
 
 ## Art direction
 

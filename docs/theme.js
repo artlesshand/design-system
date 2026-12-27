@@ -32,7 +32,7 @@
     root.dataset.theme = nextTheme;
     const dark = root.dataset.theme === "dark";
     document
-      .querySelectorAll(":is(.feature, .gallery) img[src], img.work-art")
+      .querySelectorAll(":is(.feature, .art-lead) img[src], img.work-art")
       .forEach((image) => {
         const source = image.getAttribute("src");
         const next = source.replace(

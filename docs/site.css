@@ -235,13 +235,13 @@ h1 span {
   color: var(--color-ink);
 }
 .feature img,
-.gallery img {
+.art-lead img {
   width: 100%;
   display: block;
   height: auto;
   mix-blend-mode: multiply;
 }
-[data-theme="dark"] :is(.feature, .gallery, .art-preview) img {
+[data-theme="dark"] :is(.feature, .art-lead) img {
   mix-blend-mode: screen;
 }
 .band {
@@ -342,8 +342,7 @@ h2 {
 }
 .specimen,
 .timings,
-.examples,
-.gallery {
+.examples {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
@@ -554,11 +553,6 @@ iframe {
 [data-size="tablet"] iframe {
   width: min(768px, 100%);
 }
-.gallery button {
-  text-align: left;
-  font: 500 24px var(--font-display);
-  letter-spacing: -0.04em;
-}
 .examples {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(26px, 4vw, 64px);
@@ -600,16 +594,6 @@ iframe {
 }
 .examples .link {
   margin-top: 6px;
-}
-.gallery img {
-  margin-bottom: 24px;
-}
-.gallery button {
-  padding-bottom: 18px;
-  transition: color var(--motion-change) var(--motion-ease);
-}
-.gallery button:hover {
-  color: var(--color-link);
 }
 dialog {
   width: min(780px, 94vw);
@@ -793,7 +777,6 @@ footer .ah-identity {
     grid-template-columns: repeat(3, 1fr);
     row-gap: 22px;
   }
-  .gallery,
   .examples {
     gap: 18px;
   }
@@ -836,12 +819,10 @@ footer .ah-identity {
   }
   .specimen,
   .timings,
-  .examples,
-  .gallery {
+  .examples {
     grid-template-columns: 1fr;
     gap: 18px;
   }
-  .gallery,
   .examples {
     gap: 38px;
   }
