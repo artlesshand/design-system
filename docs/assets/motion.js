@@ -59,12 +59,12 @@ const artlessMotion = (() => {
         ]);
     });
   }
-  function enter(node, studio = false) {
+  function enter(node, studio = false, { fade = true } = {}) {
     run(
       node,
       [
         {
-          opacity: studio ? 0 : 0.7,
+          opacity: !fade ? 1 : studio ? 0 : 0.7,
           transform: studio ? "translateY(10px)" : "translateY(4px)",
         },
         { opacity: 1, transform: "translateY(0)" },
@@ -72,13 +72,13 @@ const artlessMotion = (() => {
       studio ? "reveal" : "enter",
     );
   }
-  function once(nodes) {
+  function once(nodes, options) {
     if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
-        enter(entry.target, entry.target.matches(".studio"));
+        enter(entry.target, entry.target.matches(".studio"), options);
       }
     });
     nodes.forEach((node) => observer.observe(node));

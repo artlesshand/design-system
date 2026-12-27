@@ -420,7 +420,7 @@ Show the new state on the first frame. Turn the disclosure chevron with its cont
 
 Press feedback starts on contact and settles in 80ms. A check appears in its box or a dot appears in its ring in 140ms. A switch or disclosure takes the same time. Keep the trigger still.
 
-When a tab, filter or preview changes, show the new content immediately and bring it to full opacity over 140ms. Move sorted rows from their previous positions. Keep focus, filters and drafts. Tint an invalid field and show its correction together. Open and close dialogs over 140ms. On the landing page a new section can rise 4px once in 180ms.
+When a tab, filter or preview changes, show the new content immediately and bring it to full opacity over 140ms. Move sorted rows from their previous positions. Keep focus, filters and drafts. Tint an invalid field and show its correction together. Open and close dialogs over 140ms. On the landing page a new section can rise 4px once in 180ms. Keep text at full opacity throughout the rise, especially on blue paper.
 
 An FLS button moves its lower edge over 240ms. Allow 160ms for a face change when the label stays light. When foreground and background exchange lightness, swap both colours in one frame. Keep the edge moving. FLS uses a slower entrance from 10px below and a 420ms crossfade between registered drawings. The studio comic holds each pose for three seconds and its final pose for 4.2 seconds. Apply this pace only to a sequence. Avoid bounce, parallax and permanent loops on reading surfaces.
 

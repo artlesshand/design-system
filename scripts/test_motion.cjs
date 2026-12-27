@@ -65,6 +65,12 @@ const click = () =>
   });
 motion.enter(details);
 assert.equal(timeline.at(-1).duration, 180);
+assert.equal(timeline.at(-1).frames[0].opacity, 0.7);
+motion.enter(details, false, { fade: false });
+const rise = timeline.at(-1);
+assert.equal(rise.duration, 180);
+assert(rise.frames.every((frame) => frame.opacity === 1));
+assert.equal(rise.frames[0].transform, "translateY(4px)");
 motion.enter(details, true);
 assert.equal(timeline.at(-1).duration, 480);
 click();
