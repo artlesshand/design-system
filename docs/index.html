@@ -19,6 +19,18 @@
     />
     <link rel="icon" href="assets/favicon.svg" />
     <link
+      rel="alternate"
+      type="text/markdown"
+      href="DESIGN.md"
+      title="Design guide"
+    />
+    <link
+      rel="alternate"
+      type="application/json"
+      href="ai/manifest.json"
+      title="Agent resources"
+    />
+    <link
       rel="preload"
       as="font"
       type="font/woff2"
@@ -39,7 +51,8 @@
           <a href="#dna">DNA</a><a href="#foundations">Foundations</a
           ><a href="#library">Components</a><a href="#motion">Motion</a
           ><a href="#patterns">Templates</a
-          ><a href="#illustrations">Illustration</a><a href="#fls">FLS</a>
+          ><a href="#illustrations">Illustration</a><a href="#fls">FLS</a
+          ><a href="#ai">AI kit</a>
         </nav>
         <div class="tools">
           <button
@@ -484,12 +497,74 @@ From paper to screen.</textarea>
           </p>
         </div>
       </section>
+      <section id="ai" class="wrap section agent-kit">
+        <div>
+          <h2>AI kit</h2>
+          <p>
+            Give your agent the same type, colours and drawing references you
+            see here. Start with the guide or take the five skills into your
+            project.
+          </p>
+          <div class="actions">
+            <a href="ai/artlesshand.zip" download class="primary"
+              >Download kit</a
+            >
+            <a href="DESIGN.md" download class="link">DESIGN.md</a>
+          </div>
+          <details>
+            <summary>Set up a project</summary>
+            <p>
+              Unzip the kit. Place <code>DESIGN.md</code> in your project root.
+              If you already have a guide, keep both and tell your agent which
+              to use.
+            </p>
+            <p>
+              For Codex, copy the skill folders you want from
+              <code>skills/</code> to <code>.agents/skills/</code> in the
+              project. Start a new session and mention a skill by name. For
+              other assistants, attach the guide and your brief.
+            </p>
+            <p>
+              For web projects, keep the fonts and licences beside the two
+              stylesheets in <code>assets/</code>.
+            </p>
+          </details>
+        </div>
+        <div class="brief">
+          <label for="task">Choose a skill</label>
+          <select id="task">
+            <option value="ui">Interface design</option>
+            <option value="documents">Documents</option>
+            <option value="illustration">Illustration</option>
+            <option value="motion">Motion</option>
+            <option value="review">Design review</option>
+          </select>
+          <label for="prompt">Edit the prompt</label>
+          <textarea id="prompt" rows="7" spellcheck="false"></textarea>
+          <div class="actions">
+            <button class="primary" id="copy-prompt">Copy prompt</button>
+            <a class="link" id="get-skill" href="ai/artlesshand-ui.zip" download
+              >Download this skill</a
+            >
+          </div>
+        </div>
+        <div class="agent-links">
+          <a href="llms.txt">llms.txt</a>
+          <a href="ai/manifest.json">Agent index</a>
+          <a href="ai/tokens.json" download>JSON tokens</a>
+          <a href="assets/tokens.css" download>CSS tokens</a>
+          <a
+            href="https://github.com/artlesshand/design-system/blob/main/AGENTS.md"
+            >AGENTS.md</a
+          >
+        </div>
+      </section>
     </main>
     <footer>
       <div class="wrap">
         <a href="#main" class="brand">artlesshand<span>.</span></a
         ><a href="https://artlesshand.com">Farzan Balkani</a
-        ><a href="assets/tokens.css" download>CSS tokens</a
+        ><a href="#ai">AI kit</a
         ><a href="https://github.com/artlesshand/design-system">GitHub</a
         ><a href="#main">Back to top</a>
       </div>

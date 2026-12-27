@@ -6,6 +6,24 @@ A personal design system by [Farzan Balkani](https://artlesshand.com) for editor
 
 <img src="docs/assets/letterform.webp" width="600" alt="A designer drawing a blue lowercase a at an easel">
 
+## Use with an AI assistant
+
+[Open the prompt builder](https://artlesshand.github.io/design-system/#ai) · [Download the full kit](https://artlesshand.github.io/design-system/ai/artlesshand.zip) · [Read DESIGN.md](DESIGN.md)
+
+For a single brief, attach `DESIGN.md` and your source material. For a project, copy the relevant skill folders from the downloaded `skills/` directory into `.agents/skills/`. This repository already includes all five. The [Agent Skills format](https://agentskills.io/specification) keeps instructions and their references together.
+
+| Skill | Example brief |
+| --- | --- |
+| [`$artlesshand-ui`](.agents/skills/artlesshand-ui/SKILL.md) | Build an enquiry form and show error recovery on a phone. |
+| [`$artlesshand-documents`](.agents/skills/artlesshand-documents/SKILL.md) | Typeset the attached proposal and preserve its source links. |
+| [`$artlesshand-illustration`](.agents/skills/artlesshand-illustration/SKILL.md) | Draw two people passing a proof in light and dark editions. |
+| [`$artlesshand-motion`](.agents/skills/artlesshand-motion/SKILL.md) | Add a disclosure that reverses cleanly when tapped twice. |
+| [`$artlesshand-review`](.agents/skills/artlesshand-review/SKILL.md) | Check both themes at 390px and 1440px and rank issues by impact. |
+
+For automation, start with [llms.txt](docs/llms.txt) or the [JSON index](docs/ai/manifest.json). The [JSON tokens](docs/ai/tokens.json) mirror the [DESIGN.md front matter](https://github.com/google-labs-code/design.md). [AGENTS.md](AGENTS.md) explains how to maintain the repository.
+
+Rebuild after changing tokens, guide text, previews or skills with `python3 scripts/build_ai.py`. Run `python3 scripts/test_ai.py` to check freshness, contrast, links and archives. Both commands use Python 3.9+ and its standard library. The independent format check is `npx @google/design.md lint DESIGN.md`.
+
 ## Explore
 
 - **[Design DNA](https://artlesshand.github.io/design-system/#dna)** — See how scale, whitespace and ink establish a reading order across print and screens.

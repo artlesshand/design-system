@@ -1,0 +1,4 @@
+interface:
+  display_name: "Artlesshand · Documents"
+  short_description: "Typeset Artlesshand documents and working papers"
+  default_prompt: "Use $artlesshand-documents for this task. Format my brief as a two-page working paper."

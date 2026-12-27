@@ -290,3 +290,50 @@ for (const [id, label, alt, description] of illustrations) {
   get(".gallery").append(b);
 }
 get("#close").onclick = () => dialog.close();
+
+// Keep edited briefs in page memory only.
+(() => {
+  const task = get("#task"),
+    promptBox = get("#prompt");
+  const examples = {
+    ui: "Design a project enquiry form in light and dark. Show how a mistyped email is corrected. Check the form at 390px and 1440px.",
+    documents:
+      "Typeset my attached brief as a working paper. Preserve the wording, numbers and source links. Check the page breaks in print.",
+    illustration:
+      "Draw a designer handing a proof to a colleague. Keep the grip and their eyelines clear. Deliver matching light and dark scenes.",
+    motion:
+      "Add an interruptible transition to the project accordion. Keep keyboard focus on its summary and make reduced motion instant.",
+    review:
+      "Review the supplied page in light and dark at 390px and 1440px. Prioritise problems that stop someone completing a task. Report findings before making changes.",
+  };
+  const drafts = new Map();
+  function selectSkill() {
+    const kind = task.value;
+    const skill = "artlesshand-" + kind;
+    promptBox.value =
+      drafts.get(kind) ??
+      "Use $" +
+        skill +
+        " with the Artlesshand guide at https://artlesshand.github.io/design-system/DESIGN.md\n\n" +
+        examples[kind];
+    get("#get-skill").href = "ai/" + skill + ".zip";
+  }
+  task.onchange = selectSkill;
+  promptBox.oninput = () => drafts.set(task.value, promptBox.value);
+  selectSkill();
+  get("#copy-prompt").onclick = async () => {
+    if (!promptBox.value.trim()) {
+      promptBox.focus();
+      notice("Write a prompt first.");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(promptBox.value);
+      notice("Prompt copied");
+    } catch {
+      promptBox.focus();
+      promptBox.select();
+      notice("Prompt selected for copying");
+    }
+  };
+})();

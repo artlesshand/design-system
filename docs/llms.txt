@@ -1,0 +1,35 @@
+# Artlesshand
+
+> Farzan Balkani’s design system for documents, websites and illustrations. FLS is the studio variation.
+
+## Start here
+
+- [DESIGN.md](https://artlesshand.github.io/design-system/DESIGN.md): Design decisions, component recipes and tokens.
+- [Machine-readable index](https://artlesshand.github.io/design-system/ai/manifest.json): Sections, previews, skills and downloads.
+- [Tokens](https://artlesshand.github.io/design-system/ai/tokens.json): JSON equivalent of the design front matter.
+- [CSS](https://artlesshand.github.io/design-system/assets/tokens.css): Runtime variables including both themes and reduced motion.
+
+## Skills
+
+- [artlesshand-documents](https://artlesshand.github.io/design-system/ai/artlesshand-documents/SKILL.md): Create or typeset Artlesshand working papers, proposals, case studies, Google Docs, Word documents and print layouts using Farzan Balkani’s editorial hierarchy.
+- [artlesshand-illustration](https://artlesshand.github.io/design-system/ai/artlesshand-illustration/SKILL.md): Direct, create or critique Artlesshand editorial drawings and FLS studio scenes. Use for the signature black, blue and orange illustration style, including matching light and dark editions.
+- [artlesshand-motion](https://artlesshand.github.io/design-system/ai/artlesshand-motion/SKILL.md): Implement or review Artlesshand and FLS animations, micro-interactions and transitions, including interruptible keyboard, touch and reduced-motion states.
+- [artlesshand-review](https://artlesshand.github.io/design-system/ai/artlesshand-review/SKILL.md): Review an Artlesshand or FLS design, implementation, illustration or document against its intended identity. Use for preflight audits, consistency checks and removing generic AI styling.
+- [artlesshand-ui](https://artlesshand.github.io/design-system/ai/artlesshand-ui/SKILL.md): Build or restyle responsive Artlesshand or Fractured Light Studios interfaces, forms, navigation, product flows and editorial web pages. Use when the brief names this design system or one of its brands.
+
+## Examples
+
+- [Buttons & links](https://artlesshand.github.io/design-system/library.html?view=components)
+- [Contact form](https://artlesshand.github.io/design-system/library.html?view=forms)
+- [Form controls](https://artlesshand.github.io/design-system/library.html?view=fields)
+- [Navigation](https://artlesshand.github.io/design-system/library.html?view=navigation)
+- [Mobile patterns](https://artlesshand.github.io/design-system/library.html?view=mobile)
+- [Motion & feedback](https://artlesshand.github.io/design-system/library.html?view=motion)
+- [Data table](https://artlesshand.github.io/design-system/library.html?view=data)
+- [Tables & accordion](https://artlesshand.github.io/design-system/library.html?view=structure)
+- [Work & metrics](https://artlesshand.github.io/design-system/library.html?view=work)
+- [Type & colour](https://artlesshand.github.io/design-system/library.html?view=type)
+- [Homepage](https://artlesshand.github.io/design-system/library.html?view=home)
+- [Case study](https://artlesshand.github.io/design-system/library.html?view=case)
+- [Document](https://artlesshand.github.io/design-system/library.html?view=document)
+- [Coverage](https://artlesshand.github.io/design-system/library.html?view=audit)

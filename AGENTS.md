@@ -1,0 +1,21 @@
+# Working with Artlesshand
+
+For design work read [DESIGN.md](DESIGN.md). Use Artlesshand by default. Use the FLS variation for Fractured Light Studios briefs. Follow explicit project decisions and the user’s requested scope. Sample names, figures and copy illustrate layouts. Never carry them into another project as facts.
+
+## Choose the relevant skill
+
+| Task | Guide |
+| --- | --- |
+| Responsive interfaces, forms, navigation | [artlesshand-ui](.agents/skills/artlesshand-ui/SKILL.md) |
+| Working papers, proposals and print | [artlesshand-documents](.agents/skills/artlesshand-documents/SKILL.md) |
+| Art direction and light or dark editions | [artlesshand-illustration](.agents/skills/artlesshand-illustration/SKILL.md) |
+| Micro-interactions and reduced motion | [artlesshand-motion](.agents/skills/artlesshand-motion/SKILL.md) |
+| Design review and preflight | [artlesshand-review](.agents/skills/artlesshand-review/SKILL.md) |
+
+## Maintaining the showcase
+
+- The public site lives in `docs/`. Run `python3 -m http.server 8767 --bind 127.0.0.1 --directory docs` from the repository root. The preview catalogue uses `library.html?view=fields` and the other IDs listed in [manifest.json](docs/ai/manifest.json).
+- Edit CSS variables in `docs/assets/tokens.css`, narrative in the body of `DESIGN.md`, skill instructions in `.agents/skills/*/SKILL.md` and the export mappings in `scripts/build_ai.py`. The build regenerates the guide frontmatter, skill references, public downloads and discovery files.
+- Run `python3 scripts/build_ai.py` after relevant changes. Verify with `python3 scripts/build_ai.py --check`. Include updated generated outputs with their sources.
+- Check the affected views on a phone and desktop in both themes. Confirm keyboard control, content overflow, reduced motion and honest demo states. Report any untested checks.
+- Keep local exports, private workspace files and credentials out of public downloads. Changes pushed to main publish through GitHub Pages. Only publish when authorised.

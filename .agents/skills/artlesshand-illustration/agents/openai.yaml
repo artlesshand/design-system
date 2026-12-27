@@ -1,0 +1,4 @@
+interface:
+  display_name: "Artlesshand · Illustration"
+  short_description: "Direct and review Artlesshand editorial illustrations"
+  default_prompt: "Use $artlesshand-illustration for this task. Illustrate two designers comparing proofs on a worktable."

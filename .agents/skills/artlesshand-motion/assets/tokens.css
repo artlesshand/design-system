@@ -1,0 +1,79 @@
+:root {
+  --color-signature: #0000ff;
+  --color-ink: #111111;
+  --color-paper: #ffffff;
+  --color-surface: #f8f8f8;
+  --color-muted: #555555;
+  --color-border: #dedede;
+  --color-accent: #ff4b00;
+  --color-error: #ad241d;
+  --color-success: #246344;
+  --font-display: "Roboto Serif", Georgia, serif;
+  --font-body: "Open Sans", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-control: 0;
+  --target-min: 44px;
+  --height-button: 50px;
+  --height-field: 56px;
+  --time-fast: 120ms;
+  --motion-fast: var(--time-fast);
+  --time-change: 200ms;
+  --motion-change: var(--time-change);
+  --time-enter: 280ms;
+  --motion-enter: var(--time-enter);
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root {
+  color-scheme: light;
+  --color-link: var(--color-signature);
+  --color-control: #909090;
+  --color-soft: #ededee;
+  --color-info-surface: #f2f3ff;
+  --color-error-surface: #fff1ef;
+  --color-success-surface: #edf8f0;
+  --color-warm-surface: #fff1ea;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #111115;
+  --color-ink: #fafafa;
+  --color-link: #99adff;
+  --color-surface: #1d1d23;
+  --color-muted: #bebec8;
+  --color-border: #3b3b45;
+  --color-control: #81818a;
+  --color-soft: #303039;
+  --color-error: #ff9d90;
+  --color-success: #82deac;
+  --color-info-surface: #202440;
+  --color-error-surface: #391f23;
+  --color-success-surface: #163529;
+  --color-warm-surface: #39261e;
+}
+/* FLS studio variation */
+:root {
+  --fls-blue: #0432ff;
+  --fls-orange: #ff4b23;
+  --time-reveal: 480ms;
+  --motion-reveal: var(--time-reveal);
+  --time-comic: 420ms;
+  --motion-comic: var(--time-comic);
+  --ease-comic: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-reveal: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-change: 0ms;
+    --motion-enter: 0ms;
+    --motion-comic: 0ms;
+    --motion-reveal: 0ms;
+  }
+}

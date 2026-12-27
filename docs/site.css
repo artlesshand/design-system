@@ -911,3 +911,113 @@ footer .brand {
     animation: page-entrance var(--motion-change) var(--motion-ease);
   }
 }
+
+.agent-kit {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  column-gap: 9%;
+  align-items: start;
+}
+.agent-kit p {
+  max-width: 46ch;
+  margin: 20px 0;
+  line-height: 1.7;
+  color: var(--color-muted);
+  font-size: clamp(16px, 1.25vw, 19px);
+}
+.agent-kit .actions {
+  margin-top: 24px;
+  gap: 8px 22px;
+}
+.agent-kit details {
+  margin-top: 28px;
+  border-top: 1px solid var(--color-border);
+}
+.agent-kit details p {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  margin: 8px 0 14px;
+}
+.agent-kit summary {
+  cursor: pointer;
+  min-height: 48px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 48px;
+}
+.agent-kit summary:hover {
+  color: var(--color-link);
+}
+.brief select,
+.brief textarea {
+  background-color: var(--color-surface);
+  font-weight: 400;
+  line-height: 1.6;
+  padding: 14px 16px;
+}
+.brief textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+.brief select {
+  padding-right: 38px;
+  margin-bottom: 24px;
+}
+.brief :is(select, textarea):focus {
+  border-color: var(--color-link);
+  background-color: var(--color-info-surface);
+}
+.agent-links {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 0 28px;
+  flex-wrap: wrap;
+  margin-top: 44px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+}
+.agent-links a {
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  line-height: 46px;
+}
+@media (max-width: 740px) {
+  .agent-kit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agent-kit h2 {
+    font-size: clamp(34px, 8vw, 46px);
+  }
+  .brief {
+    margin-top: 32px;
+  }
+  .brief textarea {
+    min-height: 280px;
+  }
+  .agent-kit .actions {
+    gap: 8px 16px;
+  }
+  .agent-links {
+    gap: 0 20px;
+    margin-top: 28px;
+  }
+}
+@media (min-width: 1091px) and (max-width: 1220px) {
+  .mast {
+    gap: 14px;
+  }
+  .mast nav {
+    gap: 14px;
+  }
+  .mast .tools {
+    gap: 8px;
+  }
+  .mast .github {
+    padding-left: 12px;
+  }
+  .mast nav a {
+    font-size: 14px;
+  }
+}

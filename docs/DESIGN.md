@@ -1,0 +1,311 @@
+---
+version: "alpha"
+name: "Artlesshand"
+description: "Editorial design for print and screen with a Fractured Light Studios variation."
+colors:
+  primary: "#0000FF"
+  light:
+    signature: "#0000FF"
+    ink: "#111111"
+    paper: "#FFFFFF"
+    surface: "#F8F8F8"
+    muted: "#555555"
+    border: "#DEDEDE"
+    accent: "#FF4B00"
+    error: "#AD241D"
+    success: "#246344"
+    link: "#0000FF"
+    control: "#909090"
+    soft: "#EDEDEE"
+    info-surface: "#F2F3FF"
+    error-surface: "#FFF1EF"
+    success-surface: "#EDF8F0"
+    warm-surface: "#FFF1EA"
+  dark:
+    signature: "#0000FF"
+    ink: "#FAFAFA"
+    paper: "#111115"
+    surface: "#1D1D23"
+    muted: "#BEBEC8"
+    border: "#3B3B45"
+    accent: "#FF4B00"
+    error: "#FF9D90"
+    success: "#82DEAC"
+    link: "#99ADFF"
+    control: "#81818A"
+    soft: "#303039"
+    info-surface: "#202440"
+    error-surface: "#391F23"
+    success-surface: "#163529"
+    warm-surface: "#39261E"
+  fls:
+    primary: "#0432FF"
+    accent: "#FF4B23"
+typography:
+  display:
+    fontFamily: "Roboto Serif"
+    fontSize: "96px"
+    fontWeight: 500
+    lineHeight: 0.98
+  heading:
+    fontFamily: "Roboto Serif"
+    fontSize: "32px"
+    fontWeight: 500
+    lineHeight: 1.3
+  body:
+    fontFamily: "Open Sans"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "Open Sans"
+    fontSize: "14px"
+    fontWeight: 600
+    lineHeight: 1.4
+  document-title:
+    fontFamily: "Roboto Serif"
+    fontSize: "35px"
+    fontWeight: 500
+    lineHeight: 1.3
+  document-heading:
+    fontFamily: "Roboto Serif"
+    fontSize: "23px"
+    fontWeight: 500
+    lineHeight: 1.3
+  studio-heading:
+    fontFamily: "Raleway"
+    fontSize: "48px"
+    fontWeight: 600
+    lineHeight: 1.06
+rounded:
+  control: "0px"
+spacing:
+  space-1: "4px"
+  space-2: "8px"
+  space-3: "12px"
+  space-4: "16px"
+  space-6: "24px"
+  space-8: "32px"
+  space-12: "48px"
+  space-16: "64px"
+  target-min: "44px"
+motion:
+  press:
+    duration: "120ms"
+    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  change:
+    duration: "200ms"
+    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  enter:
+    duration: "280ms"
+    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  fls-entrance:
+    duration: "480ms"
+    timingFunction: "cubic-bezier(0.2, 0.7, 0.2, 1)"
+  fls-panel:
+    duration: "420ms"
+    timingFunction: "cubic-bezier(0.4, 0, 0.2, 1)"
+components:
+  button-primary:
+    backgroundColor: "{colors.light.ink}"
+    textColor: "{colors.light.paper}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "50px"
+  button-secondary:
+    backgroundColor: "{colors.light.paper}"
+    textColor: "{colors.light.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "50px"
+  button-disabled:
+    backgroundColor: "{colors.light.soft}"
+    textColor: "{colors.light.muted}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "50px"
+  field:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    height: "56px"
+  field-focus:
+    backgroundColor: "{colors.light.info-surface}"
+    textColor: "{colors.light.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    height: "56px"
+  field-error:
+    backgroundColor: "{colors.light.error-surface}"
+    textColor: "{colors.light.error}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    height: "56px"
+  button-primary-hover:
+    backgroundColor: "{colors.light.signature}"
+    textColor: "{colors.light.paper}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "50px"
+  inline-link:
+    textColor: "{colors.light.link}"
+    typography: "{typography.body}"
+  field-rule:
+    backgroundColor: "{colors.light.control}"
+    height: "1px"
+  table-rule:
+    backgroundColor: "{colors.light.border}"
+    height: "1px"
+  accent-mark:
+    backgroundColor: "{colors.light.accent}"
+  feedback-success:
+    backgroundColor: "{colors.light.success-surface}"
+    textColor: "{colors.light.success}"
+    typography: "{typography.body}"
+    padding: "{spacing.space-4}"
+  feedback-warm:
+    backgroundColor: "{colors.light.warm-surface}"
+    textColor: "{colors.light.ink}"
+    typography: "{typography.body}"
+    padding: "{spacing.space-4}"
+  button-primary-dark:
+    backgroundColor: "{colors.dark.ink}"
+    textColor: "{colors.dark.paper}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "50px"
+  button-secondary-dark:
+    backgroundColor: "{colors.dark.paper}"
+    textColor: "{colors.dark.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "50px"
+  button-disabled-dark:
+    backgroundColor: "{colors.dark.soft}"
+    textColor: "{colors.dark.muted}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "50px"
+  field-dark:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    height: "56px"
+  field-focus-dark:
+    backgroundColor: "{colors.dark.info-surface}"
+    textColor: "{colors.dark.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    height: "56px"
+  field-error-dark:
+    backgroundColor: "{colors.dark.error-surface}"
+    textColor: "{colors.dark.error}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    height: "56px"
+  button-primary-hover-dark:
+    backgroundColor: "{colors.dark.signature}"
+    textColor: "{colors.light.paper}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "50px"
+  inline-link-dark:
+    textColor: "{colors.dark.link}"
+    typography: "{typography.body}"
+  field-rule-dark:
+    backgroundColor: "{colors.dark.control}"
+    height: "1px"
+  table-rule-dark:
+    backgroundColor: "{colors.dark.border}"
+    height: "1px"
+  accent-mark-dark:
+    backgroundColor: "{colors.dark.accent}"
+  feedback-success-dark:
+    backgroundColor: "{colors.dark.success-surface}"
+    textColor: "{colors.dark.success}"
+    typography: "{typography.body}"
+    padding: "{spacing.space-4}"
+  feedback-warm-dark:
+    backgroundColor: "{colors.dark.warm-surface}"
+    textColor: "{colors.dark.ink}"
+    typography: "{typography.body}"
+    padding: "{spacing.space-4}"
+  studio-emphasis:
+    textColor: "{colors.fls.primary}"
+    backgroundColor: "{colors.light.paper}"
+    typography: "{typography.studio-heading}"
+  studio-accent-mark:
+    backgroundColor: "{colors.fls.accent}"
+---
+
+## Overview
+
+Artlesshand is Farzan Balkani’s design system for product interfaces, working papers and editorial illustration. The test is a thumbnail. Can you still see the title, the thing being discussed and the next action? Fix scale and space before adding colour.
+
+Start with Artlesshand for personal work. Choose **FLS** for Fractured Light Studios or an explicit studio brief. Keep the project’s content, framework, language and behaviour. The examples demonstrate a visual system. Their copy, client names, numbers and images belong to those examples.
+
+## Colors
+
+White paper, near-black ink and saturated blue. Blue marks a decision, a link, a selected item or the largest coloured plane in a drawing. The orange detail should fit under a fingertip. Use it for a full stop or a piece of tape. Error messages have their own ink and plain-language text.
+
+Use the light or dark group as a complete set. Use **link** on **paper** for interactive text and focus. Keep **signature** for filled graphic shapes and white-on-blue actions. A dark page uses lighter link text and its own illustration. Never invert the drawing. The muted **border** separates rows. The stronger **control** marks a field boundary.
+
+FLS uses the studio blue and warmer orange under **fls**. Its printed scenes sit on white even on the dark comparison page. The [FLS comparison](https://artlesshand.github.io/design-system/#fls) shows the same words in both identities.
+
+## Typography
+
+Use Roboto Serif 500 for titles and Open Sans for reading and controls. Emphasise one meaningful word in blue italic. A long heading may need a quieter style. Let it wrap naturally before shrinking it. Reserve the large display for a short opening line. Body copy works best at 55–70 characters per line. FLS uses Raleway 600 for headlines and Raleway for its studio interface.
+
+For a working paper, start with the decision or question. Use a blue serif title, black section headings, left-aligned paragraphs, and one takeaway with a blue rule. Put the source beside the claim. For print, keep a heading with the first paragraph and check page breaks in the actual export.
+
+## Layout
+
+Space starts at 4px. Allow 8px between a label and its field, 24px between related controls and 64px between major sections. A wide showcase uses up to 1344px with 6% side margins. The opening uses a 45/55 text and image split. Stack it below 741px, putting the heading before the image. Adjust those proportions to suit the subject.
+
+On a phone, keep the reading order intact. Collapse a crowded header into a labelled menu. Give actions at least 44px of height and keep field text at 16px. Check at 320px, 390px, 768px and a wide desktop size. Keep long words, keyboard focus, open errors and the last row in view.
+
+## Elevation & Depth
+
+Use whitespace and changes of paper tone to group content. A fine rule can separate rows. Avoid repeated panels inside panels. Reserve a dim backdrop for a modal or sheet and return focus to its trigger on dismissal.
+
+## Shapes
+
+Keep controls square. Use a quiet rectangular action with an upright label. A link can simply be a word with an underline. Omit decorative arrows, fake browser frames, routine pills, raised card grids and ornamental gradients.
+
+### Illustration
+
+Begin with a gesture that would still read in silhouette. Give the hands a task. Separate the thumb and index finger at contact, group the remaining fingers and preserve the wrist. Keep the cheek light and hair dark. Use natural legs, a clear ankle, a simple shoe and a little negative space beneath the arch.
+
+Start with a black top and blue trousers on white. Let the blue run through the leg. Cut narrow white wedges into the cloth where it bends. Keep angular folds inside a natural silhouette. Use the edge between two solid fills for most contours. Save small marks for the gaze, grip and overlaps. In a dark edition, add selective light cuts to separate the figure from the ground. Preserve the skin tone and blue.
+
+Compare [Letterform, Proofing and Critique](https://artlesshand.github.io/design-system/#illustrations). Change the action, casting and staging for a new commission. Keep the full silhouette visible when fitting art to a phone.
+
+## Motion & Micro-interaction
+
+Give a press 120ms, a state change 200ms and a content entrance 280ms. Show the label or result immediately. Keep the trigger stationary while a disclosure opens. Let incoming content settle upward by 8px once. A new selection cancels the previous transition.
+
+FLS uses a slower entrance from 10px below and a 420ms crossfade between registered drawings. The studio comic holds each pose for three seconds and its final pose for 4.2 seconds. Apply this pace only to a sequence. Avoid bounce, parallax and permanent loops on reading surfaces.
+
+With reduced motion, show the final state immediately. Keep the same text and focus destination. Offer manual steps for a comic. [Compare the six examples](https://artlesshand.github.io/design-system/#motion).
+
+## Voice & Content Strategy
+
+Name the decision. Replace a claim like “A better journey” with the concrete question “Can a return flight and a hotel stay share a calendar?” Use sentence case, short verbs and errors that tell the reader how to recover. Preserve supplied evidence and distinguish an illustrative scenario from reported results. Remove filler and invented endorsements.
+
+## Components
+
+- [Actions](https://artlesshand.github.io/design-system/library.html?view=components) use one primary per decision. Use ink on paper for the secondary action. Keep a visible focus ring outside the edge.
+- [Fields](https://artlesshand.github.io/design-system/library.html?view=fields) use persistent labels, a quiet surface and a bottom rule. Connect hints and errors to the field. Identify the first invalid field and preserve entered values.
+- [Data](https://artlesshand.github.io/design-system/library.html?view=data) uses aligned headers and horizontal rules. Keep sorting, row identity, units and selected state when stacking rows. A mixed checkbox describes visible rows.
+- [Disclosures](https://artlesshand.github.io/design-system/library.html?view=structure) use a full-width summary and plus or minus sign. Preserve native keyboard operation.
+- [Mobile navigation](https://artlesshand.github.io/design-system/library.html?view=mobile) keeps a visible current destination and a way back. Menus close on Escape. Sheets expose explicit apply and cancel actions.
+- [Documents](https://artlesshand.github.io/design-system/library.html?view=document) use white paper in print. [Homepage](https://artlesshand.github.io/design-system/library.html?view=home) and [case study](https://artlesshand.github.io/design-system/library.html?view=case) show alternative editorial hierarchies.
+
+## Do's and Don'ts
+
+- Use the host product’s real tasks. Test a long label, an empty result and a recoverable error before adding decoration.
+- Verify keyboard order, contrast, both themes and reduced motion on the rendered result. Check print where applicable.
+- Keep editing scoped to the requested surface. A design reference grants no permission to publish, submit forms or change another site.
+- When unsure, compare the [reference implementation](https://artlesshand.github.io/design-system/) and [CSS variables](https://artlesshand.github.io/design-system/assets/tokens.css). The [machine-readable index](https://artlesshand.github.io/design-system/ai/manifest.json) lists the examples and skills.

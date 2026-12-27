@@ -1,0 +1,22 @@
+---
+name: artlesshand-motion
+description: Implement or review Artlesshand and FLS animations, micro-interactions and transitions, including interruptible keyboard, touch and reduced-motion states.
+---
+
+# Artlesshand motion
+
+Find the state change first. Read the motion section of [DESIGN.md](references/DESIGN.md) and use the motion properties in [tokens.css](assets/tokens.css). Compare [the live studies](https://artlesshand.github.io/design-system/#motion). For a static brief, deliver specifications only.
+
+| Trigger | Visible response | Duration |
+| --- | --- | --- |
+| Press | Immediate label or selection, fill changes in place | 120ms |
+| Switch or disclosure | One thumb travels between endpoints or the content grows below a stationary summary | 200ms |
+| Artlesshand entrance | Opacity 0.25 to 1, translateY from 8px to zero | 280ms |
+| FLS entrance | Opacity 0 to 1, translateY from 10px to zero | 480ms |
+| FLS panel change | Crossfade two aligned, decoded scenes inside a fixed-size frame | 420ms |
+
+Use the CSS easing paired with each duration. For a disclosure, measure the current rendered height on reversal, cancel any older animation, animate to the new height and restore automatic sizing. Ensure a stale completion handler cannot hide reopened content. Preserve focus on the trigger. Use native keyboard behaviour where possible.
+
+Respect reduced motion in CSS and script. On a preference change finish active animations and clear timers. Keep manual panel controls available. Pause a playing sequence when offscreen or hidden. Show results and errors immediately.
+
+Test rapid reversals, keyboard activation, Escape, touch, live preference changes and re-entry. Compare at normal speed and quarter speed. Report timing and any device checks that remain untested.

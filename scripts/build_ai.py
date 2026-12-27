@@ -1,0 +1,219 @@
+"""Build and check the portable Artlesshand kit. Python 3.9+, standard library."""
+import argparse
+import io
+import json
+from pathlib import Path
+import re
+from zipfile import ZipFile, ZipInfo, ZIP_STORED
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://artlesshand.github.io/design-system/"
+SITE = ROOT / "docs"
+ASSETS = SITE / "assets"
+SKILLS = ROOT / ".agents/skills"
+AI = SITE / "ai"
+outputs = {}
+
+
+def emit(path, data):
+    outputs[path] = data.encode() if isinstance(data, str) else data
+
+
+def as_yaml(data, depth=0):
+    # The front matter uses mappings and scalar values only.
+    for key, value in data.items():
+        name = "  " * depth + key + ":"
+        if isinstance(value, dict):
+            yield name
+            yield from as_yaml(value, depth + 1)
+        else:
+            yield name + " " + json.dumps(value, ensure_ascii=False)
+
+
+def archive(files):
+    # Stable paths and timestamps. Stored entries keep the output deterministic.
+    data = io.BytesIO()
+    with ZipFile(data, "w", ZIP_STORED) as z:
+        for name, content in sorted(files.items()):
+            info = ZipInfo(name)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, content)
+    return data.getvalue()
+
+
+def read_css():
+    css = (ASSETS / "tokens.css").read_text()
+    normal, reduce = css.split("@media (prefers-reduced-motion: reduce)")
+    light, overrides = {}, {}
+    for selector, body in re.findall(r"(:root[^{]*)\{([^{}]+)\}", normal):
+        dest = overrides if "dark" in selector else light
+        dest.update(re.findall(r"--([\w-]+):\s*([^;]+);", body))
+    reduced = dict(re.findall(r"--([\w-]+):\s*([^;]+);", reduce))
+    for name in ("fast", "change", "enter", "comic", "reveal"):
+        if reduced["motion-" + name] != "0ms":
+            raise ValueError("Missing reduced motion for " + name)
+
+    def resolve(values):
+        def value(key, trail=()):
+            if key in trail:
+                raise ValueError("CSS alias cycle at " + key)
+            return re.sub(r"var\(--([\w-]+)\)", lambda m: value(m[1], trail + (key,)), values[key])
+        return {key: value(key) for key in values}
+
+    return resolve(light), resolve({**light, **overrides})
+
+
+def design():
+    css, dark = read_css()
+
+    def colors(theme):
+        return {k[6:]: v.upper() for k, v in theme.items() if k.startswith("color-")}
+
+    def font(role, size, weight, line):
+        family = css["font-" + role].split(",")[0].strip('"') if role != "fls" else "Raleway"
+        return dict(fontFamily=family, fontSize=size, fontWeight=weight, lineHeight=line)
+
+    def motion(name, ease="motion-ease"):
+        return dict(duration=css["motion-" + name], timingFunction=css[ease])
+
+    def part(mode, bg, fg, role, height):
+        return dict(backgroundColor="{colors." + mode + "." + bg + "}",
+                    textColor="{colors." + mode + "." + fg + "}",
+                    typography="{typography." + role + "}", rounded="{rounded.control}",
+                    height=css["height-" + height])
+
+    parts = {}
+    for mode in ("light", "dark"):
+        for name, bg, fg, role, height in [
+            ("button-primary", "ink", "paper", "label", "button"),
+            ("button-secondary", "paper", "ink", "label", "button"),
+            ("button-disabled", "soft", "muted", "label", "button"),
+            ("field", "surface", "ink", "body", "field"),
+            ("field-focus", "info-surface", "ink", "body", "field"),
+            ("field-error", "error-surface", "error", "body", "field"),
+        ]:
+            parts[name + ("-dark" if mode == "dark" else "")] = part(mode, bg, fg, role, height)
+        suffix = "-dark" if mode == "dark" else ""
+        color = "{colors." + mode + "."
+        hover = part(mode, "signature", "paper", "label", "button")
+        hover["textColor"] = "{colors.light.paper}"
+        parts["button-primary-hover" + suffix] = hover
+        parts["inline-link" + suffix] = dict(textColor=color+"link}", typography="{typography.body}")
+        parts["field-rule" + suffix] = dict(backgroundColor=color+"control}", height="1px")
+        parts["table-rule" + suffix] = dict(backgroundColor=color+"border}", height="1px")
+        parts["accent-mark" + suffix] = dict(backgroundColor=color+"accent}")
+        for kind, ink in (("success","success"),("warm","ink")):
+            parts["feedback-" + kind + suffix] = dict(
+                backgroundColor=color+kind+"-surface}", textColor=color+ink+"}",
+                typography="{typography.body}", padding="{spacing.space-4}")
+    parts["studio-emphasis"] = dict(textColor="{colors.fls.primary}", backgroundColor="{colors.light.paper}",
+                                    typography="{typography.studio-heading}")
+    parts["studio-accent-mark"] = dict(backgroundColor="{colors.fls.accent}")
+    return {
+        "version": "alpha",
+        "name": "Artlesshand",
+        "description": "Editorial design for print and screen with a Fractured Light Studios variation.",
+        "colors": {"primary": colors(css)["signature"], "light": colors(css), "dark": colors(dark),
+                   "fls": {"primary": css["fls-blue"].upper(), "accent": css["fls-orange"].upper()}},
+        "typography": {
+            "display": font("display", "96px", 500, 0.98),
+            "heading": font("display", "32px", 500, 1.3),
+            "body": font("body", "16px", 400, 1.6),
+            "label": font("body", "14px", 600, 1.4),
+            "document-title": font("display", "35px", 500, 1.3),
+            "document-heading": font("display", "23px", 500, 1.3),
+            "studio-heading": font("fls", "48px", 600, 1.06),
+        },
+        "rounded": {"control": "0px" if css["radius-control"] == "0" else css["radius-control"]},
+        "spacing": {k: v for k, v in css.items() if k.startswith("space-")} | {"target-min": css["target-min"]},
+        "motion": {"press": motion("fast"), "change": motion("change"), "enter": motion("enter"),
+                   "fls-entrance": motion("reveal", "ease-reveal"), "fls-panel": motion("comic", "ease-comic")},
+        "components": parts,
+    }
+
+
+def write_kit():
+    tokens = design()
+    prose = (ROOT / "DESIGN.md").read_text().split("\n---\n", 1)[-1].lstrip()
+    guide = "---\n" + "\n".join(as_yaml(tokens)) + "\n---\n\n" + prose
+    emit(ROOT / "DESIGN.md", guide)
+    emit(SITE / "DESIGN.md", guide)
+    emit(AI / "tokens.json", json.dumps(tokens, indent=2) + "\n")
+    pages = (SITE / "library.html").read_text()
+    options = re.findall(r'<option value="([\w-]+)">([^<]+)</option>', pages.split("</select>", 1)[0])
+    views = {key: {"title": title.replace("&amp;", "&"), "url": BASE + "library.html?view=" + key}
+             for key, title in options}
+    if set(views) != set(re.findall('data-preview="([^"]+)"', pages)) or not views:
+        raise ValueError("Library selector and rendered examples differ")
+    links = dict(guide=BASE + "DESIGN.md", tokens=BASE + "ai/tokens.json", css=BASE + "assets/tokens.css",
+                 kit=BASE + "ai/artlesshand.zip", source="https://github.com/artlesshand/design-system")
+    sections = {s: BASE + "#" + s for s in re.findall(r'<section [^>]*id="([\w-]+)"', (SITE / "index.html").read_text())}
+    index = {"name": tokens["name"], **links, "sections": sections, "views": views, "skills": {}}
+    kit = {"DESIGN.md": guide.encode(), "tokens.json": outputs[AI / "tokens.json"],
+           "assets/tokens.css": (ASSETS / "tokens.css").read_bytes()}
+    for name in ("fonts.css", "fonts/roboto-serif-LICENSE.txt", "fonts/open-sans-LICENSE.txt", "fonts/raleway-LICENSE.txt"):
+        kit["assets/" + name] = (ASSETS / name).read_bytes()
+    for family in ("roboto-serif", "open-sans", "raleway"):
+        for style in ("normal", "italic"):
+            name = "fonts/" + family + "-latin-wght-" + style + ".woff2"
+            kit["assets/" + name] = (ASSETS / name).read_bytes()
+    for scene in ("letterform", "proofs", "critique"):
+        for variant in ("", "-dark"):
+            name = scene + variant + ".webp"
+            kit["assets/" + name] = (ASSETS / name).read_bytes()
+    for path in sorted(SKILLS.glob("artlesshand-*/SKILL.md")):
+        name = path.parent.name
+        spec = path.read_text()
+        if not spec.startswith("---\nname: " + name + "\ndescription: "):
+            raise ValueError("Invalid skill metadata in " + name)
+        files = {"SKILL.md": path.read_bytes(), "agents/openai.yaml": (path.parent / "agents/openai.yaml").read_bytes()}
+        for ref in re.findall(r'\]\(((?:references|assets)/[^)#]+)', spec):
+            src = ref.replace("references/", "assets/")
+            content = guide.encode() if ref == "references/DESIGN.md" else kit[src]
+            files[ref] = content
+            emit(path.parent / ref, content)
+        archive_name = name + ".zip"
+        emit(AI / archive_name, archive({name + "/" + k: v for k, v in files.items()}))
+        kit.update({"skills/" + name + "/" + k: v for k, v in files.items()})
+        emit(AI / name / "SKILL.md", spec)
+        for key, value in files.items():
+            if key.startswith(("assets/", "references/")):
+                emit(AI / name / key, value)
+        index["skills"][name] = dict(description=spec.splitlines()[2][13:], instructions=BASE+"ai/"+name+"/SKILL.md",
+                                    download=BASE+"ai/"+archive_name)
+    if len(index["skills"]) != 5:
+        raise ValueError("Check expected skill set")
+    lines = ["# Artlesshand", "", "> Farzan Balkani’s design system for documents, websites and illustrations. FLS is the studio variation.", "",
+             "## Start here", "", "- [DESIGN.md]("+links["guide"]+"): Design decisions, component recipes and tokens.",
+             "- [Machine-readable index]("+BASE+"ai/manifest.json): Sections, previews, skills and downloads.",
+             "- [Tokens]("+links["tokens"]+"): JSON equivalent of the design front matter.",
+             "- [CSS]("+links["css"]+"): Runtime variables including both themes and reduced motion.", "", "## Skills", ""]
+    for name, item in index["skills"].items():
+        lines.append("- [" + name + "](" + item["instructions"] + "): " + item["description"])
+    lines.extend(["", "## Examples", ""])
+    lines.extend("- [" + v["title"] + "](" + v["url"] + ")" for v in views.values())
+    emit(SITE / "llms.txt", "\n".join(lines) + "\n")
+    emit(AI / "manifest.json", json.dumps(index, ensure_ascii=False, indent=2) + "\n")
+    kit["manifest.json"] = outputs[AI / "manifest.json"]
+    kit["START.md"] = (ROOT / "scripts/kit-start.md").read_bytes()
+    emit(AI / "artlesshand.zip", archive({"artlesshand/" + k: v for k,v in kit.items()}))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Report stale exports without writing")
+    args = parser.parse_args()
+    write_kit()
+    stale = []
+    for path, content in outputs.items():
+        if path.is_file() and path.read_bytes() == content:
+            continue
+        if args.check:
+            stale.append(str(path.relative_to(ROOT)))
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+    if stale:
+        raise SystemExit("Run python3 scripts/build_ai.py to refresh " + ", ".join(stale))
+    print("Checked" if args.check else "Built", len(outputs), "files for Artlesshand.")

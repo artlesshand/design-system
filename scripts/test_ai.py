@@ -1,0 +1,78 @@
+"""Offline checks for the exported kit. Run with python3 scripts/test_ai.py."""
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import sys
+import unittest
+from urllib.parse import urlsplit
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+AI = DOCS / "ai"
+
+
+def luminance(color):
+    channels = (int(color[i:i+2], 16) / 255 for i in (1, 3, 5))
+    linear = (c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in channels)
+    return sum(l * weight for l, weight in zip(linear, (.2126, .7152, .0722)))
+
+
+class AgentResources(unittest.TestCase):
+    def test_current(self):
+        subprocess.run([sys.executable, str(ROOT / "scripts/build_ai.py"), "--check"], check=True)
+
+    def test_recipe_references_and_readability(self):
+        tokens = json.loads((AI / "tokens.json").read_text())
+
+        def resolve(value):
+            if not value.startswith("{"):
+                return value
+            data = tokens
+            for key in value.strip("{}").split("."):
+                data = data[key]
+            return data
+
+        for name, recipe in tokens["components"].items():
+            fields = {key: resolve(value) for key, value in recipe.items()}
+            if "textColor" in fields:
+                paper = tokens["colors"]["dark" if name.endswith("-dark") else "light"]["paper"]
+                lo, hi = sorted(map(luminance, (fields["textColor"], fields.get("backgroundColor", paper))))
+                self.assertGreaterEqual((hi + .05) / (lo + .05), 4.5, name)
+
+    def test_discovery(self):
+        index = json.loads((AI / "manifest.json").read_text())
+        page = (DOCS / "index.html").read_text()
+        for section in ("motion", "illustrations", "fls", "ai"):
+            self.assertIn('id="' + urlsplit(index["sections"][section]).fragment + '"', page)
+        for href in re.findall(r'\]\((https://artlesshand.github.io/design-system/[^)]+)\)', (DOCS / "llms.txt").read_text()):
+            path = DOCS / urlsplit(href).path.removeprefix("/design-system/")
+            self.assertTrue(path.is_file(), path)
+        choices = re.findall(r'<option value="([a-z-]+)"', page.split('id="task"', 1)[1].split("</select>")[0])
+        self.assertEqual({"artlesshand-" + key for key in choices}, set(index["skills"]))
+
+    def test_downloads(self):
+        index = json.loads((AI / "manifest.json").read_text())
+        with ZipFile(AI / "artlesshand.zip") as bundle:
+            self.assertIsNone(bundle.testzip())
+            self.assertEqual(bundle.read("artlesshand/DESIGN.md"), (ROOT / "DESIGN.md").read_bytes())
+            fonts = bundle.read("artlesshand/assets/fonts.css").decode()
+            for path in re.findall(r'url\(["\x27]?([^)"\x27]+)', fonts):
+                self.assertTrue(bundle.read("artlesshand/assets/" + path).startswith(b"wOF2"))
+            for name, skill in index["skills"].items():
+                with ZipFile(AI / Path(skill["download"]).name) as archive:
+                    self.assertIsNone(archive.testzip())
+                    spec = archive.read(name + "/SKILL.md").decode()
+                    self.assertIn(name + "/agents/openai.yaml", archive.namelist())
+                    for target in re.findall(r'\]\(([^)#]+)', spec):
+                        if not target.startswith("https://"):
+                            self.assertIn(name + "/" + target, archive.namelist())
+                    for path in archive.namelist():
+                        self.assertFalse(PurePosixPath(path).is_absolute())
+                        self.assertNotIn("..", PurePosixPath(path).parts)
+                        self.assertEqual(bundle.read("artlesshand/skills/" + path), archive.read(path))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Artlesshand · Interfaces"
+  short_description: "Build responsive Artlesshand or FLS interfaces"
+  default_prompt: "Use $artlesshand-ui for this task. Build a responsive project enquiry form with error and success states."
