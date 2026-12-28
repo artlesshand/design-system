@@ -72,7 +72,7 @@ For close views, choose an angle that shows the stretch from the knuckles to the
 
 For a grip, trace each visible finger back to the palm. Hide a fingertip behind the handle if it wraps out of sight. Check that the tool connects to the surface it works on. In Blue ink, the handle meets a bracket that reaches both ends of the roller. In The last stitch, the thread needs an unbroken path from the spine to the pinch. Check these contacts again on black.
 
-What would move if the fingers let go? In The lid, the lid would drop into place. In Packing, the bowl would stay put. The paper gives under the fingertips while the other hand bears weight on a raised knee. At the wheel, follow each forearm down to the clay. Both thumbs reach the lip without a sharp bend at either wrist.
+What would move if the fingers let go? In The lid, the lid would drop into place. In Packing, the bowl would stay put. The paper gives under the fingertips while the other hand bears weight on a raised knee. At the wheel, the clay sits between the two hands. The rim cuts across the fingers inside. The hand outside bends around the curve of the pot.
 
 For a shoe, start at the ankle and follow the instep. Keep the toe, heel and the small space beneath the arch. Put a flat shoe on the same plane as the other supports. Let a raised heel expose the direction of the foot. Try deleting laces, trim and the second sole.
 

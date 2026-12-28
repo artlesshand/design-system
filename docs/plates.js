@@ -48,8 +48,8 @@
     ],
     vase: [
       "At the wheel",
-      "A seated potter cups a low blue pot with both hands on the wheel.",
-      "The thumbs rest on opposite sides of the lip. Follow the fingers round the pot. The nearer ones show more of their length.",
+      "A seated potter shapes a blue pot with one hand inside and the other bracing the outside.",
+      "The rim hides the fingertips working inside the pot. On the outside, the lower fingers curl round the narrowing wall.",
     ],
     crates: [
       "Packing",
@@ -525,7 +525,7 @@
   const pottery = {
     Weight: [
       "How low is the work?",
-      "I start with the height of the work. The crate brings one knee to the floor. The wheel fits between two knees.",
+      "I start with the height of the work. The crate brings one knee to the floor. The wheel brings the clay up to a seated potter.",
       [
         "crates",
         "Down to the floor",
@@ -535,31 +535,31 @@
       [
         "vase",
         "Level with the wheel",
-        "The near elbow comes down to the thigh. Both forearms slope towards the pot, with room for the wrists to stay straight.",
-        "M278 661 L385 679 M489 490 L718 595 M771 428 L891 541 M546 664 Q816 795 1101 664",
+        "His feet stay planted as he leans forward. He raises one elbow to reach inside the pot and keeps the other close to his knee.",
+        "M216 660 L376 690 M640 517 L770 584 M785 382 L869 431 M703 704 Q952 799 1216 706",
       ],
       "Follow the line from the shoulder to the elbow in each drawing. Where does the weight fall?",
     ],
     Hands: [
       "How much pressure?",
-      "A lid hangs from two fingertips. A brush needs a third finger to keep the shaft steady.",
+      "Two fingertips lift the lid. A third helps steer the brush.",
       [
         "rim",
         "Lift the lid",
-        "The thumb and index finger pinch the knob. The other three fingers step back, leaving an opening above the lid.",
-        "M686 308 a81 66 0 1 0 162 0 a81 66 0 1 0 -162 0 M604 468 Q773 489 944 468",
+        "The thumb and index finger meet just below the widest part of the knob. The other fingers fold loosely behind the index.",
+        "M666 300 a102 77 0 1 0 204 0 a102 77 0 1 0 -204 0 M604 468 Q773 489 944 468",
       ],
       [
         "glaze",
         "Turn the brush",
-        "The far thumb hooks inside the rim. Look for the small gap under the bent index finger of the brush hand. It shows where the fingers meet the shaft.",
-        "M573 228 L644 376 M861 411 a57 72 0 1 0 114 0 a57 72 0 1 0 -114 0",
+        "Her index finger bends over the handle. The next finger steadies it from below. Her other hand rests across the rim.",
+        "M521 247 L550 275 M625 348 L656 377 M824 389 a67 59 0 1 0 134 0 a67 59 0 1 0 -134 0",
       ],
-      "Trace the space between thumb and forefinger. How much of the object can you see through it?",
+      "Follow the index finger in each drawing. Where does it touch the object?",
     ],
     Gaze: [
       "Looking at the rim",
-      "Two people look across a dish from opposite sides. At the wheel, the potter looks down between his thumbs.",
+      "Two people look across a dish from opposite sides. The potter looks down into the opening.",
       [
         "exchange",
         "A point on the rim",
@@ -568,9 +568,9 @@
       ],
       [
         "vase",
-        "Between the thumbs",
-        "The potter dips his head. Follow his gaze to the white oval left between his hands.",
-        "M700 193 L855 550 M790 538 Q853 522 921 538",
+        "Inside the pot",
+        "The potter looks past his wrist to the rim. A narrow white arc separates the opening from the outer wall.",
+        "M755 196 L924 517 M853 525 Q960 548 1059 525",
       ],
       "Cover the pointing hand. Both faces should still lead you to the platter.",
     ],
@@ -580,8 +580,8 @@
       [
         "vase",
         "Around the knee",
-        "A curved cut wraps over the near knee. A second one starts below it and runs down the shin. The blue stays whole between them.",
-        "M315 548 Q477 459 523 599 M433 613 L392 751 M406 860 L521 851",
+        "One white cut follows the thigh and turns down at the knee. Two shorter cuts gather behind it, leaving the shin blue.",
+        "M304 574 Q411 506 506 559 Q546 583 525 692 M429 613 L375 685 M377 879 L500 869",
       ],
       [
         "crates",
@@ -598,7 +598,7 @@
         "glaze",
         "Under the brush",
         "The white opening lets the black brush tip show. The orange handle disappears into the fingers and picks up again just below them.",
-        "M573 228 L644 376 M627 372 Q790 408 911 372",
+        "M521 247 L552 277 M621 343 L657 377 M622 373 Q718 394 841 381",
       ],
       [
         "bowl",

@@ -205,10 +205,10 @@ test("art direction · Letterform, keyboard focus and return from a study", asyn
 const artDetails = {
   vase: [
     [419, 0],
-    [505, 367],
-    [288, 634],
+    [594, 337],
+    [259, 634],
   ],
-  glaze: [[482, 176]],
+  glaze: [[455, 158]],
   crates: [
     [441, 0],
     [402, 424],

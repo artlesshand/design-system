@@ -33,6 +33,16 @@ Prefer a first pass from text alone. If visual conditioning is needed, take sepa
 - Let cloth hang beyond the joint. Start a white fold where fabric bunches, pull it towards the tension and stop inside the blue. Retain calf volume. Show a little ankle over a plain black shoe. Check heel, low arch and toe against the ground. Omit straps, laces, tread and stacked soles.
 - For equipment draw the part that performs the action first. Align connected edges, ellipses and hidden continuations. Check that parts actually join and that objects fit where they are meant to go. Remove any prop that adds a second, unrelated task. Reduce distant fittings to a single shape. A close view can reveal how the pieces join.
 
+## Build the grip
+
+Start with the object. Place the working pads first, then draw back through the knuckles to the wrist. Decide where the load goes.
+
+- **Pinch.** Set the pads on opposite sides, just below the widest part of a knob. Let the index bend twice. Fold the unused fingers in a loose group behind it. Keep the opening between thumb and index.
+- **Tool.** Draw the shaft straight through the hand before hiding it. Rest a brush on the side of the middle finger. Curve the index over it and bring the thumb in from the other side. Check that the exposed ends still line up.
+- **Brace.** Place the heel of the palm, then follow the surface with the fingers. Stagger the knuckles along a shallow arc. The little finger turns away earlier than the middle one. In a two-handed action, show where the opposing pressure lands.
+
+In silhouette, each loaded finger should change direction at the joint and flatten slightly at contact. Keep a soft pad on the end. If the fingers look like parallel bars, change their bend and overlap before adding any interior marks. Count the digits by tracing their roots. A hidden tip needs a visible reason to disappear.
+
 ## Preserve the gesture through revisions
 
 Before an edit, name the details that carry the action. In a pinch, keep the two contact pads, the open space above them and the three resting fingers. On a curved surface, check how much of each fingertip turns away. Keep the bend of the wrist, the direction of the pupil and the object’s point of support in view together.
