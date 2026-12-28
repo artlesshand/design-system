@@ -24,7 +24,7 @@
     line: [
       "Mooring line",
       "A hand pulls an orange rope around a black bollard.",
-      "The rope vanishes inside the fist. A glimpse of orange below the little finger tells you where it comes out.",
+      "The rope disappears behind the fingers. The straight stretch of orange on either side makes the pull visible.",
     ],
     ring: [
       "Life ring",
@@ -72,9 +72,9 @@
       "She leans towards the rim with her hands clasped behind her. His palms take the full weight.",
     ],
     bowl: [
-      "The footed bowl",
-      "A blue bowl stands in front of an open packing crate.",
-      "One white crescent follows the curve of the glaze. The narrow strip above the foot bends the other way.",
+      "The blue bowl",
+      "An empty blue bowl seen from above has a white interior and a narrow reflection on its side.",
+      "The dark crescent follows the rim. The white cut runs down the outside, turning with the wall of the bowl.",
     ],
     carry: [
       "Paper delivery",
@@ -123,8 +123,8 @@
     ],
     shoot: [
       "The photographer",
-      "A photographer kneels, holding a camera to his eye.",
-      "The strap hangs straight down beside the photographer’s bent knee. It shows how far he’s leaning forward.",
+      "A kneeling photographer rests one finger on the shutter and cups the lens with his other hand.",
+      "The raised knee supports his left elbow. Follow that arm up to the lens, then find his right index finger on the shutter.",
     ],
     frames: [
       "Contact strip",
@@ -160,7 +160,7 @@
         "shoot",
         "Three points on the floor",
         "The front foot lies flat. The back knee takes the weight and the rear toe turns under. The elbow sits on the high knee, so the camera feels steady.",
-        "M306 1002 H545 M708 1004 H1059 M1148 1002 H1237 M586 462 Q646 515 714 479",
+        "M300 1000 H549 M700 1004 H1065 M1178 1001 H1240 M688 512 Q723 565 777 516",
       ],
       [
         "letterform",
@@ -217,7 +217,7 @@
         "shoot",
         "Compressed fabric",
         "The front knee is round on the outside. The white slits fan sharply down the thigh. At the back foot, a small triangle of exposed ankle separates the black shoe from the blue cuff.",
-        "M547 474 Q598 430 682 482 M594 508 L769 679 M1034 849 L1091 957 L1187 944",
+        "M515 531 Q542 458 626 488 M594 513 L735 671 M1067 867 L1090 944 L1180 952",
       ],
       "Trace the outside edge with one finger. Let it bend around the knee. Keep the hard zigzags for the creases.",
     ],
@@ -240,12 +240,12 @@
     ],
     Scale: [
       "One camera at two sizes",
-      "At arm’s length the strap identifies the camera. Up close, the lens takes up much of the picture.",
+      "In the full figure, look at how he holds the camera. In the still life, look at how the lens catches the light.",
       [
         "shoot",
         "When it’s a prop",
-        "A short cylinder, a light top plate and the hanging strap identify the camera. The little gap beneath the wrist is more valuable than any dial. Keep it open.",
-        "M434 111 H611 V256 H434 Z M487 318 Q438 548 553 474",
+        "I turn the camera just enough to show both hands. One index finger bends over the shutter. The other hand cups the lens from below, leaving the glass clear.",
+        "M402 158 Q447 88 511 149 M471 305 Q532 369 640 331",
       ],
       [
         "camera",
@@ -262,14 +262,14 @@
         "shoot",
         "On white",
         "White space inside the strap describes the loop. The upper back can stay solid black all the way to the edge. The small orange tab is enough to interrupt the strap.",
-        "M502 292 Q438 521 565 472 M828 151 Q946 185 1090 455",
+        "M439 430 C397 655 573 593 439 430 M843 201 Q961 220 1042 472",
         "light",
       ],
       [
         "shoot",
         "On black",
-        "Short white cuts pick out the curls, cuff and heel. Two small highlights trace the strap. Parts of the back can disappear into the ground because the collar and waist already tell us where the body turns.",
-        "M538 112 Q632 -29 775 42 M483 331 L478 453 M1101 835 Q1192 794 1248 982",
+        "Short white cuts pick out the curls, cuff and heel. A narrow highlight traces the strap. Parts of the back can disappear into the ground because the collar and waist already tell us where the body turns.",
+        "M541 95 Q603 3 727 16 M433 439 Q405 573 460 580 M1101 849 Q1180 799 1239 984",
         "dark",
       ],
       "Compare the face, lens and blue trousers across both editions. A global colour inversion would change all three. Redraw only the edges that disappear.",
@@ -419,7 +419,7 @@
     ],
     Hands: [
       "A push and a pull",
-      "The quickest way to change the force of a hand is to move the thumb.",
+      "Follow the back of the hand from the cuff to the first bend in the fingers.",
       [
         "wipe",
         "Pressure across the palm",
@@ -428,11 +428,11 @@
       ],
       [
         "line",
-        "Tension in the fist",
-        "The thumb closes over the rope. Four curled fingers hide most of its path through the hand. A short end peeks out on the left.",
-        "M378 554 L641 567 L1072 760 M416 588 Q521 663 620 588",
+        "Tension in the fingers",
+        "I turn the grip so you see the length of the fingers before they curl under the rope. The two middle fingers reach lowest.",
+        "M485 430 L580 501 L650 700 L600 757 M592 427 L664 466 L744 681 L667 778",
       ],
-      "Look at the spaces between the thumb and index finger. One holds a piece of cloth. The other is just wide enough for the rope.",
+      "Compare the dark spaces between the fingers. They narrow to fine points on the cloth and open into long wedges around the rope.",
     ],
     Gaze: [
       "How far away is it?",
@@ -480,8 +480,8 @@
       [
         "line",
         "A continuous pull",
-        "I stretch the same small amount of colour into a thin strip. You can follow it across the paper, around the post and out of the drawing.",
-        "M653 546 L1084 740 Q1178 779 1293 763 L1510 795",
+        "The orange runs behind the fingers and comes out on the far side. I keep it straight until it meets the post, where it bends around the black.",
+        "M372 612 L858 736 L1072 779 Q1187 808 1297 784 L1523 825",
       ],
       "At thumbnail size, see whether the accent holds your eye in one place or carries it across the page.",
     ],
@@ -546,8 +546,8 @@
       [
         "rim",
         "Lift the lid",
-        "The lower fingers curl through the handle. Up above, only two fingertips touch the knob. A thin gap under the lid shows that it’s already moving.",
-        "M718 386 a97 75 0 1 0 194 0 a97 75 0 1 0 -194 0 M649 547 Q812 558 991 547",
+        "The lower thumb rests along the handle. The fingers curve into the opening at different heights. Above them, two fingertips pinch the knob and lift the lid clear of the rim.",
+        "M732 386 a88 72 0 1 0 176 0 a88 72 0 1 0 -176 0 M505 728 Q521 819 449 866 M648 547 Q812 558 991 547",
       ],
       [
         "glaze",
@@ -593,20 +593,20 @@
     ],
     Colour: [
       "Where the blue ends",
-      "The bowl stays blue in both views. The shape beside it changes the way you see the glaze.",
+      "The white inside the bowl does two jobs. It shows where the brush lands and how the rim turns.",
       [
         "glaze",
-        "A light interior",
+        "Under the brush",
         "The white opening lets the black brush tip show. The orange handle disappears into the fingers and picks up again just below them.",
         "M569 241 L655 378 M627 372 Q790 408 943 372",
       ],
       [
         "bowl",
-        "A dark interior",
-        "Black fills the bowl almost to the lip. One white crescent follows the inside wall. I leave the outside a single field of blue.",
-        "M153 467 Q251 306 651 341 M125 439 C128 596 895 607 944 453",
+        "Light on the glaze",
+        "The black crescent sits just inside the lip. On the outside I cut a sliver of white into the blue. It starts wide and tapers as the bowl curves away.",
+        "M270 381 C323 199 861 177 1112 252 M267 477 Q336 658 508 777",
       ],
-      "Try hiding the white crescent. The blue outline of the opening survives, but the inside loses its shine.",
+      "Cover the white cut on the left. The bowl keeps its volume, but the glaze loses its shine.",
     ],
     Scale: [
       "A bowl in the hands and on its own",
@@ -620,8 +620,8 @@
       [
         "bowl",
         "Above the rim",
-        "The higher viewpoint opens up the ellipse. A sliver above the foot shows where the body narrows. The crate behind gives the bowl a straight edge to play against.",
-        "M112 444 C112 258 945 258 945 444 M353 820 Q515 878 695 820",
+        "From higher up, I can see more of the white interior. The blue follows the rim all the way round, then narrows to a low, flat base.",
+        "M242 353 C242 120 1292 120 1292 353 M242 353 C242 557 1292 557 1292 353 M553 873 Q770 903 976 873",
       ],
       "Compare the width of the opening with its height. A small change in that ratio moves the viewer.",
     ],

@@ -29,9 +29,9 @@ Prefer a first pass from text alone. If visual conditioning is needed, take sepa
 - Start with a large black anchor, a strong blue plane and the paper between them. Default to a black top and full blue trousers. On an object use the broadest useful face for blue. Reserve the warm ink for a real fitting, tab or tool. Omit it if it has no job. Keep the blue vivid and flat.
 - Think about each boundary separately. Let black against blue end cleanly. When white disappears into white, cut a dark wedge where the forms press together and run it out to nothing. Keep the longest, sharpest points inside a shape. Allow curves around a skull, knee or knuckle. Use a single recess or reflection for depth. Avoid tracing every edge, hatching and decorative facets.
 - Set the pelvis over a plausible support. Trace shoulder, elbow, wrist and hand before adding clothes. Give the head a small light cheek against a single mass of hair. Aim brow, pupil and chin towards the task. Vary build, profile and posture across the cast. Avoid oversized heads, elaborate lashes and repeated faces.
-- Place the thumb on one side of a grip. Let the index finger oppose it, then bend the remaining fingers together with staggered ends. Hide the part that turns away. For pressure, flatten the pads. For a pull, align the tension with the forearm. Keep a narrow wrist and a believable palm. Separate the digits with negative space and a few tapered cuts. Omit nail and knuckle detail unless it explains contact.
+- In a two-handed action follow each sleeve to its own wrist and contact. Turn the torso or the tool until both actions read at thumbnail size. Place the thumb on one side of a grip. Let the index finger oppose it, then bend the remaining fingers together with staggered ends. Hide the part that turns away. For pressure, flatten the pads. For a pull, align the tension with the forearm. For close-ups, show a slim wrist widening into a long palm. Choose a three-quarter view that exposes the length of the fingers before they curl. Use a long straight edge, a soft turn at the pad and a pointed gap between fingers. Separate the digits with negative space and a few tapered cuts. Omit nail and knuckle detail unless it explains contact.
 - Let cloth hang beyond the joint. Start a white fold where fabric bunches, pull it towards the tension and stop inside the blue. Retain calf volume. Show a little ankle over a plain black shoe. Check heel, low arch and toe against the ground. Omit straps, laces, tread and stacked soles.
-- For equipment draw the part that performs the action first. Align connected edges, ellipses and hidden continuations. Reduce distant fittings to a single shape. A close view can reveal how the pieces join.
+- For equipment draw the part that performs the action first. Align connected edges, ellipses and hidden continuations. Check that parts actually join and that objects fit where they are meant to go. Remove any prop that adds a second, unrelated task. Reduce distant fittings to a single shape. A close view can reveal how the pieces join.
 
 ## Inspect and repair
 
@@ -41,6 +41,8 @@ Use an available image tool for requested artwork. If unavailable, identify the 
 | --- | --- |
 | The caption has to explain the action | Open space around the working edge. Separate an elbow or a tool from the torso. |
 | A person floats | Follow the load down to the seat, sole or knee. Extend the support to meet it. |
+| Fingers read as short, equal loops | Turn the grip to reveal the back of the hand. Draw the first length of each finger before the bend. Break up the row of tips and remove closed outlines. |
+| A working hand is missing | Shift the viewpoint or open an elbow. Check the path from each shoulder to a different part of the tool. |
 | A hand reads as a mitten or extra fingers appear | Trace each digit back to its palm. Open the thumb gap, stagger the tips and hide the far fingers behind the object. |
 | The figure looks jagged or the leg breaks up | Restore a continuous outer curve. Shorten the inside cuts and reconnect the blue. |
 | The result resembles a sample with a new prop | Recompose from the other viewpoint. Compare outlines at thumbnail size before detailing it. |
@@ -71,4 +73,4 @@ Choose only the row relevant to the problem. The pairs teach a decision across d
 | Describe a pinch | [Contact strip](references/frames.webp) | [The lid](references/rim.webp) |
 | Give each hand a job | [Proofing](references/proofs.webp) | [Glazing](references/glaze.webp) |
 | Separate the observer from the maker | [Critique](references/critique.webp) | [The platter](references/exchange.webp) |
-| Suggest depth inside an object | [Still life](references/camera.webp) | [The footed bowl](references/bowl.webp) |
+| Suggest depth inside an object | [Still life](references/camera.webp) | [The blue bowl](references/bowl.webp) |

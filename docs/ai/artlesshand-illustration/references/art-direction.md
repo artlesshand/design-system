@@ -40,7 +40,7 @@ Use the pair to identify the part you can carry forward. Close both images, desc
 | Paper delivery | The step | A stride becomes a climb. The toolbox hangs behind the raised knee. |
 | The first coat | At the helm | A vertical board gives way to a wheel. The feet stay planted while the reach widens. |
 | The fold | On deck | The fingertips set a sharp crease. A wider palm spreads pressure across cloth. |
-| The last stitch | Mooring line | A fine pinch becomes a fist. Trace the tension past the hidden part of the line. |
+| The last stitch | Mooring line | Turn from the palm to the back of the hand. Follow the rope behind the long fingers and out the other side. |
 | Blue ink | Life ring | The roller gives way to a ring. Find the small fitting that interrupts each broad shape. |
 | Hanging the print | Overhead | The workers can follow a moving bird with their eyes alone. The gap between them opens up. |
 | Checking the proof | From the pier | A look crosses open water instead of the length of a forearm. |
@@ -54,7 +54,7 @@ Use the pair to identify the part you can carry forward. Close both images, desc
 | Contact strip | The lid | Two opposite pinches become a pinch above and a firm grip below. |
 | Proofing | Glazing | The steady hand curls over a bowl instead of pressing flat on a page. |
 | Critique | The platter | The work sits below both faces. The viewer bends towards it with her hands behind her back. |
-| Still life | The footed bowl | A crescent that describes a lens now follows the inside of a glazed surface. |
+| Still life | The blue bowl | On the lens, a white crescent catches the light. Inside the bowl, a black crescent follows the lip. |
 
 For new work, compare the silhouette and the empty spaces with the closest study. If you can align both by moving or flipping the drawing, rebuild the action from a different viewpoint. Keep the ink, the way the edges meet and the economy of detail. Let the brief determine the cast, setting, supports and crop.
 
@@ -67,6 +67,8 @@ Use different shoulder widths, hair masses, profiles, stances and clothing to gi
 ## Resolve the contact
 
 For a pinch, place the thumb pad first. The strip disappears behind it. The index finger reappears on the other side. Let the free fingers relax in a group. One gap can explain two fingers. If a grip looks like a mitten, separate the thumb before adding nails or lines across the palm.
+
+For close views, choose an angle that shows the stretch from the knuckles to the first bend. Fingers seen end on can shrink into a row of beads. Turn the wrist until a long edge shows, then stagger the bends. Put the sharp point in the gap between fingers and keep the pads soft.
 
 For a grip, trace each visible finger back to the palm. Hide a fingertip behind the handle if it wraps out of sight. Check that the tool connects to the surface it works on. In Blue ink, the handle meets a bracket that reaches both ends of the roller. In The last stitch, the thread needs an unbroken path from the spine to the pinch. Check these contacts again on black.
 
@@ -82,7 +84,7 @@ On black, start from the approved white composition. Keep the face, strap, lette
 
 ## Change scale deliberately
 
-In the full-length photographer, a cylinder and one hanging strap identify the camera. In the still life, give the glass a white crescent and interrupt the rings at the front edge. In Contact strip the wrists run off the page, but both grips remain complete. A close crop is a new composition. Choose it before rendering.
+For the kneeling photographer, turn the camera towards the viewer until the index finger on the shutter clears the hand under the lens. Follow each hand to a separate cuff. The elbow below the lens rests on the knee. In the still life, give the glass a white crescent and interrupt the rings at the front edge. In Contact strip the wrists run off the page, but both grips remain complete. A close crop is a new composition. Choose it before rendering.
 
 A phone layout needs a choice. Use the whole kneeling figure when posture matters. Use Contact strip when the exposure is the subject. Never squeeze the figure horizontally to fit a slot. Leave room around the loaded edges of the picture.
 
