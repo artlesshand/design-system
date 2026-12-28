@@ -26,18 +26,18 @@ Read each scene without the caption first. Trace the figure from the soles or se
 | The last stitch | Kept | The thread has one continuous path from the last stitch to the pinch. |
 | Checking the proof | Kept | Paper bows around the grip. The loupe rests on the table. |
 | Through the loupe | Dark revised | The proof stays white beneath the glass. The enlarged dots remain visible on the same sheet. |
-| Hanging the print | Both revised | One palm anchors the corner while the other hand smooths the tape. The second designer sights along the edge. |
+| Hanging the print | Both revised | The right thumb sits to the left of four fingers pressing the tape. The raised wrist clears her face. A second piece of tape holds the far corner. |
 | Reading copy | Kept | Both wrists lead to the booklet. The cover conceals some fingers. The bench supports the hips. |
 
 ## Pottery
 
 | Drawing | Artwork | What to look for |
 | --- | --- | --- |
-| At the wheel | Both revised | The near hand cups the clay. The upper fingers dip into the opening opposite the thumb. The vessel sits over the wheel. |
-| Packing | Both revised | One hand reaches under the bowl and the other steadies the rim. The opening clears the bowl. One knee and the opposite foot take the weight. |
-| The lid | Both revised | The lower fingers turn through the handle. The upper pinch lifts the lid clear of the pot. |
+| At the wheel | Both revised | The wheel sits between his knees. Both wrists follow the forearms. The thumbs meet opposite sides of the lip and the far fingers turn out of view. |
+| Packing | Both revised | The front of the crate hides the base of the bowl. One hand tucks the paper beside it. The other rests on the raised knee. |
+| The lid | Both revised | The table supports the pot. The pads of the thumb and index finger touch opposite sides of the knob. The lid clears the rim. A crescent on the knob keeps the pinch visible on black. |
 | Glazing | Both revised | The index bends over the brush shaft. The far thumb hooks inside the rim and four fingers spread over the outside. |
-| The platter | Both revised | A palm sits under the base. The other hand steadies the rim. The viewer holds her opposite wrist with the free fingers hanging down. |
+| The platter | Both revised | The stand supports the platter. Both people look towards the pointing finger. The other hands settle into pockets. |
 | The blue bowl | Kept | The bowl wall meets the foot and the dark inner crescent follows the rim. |
 
 ## Harbour

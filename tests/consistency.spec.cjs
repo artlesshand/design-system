@@ -203,18 +203,15 @@ test("art direction · Letterform, keyboard focus and return from a study", asyn
 // Top-left coordinates for 522 × 390 details at native resolution.
 // Use the same window on both papers, including the wrist and contact.
 const handDetails = {
-  vase: [[720, 165]],
+  vase: [[503, 341]],
   glaze: [[482, 176]],
-  crates: [[660, 410]],
+  crates: [[403, 427]],
   exchange: [
-    [286, 108],
-    [980, 256],
+    [233, 208],
+    [848, 203],
   ],
-  rim: [
-    [532, 80],
-    [100, 526],
-  ],
-  hang: [[332, 0]],
+  rim: [[559, 0]],
+  hang: [[153, 0]],
 };
 
 // Show the files opened in the gallery side by side for an anatomical review.

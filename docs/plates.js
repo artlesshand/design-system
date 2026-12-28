@@ -48,17 +48,17 @@
     ],
     vase: [
       "At the wheel",
-      "A seated potter shapes the mouth of a blue vase while supporting its side.",
-      "The upper fingers slip inside the neck. The thumb stays outside, just below the lip. The other palm follows the widest part of the vase.",
+      "A seated potter cups a low blue pot with both hands on the wheel.",
+      "The thumbs meet the lip on opposite sides. You can see the length of the near fingers and only the ends of the ones curling round the far side.",
     ],
     crates: [
       "Packing",
-      "A potter kneels to lower a bowl into an open crate.",
-      "The raised knee comes up beneath her elbow. Her near hand reaches under the bowl while the other holds the lip.",
+      "A potter kneels to tuck packing paper beside a blue bowl in a crate.",
+      "She braces one hand on her knee. The fingers of the other sink into the paper beside the bowl.",
     ],
     rim: [
       "The lid",
-      "One hand holds a teapot by the handle while the other lifts the lid.",
+      "A hand lifts the lid of a blue teapot resting on a table.",
       "A narrow gap separates the two blue shapes. Close it and the lid is back on the pot.",
     ],
     glaze: [
@@ -68,8 +68,8 @@
     ],
     exchange: [
       "The platter",
-      "A man holds up a blue platter for a woman to inspect.",
-      "One palm supports the base while the other hand steadies the rim. She holds one wrist behind her back as she leans in.",
+      "A man points inside a blue platter on a stand as a woman leans in to look.",
+      "His fingertip reaches just past the rim. She keeps her hands in her pockets, leaving the space above the dish clear.",
     ],
     bowl: [
       "The blue bowl",
@@ -114,7 +114,7 @@
     hang: [
       "Hanging the print",
       "One designer tapes a blue poster in place while another checks its top edge.",
-      "The left palm holds the corner flat. The right fingertips smooth the tape while the second designer checks the top edge.",
+      "The far corner is already taped. Four fingers press the other end flat, with a gap between her wrist and her face.",
     ],
     reading: [
       "Reading copy",
@@ -317,8 +317,8 @@
       [
         "hang",
         "Checking the top edge",
-        "Her chin lifts towards the tape. His gaze comes in from the opposite side. Keep the top edge clear between them.",
-        "M351 196 L760 64 L1200 133",
+        "Her eyes follow her hand to the left corner. He looks along the top edge towards the same piece of tape.",
+        "M282 207 L449 64 L1227 136",
       ],
       [
         "inspect",
@@ -525,29 +525,29 @@
   const pottery = {
     Weight: [
       "How low is the work?",
-      "I place the bowl or the vase first. Its height tells me where to put the potter’s knees.",
+      "I start with the height of the work. The crate brings one knee to the floor. The wheel fits between two knees.",
       [
         "crates",
         "Down to the floor",
-        "The crate is low enough for her to rest one knee on the floor. Her other foot comes forward, just short of the box. There’s room between the two supports for her weight to shift.",
-        "M180 991 H426 M482 998 H687 M707 995 H1189",
+        "One knee rests on the floor. The opposite foot lands just short of the crate, close enough for her to reach inside.",
+        "M220 976 H442 M506 984 H677 M732 985 H1226",
       ],
       [
         "vase",
         "Level with the wheel",
-        "His lower elbow rests just above his thigh. The other arm reaches across at shoulder height so his fingers can dip inside the vase.",
-        "M270 700 Q381 731 517 708 M651 521 L929 526 M520 995 H724 M819 990 H1021",
+        "The near elbow comes down to the thigh. Both forearms slope towards the pot, with room for the wrists to stay straight.",
+        "M278 661 L385 679 M489 490 L718 595 M771 428 L891 541 M546 664 Q816 795 1101 664",
       ],
-      "Look at the heights of the seat and the wheel. The small difference between them sets the angle of his back.",
+      "Follow the line from the shoulder to the elbow in each drawing. Where does the weight fall?",
     ],
     Hands: [
-      "The hand that stays still",
-      "One hand keeps the pot steady while the other does the delicate work.",
+      "How much pressure?",
+      "A lid hangs from two fingertips. A brush needs a third finger to keep the shaft steady.",
       [
         "rim",
         "Lift the lid",
-        "The lower thumb rests along the handle. The fingers curve into the opening at different heights. Above them, two fingertips pinch the knob and lift the lid clear of the rim.",
-        "M730 386 a88 72 0 1 0 176 0 a88 72 0 1 0 -176 0 M478 668 Q480 769 442 826 M648 547 Q812 558 991 547",
+        "The thumb and index finger close around the knob. A strip of air opens between the lid and the pot.",
+        "M686 308 a81 66 0 1 0 162 0 a81 66 0 1 0 -162 0 M604 468 Q773 489 944 468",
       ],
       [
         "glaze",
@@ -555,39 +555,39 @@
         "The far thumb hooks inside the rim. Look for the small gap under the bent index finger of the brush hand. It shows where the fingers meet the shaft.",
         "M573 228 L644 376 M861 411 a57 72 0 1 0 114 0 a57 72 0 1 0 -114 0",
       ],
-      "Cover the hand that holds the pot. Notice how much harder it is to judge the pressure of the other hand.",
+      "Trace the space between thumb and forefinger. How much of the object can you see through it?",
     ],
     Gaze: [
       "Looking at the rim",
-      "A shallow platter brings two heads together. A tall vase keeps the potter upright.",
+      "Two people look across a dish from opposite sides. At the wheel, the potter looks down between his thumbs.",
       [
         "exchange",
-        "Two opinions",
-        "He raises the platter to meet her gaze. She leans in with her hands behind her back. The broad gap above the dish lets you follow both looks.",
-        "M507 112 L706 270 L923 183",
+        "A point on the rim",
+        "His index finger marks the spot they’re looking at. Her head tilts towards the same spot from the right.",
+        "M580 170 L709 447 L915 227",
       ],
       [
         "vase",
-        "Checking the neck",
-        "His gaze meets the fingers at the mouth of the vase. The strip of paper above his wrist keeps that sightline clear.",
-        "M785 167 L993 295 M946 310 Q1014 322 1069 303",
+        "Between the thumbs",
+        "The potter dips his head. Follow his gaze to the white oval left between his hands.",
+        "M700 193 L855 550 M790 538 Q853 522 921 538",
       ],
-      "Cover the orange mark on the platter. Both faces should still lead you to the dish.",
+      "Cover the pointing hand. Both faces should still lead you to the platter.",
     ],
     "Cloth & shoes": [
       "Where the cloth gathers",
       "Look at the length of the white cuts on the thigh and behind the knee.",
       [
         "vase",
-        "Over the thigh",
-        "A long fold runs almost the length of his thigh. At the knee it changes direction and comes down towards the near ankle. The blue holds together around the bend.",
-        "M443 659 L747 538 L579 833 M539 890 L689 896",
+        "Around the knee",
+        "A curved cut wraps over the near knee. A second one starts below it and runs down the shin. The blue stays whole between them.",
+        "M315 548 Q477 459 523 599 M433 613 L392 751 M406 860 L521 851",
       ],
       [
         "crates",
         "Under the knee",
         "The fabric bunches into short folds above the foot tucked behind her. I give that shoe a steep angle and leave the front one flat.",
-        "M406 943 L318 875 L427 897 M89 977 L184 861 M490 997 H685",
+        "M429 932 L367 875 M446 890 L342 834 M144 967 L236 865 M506 980 H676",
       ],
       "Compare the two heels in the kneeling pose. The raised one tells you which way the hidden ankle bends.",
     ],
@@ -609,13 +609,13 @@
       "Cover the white cut on the left. The bowl keeps its volume, but the glaze loses its shine.",
     ],
     Scale: [
-      "A bowl in the hands and on its own",
-      "When I take the hands away, I need another way to describe the curve of the bowl.",
+      "How much of the bowl can you see?",
+      "In the crate, only the rim and a strip of blue show. The shape of that opening tells you how high you’re standing.",
       [
         "crates",
-        "Between two hands",
-        "The lower fingers curve under the bowl. Above them, the thumb slips inside the rim while four fingers follow the outer wall.",
-        "M807 683 Q883 766 943 723 M1014 520 Q1092 539 1054 662",
+        "Inside the crate",
+        "The near edge of the crate hides the base. The packing paper comes up on either side, leaving the white oval of the opening clear.",
+        "M882 749 C882 707 1165 707 1165 749 M882 749 C882 791 1165 791 1165 749 M834 793 H1199",
       ],
       [
         "bowl",
@@ -631,18 +631,18 @@
       [
         "crates",
         "The spaces between",
-        "A triangle of paper separates the sleeves. A second opening sits between the elbow and the waist. Together they show how far she bends forward.",
-        "M632 393 L665 505 L748 481 Z M445 570 L547 469 L592 543 Z",
+        "The small triangle inside her bent arm shows how far the elbow comes back. On the other side, a long diagonal leads to the crate.",
+        "M349 447 L450 378 L370 471 Z M622 397 L723 558 L824 649",
         "light",
       ],
       [
         "crates",
         "The places to keep",
-        "I keep the curve of the shoulder, a glint at the elbow and the light forearms. The top of the crate still passes just below the bowl.",
-        "M327 473 Q362 377 494 251 M579 480 Q582 545 637 559 M719 780 H1181",
+        "The forearms stay white. One ends against the blue of her knee, the other against the black recess inside the crate.",
+        "M456 596 Q540 574 610 565 M825 647 L858 772 M825 794 H1182",
         "dark",
       ],
-      "Follow the lower forearm back from the bowl. The cut at the elbow should help you find the shoulder.",
+      "Start at the packing paper and follow her arm back to the shoulder. Where do you first lose its edge?",
     ],
   };
   // Cropped subjects should meet the frame. Keep breathing room around whole figures.

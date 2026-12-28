@@ -51,9 +51,9 @@ Use the pair to identify the part you can carry forward. Close both images, desc
 | --- | --- | --- |
 | Letterform | At the wheel | The potter leans into two hands at work. The designer rests her head on one. |
 | The photographer | Packing | A low stance brings the eye up to a camera or the hands down to a crate. |
-| Contact strip | The lid | Two opposite pinches become a pinch above and a firm grip below. |
+| Contact strip | The lid | Two pinches hold a strip of film taut. One pinch lifts the lid. |
 | Proofing | Glazing | The steady hand curls over a bowl instead of pressing flat on a page. |
-| Critique | The platter | The work sits below both faces. The viewer bends towards it with her hands behind her back. |
+| Critique | The platter | The pointing finger and both gazes meet just inside the dish. |
 | Still life | The blue bowl | On the lens, a white crescent catches the light. Inside the bowl, a black crescent follows the lip. |
 
 For new work, compare the silhouette and the empty spaces with the closest study. If you can align both by moving or flipping the drawing, rebuild the action from a different viewpoint. Keep the ink, the way the edges meet and the economy of detail. Let the brief determine the cast, setting, supports and crop.
@@ -72,7 +72,7 @@ For close views, choose an angle that shows the stretch from the knuckles to the
 
 For a grip, trace each visible finger back to the palm. Hide a fingertip behind the handle if it wraps out of sight. Check that the tool connects to the surface it works on. In Blue ink, the handle meets a bracket that reaches both ends of the roller. In The last stitch, the thread needs an unbroken path from the spine to the pinch. Check these contacts again on black.
 
-In Packing, follow the lower palm under the bowl. The upper thumb meets the inside of the rim and the fingers curve down the outside. In Glazing the table already takes the weight. Look for the lighter grip that stops the bowl turning. In The platter, cover the fingers at the side. The base still sits on a palm. Use the same test with a different object before you decide how much of each hand to show.
+What would move if the fingers let go? In The lid, the lid would drop into place. In Packing, the bowl would stay put. The paper gives under the fingertips while the other hand bears weight on a raised knee. At the wheel, follow each forearm down to the clay. Both thumbs reach the lip without a sharp bend at either wrist.
 
 For a shoe, start at the ankle and follow the instep. Keep the toe, heel and the small space beneath the arch. Put a flat shoe on the same plane as the other supports. Let a raised heel expose the direction of the foot. Try deleting laces, trim and the second sole.
 

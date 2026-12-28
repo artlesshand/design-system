@@ -35,7 +35,7 @@ Prefer a first pass from text alone. If visual conditioning is needed, take sepa
 
 ## Inspect and repair
 
-Use an available image tool for requested artwork. If unavailable, identify the output as a brief. Review the actual drawing at 144px wide, in the target layout and at full resolution. Make targeted edits to the weakest area, then recheck the whole.
+Use an available image tool for requested artwork. If unavailable, identify the output as a brief. Review the actual drawing at 144px wide, in the target layout and at full resolution. Read the scene with the caption hidden. Identify what bears the weight and what would move if either hand let go. Trace the thumb and four fingers from each palm, accounting for every overlap. Compare hand lengths with the face at the same depth. Repeat the check independently on the final files for both papers. If the arm has to twist to make the contact, change the pose before redrawing the fingers.
 
 | Symptom | Correction |
 | --- | --- |
@@ -44,7 +44,8 @@ Use an available image tool for requested artwork. If unavailable, identify the 
 | A foot looks twisted | Sketch the thigh, knee, shin and toes under the cloth. Check the turn at the hip before changing the shoe. |
 | A tool or seat vanishes on black | Trace the connection from hand to tool or hip to floor. Restore the smallest broken edge, then check the silhouette again at phone size. |
 | Fingers read as short, equal loops | Turn the grip to reveal the back of the hand. Draw the first length of each finger before the bend. Break up the row of tips and remove closed outlines. |
-| A vessel looks weightless | Put a supporting palm under the centre of the base. Close the gap where it bears weight. A second grip at the lip controls tilt. |
+| A vessel looks weightless | Decide what supports the base. Show the contact with a palm or work surface. If the vessel sits inside a box, let the front wall hide part of it. |
+| A wrist bends sharply or fingers hook over empty air | Move the elbow, lower the work or change the viewpoint. Try the gesture yourself and check where the pads touch. |
 | A hand changes size or loses digits | Compare wrist widths and palm lengths at the same depth. Trace thumb and four fingers separately. For each hidden tip, identify the edge that covers it. Check the enlarged pair before reducing it. |
 | A working hand is missing | Shift the viewpoint or open an elbow. Check the path from each shoulder to a different part of the tool. |
 | A hand reads as a mitten or extra fingers appear | Trace each digit back to its palm. Open the thumb gap, stagger the tips and hide the far fingers behind the object. |
