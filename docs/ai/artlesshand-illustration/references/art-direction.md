@@ -72,6 +72,8 @@ For close views, choose an angle that shows the stretch from the knuckles to the
 
 For a grip, trace each visible finger back to the palm. Hide a fingertip behind the handle if it wraps out of sight. Check that the tool connects to the surface it works on. In Blue ink, the handle meets a bracket that reaches both ends of the roller. In The last stitch, the thread needs an unbroken path from the spine to the pinch. Check these contacts again on black.
 
+In Packing, follow the lower palm under the bowl. The upper thumb meets the inside of the rim and the fingers curve down the outside. In Glazing the table already takes the weight. Look for the lighter grip that stops the bowl turning. In The platter, cover the fingers at the side. The base still sits on a palm. Use the same test with a different object before you decide how much of each hand to show.
+
 For a shoe, start at the ankle and follow the instep. Keep the toe, heel and the small space beneath the arch. Put a flat shoe on the same plane as the other supports. Let a raised heel expose the direction of the foot. Try deleting laces, trim and the second sole.
 
 ## Distribute the ink

@@ -48,8 +48,8 @@
     ],
     vase: [
       "At the wheel",
-      "A seated potter cups a blue vase on a wheel.",
-      "The near fingers spread over the clay. Just the thumb of the far hand shows beside the neck.",
+      "A seated potter shapes the mouth of a blue vase while supporting its side.",
+      "The upper fingers slip inside the neck. The thumb stays outside, just below the lip. The other palm follows the widest part of the vase.",
     ],
     crates: [
       "Packing",
@@ -69,7 +69,7 @@
     exchange: [
       "The platter",
       "A man holds up a blue platter for a woman to inspect.",
-      "She leans towards the rim with her hands clasped behind her. His palms take the full weight.",
+      "One palm supports the base while the other hand steadies the rim. She holds one wrist behind her back as she leans in.",
     ],
     bowl: [
       "The blue bowl",
@@ -114,7 +114,7 @@
     hang: [
       "Hanging the print",
       "One designer tapes a blue poster in place while another checks its top edge.",
-      "The left hand holds the corner level. The other reaches for the tape. Across the sheet, the second designer checks their alignment.",
+      "The left palm holds the corner flat. The right fingertips smooth the tape while the second designer checks the top edge.",
     ],
     reading: [
       "Reading copy",
@@ -535,7 +535,7 @@
       [
         "vase",
         "Level with the wheel",
-        "The seat takes his weight. The near elbow rests just above the thigh so his forearms can reach almost horizontally towards the clay.",
+        "His lower elbow rests just above his thigh. The other arm reaches across at shoulder height so his fingers can dip inside the vase.",
         "M270 700 Q381 731 517 708 M651 521 L929 526 M520 995 H724 M819 990 H1021",
       ],
       "Look at the heights of the seat and the wheel. The small difference between them sets the angle of his back.",
@@ -547,13 +547,13 @@
         "rim",
         "Lift the lid",
         "The lower thumb rests along the handle. The fingers curve into the opening at different heights. Above them, two fingertips pinch the knob and lift the lid clear of the rim.",
-        "M732 386 a88 72 0 1 0 176 0 a88 72 0 1 0 -176 0 M505 728 Q521 819 449 866 M648 547 Q812 558 991 547",
+        "M730 386 a88 72 0 1 0 176 0 a88 72 0 1 0 -176 0 M478 668 Q480 769 442 826 M648 547 Q812 558 991 547",
       ],
       [
         "glaze",
         "Turn the brush",
-        "The far thumb hooks over the rim. The other hand holds the brush well back from its tip, leaving the last part of the stroke in view.",
-        "M566 237 L662 380 M881 389 a55 63 0 1 0 110 0 a55 63 0 1 0 -110 0",
+        "The far thumb hooks inside the rim. Look for the small gap under the bent index finger of the brush hand. It shows where the fingers meet the shaft.",
+        "M573 228 L644 376 M861 411 a57 72 0 1 0 114 0 a57 72 0 1 0 -114 0",
       ],
       "Cover the hand that holds the pot. Notice how much harder it is to judge the pressure of the other hand.",
     ],
@@ -564,13 +564,13 @@
         "exchange",
         "Two opinions",
         "He raises the platter to meet her gaze. She leans in with her hands behind her back. The broad gap above the dish lets you follow both looks.",
-        "M507 112 L711 266 L923 183",
+        "M507 112 L706 270 L923 183",
       ],
       [
         "vase",
         "Checking the neck",
-        "His head sits well above his hands. The unbroken space between his cheek and the lip makes the small turn of his eye enough.",
-        "M785 167 L975 305 M949 347 Q978 371 960 399",
+        "His gaze meets the fingers at the mouth of the vase. The strip of paper above his wrist keeps that sightline clear.",
+        "M785 167 L993 295 M946 310 Q1014 322 1069 303",
       ],
       "Cover the orange mark on the platter. Both faces should still lead you to the dish.",
     ],
@@ -598,7 +598,7 @@
         "glaze",
         "Under the brush",
         "The white opening lets the black brush tip show. The orange handle disappears into the fingers and picks up again just below them.",
-        "M569 241 L655 378 M627 372 Q790 408 943 372",
+        "M573 228 L644 376 M627 372 Q790 408 911 372",
       ],
       [
         "bowl",
@@ -614,8 +614,8 @@
       [
         "crates",
         "Between two hands",
-        "The near palm follows the underside. The other hand turns over the lip. Their different heights tell you how deep the bowl is.",
-        "M832 699 Q877 755 962 740 M1022 507 Q1148 537 1106 638",
+        "The lower fingers curve under the bowl. Above them, the thumb slips inside the rim while four fingers follow the outer wall.",
+        "M807 683 Q883 766 943 723 M1014 520 Q1092 539 1054 662",
       ],
       [
         "bowl",

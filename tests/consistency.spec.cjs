@@ -200,36 +200,64 @@ test("art direction · Letterform, keyboard focus and return from a study", asyn
   }
   await openAndReturn(pair.last());
 });
+// Top-left coordinates for 522 × 390 details at native resolution.
+// Use the same window on both papers, including the wrist and contact.
+const handDetails = {
+  vase: [[720, 165]],
+  glaze: [[482, 176]],
+  crates: [[660, 410]],
+  exchange: [
+    [286, 108],
+    [980, 256],
+  ],
+  rim: [
+    [532, 80],
+    [100, 526],
+  ],
+  hang: [[332, 0]],
+};
+
 // Show the files opened in the gallery side by side for an anatomical review.
 // Use a separate page so building the sheets cannot change the gallery state.
 async function attachEditionSheets(page, studies, info) {
   const sheet = await page.context().newPage();
   try {
-    await sheet.setContent(`<style>
+    await sheet.setContent(`<!doctype html><style>
       body { margin: 0; display: grid; grid-template-columns: repeat(2, 522px);
              width: max-content; gap: 6px; background: #aaa }
       img { display: block; width: 522px }
     </style>`);
-    for (let i = 0; i < studies.length; i += 3) {
-      const rows = studies.slice(i, i + 3);
-      await sheet.evaluate(
-        async (sources) => {
-          document.body.replaceChildren();
-          await Promise.all(
-            sources.map((src) => {
-              const img = new Image();
-              img.src = src;
-              document.body.append(img);
-              return img.decode();
-            }),
-          );
-        },
-        rows.flatMap((row) => row.sources),
-      );
-      await info.attach(rows.map((row) => row.id).join(", "), {
-        body: await sheet.locator("body").screenshot(),
-        contentType: "image/png",
-      });
+    const details = studies.flatMap(({ id, sources }) =>
+      (handDetails[id] || []).map(([x, y]) => ({ id, sources, x, y })),
+    );
+    for (const group of [studies, details]) {
+      for (let i = 0; i < group.length; i += 3) {
+        const rows = group.slice(i, i + 3);
+        await sheet.evaluate(
+          async (items) => {
+            document.body.replaceChildren();
+            await Promise.all(
+              items.map(({ src, x, y }) => {
+                const img = new Image();
+                if (x !== undefined) {
+                  img.style.cssText = `height:390px;object-fit:none;object-position:-${x}px -${y}px`;
+                }
+                img.src = src;
+                document.body.append(img);
+                return img.decode();
+              }),
+            );
+          },
+          rows.flatMap(({ sources, x, y }) =>
+            sources.map((src) => ({ src, x, y })),
+          ),
+        );
+        const label = group === details ? "Hands · " : "";
+        await info.attach(label + rows.map((row) => row.id).join(", "), {
+          body: await sheet.locator("body").screenshot(),
+          contentType: "image/png",
+        });
+      }
     }
   } finally {
     await sheet.close();

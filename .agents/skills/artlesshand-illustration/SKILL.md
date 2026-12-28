@@ -44,6 +44,8 @@ Use an available image tool for requested artwork. If unavailable, identify the 
 | A foot looks twisted | Sketch the thigh, knee, shin and toes under the cloth. Check the turn at the hip before changing the shoe. |
 | A tool or seat vanishes on black | Trace the connection from hand to tool or hip to floor. Restore the smallest broken edge, then check the silhouette again at phone size. |
 | Fingers read as short, equal loops | Turn the grip to reveal the back of the hand. Draw the first length of each finger before the bend. Break up the row of tips and remove closed outlines. |
+| A vessel looks weightless | Put a supporting palm under the centre of the base. Close the gap where it bears weight. A second grip at the lip controls tilt. |
+| A hand changes size or loses digits | Compare wrist widths and palm lengths at the same depth. Trace thumb and four fingers separately. For each hidden tip, identify the edge that covers it. Check the enlarged pair before reducing it. |
 | A working hand is missing | Shift the viewpoint or open an elbow. Check the path from each shoulder to a different part of the tool. |
 | A hand reads as a mitten or extra fingers appear | Trace each digit back to its palm. Open the thumb gap, stagger the tips and hide the far fingers behind the object. |
 | The figure looks jagged or the leg breaks up | Restore a continuous outer curve. Shorten the inside cuts and reconnect the blue. |
@@ -67,12 +69,12 @@ Choose only the row relevant to the problem. The pairs teach a decision across d
 | Locate the pressure of a palm | [The fold](references/crease.webp) | [On deck](references/wipe.webp) |
 | Trace tension through the grip | [The last stitch](references/thread.webp) | [Mooring line](references/line.webp) |
 | Place a small accent on a fitting | [Blue ink](references/ink.webp) | [Life ring](references/ring.webp) |
-| Direct two gazes | [Hanging the print](references/hang.webp) | [Overhead](references/gull.webp) |
+| Direct two gazes | [Hanging the print](references/hang.webp) and [black paper](references/hang-dark.webp) | [Overhead](references/gull.webp) |
 | Set the viewing distance | [Checking the proof](references/inspect.webp) | [From the pier](references/watch.webp) |
 | Show a working part up close | [Through the loupe](references/glass.webp) | [Under sail](references/sail.webp) |
 | Balance on a seat | [Letterform](references/letterform.webp) and [black paper](references/letterform-dark.webp) | [At the wheel](references/vase.webp) and [black paper](references/vase-dark.webp) |
 | Use a low stance | [The photographer](references/shoot.webp) and [black paper](references/shoot-dark.webp) | [Packing](references/crates.webp) and [black paper](references/crates-dark.webp) |
-| Describe a pinch | [Contact strip](references/frames.webp) | [The lid](references/rim.webp) |
-| Give each hand a job | [Proofing](references/proofs.webp) | [Glazing](references/glaze.webp) |
-| Separate the observer from the maker | [Critique](references/critique.webp) | [The platter](references/exchange.webp) |
+| Describe a pinch | [Contact strip](references/frames.webp) | [The lid](references/rim.webp) and [black paper](references/rim-dark.webp) |
+| Give each hand a job | [Proofing](references/proofs.webp) | [Glazing](references/glaze.webp) and [black paper](references/glaze-dark.webp) |
+| Separate the observer from the maker | [Critique](references/critique.webp) | [The platter](references/exchange.webp) and [black paper](references/exchange-dark.webp) |
 | Suggest depth inside an object | [Still life](references/camera.webp) | [The blue bowl](references/bowl.webp) |
