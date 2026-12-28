@@ -434,6 +434,8 @@ Use adjacent fills to make an edge. Where like colours meet, open a narrow gap o
 - **Cloth and shoes.** Start with a black top and full blue trousers. Start a fold at a bend or a pull and let it die inside the cloth. Keep the calf full, let the hem clear the ankle and land a simple black flat on a heel and a forefoot. A small cut under the arch is enough. Leave off laces, trim and heavy soles.
 - **Objects.** Identify the working edge, opening or joint. Keep its perspective consistent with the supporting plane. Check that a base touches its vessel and that anything shown being packed fits through the opening of its container. Show depth with overlap, one dark recess or a light cut. When the object recedes, lose the fittings first. Preserve the shape that tells us what it does.
 
+The smallest details worth keeping explain the action. A sliver of white beside a pupil tells us where someone looks. The gap between finger and thumb shows how tightly they pinch. The flat foot of a pot tells us where its weight lands. Check these details again after every change of pose, scale or paper.
+
 #### Editions and checks
 
 Use white paper for the first drawing. For black paper edit the approved original at the same size. Preserve the white skin, blue, accent, face, grip and all contact points. Let some black areas join the ground. Recover just the edges needed to read the head, sleeve, support or shoe with short white cuts. Toggle the pair in place to catch drift. For Fractured Light Studios use blue `#0432FF` and orange `#FF4B23`. Across a sequence keep the viewpoint, horizon and shared surfaces fixed.

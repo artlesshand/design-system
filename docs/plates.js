@@ -49,12 +49,12 @@
     vase: [
       "At the wheel",
       "A seated potter cups a low blue pot with both hands on the wheel.",
-      "The thumbs meet the lip on opposite sides. You can see the length of the near fingers and only the ends of the ones curling round the far side.",
+      "The thumbs rest on opposite sides of the lip. Follow the fingers round the pot. The nearer ones show more of their length.",
     ],
     crates: [
       "Packing",
       "A potter kneels to tuck packing paper beside a blue bowl in a crate.",
-      "She braces one hand on her knee. The fingers of the other sink into the paper beside the bowl.",
+      "Her fingers spread over the bend of the knee. On the other hand, the fingertips come together in a fold of packing paper.",
     ],
     rim: [
       "The lid",
@@ -69,7 +69,7 @@
     exchange: [
       "The platter",
       "A man points inside a blue platter on a stand as a woman leans in to look.",
-      "His fingertip reaches just past the rim. She keeps her hands in her pockets, leaving the space above the dish clear.",
+      "He points to a spot of orange glaze. Her thumb catches on the edge of her pocket as she leans in.",
     ],
     bowl: [
       "The blue bowl",
@@ -114,7 +114,7 @@
     hang: [
       "Hanging the print",
       "One designer tapes a blue poster in place while another checks its top edge.",
-      "The far corner is already taped. Four fingers press the other end flat, with a gap between her wrist and her face.",
+      "The far corner is already taped. Her fingertips smooth the tape on the left. The space between her wrist and her profile lets you follow her gaze.",
     ],
     reading: [
       "Reading copy",
@@ -318,7 +318,7 @@
         "hang",
         "Checking the top edge",
         "Her eyes follow her hand to the left corner. He looks along the top edge towards the same piece of tape.",
-        "M282 207 L449 64 L1227 136",
+        "M259 206 L449 64 L1216 134",
       ],
       [
         "inspect",
@@ -546,7 +546,7 @@
       [
         "rim",
         "Lift the lid",
-        "The thumb and index finger close around the knob. A strip of air opens between the lid and the pot.",
+        "The thumb and index finger pinch the knob. The other three fingers step back, leaving an opening above the lid.",
         "M686 308 a81 66 0 1 0 162 0 a81 66 0 1 0 -162 0 M604 468 Q773 489 944 468",
       ],
       [
@@ -563,8 +563,8 @@
       [
         "exchange",
         "A point on the rim",
-        "His index finger marks the spot they’re looking at. Her head tilts towards the same spot from the right.",
-        "M580 170 L709 447 L915 227",
+        "His finger stops just short of the orange glaze. Her gaze completes the line from the other side.",
+        "M580 172 L702 462 L914 226",
       ],
       [
         "vase",
@@ -632,14 +632,14 @@
         "crates",
         "The spaces between",
         "The small triangle inside her bent arm shows how far the elbow comes back. On the other side, a long diagonal leads to the crate.",
-        "M349 447 L450 378 L370 471 Z M622 397 L723 558 L824 649",
+        "M349 447 L450 378 L370 471 Z M622 397 L724 556 L793 638",
         "light",
       ],
       [
         "crates",
         "The places to keep",
         "The forearms stay white. One ends against the blue of her knee, the other against the black recess inside the crate.",
-        "M456 596 Q540 574 610 565 M825 647 L858 772 M825 794 H1182",
+        "M454 595 Q505 592 532 606 L566 646 M791 642 L805 705 L844 757 M825 794 H1182",
         "dark",
       ],
       "Start at the packing paper and follow her arm back to the shoulder. Where do you first lose its edge?",

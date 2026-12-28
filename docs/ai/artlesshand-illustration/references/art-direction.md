@@ -98,5 +98,6 @@ A phone layout needs a choice. Use the whole kneeling figure when posture matter
 4. Check where a line disappears into a black cuff or a white sheet. Restore just that edge.
 5. Look at both editions side by side. Check the proportions, number of fingers, accessory placement and paper gaps. Follow the supports down to the ground on black. A white sheet under a lens stays white when the background changes.
 6. Remove the warm accent mentally. If the scene stops making sense, solve the gesture first.
+7. Compare the old and new versions at the same scale. When a hand changes, check the other hand, the eyes and the supports again. At the wheel, trace each thumb into its palm. In Packing, check how the fingers fan over the knee and draw together at the paper.
 
 For an FLS sequence, use studio blue #0432FF and orange #FF4B23. Register the table and props across frames. Change who acts, where they look and which hand touches the proof. Test the stills in order before timing the crossfade.

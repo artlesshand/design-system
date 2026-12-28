@@ -33,6 +33,12 @@ Prefer a first pass from text alone. If visual conditioning is needed, take sepa
 - Let cloth hang beyond the joint. Start a white fold where fabric bunches, pull it towards the tension and stop inside the blue. Retain calf volume. Show a little ankle over a plain black shoe. Check heel, low arch and toe against the ground. Omit straps, laces, tread and stacked soles.
 - For equipment draw the part that performs the action first. Align connected edges, ellipses and hidden continuations. Check that parts actually join and that objects fit where they are meant to go. Remove any prop that adds a second, unrelated task. Reduce distant fittings to a single shape. A close view can reveal how the pieces join.
 
+## Preserve the gesture through revisions
+
+Before an edit, name the details that carry the action. In a pinch, keep the two contact pads, the open space above them and the three resting fingers. On a curved surface, check how much of each fingertip turns away. Keep the bend of the wrist, the direction of the pupil and the object’s point of support in view together.
+
+Compare the revision with the last good version at the same scale. Reject a fix that costs another detail. Check the distant hand after editing the near one, the far corner after fixing a grip, and the base of a vessel after changing its rim. A change of paper can swallow the side of a crate or a black knob. Preserve those shapes in both editions.
+
 ## Inspect and repair
 
 Use an available image tool for requested artwork. If unavailable, identify the output as a brief. Review the actual drawing at 144px wide, in the target layout and at full resolution. Read the scene with the caption hidden. Identify what bears the weight and what would move if either hand let go. Trace the thumb and four fingers from each palm, accounting for every overlap. Compare hand lengths with the face at the same depth. Repeat the check independently on the final files for both papers. If the arm has to twist to make the contact, change the pose before redrawing the fingers.

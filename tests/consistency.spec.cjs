@@ -201,17 +201,30 @@ test("art direction · Letterform, keyboard focus and return from a study", asyn
   await openAndReturn(pair.last());
 });
 // Top-left coordinates for 522 × 390 details at native resolution.
-// Use the same window on both papers, including the wrist and contact.
-const handDetails = {
-  vase: [[503, 341]],
+// Keep gaze and support visible beside the grip, in identical windows on both papers.
+const artDetails = {
+  vase: [
+    [419, 0],
+    [505, 367],
+    [288, 634],
+  ],
   glaze: [[482, 176]],
-  crates: [[403, 427]],
+  crates: [
+    [441, 0],
+    [402, 424],
+    [795, 619],
+  ],
   exchange: [
-    [233, 208],
+    [435, 18],
+    [252, 215],
     [848, 203],
+    [510, 634],
   ],
   rim: [[559, 0]],
-  hang: [[153, 0]],
+  hang: [
+    [103, 0],
+    [1009, 0],
+  ],
 };
 
 // Show the files opened in the gallery side by side for an anatomical review.
@@ -225,8 +238,12 @@ async function attachEditionSheets(page, studies, info) {
       img { display: block; width: 522px }
     </style>`);
     const details = studies.flatMap(({ id, sources }) =>
-      (handDetails[id] || []).map(([x, y]) => ({ id, sources, x, y })),
+      (artDetails[id] || []).map(([x, y]) => ({ id, sources, x, y })),
     );
+    for (const { id, x, y } of details) {
+      expect(x >= 0 && x + 522 <= 1536, id + " detail width").toBe(true);
+      expect(y >= 0 && y + 390 <= 1024, id + " detail height").toBe(true);
+    }
     for (const group of [studies, details]) {
       for (let i = 0; i < group.length; i += 3) {
         const rows = group.slice(i, i + 3);
@@ -249,7 +266,7 @@ async function attachEditionSheets(page, studies, info) {
             sources.map((src) => ({ src, x, y })),
           ),
         );
-        const label = group === details ? "Hands · " : "";
+        const label = group === details ? "Details · " : "";
         await info.attach(label + rows.map((row) => row.id).join(", "), {
           body: await sheet.locator("body").screenshot(),
           contentType: "image/png",

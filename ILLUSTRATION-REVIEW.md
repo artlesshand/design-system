@@ -33,11 +33,11 @@ Read each scene without the caption first. Trace the figure from the soles or se
 
 | Drawing | Artwork | What to look for |
 | --- | --- | --- |
-| At the wheel | Both revised | The wheel sits between his knees. Both wrists follow the forearms. The thumbs meet opposite sides of the lip and the far fingers turn out of view. |
-| Packing | Both revised | The front of the crate hides the base of the bowl. One hand tucks the paper beside it. The other rests on the raised knee. |
-| The lid | Both revised | The table supports the pot. The pads of the thumb and index finger touch opposite sides of the knob. The lid clears the rim. A crescent on the knob keeps the pinch visible on black. |
+| At the wheel | Both revised | The wheel sits between his knees. Both wrists follow the forearms. Both thumbs meet the lip. Trace the four fingers below each thumb around the curve of the pot. |
+| Packing | Both revised | The front of the crate hides the base of the bowl. One hand presses the paper beside it. The other spreads over the raised knee. Check the narrow white end of the crate on black. |
+| The lid | Both revised | The table supports the pot. The pads of the thumb and index finger touch opposite sides of the knob. The lid clears the rim. A crescent picks out the black knob. The other three fingers step away from the grip. |
 | Glazing | Both revised | The index bends over the brush shaft. The far thumb hooks inside the rim and four fingers spread over the outside. |
-| The platter | Both revised | The stand supports the platter. Both people look towards the pointing finger. The other hands settle into pockets. |
+| The platter | Both revised | The stand supports the platter. The fingertip and both gazes meet at the orange glaze. The thumbs resting on pocket edges show where the free hands go. |
 | The blue bowl | Kept | The bowl wall meets the foot and the dark inner crescent follows the rim. |
 
 ## Harbour
