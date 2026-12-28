@@ -13,7 +13,7 @@ Choose the view according to the question.
 | Who is carrying the weight? | The photographer | Front foot, back knee, elbow against the raised leg |
 | What is the designer looking at? | Letterform | Brow, pencil point and the edge of the letter |
 | How is the object held? | Contact strip | Thumbs in front of the film, fingertips behind it |
-| Which sheet is moving? | Proofing | A flat hand and a pinch at opposite corners |
+| Which sheet is moving? | Proofing | One palm on the first sheet, fingertips at the edge of the last |
 | Who is responding? | Critique | One open hand and one folded arm |
 | Which material catches the light? | Still life | Lens crescent, ring break, dotted grip |
 
@@ -23,7 +23,7 @@ Choose the view according to the question.
 | --- | --- | --- |
 | Which foot is pushing off? | Paper delivery | Lifted back heel and flat front shoe |
 | What steadies the brush? | The first coat | Both soles on the floor, lower hand on the board, bent elbow |
-| Where does the pressure go? | Blue ink | Thumb along the handle, bracket attached at both ends |
+| Where does the pressure go? | Blue ink | Four fingers across the handle, bracket attached to both ends of the roller |
 | Which fingers apply pressure? | The fold | Flat left hand, two right fingertips at the edge of the flap |
 | Is the thread taut? | The last stitch | Straight run from the last hole to the pinch |
 | Where is the printer looking? | Checking the proof | Level chin, open space between face and sheet, raised forearm |
@@ -42,8 +42,8 @@ Use the pair to identify the part you can carry forward. Close both images, desc
 | The fold | On deck | The fingertips set a sharp crease. A wider palm spreads pressure across cloth. |
 | The last stitch | Mooring line | Turn from the palm to the back of the hand. Follow the rope behind the long fingers and out the other side. |
 | Blue ink | Life ring | The roller gives way to a ring. Find the small fitting that interrupts each broad shape. |
-| Hanging the print | Overhead | The workers can follow a moving bird with their eyes alone. The gap between them opens up. |
-| Checking the proof | From the pier | A look crosses open water instead of the length of a forearm. |
+| Hanging the print | Overhead | The pointing finger leads to the bird. Both chins lift to follow its flight. |
+| Checking the proof | From the pier | The man turns his head towards the boat while both hands stay on the rail. |
 | Through the loupe | Under sail | The close view reveals the edge of the sail where the distant view needed only a triangle. |
 | Reading copy | The fender | One shoe now hangs free. The heel needs light where it crosses the jetty. |
 
@@ -92,9 +92,9 @@ A phone layout needs a choice. Use the whole kneeling figure when posture matter
 
 1. At 144px, name the action without reading the caption.
 2. Follow the gaze. Does it reach the intended object?
-3. Count the points of contact. Can the pose bear weight?
+3. Count the points of contact. Can the pose bear weight? Trace both arms through the sleeves, then follow each knee down to the toes.
 4. Check where a line disappears into a black cuff or a white sheet. Restore just that edge.
-5. Look at both editions side by side. Check the proportions, number of fingers, accessory placement and paper gaps.
+5. Look at both editions side by side. Check the proportions, number of fingers, accessory placement and paper gaps. Follow the supports down to the ground on black. A white sheet under a lens stays white when the background changes.
 6. Remove the warm accent mentally. If the scene stops making sense, solve the gesture first.
 
 For an FLS sequence, use studio blue #0432FF and orange #FF4B23. Register the table and props across frames. Change who acts, where they look and which hand touches the proof. Test the stills in order before timing the crossfade.

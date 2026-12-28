@@ -9,12 +9,12 @@
     helm: [
       "At the helm",
       "A pilot stands with his feet apart and grips two spokes of a ship’s wheel.",
-      "The upper hand is close to his face. The lower one reaches almost the full width of the wheel. His stance allows for both.",
+      "One hand closes over the top spoke. His other forearm crosses the wheel just above the hub, leaving the centre in view.",
     ],
     buoy: [
       "The fender",
-      "A woman sits on the jetty and ties a rope to a blue boat fender.",
-      "One sole rests beside her on the jetty. The other shoe projects past its edge, leaving the heel against black.",
+      "A woman seated on the jetty lifts a blue fender by its rope and steadies it with her other hand.",
+      "One hand holds the rope taut. The other steadies the fender. Her raised foot braces against the jetty as she leans forward.",
     ],
     wipe: [
       "On deck",
@@ -38,8 +38,8 @@
     ],
     watch: [
       "From the pier",
-      "A man rests one hand on a railing and watches a sailboat.",
-      "The railing ends at his hand. The next horizontal mark is the water beneath the hull.",
+      "A man rests both hands on a railing and turns to watch a sailboat.",
+      "His fingers curl over the rail on either side of his hips. Beyond his right hand, the next horizontal mark is the water beneath the hull.",
     ],
     sail: [
       "Under sail",
@@ -89,7 +89,7 @@
     ink: [
       "Blue ink",
       "A hand grips an orange handle as a roller lays down blue ink.",
-      "Follow the thumb up the orange handle. The black frame divides the pressure between the two ends of the cylinder.",
+      "Four fingers cross the handle. The thumb closes behind it. The black frame carries the pressure to both ends of the roller.",
     ],
     crease: [
       "The fold",
@@ -144,7 +144,7 @@
     proofs: [
       "Proofing",
       "A designer aligns letter proofs on a table.",
-      "One palm keeps the paper flat. The other hand lifts a corner. The lifted corner tells us which sheet is moving.",
+      "One palm pins the first sheet to the table. Two fingertips touch the edge of the last sheet to bring the letters into line.",
     ],
     critique: [
       "Critique",
@@ -284,7 +284,7 @@
         "carry",
         "Pushing off",
         "The back toe still touches the ground as the front foot lands. Her free arm swings back to balance the roll.",
-        "M482 915 Q543 1004 587 1004 H665 M775 1006 H986",
+        "M506 920 Q562 991 637 985 M801 989 H959",
       ],
       [
         "easel",
@@ -334,8 +334,8 @@
       [
         "ink",
         "Inside the grip",
-        "A narrow strip of orange shows between the thumb and the knuckles. Keep the wrist in line with the middle of the roller.",
-        "M697 446 V636 M831 449 V573 M655 422 H886",
+        "The handle shows above and below the fist. Cover the hand and you can still trace a straight path to the middle of the roller.",
+        "M766 424 V827 M706 570 L809 633 M693 625 L794 686",
       ],
       [
         "thread",
@@ -388,7 +388,7 @@
         "carry",
         "The trailing leg",
         "A long diagonal fold follows the back calf. The cut on the front leg runs almost vertically down to the planted foot.",
-        "M565 843 L682 707 M836 717 L838 915 M537 900 L624 943",
+        "M586 853 L702 708 M773 620 L807 925 M539 876 L619 923",
       ],
       [
         "reading",
@@ -446,8 +446,8 @@
       [
         "watch",
         "Across the water",
-        "His face turns away from us. The handrail stops at his fingers so the eye can travel across open paper to the sail.",
-        "M462 87 L1267 175 M620 508 L1150 421",
+        "His feet face the rail. His head turns towards the boat. The gap between his hand and the sail gives us a sense of the distance.",
+        "M414 85 L1267 175 M620 508 L1150 421",
       ],
       "Hide the gull or the boat. Where would you put it back?",
     ],
@@ -464,7 +464,7 @@
         "buoy",
         "A hanging foot",
         "The long fold runs down the shin and stops short of the hem. The shoe hangs past the jetty. I pick out the heel where the two blacks meet.",
-        "M662 620 L505 847 M456 867 L626 929 M412 989 Q517 985 492 936",
+        "M669 593 L618 850 M582 878 L687 880 M598 918 Q574 969 622 966 L721 966",
       ],
       "Follow the white cut down the calf. Leave a band of blue before the cuff so the cloth feels whole.",
     ],
@@ -515,11 +515,11 @@
       [
         "helm",
         "Broken arcs",
-        "On black, I keep a glint along the rim and the ends of a few spokes. The white hand and the orange mark tell you how the wheel is turned.",
-        "M824 176 L834 233 M942 298 Q987 330 1004 380 M1008 458 Q988 527 934 554",
+        "Short arcs pick out the rim on black. The spokes taper towards the gaps in the rim, leaving the hands easy to find.",
+        "M824 176 L834 233 M942 298 Q981 340 991 383 M981 472 Q967 519 930 551",
         "dark",
       ],
-      "Switch on Thumbnails. The white hub should still sit between the two hands and above the stand.",
+      "Switch on Thumbnails. Look for the white centre of the hub just below the forearm.",
     ],
   };
   const pottery = {
@@ -530,7 +530,7 @@
         "crates",
         "Down to the floor",
         "The crate is low enough for her to rest one knee on the floor. Her other foot comes forward, just short of the box. There’s room between the two supports for her weight to shift.",
-        "M155 994 H435 M487 999 H699 M729 993 H1205",
+        "M180 991 H426 M482 998 H687 M707 995 H1189",
       ],
       [
         "vase",
@@ -564,7 +564,7 @@
         "exchange",
         "Two opinions",
         "He raises the platter to meet her gaze. She leans in with her hands behind her back. The broad gap above the dish lets you follow both looks.",
-        "M566 137 L746 325 L951 188",
+        "M507 112 L711 266 L923 183",
       ],
       [
         "vase",
@@ -587,7 +587,7 @@
         "crates",
         "Under the knee",
         "The fabric bunches into short folds above the foot tucked behind her. I give that shoe a steep angle and leave the front one flat.",
-        "M404 940 L301 865 L410 918 M67 980 L161 856 M494 1000 H685",
+        "M406 943 L318 875 L427 897 M89 977 L184 861 M490 997 H685",
       ],
       "Compare the two heels in the kneeling pose. The raised one tells you which way the hidden ankle bends.",
     ],
@@ -615,7 +615,7 @@
         "crates",
         "Between two hands",
         "The near palm follows the underside. The other hand turns over the lip. Their different heights tell you how deep the bowl is.",
-        "M859 701 Q899 750 981 748 M1085 565 Q1195 603 1132 664",
+        "M832 699 Q877 755 962 740 M1022 507 Q1148 537 1106 638",
       ],
       [
         "bowl",
@@ -632,14 +632,14 @@
         "crates",
         "The spaces between",
         "A triangle of paper separates the sleeves. A second opening sits between the elbow and the waist. Together they show how far she bends forward.",
-        "M632 385 L686 501 L765 477 Z M463 511 L550 456 L587 521 Z",
+        "M632 393 L665 505 L748 481 Z M445 570 L547 469 L592 543 Z",
         "light",
       ],
       [
         "crates",
         "The places to keep",
         "I keep the curve of the shoulder, a glint at the elbow and the light forearms. The top of the crate still passes just below the bowl.",
-        "M319 431 Q376 291 494 245 M642 472 Q689 480 685 506 M741 773 H1195",
+        "M327 473 Q362 377 494 251 M579 480 Q582 545 637 559 M719 780 H1181",
         "dark",
       ],
       "Follow the lower forearm back from the bowl. The cut at the elbow should help you find the shoulder.",

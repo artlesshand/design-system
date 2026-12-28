@@ -41,13 +41,15 @@ Use an available image tool for requested artwork. If unavailable, identify the 
 | --- | --- |
 | The caption has to explain the action | Open space around the working edge. Separate an elbow or a tool from the torso. |
 | A person floats | Follow the load down to the seat, sole or knee. Extend the support to meet it. |
+| A foot looks twisted | Sketch the thigh, knee, shin and toes under the cloth. Check the turn at the hip before changing the shoe. |
+| A tool or seat vanishes on black | Trace the connection from hand to tool or hip to floor. Restore the smallest broken edge, then check the silhouette again at phone size. |
 | Fingers read as short, equal loops | Turn the grip to reveal the back of the hand. Draw the first length of each finger before the bend. Break up the row of tips and remove closed outlines. |
 | A working hand is missing | Shift the viewpoint or open an elbow. Check the path from each shoulder to a different part of the tool. |
 | A hand reads as a mitten or extra fingers appear | Trace each digit back to its palm. Open the thumb gap, stagger the tips and hide the far fingers behind the object. |
 | The figure looks jagged or the leg breaks up | Restore a continuous outer curve. Shorten the inside cuts and reconnect the blue. |
 | The result resembles a sample with a new prop | Recompose from the other viewpoint. Compare outlines at thumbnail size before detailing it. |
 
-For a dark edition, edit the finished light drawing. Hold dimensions, pose, eyes, grips, feet and object positions fixed. Change the exterior ground to black. Preserve white skin, paper, blue and the accent. Recover selected black edges at the crown, cuff, heel or tool with short white glints. Allow the rest to disappear. Toggle editions at the same size and correct drift. Never invert the image.
+For a dark edition, edit the finished light drawing. Hold dimensions, pose, eyes, grips, feet and object positions fixed. Change the exterior ground to black. Preserve white skin, paper, blue and the accent. Recover selected black edges at the crown, cuff, heel or tool with short white glints. At 144px, check the thinnest glint that carries weight or explains a grip. If it disappears, widen its middle and keep its ends tapered. Toggle editions at the same size and correct drift. Never invert the image.
 
 For FLS substitute #0432FF and #FF4B23. In a sequence lock the viewpoint and shared surfaces. Check hand positions and gaze in each frame.
 

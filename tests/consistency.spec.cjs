@@ -200,16 +200,52 @@ test("art direction · Letterform, keyboard focus and return from a study", asyn
   }
   await openAndReturn(pair.last());
 });
+// Show the files opened in the gallery side by side for an anatomical review.
+// Use a separate page so building the sheets cannot change the gallery state.
+async function attachEditionSheets(page, studies, info) {
+  const sheet = await page.context().newPage();
+  try {
+    await sheet.setContent(`<style>
+      body { margin: 0; display: grid; grid-template-columns: repeat(2, 522px);
+             width: max-content; gap: 6px; background: #aaa }
+      img { display: block; width: 522px }
+    </style>`);
+    for (let i = 0; i < studies.length; i += 3) {
+      const rows = studies.slice(i, i + 3);
+      await sheet.evaluate(
+        async (sources) => {
+          document.body.replaceChildren();
+          await Promise.all(
+            sources.map((src) => {
+              const img = new Image();
+              img.src = src;
+              document.body.append(img);
+              return img.decode();
+            }),
+          );
+        },
+        rows.flatMap((row) => row.sources),
+      );
+      await info.attach(rows.map((row) => row.id).join(", "), {
+        body: await sheet.locator("body").screenshot(),
+        contentType: "image/png",
+      });
+    }
+  } finally {
+    await sheet.close();
+  }
+}
+
 for (const [settings, expected] of [
   [["print", "studio"], Object.keys(manifest.illustrationPairs)],
   [["harbour", "pottery"], Object.values(manifest.illustrationPairs)],
 ]) {
   test(
     "art direction · compare both editions in " + settings.join(" and "),
-    async ({ page, hasTouch }) => {
+    async ({ page, hasTouch }, info) => {
       await page.goto("/guide.html#illustrations");
       const dialog = page.locator("#lightbox");
-      const visited = new Set();
+      const visited = new Map();
       const activate = (button) => (hasTouch ? button.tap() : button.click());
       async function checkEditions(button) {
         const src = await button.locator("img").getAttribute("src");
@@ -218,7 +254,8 @@ for (const [settings, expected] of [
           .pop()
           .replace(/(-dark)?\.webp$/, "");
         if (visited.has(id)) return;
-        visited.add(id);
+        const sources = [];
+        visited.set(id, sources);
         await activate(button);
         await expect(dialog).toBeVisible();
         await expect(dialog.locator("img")).toHaveAttribute("src", src);
@@ -230,7 +267,16 @@ for (const [settings, expected] of [
             "src",
             "assets/" + manifest.illustrations[id][mode].split("/").pop(),
           );
-          await image.evaluate((img) => img.decode());
+          await expect(image).toHaveAttribute("alt", /\S/);
+          const { url, size } = await image.evaluate(async (img) => {
+            await img.decode();
+            return {
+              url: img.currentSrc,
+              size: [img.naturalWidth, img.naturalHeight],
+            };
+          });
+          expect(size, id + " on " + mode).toEqual([1536, 1024]);
+          sources.push(url);
         }
         await activate(dialog.locator("#close"));
         await expect(dialog).toBeHidden();
@@ -245,7 +291,14 @@ for (const [settings, expected] of [
             await checkEditions(button);
         }
       }
-      expect([...visited].sort()).toEqual(expected.sort());
+      expect([...visited.keys()].sort()).toEqual([...expected].sort());
+      if (info.project.name === "chromium-desktop-light") {
+        await attachEditionSheets(
+          page,
+          expected.map((id) => ({ id, sources: visited.get(id) })),
+          info,
+        );
+      }
     },
   );
 }
