@@ -38,6 +38,7 @@ Prefer a first pass from text alone. If visual conditioning is needed, take sepa
 Start with the object. Place the working pads first, then draw back through the knuckles to the wrist. Decide where the load goes.
 
 - **Pinch.** Set the pads on opposite sides, just below the widest part of a knob. Let the index bend twice. Fold the unused fingers in a loose group behind it. Keep the opening between thumb and index.
+- **Lift.** Find the ledge that stops the object slipping. Show the underside resting on the finger. If a finger passes through a loop, the near side of the loop covers the finger and the finger covers the far side. If both sides cover it, the hand is behind the loop.
 - **Tool.** Draw the shaft straight through the hand before hiding it. Rest a brush on the side of the middle finger. Curve the index over it and bring the thumb in from the other side. Check that the exposed ends still line up.
 - **Brace.** Place the heel of the palm, then follow the surface with the fingers. Stagger the knuckles along a shallow arc. The little finger turns away earlier than the middle one. In a two-handed action, show where the opposing pressure lands.
 
@@ -47,7 +48,7 @@ In silhouette, each loaded finger should change direction at the joint and flatt
 
 Before an edit, name the details that carry the action. In a pinch, keep the two contact pads, the open space above them and the three resting fingers. On a curved surface, check how much of each fingertip turns away. Keep the bend of the wrist, the direction of the pupil and the object’s point of support in view together.
 
-Compare the revision with the last good version at the same scale. Reject a fix that costs another detail. Check the distant hand after editing the near one, the far corner after fixing a grip, and the base of a vessel after changing its rim. A change of paper can swallow the side of a crate or a black knob. Preserve those shapes in both editions.
+Compare the revision with the last good version at the same scale. Reject a fix that costs another detail. Check the distant hand after editing the near one, the far corner after fixing a grip, and the base of a vessel after changing its rim. A change of paper can swallow the side of a crate or a black brush tip. Preserve those shapes in both editions.
 
 ## Inspect and repair
 
@@ -89,9 +90,9 @@ Choose only the row relevant to the problem. The pairs teach a decision across d
 | Direct two gazes | [Hanging the print](references/hang.webp) and [black paper](references/hang-dark.webp) | [Overhead](references/gull.webp) |
 | Set the viewing distance | [Checking the proof](references/inspect.webp) | [From the pier](references/watch.webp) |
 | Show a working part up close | [Through the loupe](references/glass.webp) | [Under sail](references/sail.webp) |
-| Balance on a seat | [Letterform](references/letterform.webp) and [black paper](references/letterform-dark.webp) | [At the wheel](references/vase.webp) and [black paper](references/vase-dark.webp) |
+| Brace a working arm | [Letterform](references/letterform.webp) and [black paper](references/letterform-dark.webp) | [At the wheel](references/vase.webp) and [black paper](references/vase-dark.webp) |
 | Use a low stance | [The photographer](references/shoot.webp) and [black paper](references/shoot-dark.webp) | [Packing](references/crates.webp) and [black paper](references/crates-dark.webp) |
-| Describe a pinch | [Contact strip](references/frames.webp) | [The lid](references/rim.webp) and [black paper](references/rim-dark.webp) |
+| Show where the fingers take the load | [Contact strip](references/frames.webp) | [The lid](references/rim.webp) and [black paper](references/rim-dark.webp) |
 | Give each hand a job | [Proofing](references/proofs.webp) | [Glazing](references/glaze.webp) and [black paper](references/glaze-dark.webp) |
 | Separate the observer from the maker | [Critique](references/critique.webp) | [The platter](references/exchange.webp) and [black paper](references/exchange-dark.webp) |
 | Suggest depth inside an object | [Still life](references/camera.webp) | [The blue bowl](references/bowl.webp) |

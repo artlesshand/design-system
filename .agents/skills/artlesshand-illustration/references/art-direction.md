@@ -51,8 +51,8 @@ Use the pair to identify the part you can carry forward. Close both images, desc
 | --- | --- | --- |
 | Letterform | At the wheel | The potter leans into two hands at work. The designer rests her head on one. |
 | The photographer | Packing | A low stance brings the eye up to a camera or the hands down to a crate. |
-| Contact strip | The lid | Two pinches hold a strip of film taut. One pinch lifts the lid. |
-| Proofing | Glazing | The steady hand curls over a bowl instead of pressing flat on a page. |
+| Contact strip | The lid | Two pinches hold a strip of film taut. A thumb under the knob takes the weight of the lid. |
+| Proofing | Glazing | One palm holds a page still. The other takes the painter’s weight on the table. |
 | Critique | The platter | The pointing finger and both gazes meet just inside the dish. |
 | Still life | The blue bowl | On the lens, a white crescent catches the light. Inside the bowl, a black crescent follows the lip. |
 
@@ -72,7 +72,7 @@ For close views, choose an angle that shows the stretch from the knuckles to the
 
 For a grip, trace each visible finger back to the palm. Hide a fingertip behind the handle if it wraps out of sight. Check that the tool connects to the surface it works on. In Blue ink, the handle meets a bracket that reaches both ends of the roller. In The last stitch, the thread needs an unbroken path from the spine to the pinch. Check these contacts again on black.
 
-What would move if the fingers let go? In The lid, the lid would drop into place. In Packing, the bowl would stay put. The paper gives under the fingertips while the other hand bears weight on a raised knee. At the wheel, the clay sits between the two hands. The rim cuts across the fingers inside. The hand outside bends around the curve of the pot.
+What would move if the fingers let go? Take the thumb away from the knob and the lid drops into place. In Packing, the bowl would stay put. The paper gives under the fingertips while the other hand bears weight on a raised knee. At the wheel, the clay sits between the two hands. The rim hides the fingertips inside. Outside, two fingers press the clay and two fold back under the palm.
 
 For a shoe, start at the ankle and follow the instep. Keep the toe, heel and the small space beneath the arch. Put a flat shoe on the same plane as the other supports. Let a raised heel expose the direction of the foot. Try deleting laces, trim and the second sole.
 

@@ -33,10 +33,10 @@ Read each scene without the caption first. Trace the figure from the soles or se
 
 | Drawing | Artwork | What to look for |
 | --- | --- | --- |
-| At the wheel | Both revised | The nearer hand braces the outer wall. The fingers of the other hand disappear behind the rim. Trace the pressure through the clay from one hand to the other. |
+| At the wheel | Both revised | The elbow meets the knee. Two fingers press the outer wall while two turn back. The thumbs meet above the rim. Check that the white lip passes in front of the far fingers. |
 | Packing | Both revised | The front of the crate hides the base of the bowl. One hand presses the paper beside it. The other spreads over the raised knee. Check the narrow white end of the crate on black. |
-| The lid | Both revised | The table supports the pot. The pads of the thumb and index finger touch opposite sides of the knob. The lid clears the rim. A crescent picks out the black knob. The remaining fingers fold behind the index, with each knuckle a little further back. |
-| Glazing | Both revised | Trace the orange shaft through the bent fingers to the brush tip. The other wrist follows the forearm to the rim, where the fingers turn down the outside. |
+| The lid | Both revised | The table supports the pot. Follow the thumb under the flared knob and the index finger over it. Trace the other fingers where they fold behind the thumb. The lid clears the rim. |
+| Glazing | Both revised | Follow the orange shaft through the grip. Check where the black bristles bend into the stroke. Trace the other wrist to the table and the five points of contact against black. |
 | The platter | Both revised | The stand supports the platter. The fingertip and both gazes meet at the orange glaze. The thumbs resting on pocket edges show where the free hands go. |
 | The blue bowl | Kept | The bowl wall meets the foot and the dark inner crescent follows the rim. |
 

@@ -204,11 +204,15 @@ test("art direction · Letterform, keyboard focus and return from a study", asyn
 // Keep gaze and support visible beside the grip, in identical windows on both papers.
 const artDetails = {
   vase: [
-    [419, 0],
-    [594, 337],
-    [259, 634],
+    [399, 109],
+    [478, 513],
+    [0, 614],
   ],
-  glaze: [[455, 158]],
+  glaze: [
+    [421, 44],
+    [250, 425],
+    [1008, 634],
+  ],
   crates: [
     [441, 0],
     [402, 424],
@@ -220,7 +224,7 @@ const artDetails = {
     [848, 203],
     [510, 634],
   ],
-  rim: [[559, 0]],
+  rim: [[610, 46]],
   hang: [
     [103, 0],
     [1009, 0],
