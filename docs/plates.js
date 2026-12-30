@@ -1,769 +1,121 @@
 (() => {
-  // Locations use the native 1536 × 1024 artboard, independent of display size.
-  const drawings = {
-    quay: [
-      "The step",
-      "A woman steps up onto the quay with a toolbox in her trailing hand.",
-      "The front shoe meets the step while the toolbox still hangs over the lower ground. Her free hand reaches ahead.",
-    ],
-    helm: [
-      "At the helm",
-      "A pilot stands with his feet apart and grips two spokes of a ship’s wheel.",
-      "One hand closes over the top spoke. His other forearm crosses the wheel just above the hub, leaving the centre in view.",
-    ],
-    buoy: [
-      "The fender",
-      "A woman seated on the jetty lifts a blue fender by its rope and steadies it with her other hand.",
-      "One hand holds the rope taut. The other steadies the fender. Her raised foot braces against the jetty as she leans forward.",
-    ],
-    wipe: [
-      "On deck",
-      "A hand presses a white cloth against a blue deck.",
-      "The cuts between the fingers taper into the palm. The wide end of the cloth shows where the hand is moving.",
-    ],
-    line: [
-      "Mooring line",
-      "A hand pulls an orange rope around a black bollard.",
-      "The rope disappears behind the fingers. The straight stretch of orange on either side makes the pull visible.",
-    ],
-    ring: [
-      "Life ring",
-      "A blue and white life ring leans against a mooring post.",
-      "The blue bands turn around the ring. A single orange fitting catches the black cord where it crosses the post.",
-    ],
-    gull: [
-      "Overhead",
-      "A man points at a gull as a woman follows its flight.",
-      "The two faces turn up at different angles. The open space between them gives the bird room to pass.",
-    ],
-    watch: [
-      "From the pier",
-      "A man rests both hands on a railing and turns to watch a sailboat.",
-      "His fingers curl over the rail on either side of his hips. Beyond his right hand, the next horizontal mark is the water beneath the hull.",
-    ],
-    sail: [
-      "Under sail",
-      "A small boat with a blue mainsail and an orange pennant cuts across the water.",
-      "The mast separates the sails. A long sliver of white runs back from the bow, following the tilt of the hull.",
-    ],
-    vase: [
-      "At the wheel",
-      "A potter leans over a wide blue bowl, shaping the rim between his hands.",
-      "Two fingers follow the outside of the bowl. The other two curl back towards the palm. A white sliver of rim passes between the hands.",
-    ],
-    crates: [
-      "Packing",
-      "A potter kneels to tuck packing paper beside a blue bowl in a crate.",
-      "Her fingers spread over the bend of the knee. On the other hand, the fingertips come together in a fold of packing paper.",
-    ],
-    rim: [
-      "The lid",
-      "A hand lifts the lid of a blue teapot resting on a table.",
-      "A narrow gap separates the two blue shapes. Close it and the lid is back on the pot.",
-    ],
-    glaze: [
-      "Glazing",
-      "A potter braces one hand on the table as she paints a blue curve inside a bowl.",
-      "The bristles bend where they meet the bowl. Follow that bend into the blue stroke, all the way to its fine point.",
-    ],
-    exchange: [
-      "The platter",
-      "A man points inside a blue platter on a stand as a woman leans in to look.",
-      "He points to a spot of orange glaze. Her thumb catches on the edge of her pocket as she leans in.",
-    ],
-    bowl: [
-      "The blue bowl",
-      "An empty blue bowl seen from above has a white interior and a narrow reflection on its side.",
-      "The dark crescent follows the rim. The white cut runs down the outside, turning with the wall of the bowl.",
-    ],
-    carry: [
-      "Paper delivery",
-      "A woman walks with a roll of paper in the crook of her arm.",
-      "The forearm takes the weight of the roll. The thumb rests on top while the fingers curl underneath.",
-    ],
-    easel: [
-      "The first coat",
-      "A designer steadies a board on an easel and paints a blue rectangle.",
-      "The lower hand wraps around the edge of the board. The upper hand holds the brush close to the bristles.",
-    ],
-    ink: [
-      "Blue ink",
-      "A hand grips an orange handle as a roller lays down blue ink.",
-      "Four fingers cross the handle. The thumb closes behind it. The black frame carries the pressure to both ends of the roller.",
-    ],
-    crease: [
-      "The fold",
-      "Two hands press down the flap of a blue envelope.",
-      "The fingers of the left hand spread across the sheet. Two fingertips on the right meet at the edge of the flap.",
-    ],
-    thread: [
-      "The last stitch",
-      "A bookbinder draws orange thread through the spine of a blue book.",
-      "The stitches follow the spine until the thread turns towards the fingertips. A slack curve here would change the action.",
-    ],
-    inspect: [
-      "Checking the proof",
-      "A printmaker holds a blue proof at arm’s length. A black loupe sits on the table.",
-      "The sheet bows above and below her thumb. The straight edge of the table makes the bend in the paper easier to see.",
-    ],
-    glass: [
-      "Through the loupe",
-      "A printer’s loupe magnifies blue dots on a proof.",
-      "The blue dots grow in the lens. A white reflection crosses the glass and a second one breaks where the barrel flares.",
-    ],
-    hang: [
-      "Hanging the print",
-      "One designer tapes a blue poster in place while another checks its top edge.",
-      "The far corner is already taped. Her fingertips smooth the tape on the left. The space between her wrist and her profile lets you follow her gaze.",
-    ],
-    reading: [
-      "Reading copy",
-      "A woman sits on a bench with a blue booklet open in her hands.",
-      "Her elbow rests on the nearer knee. The two shoes sit flat, one a little ahead of the other.",
-    ],
-    shoot: [
-      "The photographer",
-      "A kneeling photographer rests one finger on the shutter and cups the lens with his other hand.",
-      "The raised knee supports his left elbow. Follow that arm up to the lens, then find his right index finger on the shutter.",
-    ],
-    frames: [
-      "Contact strip",
-      "Two hands hold a strip of three blue and white exposures.",
-      "The strip bows between the thumbs. The repeating holes hold the frames together as the staircase shifts from one exposure to the next.",
-    ],
-    camera: [
-      "Still life",
-      "A rangefinder camera, a blue strap and one roll of film.",
-      "Follow the strap from the left lug to the right. The strap disappears behind the canister, placing the film closer to us.",
-    ],
-    letterform: [
-      "Letterform",
-      "A seated designer draws a lowercase a.",
-      "The pencil meets the edge of the blue stroke. The white triangle between the forearms keeps both gestures legible.",
-    ],
-    proofs: [
-      "Proofing",
-      "A designer aligns letter proofs on a table.",
-      "One palm pins the first sheet to the table. Two fingertips touch the edge of the last sheet to bring the letters into line.",
-    ],
-    critique: [
-      "Critique",
-      "Two designers discuss a poster.",
-      "One figure extends her hand. The other folds his arms. Leave enough space beside the poster for both gestures to read.",
-    ],
-  };
-  const studio = {
-    Weight: [
-      "Foot, knee and seat",
-      "Start at the floor. Check which foot is carrying weight before drawing the trouser folds.",
-      [
-        "shoot",
-        "Three points on the floor",
-        "The front foot lies flat. The back knee takes the weight and the rear toe turns under. The elbow sits on the high knee, so the camera feels steady.",
-        "M300 1000 H549 M700 1004 H1065 M1178 1001 H1240 M688 512 Q723 565 777 516",
-      ],
-      [
-        "letterform",
-        "Sitting with crossed legs",
-        "The seat takes most of her weight. One shoe reaches the floor while the other hangs back. The open space beneath the crossed leg keeps the two feet separate.",
-        "M1106 673 H1373 M301 1008 H575 M818 956 H1003",
-      ],
-      "Cover the stool or the photographer’s front foot. If the figure starts to float, that support belongs in the composition.",
-    ],
-    Hands: [
-      "The grip",
-      "Place the thumb and index finger against the paper. Group the fingers that curl behind it.",
-      [
-        "frames",
-        "Pinch the edge",
-        "The thumbs cover the film and the index fingers disappear behind it. A sliver of black between the folded fingers gives them depth. An uninterrupted outline around every joint would compete with the photographs.",
-        "M249 390 a76 76 0 1 0 152 0 a76 76 0 1 0 -152 0 M1115 390 a76 76 0 1 0 152 0 a76 76 0 1 0 -152 0",
-      ],
-      [
-        "proofs",
-        "Pin one sheet, move another",
-        "The near palm spreads flat on the black letter. On the far sheet, only the tips meet the edge. Straightening both wrists would turn a small adjustment into a push.",
-        "M587 541 a90 60 0 1 0 180 0 a90 60 0 1 0 -180 0 M951 431 a64 64 0 1 0 128 0 a64 64 0 1 0 -128 0",
-      ],
-      "At thumbnail size, check which side of the object the thumb is on. If it looks glued to the surface, restore the overlap before drawing a nail.",
-    ],
-    Gaze: [
-      "The line of sight",
-      "Draw a line from the brow to the object. If it misses, adjust the head before adding detail to the eye.",
-      [
-        "critique",
-        "Looking at the poster",
-        "She looks across the top of the sheet. He looks down at the blue shape. Her open hand brings us back to the same spot. The empty band above the poster leaves room for that exchange.",
-        "M553 141 L855 119 M869 142 L737 256 M640 301 L719 270",
-      ],
-      [
-        "letterform",
-        "Following the pencil",
-        "The lowered brow and the angle of the pencil meet on the letter. One dark mass of hair frames the white cheek. The face needs very few marks once that angle is right.",
-        "M868 153 L584 351 L787 268",
-      ],
-      "Cover the eyes. The tilt of the head and the direction of the hand should still tell you what matters.",
-    ],
-    "Cloth & shoes": [
-      "The knee and the crease",
-      "The contour follows the curve of the knee. Inside it, a long triangle marks the fold.",
-      [
-        "letterform",
-        "Hanging fabric",
-        "A long white wedge opens below the knee. It stops at the hem, leaving the ankle clean. The black heel and toe are joined by one rising arch. A buckle or a second sole would pull attention away from the hand.",
-        "M854 522 L797 778 M309 946 Q417 946 486 871 M323 987 Q422 992 519 939",
-      ],
-      [
-        "shoot",
-        "Compressed fabric",
-        "The front knee is round on the outside. The white slits fan sharply down the thigh. At the back foot, a small triangle of exposed ankle separates the black shoe from the blue cuff.",
-        "M515 531 Q542 458 626 488 M594 513 L735 671 M1067 867 L1090 944 L1180 952",
-      ],
-      "Trace the outside edge with one finger. Let it bend around the knee. Keep the hard zigzags for the creases.",
-    ],
-    Colour: [
-      "The clip and the film label",
-      "In both drawings the only orange belongs to a small object you could pick up.",
-      [
-        "proofs",
-        "The paper clip",
-        "The blue moves from the bent shoulder, down the sleeve and into the type proofs. The little orange clip sits just beyond the last sheet. It gives the eye a place to stop.",
-        "M589 155 L877 325 L967 484 L963 596 M1106 490 a62 55 0 1 0 124 0 a62 55 0 1 0 -124 0",
-      ],
-      [
-        "camera",
-        "The film canister",
-        "The lens and strap share one blue. The orange film label breaks the loop at the front of the drawing and separates the canister from the camera body.",
-        "M234 403 C-117 1121 360 883 747 839 Q889 809 1059 828 M1144 711 a94 78 0 1 0 188 0 a94 78 0 1 0 -188 0",
-      ],
-      "Cover the orange detail. You should still be able to see which sheet is moving and where the strap passes behind the film.",
-    ],
-    Scale: [
-      "One camera at two sizes",
-      "In the full figure, look at how he holds the camera. In the still life, look at how the lens catches the light.",
-      [
-        "shoot",
-        "When it’s a prop",
-        "I turn the camera just enough to show both hands. One index finger bends over the shutter. The other hand cups the lens from below, leaving the glass clear.",
-        "M402 158 Q447 88 511 149 M471 305 Q532 369 640 331",
-      ],
-      [
-        "camera",
-        "When it’s the subject",
-        "Now there’s room for the broken white rings around the lens and a single crescent of reflected light. A small patch of halftone suggests the grip. Leave the rest of the casing solid.",
-        "M888 392 Q1033 429 982 559 M313 250 L548 229 L318 415 Z",
-      ],
-      "Switch to thumbnails. The lens should still read as glass even when the individual dots on the grip disappear.",
-    ],
-    "Dark paper": [
-      "White cuts on black",
-      "Compare the photographer’s hair, cuff and heel. A few white marks keep them visible against black.",
-      [
-        "shoot",
-        "On white",
-        "White space inside the strap describes the loop. The upper back can stay solid black all the way to the edge. The small orange tab is enough to interrupt the strap.",
-        "M439 430 C397 655 573 593 439 430 M843 201 Q961 220 1042 472",
-        "light",
-      ],
-      [
-        "shoot",
-        "On black",
-        "Short white cuts pick out the curls, cuff and heel. A narrow highlight traces the strap. Parts of the back can disappear into the ground because the collar and waist already tell us where the body turns.",
-        "M541 95 Q603 3 727 16 M433 439 Q405 573 460 580 M1101 849 Q1180 799 1239 984",
-        "dark",
-      ],
-      "Compare the face, lens and blue trousers across both editions. A global colour inversion would change all three. Redraw only the edges that disappear.",
-    ],
-  };
-  // Each topic pairs two studies. Only the paper comparison forces an edition.
-  const printShop = {
-    Weight: [
-      "Mid-stride and at rest",
-      "Start at the heels. One figure has just taken a step. The other can keep working without moving either foot.",
-      [
-        "carry",
-        "Pushing off",
-        "The back toe still touches the ground as the front foot lands. Her free arm swings back to balance the roll.",
-        "M506 920 Q562 991 637 985 M801 989 H959",
-      ],
-      [
-        "easel",
-        "Standing at the easel",
-        "His hips stay between his feet. A small bend at the elbow lets him reach the paper without leaning over the stand.",
-        "M724 994 H852 M868 1011 H1005 M881 412 V980",
-      ],
-      "Hide the top half of each drawing. Which foot could you lift without changing the pose?",
-    ],
-    Hands: [
-      "Pressing and pulling",
-      "In both drawings the left hand holds the paper still. The right hand tells you what happens next.",
-      [
-        "crease",
-        "Pressure at the fold",
-        "The left hand spreads the sheet flat. On the right, the index and middle fingers press together just across the edge of the flap.",
-        "M325 342 Q484 221 658 351 M778 350 Q836 229 940 340",
-      ],
-      [
-        "thread",
-        "Tension at the stitch",
-        "The right thumb meets the tip of the index finger. The remaining fingers hang below the thread, with a gap between each tip.",
-        "M1040 250 Q963 340 1045 405 M665 297 Q606 367 731 385",
-      ],
-      "Look at the space between thumb and forefinger. It stays open as the hand presses and closes as the hand pulls.",
-    ],
-    Gaze: [
-      "Where the eye lands",
-      "A lifted chin sends the eye up. A level one takes it straight across the page.",
-      [
-        "hang",
-        "Checking the top edge",
-        "Her eyes follow her hand to the left corner. He looks along the top edge towards the same piece of tape.",
-        "M259 206 L449 64 L1216 134",
-      ],
-      [
-        "inspect",
-        "At arm’s length",
-        "The printmaker looks across an open stretch of paper. Her raised arm follows the same path a little lower down.",
-        "M469 95 L859 95 M509 270 Q608 230 704 185",
-      ],
-      "Trace the gaze before adding a pupil. At thumbnail size the angle of the face has to do most of the work.",
-    ],
-    Colour: [
-      "Where the orange goes",
-      "A small patch of orange can locate a grip. A thinner stroke can carry the eye across a wider space.",
-      [
-        "ink",
-        "Inside the grip",
-        "The handle shows above and below the fist. Cover the hand and you can still trace a straight path to the middle of the roller.",
-        "M766 424 V827 M706 570 L809 633 M693 625 L794 686",
-      ],
-      [
-        "thread",
-        "Along the spine",
-        "The orange stitches break the blue edge at regular intervals. The final stitch leaves the book and crosses the gap to the hand.",
-        "M402 218 L708 296 H1004",
-      ],
-      "Switch to thumbnails. The orange grip on the roller should still be visible. On the book, look for the thread stretched across the gap before you count the stitches.",
-    ],
-    Scale: [
-      "What the printer sees",
-      "Follow the dots from the proof into the glass. The second view needs a different angle to show the effect of the lens.",
-      [
-        "inspect",
-        "The whole sheet",
-        "At arm’s length the dots form a triangle. The loupe on the table is barely wider than the printmaker’s hand.",
-        "M623 375 L726 245 L821 346 Z M959 502 a65 63 0 1 0 130 0 a65 63 0 1 0 -130 0",
-      ],
-      [
-        "glass",
-        "Through the lens",
-        "From above, the rim opens out. The small dots below the foot of the loupe become broad discs inside it.",
-        "M359 847 L645 281 M286 847 a73 52 0 1 0 146 0 a73 52 0 1 0 -146 0 M586 281 a59 50 0 1 0 118 0 a59 50 0 1 0 -118 0",
-      ],
-      "Compare the orange corner and the blue dots. The corner tells you it’s the same proof. The change in dot size tells you what the glass does.",
-    ],
-    "Dark paper": [
-      "Letting the easel disappear",
-      "The paper and the trousers hold their colour. Watch what happens to the support under the board.",
-      [
-        "easel",
-        "On white",
-        "Three black legs hold up the ledge. The gap between the two on the left makes the angle of the easel easy to see.",
-        "M375 986 L516 363 M565 541 L623 986 M680 530 L770 935",
-        "light",
-      ],
-      [
-        "easel",
-        "On black",
-        "A few white cuts pick out the stand. The hand and the white margin of the board still meet just above the ledge.",
-        "M394 944 L469 574 M445 798 H601 M683 521 L749 903",
-        "dark",
-      ],
-      "Look below the board. How much of the stand can disappear before the paper starts to float?",
-    ],
-    "Cloth & shoes": [
-      "From hip to hem",
-      "Compare the straight leg with the bent knee. The folds change direction where the fabric pulls tight.",
-      [
-        "carry",
-        "The trailing leg",
-        "A long diagonal fold follows the back calf. The cut on the front leg runs almost vertically down to the planted foot.",
-        "M586 853 L702 708 M773 620 L807 925 M539 876 L619 923",
-      ],
-      [
-        "reading",
-        "The bent knee",
-        "Two folds meet at the knee. A dark wedge under the near cuff shows its thickness just above the ankle.",
-        "M611 660 L796 521 L864 829 M723 919 Q787 892 900 874",
-      ],
-      "Compare the gap between the cuffs. It opens high on the walking figure and much lower on the reader.",
-    ],
-  };
-  const harbour = {
-    Weight: [
-      "Two ways to balance",
-      "I start at the soles. Their height tells me how the shoulders can move.",
-      [
-        "quay",
-        "One step up",
-        "Her front foot has landed. The other is still a step below. I let the toolbox hang behind her hip and reach the free arm forward to balance it.",
-        "M393 881 H566 M840 1002 H1016 M1006 557 L1023 703",
-      ],
-      [
-        "helm",
-        "Holding a course",
-        "He needs room to turn the wheel. I set his feet apart and let the lower arm reach past the nearer shoe. The upper arm has room to pull back.",
-        "M370 1003 H506 M605 1003 H761 M825 176 L993 418",
-      ],
-      "Cover the hands. The difference in height between the two shoes still gives away the step.",
-    ],
-    Hands: [
-      "A push and a pull",
-      "Follow the back of the hand from the cuff to the first bend in the fingers.",
-      [
-        "wipe",
-        "Pressure across the palm",
-        "The thumb opens away from the fingers. I leave a broad piece of cloth showing ahead of the hand so you can see what it’s pressing against.",
-        "M647 555 Q684 466 867 461 M658 762 Q755 692 862 770",
-      ],
-      [
-        "line",
-        "Tension in the fingers",
-        "I turn the grip so you see the length of the fingers before they curl under the rope. The two middle fingers reach lowest.",
-        "M485 430 L580 501 L650 700 L600 757 M592 427 L664 466 L744 681 L667 778",
-      ],
-      "Compare the dark spaces between the fingers. They narrow to fine points on the cloth and open into long wedges around the rope.",
-    ],
-    Gaze: [
-      "How far away is it?",
-      "I can place a bird overhead or a boat offshore just by changing the angle of a chin and the space in front of it.",
-      [
-        "gull",
-        "Overhead",
-        "His fingertip stops well short of the wing. Her lifted chin completes the gesture from the other side. I keep the space below the gull empty.",
-        "M337 247 L786 132 L1155 235 M545 211 L733 150",
-      ],
-      [
-        "watch",
-        "Across the water",
-        "His feet face the rail. His head turns towards the boat. The gap between his hand and the sail gives us a sense of the distance.",
-        "M414 85 L1267 175 M620 508 L1150 421",
-      ],
-      "Hide the gull or the boat. Where would you put it back?",
-    ],
-    "Cloth & shoes": [
-      "What the hem tells you",
-      "When the leg bends, the hem tilts and a little of its underside comes into view.",
-      [
-        "quay",
-        "A raised knee",
-        "The trouser leg rounds the knee. Two short cuts point back into the blue. The sloping cuff leaves a narrow ankle above the flat shoe.",
-        "M509 573 Q514 540 554 521 M656 616 L541 559 L605 660 M476 769 L574 808",
-      ],
-      [
-        "buoy",
-        "A hanging foot",
-        "The long fold runs down the shin and stops short of the hem. The shoe hangs past the jetty. I pick out the heel where the two blacks meet.",
-        "M669 593 L618 850 M582 878 L687 880 M598 918 Q574 969 622 966 L721 966",
-      ],
-      "Follow the white cut down the calf. Leave a band of blue before the cuff so the cloth feels whole.",
-    ],
-    Colour: [
-      "A clasp or a length of rope",
-      "Vermilion can cover very little paper and still tell you where to look.",
-      [
-        "ring",
-        "A single fastening",
-        "Three blue bands turn around the ring. The orange clasp interrupts the rhythm at the top, where the cord would otherwise disappear into the post.",
-        "M815 374 L563 682 L943 753 Z M890 298 a56 56 0 1 0 112 0 a56 56 0 1 0 -112 0",
-      ],
-      [
-        "line",
-        "A continuous pull",
-        "The orange runs behind the fingers and comes out on the far side. I keep it straight until it meets the post, where it bends around the black.",
-        "M372 612 L858 736 L1072 779 Q1187 808 1297 784 L1523 825",
-      ],
-      "At thumbnail size, see whether the accent holds your eye in one place or carries it across the page.",
-    ],
-    Scale: [
-      "How much boat do you need?",
-      "The sail has to read from the pier. Up close I can show how it meets the mast.",
-      [
-        "watch",
-        "From the pier",
-        "A blue triangle above a low hull is enough to catch his eye. A short strip of water gives the hull somewhere to sit.",
-        "M1146 375 L1272 171 L1272 366 Z M1137 422 H1382",
-      ],
-      [
-        "sail",
-        "At water level",
-        "The lower edge of the sail now has thickness. A sharp cut near the bow follows the rising deck. The small pennant keeps its place above the mast.",
-        "M342 786 L904 707 L906 65 M835 800 L1281 699",
-      ],
-      "Compare the wedges of space between the sail and the hull. Closing them would turn two pieces into one.",
-    ],
-    "Dark paper": [
-      "How much of the wheel can disappear?",
-      "Keep an eye on the hands as the paper changes.",
-      [
-        "helm",
-        "The full rim",
-        "On white, the dark spokes lead back to the hub. The forearm passes straight across them and the hand breaks the circle.",
-        "M689 296 Q781 194 910 252 M1012 376 L1012 453",
-        "light",
-      ],
-      [
-        "helm",
-        "Broken arcs",
-        "Short arcs pick out the rim on black. The spokes taper towards the gaps in the rim, leaving the hands easy to find.",
-        "M824 176 L834 233 M942 298 Q981 340 991 383 M981 472 Q967 519 930 551",
-        "dark",
-      ],
-      "Switch on Thumbnails. Look for the white centre of the hub just below the forearm.",
-    ],
-  };
-  const pottery = {
-    Weight: [
-      "How low is the work?",
-      "Packing a bowl takes her down to the floor. At the wheel, he leans on his knee to steady his hand.",
-      [
-        "crates",
-        "Down to the floor",
-        "One knee rests on the floor. The opposite foot lands just short of the crate, close enough for her to reach inside.",
-        "M220 976 H442 M506 984 H677 M732 985 H1226",
-      ],
-      [
-        "vase",
-        "Level with the wheel",
-        "His elbow rests on his knee. From there the forearm runs almost level to the lip of the bowl.",
-        "M96 887 Q169 896 251 898 M158 783 L528 763 M884 623 L996 484",
-      ],
-      "Follow the line from the shoulder to the elbow in each drawing. Where does the weight fall?",
-    ],
-    Hands: [
-      "How much pressure?",
-      "Watch the thumb. It lifts the lid in one drawing and steadies the brush in the other.",
-      [
-        "rim",
-        "Lift the lid",
-        "The thumb slips under the flared knob. The index finger keeps the lid level as it clears the pot.",
-        "M646 273 a136 83 0 1 0 272 0 a136 83 0 1 0 -272 0 M604 468 Q773 489 944 468",
-      ],
-      [
-        "glaze",
-        "Guide the brush",
-        "Her index finger curves over the brush. The other hand spreads flat on the table to take her weight.",
-        "M390 628 a115 94 0 1 0 230 0 a115 94 0 1 0 -230 0 M1114 955 L1250 991 M1305 990 H1410",
-      ],
-      "Follow the index finger in each drawing. Where does it touch the object?",
-    ],
-    Gaze: [
-      "Looking at the rim",
-      "Two people look across a dish from opposite sides. The potter looks down into the opening.",
-      [
-        "exchange",
-        "A point on the rim",
-        "His finger stops just short of the orange glaze. Her gaze completes the line from the other side.",
-        "M580 172 L702 462 L914 226",
-      ],
-      [
-        "vase",
-        "At the rim",
-        "His head tilts towards the point where the thumbs meet. The far fingers disappear behind the near edge of the bowl.",
-        "M740 464 L779 661 M772 703 Q855 731 969 738",
-      ],
-      "Cover the pointing hand. Both faces should still lead you to the platter.",
-    ],
-    "Cloth & shoes": [
-      "Where the cloth gathers",
-      "A rolled sleeve and a bent knee pull the fabric in different directions.",
-      [
-        "vase",
-        "Above the elbow",
-        "The long cut runs down the upper arm. Two shorter arcs wrap across the sleeve where it rolls back on itself.",
-        "M257 310 Q385 407 342 558 M102 648 Q184 545 304 655 M99 705 Q207 607 317 706",
-      ],
-      [
-        "crates",
-        "Under the knee",
-        "The fabric bunches into short folds above the foot tucked behind her. I give that shoe a steep angle and leave the front one flat.",
-        "M429 932 L367 875 M446 890 L342 834 M144 967 L236 865 M506 980 H676",
-      ],
-      "Compare the two heels in the kneeling pose. The raised one tells you which way the hidden ankle bends.",
-    ],
-    Colour: [
-      "Where the blue ends",
-      "The white inside the bowl does two jobs. It shows where the brush lands and how the rim turns.",
-      [
-        "glaze",
-        "Under the brush",
-        "The brush crosses the blue rim. Against the white interior you can see exactly where black bristles give way to blue glaze.",
-        "M415 451 L504 566 M580 674 L631 741 M619 764 Q648 812 806 787",
-      ],
-      [
-        "bowl",
-        "Light on the glaze",
-        "The black crescent sits just inside the lip. On the outside I cut a sliver of white into the blue. It starts wide and tapers as the bowl curves away.",
-        "M270 381 C323 199 861 177 1112 252 M267 477 Q336 658 508 777",
-      ],
-      "Cover the white cut on the left. The bowl keeps its volume, but the glaze loses its shine.",
-    ],
-    Scale: [
-      "How much of the bowl can you see?",
-      "In the crate, only the rim and a strip of blue show. The shape of that opening tells you how high you’re standing.",
-      [
-        "crates",
-        "Inside the crate",
-        "The near edge of the crate hides the base. The packing paper comes up on either side, leaving the white oval of the opening clear.",
-        "M882 749 C882 707 1165 707 1165 749 M882 749 C882 791 1165 791 1165 749 M834 793 H1199",
-      ],
-      [
-        "bowl",
-        "Above the rim",
-        "From higher up, I can see more of the white interior. The blue follows the rim all the way round, then narrows to a low, flat base.",
-        "M242 353 C242 120 1292 120 1292 353 M242 353 C242 557 1292 557 1292 353 M553 873 Q770 903 976 873",
-      ],
-      "Compare the width of the opening with its height. A small change in that ratio moves the viewer.",
-    ],
-    "Dark paper": [
-      "What holds the pose together?",
-      "The sleeve can disappear into black as long as you can still follow the reach from shoulder to bowl.",
-      [
-        "crates",
-        "The spaces between",
-        "The small triangle inside her bent arm shows how far the elbow comes back. On the other side, a long diagonal leads to the crate.",
-        "M349 447 L450 378 L370 471 Z M622 397 L724 556 L793 638",
-        "light",
-      ],
-      [
-        "crates",
-        "The places to keep",
-        "The forearms stay white. One ends against the blue of her knee, the other against the black recess inside the crate.",
-        "M454 595 Q505 592 532 606 L566 646 M791 642 L805 705 L844 757 M825 794 H1182",
-        "dark",
-      ],
-      "Start at the packing paper and follow her arm back to the shoulder. Where do you first lose its edge?",
-    ],
-  };
-  // Cropped subjects should meet the frame. Keep breathing room around whole figures.
-  const fullBleed = new Set([
-    "crease",
-    "thread",
-    "glass",
-    "ink",
-    "hang",
-    "line",
-    "wipe",
-    "ring",
-    "rim",
-    "vase",
-    "glaze",
-    "buoy",
-  ]);
-  const series = { print: printShop, studio, harbour, pottery };
-  const topics = Object.keys(studio);
-  let collection = printShop;
-  const tabs = get("#art-topics"),
-    pair = get("#art-pair"),
-    guide = get("#art-guides"),
-    small = get("#art-small");
-  const dark = () => document.documentElement.dataset.theme === "dark";
-  const file = (id, mode) =>
-    "assets/" +
-    id +
-    ((mode ? mode === "dark" : dark()) ? "-dark" : "") +
-    ".webp";
+  const studies = window.artlessIllustrations;
+  const gallery = get("#art-gallery");
+  const template = get("#art-study");
   const dialog = get("#lightbox");
-  let opened,
-    current = 0;
-  function showArt(mode) {
-    const [, alt] = drawings[opened];
-    get("#lightbox img").src = file(opened, mode);
-    get("#lightbox img").alt = alt;
-    setPressed("[data-edition]", get('[data-edition="' + mode + '"]'));
-    get("#lightbox img").dataset.paper = mode;
+  const file = (item) => "assets/illustrations/" + item.file;
+  const title = (item) => item.id + " · " + item.name;
+  let visible = studies;
+  let sequence, current, opener;
+
+  function show(index) {
+    current = (index + sequence.length) % sequence.length;
+    const item = sequence[current];
+    get("#art-title").textContent = title(item);
+    get("#art-description").textContent = item.alt;
+    get("#lightbox img").src = file(item);
+    get("#lightbox img").alt = item.alt;
+    get("#art-file").href = file(item);
   }
-  function enlarge(id, mode) {
-    opened = id;
-    get("#art-title").textContent = drawings[id][0];
-    get("#art-description").textContent = drawings[id][2];
-    showArt(mode || (dark() ? "dark" : "light"));
+  function open(item, list, trigger) {
+    sequence = list;
+    opener = trigger;
+    show(list.indexOf(item));
     dialog.showModal();
   }
-  all("[data-edition]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        if (b.getAttribute("aria-pressed") === "true") return;
-        showArt(b.dataset.edition);
-      }),
-  );
   get("#close").onclick = () => dialog.close();
-  // Keep the same focus targets while a topic, series or paper changes.
-  const template = get("#art-study");
-  pair.append(
-    template.content.cloneNode(true),
-    template.content.cloneNode(true),
-  );
-  function updateStudy(figure, [id, heading, body, path, mode]) {
-    const stage = figure.querySelector("button");
-    const image = stage.querySelector("img");
-    stage.classList.toggle("full-bleed", fullBleed.has(id));
-    stage.dataset.paper = mode || (dark() ? "dark" : "light");
-    stage.setAttribute(
-      "aria-label",
-      "Open " + drawings[id][0] + ", " + heading,
+  dialog.onclose = () => opener.focus({ preventScroll: true });
+  get("#art-prev").onclick = () => show(current - 1);
+  get("#art-next").onclick = () => show(current + 1);
+  dialog.onkeydown = (event) => {
+    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") show(current + 1);
+  };
+  const lead = get(".art-lead");
+  lead.onclick = () =>
+    open(
+      studies.find((item) => item.id === lead.dataset.study),
+      studies,
+      lead,
     );
-    stage.onclick = () => enlarge(id, mode);
-    image.src = file(id, mode);
-    image.alt = drawings[id][1];
-    for (const line of stage.querySelectorAll("path"))
-      line.setAttribute("d", path);
-    figure.querySelector("h4").textContent = heading;
-    figure.querySelector("p").textContent = body;
+
+  const cards = studies.map((item) => {
+    const card = template.content.firstElementChild.cloneNode(true);
+    const stage = card.querySelector("button");
+    const image = card.querySelector("img");
+    stage.setAttribute("aria-label", "Open " + title(item));
+    stage.onclick = () => open(item, visible, stage);
+    image.alt = item.alt;
+    image.src = file(item);
+    card.querySelector("figcaption").textContent = title(item);
+    const [x, y, w, h] = item.bounds;
+    card
+      .querySelector("path")
+      .setAttribute(
+        "d",
+        "M" +
+          x +
+          " " +
+          y +
+          "h" +
+          w +
+          "v" +
+          h +
+          "h-" +
+          w +
+          "Z M768 0V1024 M0 512H1536",
+      );
+    return card;
+  });
+  gallery.append(...cards);
+  const search = get("#art-search");
+  let series = "All";
+  function filter() {
+    const query = search.value.trim().toLowerCase();
+    // Numeric searches include lettered variants but keep 77 distinct from 177.
+    const number = /^\d+$/.test(query) ? query.padStart(2, "0") : null;
+    visible = studies.filter((item, i) => {
+      const match =
+        (series === "All" || item.series === series) &&
+        (number
+          ? item.id.replace(/[A-Z]$/, "") === number
+          : [item.id, item.name, item.series, item.alt].some((value) =>
+              value.toLowerCase().includes(query),
+            ));
+      cards[i].hidden = !match;
+      return match;
+    });
+    get("#art-count").textContent =
+      visible.length === 0
+        ? "No matches. Try another term or series."
+        : visible.length +
+          (visible.length === 1 ? " illustration" : " illustrations");
   }
-  function render(index, animate = false) {
-    current = index;
-    const [title, intro, first, second, test] = collection[topics[index]];
-    setPressed("[data-topic]", tabs.children[index]);
-    get("#art-question").textContent = title;
-    get("#art-intro").textContent = intro;
-    get("#art-test").textContent = test;
-    updateStudy(pair.children[0], first);
-    updateStudy(pair.children[1], second);
-    // Keep the hit targets still while the new drawings enter.
-    if (animate) {
-      for (const sheet of pair.querySelectorAll(".art-stage > span")) {
-        artlessMotion.refresh(sheet);
-      }
-    }
-  }
-  for (const button of all("[data-series]")) {
+  search.oninput = filter;
+  for (const label of ["All", ...new Set(studies.map((item) => item.series))]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.series = label;
+    button.textContent = label;
+    button.setAttribute("aria-controls", gallery.id);
+    button.setAttribute("aria-pressed", String(series === label));
     button.onclick = () => {
-      const next = series[button.dataset.series];
-      if (collection === next) return;
-      collection = next;
+      series = label;
       setPressed("[data-series]", button);
-      render(current, true);
+      filter();
     };
+    get("#art-series").append(button);
   }
-  for (const [index, label] of topics.entries()) {
-    const b = document.createElement("button");
-    b.dataset.topic = index;
-    b.textContent = label;
-    b.onclick = () => {
-      if (current === index) return;
-      render(index, true);
-    };
-    tabs.append(b);
+  for (const [selector, mode] of [
+    ["#art-guides", "marked"],
+    ["#art-small", "miniature"],
+  ]) {
+    const button = get(selector);
+    button.onclick = () =>
+      button.setAttribute(
+        "aria-pressed",
+        String(gallery.classList.toggle(mode)),
+      );
   }
-  for (const b of [guide, small]) {
-    b.onclick = () => {
-      const on = b.getAttribute("aria-pressed") !== "true";
-      b.setAttribute("aria-pressed", String(on));
-      pair.classList.toggle(b === guide ? "marked" : "miniature", on);
-    };
-  }
-  get(".art-lead").onclick = () => enlarge("letterform");
-  document.addEventListener("themechange", () => render(current));
-  render(0);
+  filter();
 })();

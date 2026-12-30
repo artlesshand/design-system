@@ -239,10 +239,7 @@ h1 span {
   width: 100%;
   display: block;
   height: auto;
-  mix-blend-mode: multiply;
-}
-[data-theme="dark"] :is(.feature, .art-lead) img {
-  mix-blend-mode: screen;
+  background: #fff;
 }
 .band {
   background: var(--color-paper);

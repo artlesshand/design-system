@@ -84,6 +84,11 @@ typography:
     fontSize: "48px"
     fontWeight: 600
     lineHeight: 1.06
+  studio-closing-title:
+    fontFamily: "Raleway"
+    fontSize: "clamp(2.25rem, 5cqi, 4.75rem)"
+    fontWeight: 600
+    lineHeight: 1.09
   studio-action:
     fontFamily: "Raleway"
     fontSize: "20px"
@@ -355,6 +360,10 @@ components:
   fls-button-closing-hover:
     backgroundColor: "{colors.light.ink}"
     textColor: "{colors.light.paper}"
+  fls-closing:
+    backgroundColor: "{colors.fls.primary}"
+    textColor: "{colors.light.paper}"
+    typography: "{typography.studio-closing-title}"
 ---
 
 ## Overview
@@ -369,9 +378,9 @@ Start with Artless System for personal work. Choose **FLS** for Fractured Light 
 
 White paper, near-black ink and saturated blue. Blue marks a decision, a link, a selected item or the largest coloured plane in a drawing. The orange detail should fit under a fingertip. Use it for a full stop or a piece of tape. Error messages have their own ink and plain-language text.
 
-Use the light or dark group as a complete set. Use **link** on **paper** for interactive text and focus. Keep **signature** for filled graphic shapes and white-on-blue actions. A dark page uses lighter link text and its own illustration. Never invert the drawing. Use **field** for text entry and **control** for unselected checkboxes and radio buttons.
+Use the light or dark group as a complete set. Use **link** on **paper** for interactive text and focus. Keep **signature** for filled graphic shapes and white-on-blue actions. A dark page uses lighter link text. Keep the same illustration on white paper in both themes. Never invert the drawing. Use **field** for text entry and **control** for unselected checkboxes and radio buttons.
 
-FLS uses the studio blue and warmer orange under **fls**. Its printed scenes sit on white even on the dark comparison page. The [FLS comparison](https://artlesshand.github.io/design-system/guide.html#fls) shows the same words in both identities.
+FLS uses the studio blue and warmer orange under **fls**. Printed panels keep their white paper in both themes. The illustrated closing section uses a transparent figure on studio blue. The [FLS comparison](https://artlesshand.github.io/design-system/guide.html#fls) shows the same words in both identities.
 
 ## Typography
 
@@ -392,6 +401,17 @@ Space starts at 4px. Allow 8px between a label and its field, 24px between relat
 
 On a phone, show each example at the available width. Keep the component picker and expand control in one row. Offer size presets only on a wide screen and only when they fit. Keep the reading order intact. Collapse a crowded header into a labelled menu. Give standalone actions at least 44px of width and height and keep field text at 16px. Check at 320px, 390px, 768px and a wide desktop size. Keep long words, keyboard focus, open errors and the last row in view.
 
+### FLS illustrated closing section
+
+Use the [illustrated close](https://artlesshand.github.io/design-system/guide.html#fls-closing) when a studio page ends with one clear next step. Run studio blue `#0432FF` edge to edge in both themes. The question leads, the action comes next and the drawing balances the right side. Check that order at thumbnail size.
+
+- **Copy.** Start 8% in from the left. Align a short uppercase context line, a two-line question, a narrower explanation and one white cut-paper action. Omit the context line if it repeats the question. Use white Raleway, 14px at 600 for context, about 5% of the section width at 600 for the question and 20px on a 34px line for the explanation. Keep the button label level in black at 700 with a warm orange edge.
+- **Space.** At 1352px wide allow about 48px above and below the content and 30px between blocks. Give the title up to 52% of the section and the paragraph about 390px. Let the words wrap and the section grow. Keep the stretch of blue between the question and the figure empty.
+- **Figure.** Centre the visible silhouette near 78% across and halfway down. Aim for roughly one sixth of the section width and two thirds of its height in the desktop example. Measure the visible ink separately from the transparent canvas. Keep the hair, shoes and any support in view. Use solid white and black with one tiny orange detail. The background supplies the blue.
+- **Narrow screens.** Below 48rem of available width, stack the complete illustration below the action. Use 6% side margins, keep the copy left aligned and centre the art. Check the button focus ring and long words at 320px. Preserve the reading order when the copy changes.
+
+Use [the section styles](https://artlesshand.github.io/design-system/assets/fls-closing.css) with the FLS button styles. Bring the project’s own question, destination and artwork. Keep this pattern specific to the closing invitation.
+
 ## Elevation & Depth
 
 Use whitespace and changes of paper tone to group content. Align related rows and leave a larger gap between groups. Omit decorative dividers. Avoid repeated panels inside panels. Reserve a dim backdrop for a modal or sheet and return focus to its trigger on dismissal.
@@ -404,15 +424,31 @@ The [FLS buttons](https://artlesshand.github.io/design-system/guide.html#fls-but
 
 ### Illustration
 
-An Artless drawing gets its sharpness from the spaces cut **into** a shape. A trouser leg curves around a knee. The light inside that bend can end in a very long point. Keep that distinction even in a drawing without a person. A bowl has a round lip and a sliver of white that tapers away inside it.
+**Simple, sexy and sharp** is the Artless illustration DNA.
+
+- **Simple.** Give one action room to breathe. Keep the silhouette clear at thumbnail size. Keep the small gap that shows how the fingers grip a handle, and lose the furniture behind it.
+- **Sexy.** Give adult figures presence through gaze, stance and the cut of their clothes. A singer lifting her chin in a crisp shirt can carry as much allure as a dancer in an open-back dress. Let the weight settle naturally through the hips and feet. Keep each person's proportions believable.
+- **Sharp.** Let long, clean edges change direction decisively at a cuff, collar or hem. Cut a narrow wedge of light into the cloth where it pulls across a bent knee. Every cut should explain a fold, overlap or reflection. A bowl can keep its round lip and a sliver of white that tapers to a point inside it.
+
+#### Read the approved drawings
+
+The 181 studies give the figure height and leave space beside it. The marks typically span about nine tenths of the page height and two thirds of its width. Let the action set the margins. In 24 a very small lighthouse holds the far side of the page. In 86B the figure and rose need only a narrow central strip.
+
+Look for contrasts in the pose. In 98 one arm takes weight while the other rests on the hip. The tied shirt and the hair respond to the fan. In 106 the short blue dress keeps the dancers’ long opposing steps visible. In 97 the sweep of the train carries the movement. Fit the cut to the gesture and preserve the natural width of the waist, thigh and calf.
 
 #### Compose from the brief
+
+For a new collection, favour complete, spacious scenes. Keep the theme and invent a new action. Pull back until the feet, furniture and working edges fit with clear paper around them. Use the open distance between a person and a second shape to carry the gaze. Check prop scale against the hand or body before making a small object the focal point. A tiny spot of orange can direct attention to a flower in a palm-sized vase.
 
 Start without the sample images. Write a single sentence naming who does what, what resists or supports the action, and exactly where they touch. Choose the instant when the force is easiest to see. Decide where the viewer stands. A profile opens up a stride. A view over the shoulder lets the viewer follow a look. A view from above can separate two overlapping grips.
 
 Block the subject in three masses. Place the darkest shape first, balance it with a generous area of blue, then carve out the light that makes the gesture readable. Leave a channel of clear paper along a sightline or between the moving limb and the trunk. Give the action room in the direction it travels. A stool, step or short plane can explain the weight of a whole figure. Leave out the rest of the room.
 
-For a new commission sketch two different arrangements in words. Change the support, the camera position and the action of the hands. Choose the arrangement that explains this particular task most clearly. Only now consult a study to resolve a question of technique. Compare the large silhouette, line of sight, points of contact, prop placement and crop. If an existing drawing would fit after a mirror, costume change or object swap, restage it. A requested revision or matching edition keeps the approved composition.
+For a new commission sketch two different arrangements in words. Change the support, the camera position and the action of the hands. Choose the arrangement that explains this particular task most clearly. Only now consult a study to resolve a question of technique. Compare the large silhouette, line of sight, points of contact, prop placement and crop. If an existing drawing would fit after a mirror, costume change or object swap, restage it.
+
+For an abstract idea, show a consequence. A level tray, a narrow glass stem and a long stride make balance visible. A second subject earns its place when the first person responds to it. Cover the caption and ask what would change in the next second. If the only answer is that someone looks at a symbol, try a more specific action.
+
+For a local edit, preserve the approved composition. For a redraw, begin on fresh paper and change the staging that caused the problem. For sharpening, keep the gesture and reshape a few edges. Find the pulling seam, break the direction of the fold there and taper it back into the cloth. Leave a quiet plane beside it. Avoid global edge filters, repeated slash marks and angular joints.
 
 #### Ink and paper
 
@@ -423,7 +459,9 @@ For a new commission sketch two different arrangements in words. Change the supp
 | Ultramarine `#0000FF` | Carry one uninterrupted field through the hips, knee and cuff, or across the main face of an object. Leave enough unbroken blue for the shape to hold at thumbnail size. |
 | Vermilion `#FF4B00` | Optional. Put it on a physical detail worth finding, such as the catch that opens a case. Keep it small enough that removing it leaves the action clear. |
 
-Use adjacent fills to make an edge. Where like colours meet, open a narrow gap or insert a tapered cut that thickens near the overlap and runs out as the forms separate. End the mark there. Keep the outside contour quiet, with longer straights under tension and rounder changes of direction over joints. Reserve the sharpest points for folds, light and the spaces between things. Skip perimeter strokes, grey modelling, gradients, cast shadows, surface grain and decorative fragments. A local pattern belongs only where it describes the subject itself.
+Use adjacent fills to make an edge. Where like colours meet, open a narrow gap or insert a tapered cut that thickens near the overlap and runs out as the forms separate. End the mark there. Keep the outside contour quiet, with longer straights under tension and rounder changes of direction over joints. Reserve the sharpest points for folds, light and the spaces between things. Draw a fine black contour where white skin meets white paper. Use heavier black at a loaded wrist or under a jaw. Avoid a uniform border around every shape, grey modelling, gradients, cast shadows, surface grain and decorative fragments. A local pattern belongs only where it describes the subject itself.
+
+Use blue as the main colour by default. Two approved exceptions, 86B and 104, give the dress a large field of vermilion and keep the rest of the composition restrained. F1–F3 use black, white and a small warm detail so the page can supply the studio blue.
 
 #### People, hands and objects
 
@@ -432,18 +470,22 @@ Use adjacent fills to make an edge. Where like colours meet, open a narrow gap o
 - **Grip.** Give each working hand a visible job. Trace both arms from sleeve to wrist. If one hides the other, turn the subject until the two grips separate. For example, show the finger on the shutter and the palm under the lens. A pinch needs two opposing pads and air behind them. A palm presses with relaxed, slightly staggered fingers. A fist turns around an object, with the thumb crossing the curled fingers. In close views, show the long plane from wrist to knuckles and the first bend of each finger. Turn a grip slightly sideways if the fingers shorten into a row of ovals. Stagger the ends and run sharp tapered gaps between them. Keep the pads gently rounded. Check the hidden digits as well as the visible ones. A fingertip can disappear behind a rim only where that rim crosses its path. For a heavy dish, place the base on the palm first, then bring the fingers around its side. Avoid detached fingertips, mitten ends and rows of nail marks.
 - **Joints.** Set the contact first. Work back from the finger pad to the knuckles and wrist. A loaded fingertip flattens slightly. Show the contact that resists the pull. When lifting a lid, for instance, let the flared edge of the knob rest on the thumb. Let the unused fingers overlap and bend at different angles. On a curved surface, stagger the bends so the grip describes the object even when its outline disappears.
 - **Scale and pressure.** Compare both palms at the same depth. An adult’s open hand, wrist to middle fingertip, is roughly the length of their face from chin to hairline. Allow for foreshortening. A relaxed hand follows the surface under it. If the wrist has to buckle to reach, move the work closer or change the pose.
-- **Cloth and shoes.** Start with a black top and full blue trousers. Start a fold at a bend or a pull and let it die inside the cloth. Keep the calf full, let the hem clear the ankle and land a simple black flat on a heel and a forefoot. A small cut under the arch is enough. Leave off laces, trim and heavy soles.
+- **Cloth and shoes.** Dress the person for the action. Blue can sit on a jacket, a dress or the work itself. A fitted evening dress, an open back or a moving hem can define the silhouette at a gallery or performance. Let folds start at a bend or a pull and end inside the cloth. Use closed lace-ups with a clear instep for a tailored suit. Check the heel and forefoot against the ground, including on heels.
 - **Objects.** Identify the working edge, opening or joint. Keep its perspective consistent with the supporting plane. Check that a base touches its vessel and that anything shown being packed fits through the opening of its container. Show depth with overlap, one dark recess or a light cut. When the object recedes, lose the fittings first. Preserve the shape that tells us what it does.
 
 The smallest details worth keeping explain the action. A sliver of white beside a pupil tells us where someone looks. The gap between finger and thumb shows how tightly they pinch. The flat foot of a pot tells us where its weight lands. Check these details again after every change of pose, scale or paper.
 
-#### Editions and checks
+A hand changes shape with the surface it touches. See the flat palms in 88, the fingers curled around a seat in 105 and the two grips on a single broom handle in 51. Draw the support first and turn the hand around it. Check the scale and style of the hand against the face before adding any interior detail.
 
-Use white paper for the first drawing. For black paper edit the approved original at the same size. Preserve the white skin, blue, accent, face, grip and all contact points. Let some black areas join the ground. Recover just the edges needed to read the head, sleeve, support or shoe with short white cuts. Toggle the pair in place to catch drift. For Fractured Light Studios use blue `#0432FF` and orange `#FF4B23`. Across a sequence keep the viewpoint, horizon and shared surfaces fixed.
+Read both arms independently. In a carrying pose, centre the load over the open palm, show the pads meeting the underside and let the forearm rise towards it. The free hand has its own weight. Let it trail in clear air or settle against a contrasting hip. Check the silhouette of each hand with the interior marks covered. If a handle stretches the arm, move the object closer before changing the fingers.
+
+#### Library and checks
+
+Use the [illustration library](https://artlesshand.github.io/design-system/guide.html#illustrations) for finished artwork. Each study has one approved 1536 × 1024 drawing. Keep the full frame and white paper in both interface themes. In the FLS closing section the page masks the paper around the archivist in F2 so the blue field surrounds the figure. Use studio blue `#0432FF` and orange `#FF4B23` for FLS.
 
 At 144px wide, name the action and locate the support. If either is unclear, change the silhouette or open a gap. At full size trace each finger to the wrist and each tool to its contact. Check the actual phone layout with the complete gesture in view. Use a deliberate close study when the grip itself is the subject. Crop through a forearm or surface, clear of joints, contact and fingertips. Write alt text that names the action.
 
-In the [illustration studies](https://artlesshand.github.io/design-system/guide.html#illustrations), switch between Print shop and Harbour or between Studio and Pottery with the same topic selected. The [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md) explain what to compare in each pair.
+The library contains 181 drawings across 18 series, including Studio, After hours, AI, Customer experience, Games, UAE, Europe and FLS. Search by number, title or action. Guides mark the limits of the ink against the centre of the page. Use the [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md) to compare gestures across settings.
 
 ## Icons
 

@@ -14,13 +14,15 @@
 - [Typesetting](https://artlesshand.github.io/design-system/assets/documents.md): Print hierarchy, page sizes and proposal tables.
 - [Working paper](https://artlesshand.github.io/design-system/assets/working-paper.docx): Editable DOCX.
 - [Proposal](https://artlesshand.github.io/design-system/assets/proposal.docx): Editable DOCX.
-- [Illustration notes](https://artlesshand.github.io/design-system/assets/art-direction.md): Gesture, colour, framing and the two background editions.
+- [Illustration notes](https://artlesshand.github.io/design-system/assets/art-direction.md): Gesture, colour and framing on white paper.
+- [Illustration catalogue](https://artlesshand.github.io/design-system/ai/artlesshand-illustration/references/illustrations.md): All 181 drawings by number and series.
 - [FLS buttons](https://artlesshand.github.io/design-system/assets/fls-buttons.css): Studio action styles and interaction states.
+- [FLS closing section](https://artlesshand.github.io/design-system/guide.html#fls-closing): A short question, one action and a transparent figure on studio blue.
 
 ## Skills
 
 - [artlesshand-documents](https://artlesshand.github.io/design-system/ai/artlesshand-documents/SKILL.md): Create or typeset Artless System working papers, proposals, case studies, Google Docs, Word documents and print layouts using Farzan Balkani’s editorial hierarchy.
-- [artlesshand-illustration](https://artlesshand.github.io/design-system/ai/artlesshand-illustration/SKILL.md): Create, direct, adapt or critique original Artless System editorial illustrations and Fractured Light Studios (FLS) scenes. Use for character poses, hands, objects, composition, art direction, responsive crops and matching light and dark editions in the signature flat ink style.
+- [artlesshand-illustration](https://artlesshand.github.io/design-system/ai/artlesshand-illustration/SKILL.md): Create, direct, adapt or critique original Artless System editorial illustrations and Fractured Light Studios (FLS) scenes. Use for character poses, hands, objects, composition, art direction, responsive crops and the approved library in the signature flat ink style.
 - [artlesshand-motion](https://artlesshand.github.io/design-system/ai/artlesshand-motion/SKILL.md): Implement or review Artless System and FLS animations, micro-interactions and transitions, including interruptible keyboard, touch and reduced-motion states.
 - [artlesshand-review](https://artlesshand.github.io/design-system/ai/artlesshand-review/SKILL.md): Review an Artless System or FLS design, implementation, illustration or document against its intended identity. Use for preflight audits, consistency checks and removing generic AI styling.
 - [artlesshand-ui](https://artlesshand.github.io/design-system/ai/artlesshand-ui/SKILL.md): Build or restyle responsive Artless System or Fractured Light Studios interfaces, forms, navigation, product flows and editorial web pages. Use when the brief names this design system or one of its brands.

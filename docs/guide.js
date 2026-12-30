@@ -213,7 +213,7 @@ get("#timing").addEventListener("toggle", (e) => {
     documents:
       "Typeset my attached brief as a working paper. Preserve the wording, numbers and source links. Check the page breaks in print.",
     illustration:
-      "Compose an original illustration from my brief. Choose the action and viewpoint before looking at examples. Check the grip and stance at phone size. Deliver matching light and dark editions.",
+      "Compose an original illustration from my brief. Choose the action and viewpoint before looking at examples. Check the grip and stance at phone size. Deliver one spacious drawing on white with a short description of the action.",
     motion:
       "Add an interruptible transition to the project accordion. Keep keyboard focus on its summary and make reduced motion instant.",
     review:

@@ -70,16 +70,16 @@
     load.textContent = samples.every((name) => proofs.has(name))
       ? "Remove sample proofs"
       : "Add sample proofs";
-    q("#ah-open-dialog").disabled = proofs.has("Contact strip");
-    q("#ah-open-dialog").textContent = proofs.has("Contact strip")
+    q("#ah-open-dialog").disabled = proofs.has("Carrying the circle");
+    q("#ah-open-dialog").textContent = proofs.has("Carrying the circle")
       ? "Saved"
       : "Save proof";
   }
   q("#ah-dialog-confirm").onclick = () => {
     dialog.close();
-    proofs.add("Contact strip");
+    proofs.add("Carrying the circle");
     listProofs();
-    q("#ah-motion-status").textContent = "Contact strip saved.";
+    q("#ah-motion-status").textContent = "Carrying the circle saved.";
   };
   dialog.addEventListener("close", () => {
     if (dialog.open) return;
@@ -90,7 +90,7 @@
       : q("#ah-open-dialog")
     ).focus();
   });
-  const samples = ["Letterform", "Proofing", "Critique"];
+  const samples = ["Plotting a course", "Departure lounge", "All-in-one"];
   load.onclick = () => {
     const remove = samples.every((name) => proofs.has(name));
     for (const name of samples) remove ? proofs.delete(name) : proofs.add(name);

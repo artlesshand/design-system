@@ -16,10 +16,11 @@
     />
     <meta
       property="og:image"
-      content="https://artlesshand.github.io/design-system/assets/letterform.webp"
+      content="https://artlesshand.github.io/design-system/assets/illustrations/96-magical.webp"
     />
     <link rel="stylesheet" href="assets/fls-buttons.css?v=f592b5e205bc" />
-    <link rel="stylesheet" href="fls.css?v=5bee73ac88b4" />
+    <link rel="stylesheet" href="assets/fls-closing.css?v=8ff2134cf371" />
+    <link rel="stylesheet" href="fls.css?v=4dc6a0aa5f7e" />
     <link rel="stylesheet" href="assets/identity.css?v=921785196735" />
     <link rel="icon" type="image/svg+xml" href="assets/farzan-balkani.svg" />
     <link
@@ -41,12 +42,12 @@
       href="assets/fonts/roboto-serif-latin-wght-normal.woff2"
       crossorigin
     />
-    <script src="theme.js?v=bab5f47b97f1"></script>
+    <script src="theme.js?v=2458866110f2"></script>
     <link rel="stylesheet" href="assets/tokens.css?v=3550e83e2754" />
     <link rel="stylesheet" href="assets/fonts.css?v=fe6d96e02bea" />
-    <link rel="stylesheet" href="site.css?v=ebab0f896de1" />
+    <link rel="stylesheet" href="site.css?v=291fb8891ed2" />
     <link rel="stylesheet" href="assets/fields.css?v=41793e3f3706" />
-    <link rel="stylesheet" href="studies.css?v=10a7832e23e5" />
+    <link rel="stylesheet" href="studies.css?v=3e1170abff40" />
     <link rel="stylesheet" href="assets/icons.css?v=40679c5807cf" />
     <link rel="stylesheet" href="assets/motion.css?v=67b6f82dfc72" />
     <link rel="stylesheet" href="assets/choices.css?v=fd90e0fcf9b7" />
@@ -229,9 +230,9 @@ Frame</textarea
           <p>
             Blue tells you where to look next. On a proposal it picks out the
             project name. In the
-            <a class="inline" href="#drawings">letterform illustration</a> it
-            connects the designer to the letter on her easel. A piece of orange
-            tape holds the sheet in place.
+            <a class="inline" href="#drawings">illustration of a reader</a> it
+            connects the open book to the paper cranes. Orange marks the last
+            bird.
           </p>
         </div>
       </section>
@@ -311,14 +312,14 @@ Frame</textarea
                   width="1536"
                   height="1024"
                   loading="lazy"
-                  src="assets/fls/01-white-v2.webp"
-                  alt="First panel of the FLS studio sequence"
+                  src="assets/illustrations/F1-surveying.webp"
+                  alt="A surveyor adjusts the orange knob of a tripod-mounted level."
                 /><img
                   width="1536"
                   height="1024"
                   loading="lazy"
-                  src="assets/fls/02-white-v2.webp"
-                  alt="Second panel of the FLS studio sequence"
+                  src="assets/illustrations/F2-archive-boxes.webp"
+                  alt="An archivist places a labeled white box on another box."
                 />
               </div>
             </div>
@@ -417,7 +418,8 @@ Frame</textarea
           ><span role="status" id="motion-note"></span>
           <p>
             Keyboard focus appears immediately. With reduced motion on, the
-            examples change instantly and you advance the studio comic by hand.
+            examples change instantly and you advance the studio sequence by
+            hand.
           </p>
         </details>
       </section>
@@ -559,132 +561,107 @@ Frame</textarea
           <button
             type="button"
             class="art-lead"
+            data-study="96"
             aria-haspopup="dialog"
-            aria-label="Open Letterform"
+            aria-label="Open Magical"
           >
             <img
               loading="lazy"
               width="1536"
               height="1024"
-              src="assets/letterform.webp"
-              alt="A designer rests her chin on one hand while drawing a blue lowercase a with the other."
+              src="assets/illustrations/96-magical.webp"
+              alt="Three origami cranes fly up from a seated woman’s open blue book."
             />
           </button>
           <figcaption>
-            <h3>Drawing the <em>a</em></h3>
+            <h3>Off the <em>page</em></h3>
             <p>
-              I start with the tip of the pencil. Move it a hair away from the
-              blue stroke and she’s considering the letter. Let it touch and
-              she’s drawing.
+              The first crane barely clears the book. I leave a strip of white
+              between them so you can see it take flight.
             </p>
             <p>
-              The gap between her forearms keeps the two gestures separate. I
-              leave it empty so you can follow the pencil back to her hand.
-            </p>
-            <p>
-              The blue of the letter returns in her trousers. I keep the knee
-              round and cut long white wedges into the blue where the cloth
-              pulls tight. The only orange is the tape holding up the sheet.
+              Follow the angle of the wing. It leads to the next bird, then to
+              the orange one at the edge of the drawing. Her gaze takes the same
+              route.
             </p>
           </figcaption>
         </figure>
+        <h3 class="art-heading">Illustration library</h3>
         <p class="art-compare">
-          Pick a topic, then switch from Print shop to Harbour or from Studio to
-          Pottery. Look for the same drawing decision in a different scene.
+          Compare the space around each figure with Guides. Switch to Thumbnails
+          to see which gestures still read at 144px.
         </p>
         <div
-          id="art-topics"
+          id="art-series"
           class="tabs"
           role="group"
-          aria-label="Art direction"
+          aria-label="Illustration series"
         ></div>
-        <div class="art-header">
-          <h3 id="art-question" aria-live="polite"></h3>
-          <p id="art-intro"></p>
-        </div>
         <div class="art-controls">
-          <div class="tabs" role="group" aria-label="Illustration series">
-            <button
-              data-series="print"
-              aria-controls="art-pair"
-              aria-pressed="true"
-            >
-              Print shop
-            </button>
-            <button
-              data-series="studio"
-              aria-controls="art-pair"
-              aria-pressed="false"
-            >
-              Studio
-            </button>
-            <button
-              data-series="harbour"
-              aria-controls="art-pair"
-              aria-pressed="false"
-            >
-              Harbour
-            </button>
-            <button
-              data-series="pottery"
-              aria-controls="art-pair"
-              aria-pressed="false"
-            >
-              Pottery
-            </button>
-          </div>
+          <input
+            type="search"
+            id="art-search"
+            aria-label="Search illustrations"
+            placeholder="Search by number, title or action"
+            aria-controls="art-gallery"
+          />
           <div class="art-modes" role="group" aria-label="Drawing comparison">
             <button
               id="art-guides"
               aria-pressed="false"
-              aria-controls="art-pair"
+              aria-controls="art-gallery"
             >
               Guides
             </button>
             <button
               id="art-small"
               aria-pressed="false"
-              aria-controls="art-pair"
+              aria-controls="art-gallery"
             >
               Thumbnails
             </button>
           </div>
         </div>
+        <p id="art-count" role="status"></p>
         <template id="art-study">
           <figure>
             <button class="art-stage" type="button" aria-haspopup="dialog">
               <span>
-                <img loading="lazy" width="1536" height="1024" alt="" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1536"
+                  height="1024"
+                  alt=""
+                />
                 <svg
                   class="construction"
                   viewBox="0 0 1536 1024"
                   aria-hidden="true"
                 >
                   <path></path>
-                  <path></path>
                 </svg>
               </span>
             </button>
-            <figcaption>
-              <h4></h4>
-              <p></p>
-            </figcaption>
+            <figcaption></figcaption>
           </figure>
         </template>
-        <div id="art-pair"></div>
-        <p id="art-test"></p>
+        <div id="art-gallery"></div>
         <dialog id="lightbox" aria-labelledby="art-title">
           <div>
-            <h3 id="art-title"></h3>
+            <h3 id="art-title" aria-live="polite"></h3>
             <button id="close" aria-label="Close" title="Close">
               <span data-icon="close"></span>
             </button>
           </div>
           <img alt="" />
           <p id="art-description"></p>
-          <div class="tabs" role="group" aria-label="Drawing edition">
-            <button data-edition="light">Light</button>
-            <button data-edition="dark">Dark</button>
+          <div class="tabs">
+            <button class="link" id="art-prev">Previous</button>
+            <button class="link" id="art-next">Next</button>
+            <a class="link" id="art-file" target="_blank" rel="noopener"
+              >Full size</a
+            >
           </div>
         </dialog>
       </section>
@@ -696,7 +673,8 @@ Frame</textarea
               Fractured Light Studios uses Raleway, a warmer orange and a
               sequence of drawings. The headline stays the same in both
               examples.
-              <a href="#fls-buttons">See FLS buttons</a>
+              <a href="#fls-buttons">See FLS buttons</a> or
+              <a href="#fls-closing">see the closing section</a>.
             </p>
           </div>
           <div class="duet">
@@ -708,16 +686,16 @@ Frame</textarea
                   loading="lazy"
                   width="1536"
                   height="1024"
-                  src="assets/critique.webp"
-                  alt="Two designers considering a poster"
+                  src="assets/illustrations/27-plotting-a-course.webp"
+                  alt="A man points out a route on a blue chart while his companion studies it."
                 />
               </div>
               <div class="ink-key">
                 <span>#0000FF</span><span>#FF4B00</span>
               </div>
               <p>
-                The woman points out a detail. Her colleague studies the poster.
-                In a single drawing, both gestures have to be clear at once.
+                He points out a route. She follows his finger across the blue
+                chart. Both gestures have to be clear at once.
               </p>
             </article>
             <article>
@@ -726,30 +704,30 @@ Frame</textarea
                 <p class="fls-type">A different <em>angle</em><br />on play.</p>
                 <div
                   id="strip"
-                  aria-label="First three panels of the FLS homepage comic"
+                  aria-label="Three Fractured Light Studios studies"
                 >
                   <img
                     width="1536"
                     height="1024"
                     loading="lazy"
-                    src="assets/fls/01-white-v2.webp"
-                    alt="A man points to the proof while a woman studies it."
+                    src="assets/illustrations/F1-surveying.webp"
+                    alt="A surveyor adjusts the orange knob of a tripod-mounted level."
                     aria-hidden="false"
                   />
                   <img
                     width="1536"
                     height="1024"
                     loading="lazy"
-                    src="assets/fls/02-white-v2.webp"
-                    alt="The woman points to the paper as the man rests his chin on his hand."
+                    src="assets/illustrations/F2-archive-boxes.webp"
+                    alt="An archivist places a labeled white box on another box."
                     aria-hidden="true"
                   />
                   <img
                     width="1536"
                     height="1024"
                     loading="lazy"
-                    src="assets/fls/03-white-v2.webp"
-                    alt="Both designers rest their chins on their hands as they study the proof."
+                    src="assets/illustrations/F3-planning.webp"
+                    alt="An architect holds a clipped floor plan open with both hands."
                     aria-hidden="true"
                   />
                 </div>
@@ -758,8 +736,8 @@ Frame</textarea
                 <span>#0432FF</span><span>#FF4B23</span>
               </div>
               <p>
-                Watch the hands as the panels change. The table and the drawing
-                stay in place.
+                Watch the hands as the panels change. A small orange detail
+                draws your eye to a dial, a label and a clip.
               </p>
               <div class="strip-controls">
                 <button class="link" id="play-strip">
@@ -771,8 +749,9 @@ Frame</textarea
             </article>
           </div>
           <p class="credit">
-            These are the first three panels from the
-            <a href="https://fls.ae/">Fractured Light Studios homepage</a>.
+            Three studies for
+            <a href="https://fls.ae/">Fractured Light Studios</a> show a
+            surveyor, an archivist and an architect.
           </p>
           <section id="fls-buttons">
             <div class="section-title">
@@ -794,7 +773,44 @@ Frame</textarea
             </p>
             <div data-studio-controls></div>
           </section>
+          <div class="section-title closing-note">
+            <h3>Illustrated closing section</h3>
+            <p>
+              Keep the question, explanation and action on one left edge. The
+              figure occupies about a sixth of the full width. Leave the blue
+              between them open. On a phone the drawing follows the action.
+            </p>
+          </div>
         </div>
+        <section
+          id="fls-closing"
+          class="fls-closing"
+          aria-labelledby="closing-title"
+        >
+          <div class="fls-closing__inner">
+            <div class="fls-closing__copy">
+              <p class="fls-closing__kicker">Illustration studies</p>
+              <h3 class="fls-closing__title" id="closing-title">
+                Which drawing fits your next project?
+              </h3>
+              <p class="fls-closing__intro">
+                Browse the collection by subject. Open a drawing to see the
+                gesture, the shapes and the small details.
+              </p>
+              <a class="fls-action fls-action--closing" href="#illustrations"
+                >Compare the studies</a
+              >
+            </div>
+            <img
+              class="fls-closing__art fls-closing__art--archive"
+              src="assets/illustrations/F2-archive-boxes.webp"
+              width="1536"
+              height="1024"
+              alt=""
+              loading="lazy"
+            />
+          </div>
+        </section>
       </section>
       <section id="ai" class="wrap section agent-kit">
         <div>
@@ -888,9 +904,10 @@ Build a project enquiry form. Keep the draft when someone corrects their email a
     <script src="assets/icons.js?v=d295bacf09d7"></script>
     <script src="assets/motion.js?v=451ba4b48cf7"></script>
     <script src="site.js?v=507013bcdc91"></script>
-    <script src="guide.js?v=f10554f557da"></script>
+    <script src="guide.js?v=7dc6fd766afd"></script>
     <script src="studies.js?v=d5395041cd49"></script>
-    <script src="plates.js?v=35cd2bfa5369"></script>
+    <script src="illustrations.js?v=fe0730f92cc3"></script>
+    <script src="plates.js?v=8fc5a793f77b"></script>
     <script src="fls.js?v=03ac13d753e9"></script>
     <script src="strip.js?v=1ec1430d34e9"></script>
   </body>

@@ -1,62 +1,44 @@
 # Artless System illustration notes
 
-For a new commission decide the action, viewpoint and support before opening the [paired drawings](https://artlesshand.github.io/design-system/guide.html#illustrations). To study the style, start with Letterform. Follow the pencil to the blue stroke, then look at the gap between the arms. The outside of the knee stays rounded while the folds inside it taper to a point. Hold a topic steady as you switch from Print shop to Harbour or from Studio to Pottery. Switch on Guides to see the direction of the gaze, the contact points and the places where the paper shows through. Use Thumbnails to see what survives at 144px.
+**Simple, sexy and sharp.** Give one gesture room on the page. Use the tilt of a chin, a deliberate stance or the cut of a dress to give an adult figure presence. Reserve the sharpest breaks for a fold under tension, a change of plane or a sliver of light.
 
-## A brief that an illustrator can draw
+The [library](https://artlesshand.github.io/design-system/guide.html#illustrations) contains 181 complete drawings. Search for a number, title or action. Guides show the outer limits of the ink and the centre lines of the canvas. Use Thumbnails to compare silhouettes at 144px.
 
-“Two people collaborating” leaves every visual decision open. Try “One designer holds the poster upright while the other checks the blue shape against the corner of the page.” This sets the direction of two gazes, gives each hand a job and locates the colour.
+## How the 181 drawings use space
 
-Choose the view according to the question.
+A figure can fill the page vertically and still feel spacious. Across the 181 canvases the median span of the visible marks is about **93% of the height and 65% of the width**. The middle half of the widths ranges from about 49% to 77%. These measurements include props and ground lines. Use them to diagnose a cramped frame or a tiny subject. Let the action decide the width.
 
-| Question | Drawing | What must stay visible |
+- **One upright figure.** In 86B the bow, skirt, rose and shoes fit into about a third of the width. The empty sides keep the gesture intimate.
+- **A distant object.** In 24 the lighthouse and traveller span almost seven eighths of the width. The uninterrupted white between them describes the distance. A horizon or skyline would compete with the lighthouse.
+- **A shared task.** In 21 two proofs face each other across a clean gap. Each woman holds a sheet with one hand and braces on the table with the other. In 36 the two workers need a continuous blue frame between their hands. Decide whether the centre of the composition needs a gap or a connection.
+- **A moving subject.** Follow the oar in 30, the kite line in 54 or the ribbon in 85. One long diagonal can tell the whole story. Keep both ends inside the frame.
+
+## What makes a cut sharp
+
+Look at the same drawing twice. First read the outer shape. Then find the small changes in direction inside it.
+
+| Detail | Study | Decision to carry forward |
 | --- | --- | --- |
-| Who is carrying the weight? | The photographer | Front foot, back knee, elbow against the raised leg |
-| What is the designer looking at? | Letterform | Brow, pencil point and the edge of the letter |
-| How is the object held? | Contact strip | Thumbs in front of the film, fingertips behind it |
-| Which sheet is moving? | Proofing | One palm on the first sheet, fingertips at the edge of the last |
-| Who is responding? | Critique | One open hand and one folded arm |
-| Which material catches the light? | Still life | Lens crescent, ring break, dotted grip |
+| Profile | 29 and 98 | The brow, upper eyelid and lip are distinct black shapes. In 98 a dark triangle separates the lifted jaw from the neck. A tiny orange earring can finish the profile. |
+| Hair | 34 and 98 | Group the hair into one dark mass. Split its trailing edge into a few unequal points. One taper of white shows where a lock turns. |
+| Sleeve | 33 and 103 | End the rolled sleeve in a crisp cuff. A short white wedge at the bent elbow shows compression. A narrow black underside separates the wrist from the sleeve. |
+| Skirt | 34 and 83 | Carry a diagonal from the waist into the lifted hem. Leave enough uninterrupted colour for the whole skirt to read at a glance. |
+| White skin on paper | 88 and F2 | Use a fine black contour where the edge would disappear. Let solid black or blue carry the boundary wherever it already separates the shapes. |
+| Equipment | 34 and 89 | A small speaker needs a solid case, two drivers and a side plane. A laptop needs a hinge, a keyboard and a screen angled towards its user. |
 
-## In the print shop
+Vary the line by function. A brow can be bolder than a finger joint. The underside of a wrist can thicken at contact. Let that mark taper away as pressure eases. Keep knees, calves and fingertips continuous through the turn.
 
-| Question | Drawing | What must stay visible |
-| --- | --- | --- |
-| Which foot is pushing off? | Paper delivery | Lifted back heel and flat front shoe |
-| What steadies the brush? | The first coat | Both soles on the floor, lower hand on the board, bent elbow |
-| Where does the pressure go? | Blue ink | Four fingers across the handle, bracket attached to both ends of the roller |
-| Which fingers apply pressure? | The fold | Flat left hand, two right fingertips at the edge of the flap |
-| Is the thread taut? | The last stitch | Straight run from the last hole to the pinch |
-| Where is the printer looking? | Checking the proof | Level chin, open space between face and sheet, raised forearm |
-| How strong is the lens? | Through the loupe | Dots both inside and outside the glass |
-| Is the sheet level? | Hanging the print | Two lifted chins, orange tape, top corners |
-| How does the cloth hang? | Reading copy | Folds at the knee, underside of the hem, two flat shoes |
+## Allure and posture
 
-## Carry a decision into a different scene
+Start with what the adult figure is doing. In 87 the raised chin, gloves and long diagonal of the gown create poise. In 98 a hand on the table steadies the forward lean. The breeze catches the hair and tied shirt. In 106 a short hem lets the two dancers’ opposing strides carry the drama. Choose the garment that reveals the action. A long train works beautifully when the fabric itself moves, as in 97.
 
-Use the pair to identify the part you can carry forward. Close both images, describe a third action and choose the angle that shows it best. For example, the paper carrier and the woman climbing a step both shift their weight. A third brief about a dancer could show the instant a heel leaves the ground, seen from behind. The load changes feet in all three. The outside shapes should be easy to tell apart even as solid black silhouettes.
+Set the rib cage and pelvis before drawing a fitted waist. Check that the shoulders, hips, knees and feet belong to the same turn. In 70 the shoulders follow the hands towards the trolley. In 69 the skater bends through hips and knees with both skates under her. Preserve enough room for the torso to bend and the thigh to meet the hip.
 
-| Print shop | Harbour | What changes |
-| --- | --- | --- |
-| Paper delivery | The step | A stride becomes a climb. The toolbox hangs behind the raised knee. |
-| The first coat | At the helm | A vertical board gives way to a wheel. The feet stay planted while the reach widens. |
-| The fold | On deck | The fingertips set a sharp crease. A wider palm spreads pressure across cloth. |
-| The last stitch | Mooring line | Turn from the palm to the back of the hand. Follow the rope behind the long fingers and out the other side. |
-| Blue ink | Life ring | The roller gives way to a ring. Find the small fitting that interrupts each broad shape. |
-| Hanging the print | Overhead | The pointing finger leads to the bird. Both chins lift to follow its flight. |
-| Checking the proof | From the pier | The man turns his head towards the boat while both hands stay on the rail. |
-| Through the loupe | Under sail | The close view reveals the edge of the sail where the distant view needed only a triangle. |
-| Reading copy | The fender | One shoe now hangs free. The heel needs light where it crosses the jetty. |
+## Choose the moment
 
-| Studio | Pottery | What changes |
-| --- | --- | --- |
-| Letterform | At the wheel | The potter leans into two hands at work. The designer rests her head on one. |
-| The photographer | Packing | A low stance brings the eye up to a camera or the hands down to a crate. |
-| Contact strip | The lid | Two pinches hold a strip of film taut. A thumb under the knob takes the weight of the lid. |
-| Proofing | Glazing | One palm holds a page still. The other takes the painter’s weight on the table. |
-| Critique | The platter | The pointing finger and both gazes meet just inside the dish. |
-| Still life | The blue bowl | On the lens, a white crescent catches the light. Inside the bowl, a black crescent follows the lip. |
+“Two people collaborating” leaves the drawing open. Try “Two people support a blue ring from below as they walk to the right.” The verb establishes the grip, the shared object and the spacing.
 
-For new work, compare the silhouette and the empty spaces with the closest study. If you can align both by moving or flipping the drawing, rebuild the action from a different viewpoint. Keep the ink, the way the edges meet and the economy of detail. Let the brief determine the cast, setting, supports and crop.
+For a new commission, compare two arrangements in words before consulting the studies. Change where the viewer stands, which foot carries the weight or which hand is occupied. Pick the arrangement with the clearest silhouette. Use the closest approved study for a specific drawing decision. If mirroring it and swapping the prop would give you the same composition, choose a different action.
 
 ## Start with the silhouette
 
@@ -70,34 +52,43 @@ For a pinch, place the thumb pad first. The strip disappears behind it. The inde
 
 For close views, choose an angle that shows the stretch from the knuckles to the first bend. Fingers seen end on can shrink into a row of beads. Turn the wrist until a long edge shows, then stagger the bends. Put the sharp point in the gap between fingers and keep the pads soft.
 
-For a grip, trace each visible finger back to the palm. Hide a fingertip behind the handle if it wraps out of sight. Check that the tool connects to the surface it works on. In Blue ink, the handle meets a bracket that reaches both ends of the roller. In The last stitch, the thread needs an unbroken path from the spine to the pinch. Check these contacts again on black.
+For a grip, trace each visible finger back to the palm. Hide a fingertip behind the handle if it wraps out of sight. In 49 Binding linen, follow the thread from the spine to the pinch. In 51 Closing time, trace the shaft through both hands to the broom head on the floor.
 
-What would move if the fingers let go? Take the thumb away from the knob and the lid drops into place. In Packing, the bowl would stay put. The paper gives under the fingertips while the other hand bears weight on a raised knee. At the wheel, the clay sits between the two hands. The rim hides the fingertips inside. Outside, two fingers press the clay and two fold back under the palm.
+**Read the hand through its task.** Compare 88 and 105. Both figures brace on a seat. In 88 the palm lies flat, the fingers nearly disappear into the bench line and the wrist carries the pose. In 105 the thumb stays on top while the fingers bend over the front edge of the chair. The difference comes from the support. Match the number of marks to what the viewer can actually see.
 
-For a shoe, start at the ankle and follow the instep. Keep the toe, heel and the small space beneath the arch. Put a flat shoe on the same plane as the other supports. Let a raised heel expose the direction of the foot. Try deleting laces, trim and the second sole.
+**Check the legs in pairs.** Trace one leg from the hip to the toes, including the portion hidden by the hem, the seat or the other leg. Repeat on the other side. Compare the lengths at the same depth. Check for a calf that switches legs at an overlap. In 88 the black bench makes the gap under the crossed knee easy to see. In 62 you can follow four separate shoes beneath the embrace.
 
-## Distribute the ink
+**Build the shoe around the foot.** Follow the ankle into the instep and toe box. In 86 the heel tip and forefoot of each pump reach the same baseline. In 105 the raised shoe turns with the extended leg while the other foot stays planted. Keep the size, heel construction and style consistent across the pair. Allow for perspective.
 
-Start with black and paper. Block in one area of #0000FF. In Letterform it runs from the crossed leg to the letter. In Proofing the blue shirt leads to the pieces being arranged. Give #FF4B00 one physical purpose, such as a clip, a label or a tab. Leave the margins empty.
+**Check the world around the figure.** In 27 the chart has its own stand. In 33 the ruler and cloth share the worktop’s perspective. In 29 the flag flies in the same direction as the hair. In 92 the umbrella shaft meets the canopy over the walker and dog. Follow one continuous line through every overlap and ask what holds each object in place.
 
-On white, a dark mass supplies its own edge. Where white meets white, use a narrow dark cut only for the part that would disappear. A small halftone patch can identify a material at large scale. Keep it off cheeks and the broad blue planes.
+## Ink, paper and scale
 
-On black, start from the approved white composition. Keep the face, strap, lettering, crop, hands and shoes in register. Reveal a cuff, the crown of the head and the back of the shoe with short white cuts. A continuous white contour would separate every edge equally and flatten the pose.
+Start with black and white. Give ultramarine #0000FF one continuous plane. In 96 Magical the blue book leads to the cranes. Vermilion #FF4B00 marks the last bird. Leave the margins empty. A small halftone patch can identify a material at large scale.
 
-## Change scale deliberately
+Orange usually rewards a second look. In 49 it is the thread, in 76 the letter and in F2 the label. In 86B and 104 the dress carries the warm colour instead. Let the rest of the scene go quiet when orange takes that much space. In F1–F3, black, white and one warm detail are enough.
 
-For the kneeling photographer, turn the camera towards the viewer until the index finger on the shutter clears the hand under the lens. Follow each hand to a separate cuff. The elbow below the lens rests on the knee. In the still life, give the glass a white crescent and interrupt the rings at the front edge. In Contact strip the wrists run off the page, but both grips remain complete. A close crop is a new composition. Choose it before rendering.
+Use the same full 3:2 drawing on white in both themes. For the FLS closing section, the archive mask lets the studio blue show around F2 while preserving the white shirt and boxes. Use #0432FF and #FF4B23 for the studio.
 
-A phone layout needs a choice. Use the whole kneeling figure when posture matters. Use Contact strip when the exposure is the subject. Never squeeze the figure horizontally to fit a slot. Leave room around the loaded edges of the picture.
+## Decide what to redraw
+
+Start with the smallest version of the problem that still shows it. For a strange hand, zoom out until you see the shoulder and the object. For a strange foot, include the other foot, pelvis and ground. For a confusing concept, hide the caption and look at the whole frame.
+
+| What you see | What to try | What to check afterwards |
+| --- | --- | --- |
+| Two unrelated motifs | Make one cause the other. A moving tray puts a drink at risk of spilling. A finger pulls a thread taut. | Can a viewer point to the place where something is about to happen? |
+| Fingers hanging off a support | Place the palm first. Draw the pressure under the load and stagger the fingertip contacts. Turn the wrist enough to show where the thumb goes. | Trace the free hand too. A few clear overlaps can account for hidden fingers. |
+| An arm stretched towards luggage | Stand the case next to the hip. Draw the grip at the relaxed hand, then connect both rails to the case and the wheels to the floor. | Compare the two upper arms and the distance from each elbow to its wrist. |
+| A large head and tiny shoes | Block the skull without hair and place both complete feet before fitting the clothes. Turn one foot into profile if perspective hides its length. | Look at the whole figure again. Preserve calf volume, toe length and the space behind each heel. |
+| Floating paper or lines passing through a body | Draw the far edge of the table before placing the sheet. Let both receding edges follow the tabletop. Stop any line behind a nearer limb. | In 21 each sheet has its own edge. In 33 the cloth lies on a surface. Follow each contour until the next object hides it. |
+| A soft silhouette | Find one firm turn at the collar or hair and one long tapered fold at a seam. Vary the length and angle of cuts. | Cover the smallest marks. The pose, face and flat colour should still carry the drawing. |
+
+For a specific replacement, preserve the parts the brief singles out. Study 34 shows how little space a recognisable speaker needs beside a dancer. Check the prop at actual display size before changing the figure.
+
+When a gesture keeps failing, reconsider the whole pose. In 88 both palms meet the bench. In 94 the caller stands with his free hand in a pocket. Each staging gives the arms an obvious job. For a fresh redraw, choose a new support or a clearer viewpoint before drawing the hands. Keep the concept and any explicitly protected features.
 
 ## Review the proof
 
-1. At 144px, name the action without reading the caption.
-2. Follow the gaze. Does it reach the intended object?
-3. Count the points of contact. Can the pose bear weight? Trace both arms through the sleeves, then follow each knee down to the toes.
-4. Check where a line disappears into a black cuff or a white sheet. Restore just that edge.
-5. Look at both editions side by side. Check the proportions, number of fingers, accessory placement and paper gaps. Follow the supports down to the ground on black. A white sheet under a lens stays white when the background changes.
-6. Remove the warm accent mentally. If the scene stops making sense, solve the gesture first.
-7. Compare the old and new versions at the same scale. When a hand changes, check the other hand, the eyes and the supports again. At the wheel, trace each thumb into its palm. In Packing, check how the fingers fan over the knee and draw together at the paper.
-
-For an FLS sequence, use studio blue #0432FF and orange #FF4B23. Register the table and props across frames. Change who acts, where they look and which hand touches the proof. Test the stills in order before timing the crossfade.
+1. At 144px, name the action without reading the caption. Find the point of support. Check the main colour and the opening around the gesture.
+2. At full size, check every finger, then trace both legs from the hips through the knees and ankles to the toes. Follow each tool to the surface it touches. Confirm that the smallest marks still belong to the same flat ink style as the face and clothes.
+3. At phone size, keep the full frame visible. Read the alt text and check that it describes the visible action.

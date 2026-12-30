@@ -161,19 +161,10 @@
 .drawing-story .essay {
   padding-block: var(--spread-gap);
 }
-/* Stop above the cuffs in the original 3:2 image.
-   The wrists should meet the change of paper, even when the copy wraps. */
 .drawing-story .feature {
   grid-area: 1 / 1;
-  align-self: end;
-  aspect-ratio: 15 / 8;
-  min-height: 0;
   width: 100%;
-  overflow: clip;
-}
-/* Let the near-white paper in the compressed artwork disappear into the page. */
-.drawing-story img {
-  filter: contrast(1.04);
+  margin-block: 32px;
 }
 .studio-story .spread {
   padding-block: var(--spread-gap);

@@ -23,13 +23,13 @@ On a fresh Linux runner use `npx playwright install --with-deps chromium webkit`
 | `npm run test:browser` | Exercise the interface in eight browser, size and theme combinations. |
 | `npm run check` | Run all three checks above without updating the site. |
 
-Use `npm run test:browser -- --project=webkit-phone-dark -g 'wrists'` to isolate one test. Run `npx playwright show-report` to inspect the latest local run. Each browser failure captures a trace and screenshot. GitHub retains the browser report for seven days. Keep local reports out of commits.
+Use `npm run test:browser -- --project=webkit-phone-dark -g 'art direction'` to isolate one test. Run `npx playwright show-report` to inspect the latest local run. Each browser failure captures a trace and screenshot. GitHub retains the browser report for seven days. Keep local reports out of commits.
 
 ## What the browser checks
 
-[Playwright](playwright.config.cjs) runs Chromium and WebKit with a 1440 × 960 desktop and a 390 × 820 touch viewport, each in light and dark mode. Layout checks add 320 and 768 pixels. The landing crop also runs at 741 pixels, just above the layout change. [Consistency checks](tests/consistency.spec.cjs) attach screenshots so reviewers can see where the wrists meet the edge of the section.
+[Playwright](playwright.config.cjs) runs Chromium and WebKit with a 1440 × 960 desktop and a 390 × 820 touch viewport, each in light and dark mode. Layout checks add 320 and 768 pixels. The [landing checks](tests/consistency.spec.cjs) also verify the full artwork at 741 pixels, just above the layout change.
 
-The illustration checks switch series by keyboard in every topic, decode each study, check the guides and thumbnail state, and match both editions against the AI manifest. Each original must have a distinct counterpart in the same topic and position. The two “compare both editions” tests in the Chromium desktop light report attach paired images for every study, white paper on the left and black on the right. The attachments labelled “Details” show faces, hands and supports at native resolution. Update the crop coordinates in `artDetails` if the composition moves. The suite checks that each crop fits on the canvas. Check the gesture, points of support and alignment by eye. The tests verify alt text, file selection and the 1536 × 1024 canvas. See the [illustration review](ILLUSTRATION-REVIEW.md) for the checks specific to each drawing.
+The illustration checks cover all 181 approved files, library search, keyboard navigation, series, guides, thumbnails and the full-size view. They verify checksums, exports and image selection across themes. Check the gesture, points of support and alignment by eye using the [illustration review](ILLUSTRATION-REVIEW.md).
 
 The suite checks the landing page, ten guide chapters and the standalone previews with axe. [Browser fixtures](tests/fixtures.cjs) surface uncaught exceptions, console errors and HTTP failures. The interaction tests cover the embedded catalogue as well. Mobile runs use browser emulation. Review changed artwork, actual device input, screen reader output and printed page breaks separately when relevant. Automated checks cannot judge those reliably.
 

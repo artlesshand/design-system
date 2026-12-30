@@ -233,7 +233,7 @@ test("17, 18 · dialog closes before its parent and messages reflect removal", a
   await save.click();
   await f.locator("#ah-dialog-confirm").click();
   await expect(save).toBeDisabled();
-  await f.getByRole("button", { name: "Remove Contact strip" }).click();
+  await f.getByRole("button", { name: "Remove Carrying the circle" }).click();
   await f.locator('[data-feedback="success"]').click();
   await expect(f.locator("#proof-feedback")).not.toContainText("saved");
   await expect(f.locator("#ah-loading-area")).toContainText("No saved proofs");

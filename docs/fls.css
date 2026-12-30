@@ -1,3 +1,9 @@
+.closing-note {
+  margin-top: var(--chapter-gap);
+}
+.closing-note h3 {
+  font-size: clamp(30px, 3vw, 46px);
+}
 #fls-buttons {
   margin-top: 56px;
   padding-top: 42px;

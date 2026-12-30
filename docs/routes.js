@@ -9,6 +9,7 @@
     "drawings",
     "fls",
     "fls-buttons",
+    "fls-closing",
     "ai",
     "timing",
     "logo",

@@ -16,6 +16,7 @@
     "illustrations": "https://artlesshand.github.io/design-system/guide.html#illustrations",
     "fls": "https://artlesshand.github.io/design-system/guide.html#fls",
     "fls-buttons": "https://artlesshand.github.io/design-system/guide.html#fls-buttons",
+    "fls-closing": "https://artlesshand.github.io/design-system/guide.html#fls-closing",
     "ai": "https://artlesshand.github.io/design-system/guide.html#ai"
   },
   "views": {
@@ -91,7 +92,7 @@
       "download": "https://artlesshand.github.io/design-system/ai/artlesshand-documents.zip"
     },
     "artlesshand-illustration": {
-      "description": "Create, direct, adapt or critique original Artless System editorial illustrations and Fractured Light Studios (FLS) scenes. Use for character poses, hands, objects, composition, art direction, responsive crops and matching light and dark editions in the signature flat ink style.",
+      "description": "Create, direct, adapt or critique original Artless System editorial illustrations and Fractured Light Studios (FLS) scenes. Use for character poses, hands, objects, composition, art direction, responsive crops and the approved library in the signature flat ink style.",
       "instructions": "https://artlesshand.github.io/design-system/ai/artlesshand-illustration/SKILL.md",
       "download": "https://artlesshand.github.io/design-system/ai/artlesshand-illustration.zip"
     },
@@ -111,6 +112,3092 @@
       "download": "https://artlesshand.github.io/design-system/ai/artlesshand-ui.zip"
     }
   },
+  "illustrations": {
+    "01": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/01-light-check.webp"
+    },
+    "02": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/02-carrying-the-circle.webp"
+    },
+    "03": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/03-portrait-sitting.webp"
+    },
+    "04": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/04-swatches.webp"
+    },
+    "05": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/05-sound-check.webp"
+    },
+    "06": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/06-quiet-gallery.webp"
+    },
+    "07": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/07-wedging-clay.webp"
+    },
+    "08": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/08-opening-the-kiln.webp"
+    },
+    "09": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/09-rim-heights.webp"
+    },
+    "10": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/10-top-shelf.webp"
+    },
+    "11": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/11-a-single-stem.webp"
+    },
+    "12": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/12-delivery-day.webp"
+    },
+    "13": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/13-drying-line.webp"
+    },
+    "14": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/14-dispatch.webp"
+    },
+    "15": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/15-the-press.webp"
+    },
+    "16": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/16-paper-cascade.webp"
+    },
+    "17": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/17-the-cutter.webp"
+    },
+    "18": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/18-collection.webp"
+    },
+    "19": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/19-coffee-break.webp"
+    },
+    "20": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/20-viscosity.webp"
+    },
+    "21": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/21-registration.webp"
+    },
+    "22": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/22-waiting-for-the-ferry.webp"
+    },
+    "23": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/23-on-edge.webp"
+    },
+    "24": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/24-landfall.webp"
+    },
+    "25": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/25-mending-the-net.webp"
+    },
+    "26": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/26-beached.webp"
+    },
+    "27": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/27-plotting-a-course.webp"
+    },
+    "28": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/28-dockside-news.webp"
+    },
+    "29": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/29-signal-flag.webp"
+    },
+    "30": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/30-last-row.webp"
+    },
+    "31": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/31-opening-night.webp"
+    },
+    "32": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/32-the-cellist.webp"
+    },
+    "33": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/33-measure-twice.webp"
+    },
+    "34": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/34-the-audition.webp"
+    },
+    "35": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/35-after-the-take.webp"
+    },
+    "36": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/36-fitting-the-frame.webp"
+    },
+    "37": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/37-wall-of-plates.webp"
+    },
+    "38": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/38-the-foot-ring.webp"
+    },
+    "39": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/39-slab-roller.webp"
+    },
+    "40": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/40-rain-catcher.webp"
+    },
+    "41": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/41-the-tile-setter.webp"
+    },
+    "42": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/42-an-even-pour.webp"
+    },
+    "43": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/43-newsstand.webp"
+    },
+    "44": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/44-the-letterpress-drawer.webp"
+    },
+    "45": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/45-screen-test.webp"
+    },
+    "46": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/46-collation.webp"
+    },
+    "47": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/47-wrapping-ribbon.webp"
+    },
+    "48": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/48-at-the-proof-wall.webp"
+    },
+    "49": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/49-binding-linen.webp"
+    },
+    "50": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/50-book-launch.webp"
+    },
+    "51": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/51-closing-time.webp"
+    },
+    "52": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/52-arrival.webp"
+    },
+    "53": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/53-skipping-stones.webp"
+    },
+    "54": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/54-launching-a-kite.webp"
+    },
+    "55": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/55-lobster-pots.webp"
+    },
+    "56": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/56-on-the-promenade.webp"
+    },
+    "57": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/57-shore-leave.webp"
+    },
+    "58": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/58-first-catch.webp"
+    },
+    "59": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/59-paddle-out.webp"
+    },
+    "60": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/60-departure-lounge.webp"
+    },
+    "61": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/61-side-b.webp"
+    },
+    "62": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/62-last-tango.webp"
+    },
+    "63": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/63-high-tide.webp"
+    },
+    "64": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/64-the-descent.webp"
+    },
+    "65": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/65-night-bloom.webp"
+    },
+    "66": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/66-encore.webp"
+    },
+    "67": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/67-velvet-rope.webp"
+    },
+    "68": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/68-table-for-two.webp"
+    },
+    "69": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/69-roller-disco.webp"
+    },
+    "70": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/70-room-service.webp"
+    },
+    "71": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/71-moonlight-sonata.webp"
+    },
+    "72": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/72-the-last-ferry.webp"
+    },
+    "73": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/73-corner-pocket.webp"
+    },
+    "74": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/74-silk-in-flight.webp"
+    },
+    "75": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/75-checkmate.webp"
+    },
+    "76": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/76-postal-kiss.webp"
+    },
+    "78": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/78-red-line.webp"
+    },
+    "79": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/79-midnight-call.webp"
+    },
+    "80": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/80-a-sudden-shower.webp"
+    },
+    "81": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/81-dressing-room.webp"
+    },
+    "82": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/82-coast-road.webp"
+    },
+    "83": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/83-fan-dance.webp"
+    },
+    "84": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/84-the-red-thread.webp"
+    },
+    "85": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/85-runaway-hat.webp"
+    },
+    "86": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/86-curtain-call.webp"
+    },
+    "86B": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/86B-curtain-call-in-orange.webp"
+    },
+    "87": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/87-elegance.webp"
+    },
+    "88": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/88-sexy.webp"
+    },
+    "89": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/89-all-in-one.webp"
+    },
+    "90": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/90-futuristic.webp"
+    },
+    "91": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/91-brutalist.webp"
+    },
+    "92": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/92-safe.webp"
+    },
+    "93": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/93-personal.webp"
+    },
+    "94": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/94-private.webp"
+    },
+    "95": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/95-bespoke.webp"
+    },
+    "96": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/96-magical.webp"
+    },
+    "97": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/97-after-dark.webp"
+    },
+    "98": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/98-heatwave.webp"
+    },
+    "99": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/99-the-whisper.webp"
+    },
+    "100": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/100-boots-off-duty.webp"
+    },
+    "101": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/101-between-rounds.webp"
+    },
+    "102": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/102-fast-lane.webp"
+    },
+    "103": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/103-bassline.webp"
+    },
+    "104": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/104-extra-dry.webp"
+    },
+    "105": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/105-high-kick.webp"
+    },
+    "106": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/106-one-breath.webp"
+    },
+    "107": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/107-dead-centre.webp"
+    },
+    "108": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/108-before-the-plunge.webp"
+    },
+    "109": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/109-check-in.webp"
+    },
+    "110": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/110-first-sip.webp"
+    },
+    "111": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/111-in-step.webp"
+    },
+    "112": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/112-blue-note.webp"
+    },
+    "113": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/113-sleight-of-hand.webp"
+    },
+    "114": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/114-take-two.webp"
+    },
+    "115": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/115-hanging-the-moon.webp"
+    },
+    "116": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/116-a-little-closer.webp"
+    },
+    "117": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/117-first-serve.webp"
+    },
+    "118": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/118-soft-landing.webp"
+    },
+    "119": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/119-on-the-flip-side.webp"
+    },
+    "120": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/120-running-late.webp"
+    },
+    "121A": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/121A-in-stride.webp"
+    },
+    "121B": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/121B-hand-on-hip.webp"
+    },
+    "122": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/122-photo-finish.webp"
+    },
+    "123": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/123-cat-and-ball.webp"
+    },
+    "124": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/124-the-salute.webp"
+    },
+    "125": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/125-test-flight.webp"
+    },
+    "126": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/126-high-swing.webp"
+    },
+    "127": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/127-machine-vision.webp"
+    },
+    "128": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/128-voice-match.webp"
+    },
+    "129": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/129-sketch-to-flight.webp"
+    },
+    "130": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/130-special-delivery.webp"
+    },
+    "131": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/131-on-the-line.webp"
+    },
+    "132": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/132-true-colour.webp"
+    },
+    "133": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/133-chair-study.webp"
+    },
+    "134": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/134-cut-on-the-bias.webp"
+    },
+    "135": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/135-the-bottleneck.webp"
+    },
+    "136": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/136-the-missing-step.webp"
+    },
+    "137": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/137-extra-ball.webp"
+    },
+    "138": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/138-co-op.webp"
+    },
+    "139": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/139-the-floor-is-yours.webp"
+    },
+    "140": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/140-five-minutes.webp"
+    },
+    "141": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/141-the-signature.webp"
+    },
+    "142": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/142-going-up.webp"
+    },
+    "143": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/143-on-the-glove.webp"
+    },
+    "144": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/144-creek-crossing.webp"
+    },
+    "145": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/145-canal-bridge.webp"
+    },
+    "146": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/146-espresso-in-paris.webp"
+    },
+    "147": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/147-teaching-the-arm.webp"
+    },
+    "148": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/148-odd-one-out.webp"
+    },
+    "149": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/149-fill-in-the-blanks.webp"
+    },
+    "150": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/150-in-her-wake.webp"
+    },
+    "151": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/151-at-your-service.webp"
+    },
+    "152": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/152-under-one-umbrella.webp"
+    },
+    "153": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/153-espresso-service.webp"
+    },
+    "154": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/154-finding-the-balance.webp"
+    },
+    "155": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/155-a-better-light.webp"
+    },
+    "156": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/156-the-negative-space.webp"
+    },
+    "157": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/157-the-final-pleat.webp"
+    },
+    "158": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/158-bridging-the-gap.webp"
+    },
+    "159": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/159-closer-inspection.webp"
+    },
+    "160": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/160-change-of-course.webp"
+    },
+    "161": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/161-the-catch.webp"
+    },
+    "162": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/162-steady-hands.webp"
+    },
+    "163": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/163-the-high-score.webp"
+    },
+    "164": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/164-follow-through.webp"
+    },
+    "165": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/165-take-a-seat.webp"
+    },
+    "166": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/166-the-next-item.webp"
+    },
+    "167": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/167-across-time-zones.webp"
+    },
+    "168": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/168-opening-remarks.webp"
+    },
+    "169": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/169-between-flights.webp"
+    },
+    "170": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/170-the-outlook.webp"
+    },
+    "171": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/171-a-cup-of-gahwa.webp"
+    },
+    "172": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/172-new-roots.webp"
+    },
+    "173": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/173-framed-in-dubai.webp"
+    },
+    "174": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/174-lisbon-uphill.webp"
+    },
+    "175": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/175-milan-stopover.webp"
+    },
+    "176": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/176-venetian-crossing.webp"
+    },
+    "177": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/177-the-runway.webp"
+    },
+    "F1": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/F1-surveying.webp"
+    },
+    "F2": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/F2-archive-boxes.webp"
+    },
+    "F3": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/F3-planning.webp"
+    }
+  },
+  "illustrationCatalogue": [
+    {
+      "id": "01",
+      "name": "Light check",
+      "series": "Studio",
+      "file": "01-light-check.webp",
+      "alt": "A woman tilts her head back on a tall stool beside a studio light.",
+      "bounds": [
+        149,
+        44,
+        1256,
+        914
+      ],
+      "sha256": "f31a353ded84c5e9462c4b453279938cf03ec4a9ef3dfcea714c9a95e119ce03"
+    },
+    {
+      "id": "02",
+      "name": "Carrying the circle",
+      "series": "Studio",
+      "file": "02-carrying-the-circle.webp",
+      "alt": "Two people lift a blue ring by its lower edge.",
+      "bounds": [
+        315,
+        98,
+        932,
+        842
+      ],
+      "sha256": "b50b3112a709124d944396ac3ae2bd5d20b4022b0790c3d94f23bf7c15eb6683"
+    },
+    {
+      "id": "03",
+      "name": "Portrait sitting",
+      "series": "Studio",
+      "file": "03-portrait-sitting.webp",
+      "alt": "A photographer leans over a tripod to frame a model against blue paper.",
+      "bounds": [
+        73,
+        120,
+        1374,
+        786
+      ],
+      "sha256": "dec32a0c218cd2b707baf7d2e5a35d622d7d054447d3814fb62368372486189c"
+    },
+    {
+      "id": "04",
+      "name": "Swatches",
+      "series": "Studio",
+      "file": "04-swatches.webp",
+      "alt": "A man in a blue jacket weighs three swatches in a cantilever chair.",
+      "bounds": [
+        218,
+        42,
+        1006,
+        943
+      ],
+      "sha256": "c961a47ea43501f5190f94cb2696aad69c7c13f582baac41376392cab5b25a45"
+    },
+    {
+      "id": "05",
+      "name": "Sound check",
+      "series": "Studio",
+      "file": "05-sound-check.webp",
+      "alt": "A singer with a swept ponytail and blue trousers leans toward a microphone.",
+      "bounds": [
+        186,
+        29,
+        847,
+        953
+      ],
+      "sha256": "a7fd02c337907616eba7ff910790d61e6440cb41d21b6bd75e08b478eb0cb6de"
+    },
+    {
+      "id": "06",
+      "name": "Quiet gallery",
+      "series": "Studio",
+      "file": "06-quiet-gallery.webp",
+      "alt": "A seated visitor studies a large blue arch.",
+      "bounds": [
+        155,
+        183,
+        1256,
+        755
+      ],
+      "sha256": "edc9073a23e3801596d3c1adf35092896fd76b48ac13a27760a1fbf98f5f902c"
+    },
+    {
+      "id": "07",
+      "name": "Wedging clay",
+      "series": "Pottery",
+      "file": "07-wedging-clay.webp",
+      "alt": "A potter in a tied blue apron presses clay into the worktop.",
+      "bounds": [
+        243,
+        103,
+        1033,
+        835
+      ],
+      "sha256": "159f269a329415b0c700f2a3fede764807d106aecb637eae920d6b2e3e1f0f96"
+    },
+    {
+      "id": "08",
+      "name": "Opening the kiln",
+      "series": "Pottery",
+      "file": "08-opening-the-kiln.webp",
+      "alt": "A woman in kiln mitts lifts a white cup from a blue kiln.",
+      "bounds": [
+        295,
+        43,
+        878,
+        936
+      ],
+      "sha256": "8f3820f13e6456cbf2fa0a12b65a6acc0c6c1221d094ef33f774597464a4a38d"
+    },
+    {
+      "id": "09",
+      "name": "Rim heights",
+      "series": "Pottery",
+      "file": "09-rim-heights.webp",
+      "alt": "A kneeling potter compares the rims of three blue vessels.",
+      "bounds": [
+        163,
+        121,
+        1183,
+        815
+      ],
+      "sha256": "d3b77418fd05fa9b39bc87b040d8e770ef64abae28f5e35d93ccb1741ae98595"
+    },
+    {
+      "id": "10",
+      "name": "Top shelf",
+      "series": "Pottery",
+      "file": "10-top-shelf.webp",
+      "alt": "A potter reaches up to place a vessel on a high shelf.",
+      "bounds": [
+        501,
+        91,
+        768,
+        849
+      ],
+      "sha256": "b7a183c3f569c4e363feb7c52a851d1848591642d0bb0233fece1ed635787f34"
+    },
+    {
+      "id": "11",
+      "name": "A single stem",
+      "series": "Pottery",
+      "file": "11-a-single-stem.webp",
+      "alt": "A woman guides a poppy into a small blue vase.",
+      "bounds": [
+        375,
+        42,
+        705,
+        929
+      ],
+      "sha256": "7419d34a229e5c7a7b2fdcac6e1d9f12de7d681f621750fb4cc6cf3e7b64dfd7"
+    },
+    {
+      "id": "12",
+      "name": "Delivery day",
+      "series": "Pottery",
+      "file": "12-delivery-day.webp",
+      "alt": "A potter pushes two vessels on a trolley.",
+      "bounds": [
+        204,
+        53,
+        1084,
+        915
+      ],
+      "sha256": "c252c8f5d7001ad02b858d02530f5ecc4bb158b17da6fb09ffea68b98f5b7ef7"
+    },
+    {
+      "id": "13",
+      "name": "Drying line",
+      "series": "Print shop",
+      "file": "13-drying-line.webp",
+      "alt": "A printmaker carries another sheet past three blue prints hanging on a line.",
+      "bounds": [
+        79,
+        101,
+        1378,
+        840
+      ],
+      "sha256": "0dddb1e2ed3bb6edfe47c1b1abd04cc82ec7c0eb055deea311bca344c99189a5"
+    },
+    {
+      "id": "14",
+      "name": "Dispatch",
+      "series": "Print shop",
+      "file": "14-dispatch.webp",
+      "alt": "A kneeling print worker checks a dispatch card beside an open carton of posters.",
+      "bounds": [
+        170,
+        76,
+        1203,
+        881
+      ],
+      "sha256": "7213050b3275c47eaa467ae940614a119831bf5f2f02e9f5d9e56f7cfb3c5ae5"
+    },
+    {
+      "id": "15",
+      "name": "The press",
+      "series": "Print shop",
+      "file": "15-the-press.webp",
+      "alt": "Two printers work on opposite sides of a press with a large flywheel.",
+      "bounds": [
+        64,
+        121,
+        1376,
+        812
+      ],
+      "sha256": "a4822afb9af454189e0ce8fbf5d72881236eec7defb174c6aefca9345cec8e25"
+    },
+    {
+      "id": "16",
+      "name": "Paper cascade",
+      "series": "Print shop",
+      "file": "16-paper-cascade.webp",
+      "alt": "A woman holds an accordion fold of blue paper.",
+      "bounds": [
+        123,
+        36,
+        1326,
+        951
+      ],
+      "sha256": "b36237631d94d5aee0efef3c2ddba8239c14056a63a8bfed4f68219a7aff6238"
+    },
+    {
+      "id": "17",
+      "name": "The cutter",
+      "series": "Print shop",
+      "file": "17-the-cutter.webp",
+      "alt": "A woman in a blue apron pulls the long handle of a paper cutter.",
+      "bounds": [
+        364,
+        53,
+        833,
+        920
+      ],
+      "sha256": "2d369f35d4f845db36208d09f6e9fe527b3bf318c9c7da001d18a80a411b1738"
+    },
+    {
+      "id": "18",
+      "name": "Collection",
+      "series": "Print shop",
+      "file": "18-collection.webp",
+      "alt": "Two people meet over a stack of blue prints.",
+      "bounds": [
+        364,
+        49,
+        820,
+        924
+      ],
+      "sha256": "44ca3cd6e9a3304253630312591ed98f65e194c4a96ed2f0083409958ef66fcd"
+    },
+    {
+      "id": "19",
+      "name": "Coffee break",
+      "series": "Print shop",
+      "file": "19-coffee-break.webp",
+      "alt": "A woman sips espresso with her elbow on a stack of books.",
+      "bounds": [
+        61,
+        117,
+        1378,
+        792
+      ],
+      "sha256": "0bdd3881b737d68435f0902673e979b22bd39510e86e1294260343eb59d036c6"
+    },
+    {
+      "id": "20",
+      "name": "Viscosity",
+      "series": "Print shop",
+      "file": "20-viscosity.webp",
+      "alt": "A printer lifts a tool high above a blue tin to check the flow of ink.",
+      "bounds": [
+        626,
+        51,
+        693,
+        922
+      ],
+      "sha256": "8b10af9118c1baa8fba85a71aef0fef6e1bb059efbec7ab19ded6eda31c8c59c"
+    },
+    {
+      "id": "21",
+      "name": "Registration",
+      "series": "Print shop",
+      "file": "21-registration.webp",
+      "alt": "Two women compare matching proofs held side by side with space between them.",
+      "bounds": [
+        223,
+        59,
+        1101,
+        917
+      ],
+      "sha256": "2fd8f148cdcd81b73622464d030a31bd6a5b34ec62b6dfd9eb69c51b29f87869"
+    },
+    {
+      "id": "22",
+      "name": "Waiting for the ferry",
+      "series": "Harbour",
+      "file": "22-waiting-for-the-ferry.webp",
+      "alt": "A seated traveler looks left toward a distant ferry.",
+      "bounds": [
+        75,
+        47,
+        1322,
+        916
+      ],
+      "sha256": "b5961c9b4ce282786892b36e5d877369fc3b0e06c30b3d532ae352f1253e619f"
+    },
+    {
+      "id": "23",
+      "name": "On edge",
+      "series": "Harbour",
+      "file": "23-on-edge.webp",
+      "alt": "A man rolls a blue drum on its rim.",
+      "bounds": [
+        90,
+        68,
+        1131,
+        873
+      ],
+      "sha256": "8dff27378217b3c5dfe1103240885363cd5e360f4c682231a5cbbba1d479873d"
+    },
+    {
+      "id": "24",
+      "name": "Landfall",
+      "series": "Harbour",
+      "file": "24-landfall.webp",
+      "alt": "A woman with binoculars looks toward a lighthouse.",
+      "bounds": [
+        103,
+        127,
+        1333,
+        749
+      ],
+      "sha256": "5a6e8745b82d87dca13a3499df2857fbe6bbd1634a13c0af2e9ca25d01a3d83d"
+    },
+    {
+      "id": "25",
+      "name": "Mending the net",
+      "series": "Harbour",
+      "file": "25-mending-the-net.webp",
+      "alt": "A fisherman works an orange shuttle through a slack blue net.",
+      "bounds": [
+        111,
+        121,
+        1238,
+        837
+      ],
+      "sha256": "28a8f3dc1de0a1a2f937946d374e49669602c2968c8ce4c91b28314b2955daad"
+    },
+    {
+      "id": "26",
+      "name": "Beached",
+      "series": "Harbour",
+      "file": "26-beached.webp",
+      "alt": "A man leans against the raised end of a blue rowboat.",
+      "bounds": [
+        85,
+        131,
+        1366,
+        786
+      ],
+      "sha256": "89a41522ca229940033875530df23d6fe9f30073b23c04d4d75f9e498c87c111"
+    },
+    {
+      "id": "27",
+      "name": "Plotting a course",
+      "series": "Harbour",
+      "file": "27-plotting-a-course.webp",
+      "alt": "A man points out a route on a blue chart while his companion studies it.",
+      "bounds": [
+        220,
+        40,
+        1088,
+        946
+      ],
+      "sha256": "83cb2237c099a70c1bb798e834ee98862a15b6e70be8e91a6e8116b2809aec4a"
+    },
+    {
+      "id": "28",
+      "name": "Dockside news",
+      "series": "Harbour",
+      "file": "28-dockside-news.webp",
+      "alt": "A man reads the paper near a gull on the quay.",
+      "bounds": [
+        181,
+        67,
+        1152,
+        890
+      ],
+      "sha256": "42e4a393c7fa3b37ebb67f75b038f309c5c7f868a3698677f1ab120ae2ea72e5"
+    },
+    {
+      "id": "29",
+      "name": "Signal flag",
+      "series": "Harbour",
+      "file": "29-signal-flag.webp",
+      "alt": "A woman in a black one-shoulder mini dress holds a blue signal flag.",
+      "bounds": [
+        397,
+        28,
+        837,
+        966
+      ],
+      "sha256": "95ba279cce741d210801570405035edef10c05ed2e3911addc77ea9a95092fc5"
+    },
+    {
+      "id": "30",
+      "name": "Last row",
+      "series": "Harbour",
+      "file": "30-last-row.webp",
+      "alt": "A rower carries a long oar across one shoulder.",
+      "bounds": [
+        120,
+        91,
+        1257,
+        868
+      ],
+      "sha256": "dd038e40ee8a3e0a9415d2e837697f93b4a2cb5e6be7926f178932f68036509d"
+    },
+    {
+      "id": "31",
+      "name": "Opening night",
+      "series": "Studio",
+      "file": "31-opening-night.webp",
+      "alt": "A gallery visitor in a blue gown holds an orange clutch beside a sculpture.",
+      "bounds": [
+        341,
+        50,
+        809,
+        926
+      ],
+      "sha256": "8aa6750d155b171d1394dae75c53649b27c674d8074a843736bd166ffdaa88d6"
+    },
+    {
+      "id": "32",
+      "name": "The cellist",
+      "series": "Studio",
+      "file": "32-the-cellist.webp",
+      "alt": "A seated musician draws a bow across a blue cello.",
+      "bounds": [
+        195,
+        51,
+        712,
+        925
+      ],
+      "sha256": "8918cd84cd665a35c4c3f641b148b57a1a2fbcf456ba55bcd6ccea20fc91dfda"
+    },
+    {
+      "id": "33",
+      "name": "Measure twice",
+      "series": "Studio",
+      "file": "33-measure-twice.webp",
+      "alt": "A seated dressmaker marks black cloth against a ruler.",
+      "bounds": [
+        212,
+        43,
+        1146,
+        939
+      ],
+      "sha256": "414c29c92f8d351bfb5f47c5c8ba87a731a732b47cd964f5da31e0a2bba6541c"
+    },
+    {
+      "id": "34",
+      "name": "The audition",
+      "series": "Studio",
+      "file": "34-the-audition.webp",
+      "alt": "A dancer in a blue dress poses beside a black studio monitor.",
+      "bounds": [
+        123,
+        23,
+        1046,
+        973
+      ],
+      "sha256": "24a2f381de139e5b08d1141230d27e5c058d04049073298db9999be7293cbe01"
+    },
+    {
+      "id": "35",
+      "name": "After the take",
+      "series": "Studio",
+      "file": "35-after-the-take.webp",
+      "alt": "A director studies a script with a pencil raised to his lips.",
+      "bounds": [
+        229,
+        32,
+        943,
+        953
+      ],
+      "sha256": "4788f8edfcd27c1499c04837d2c6e914bf1f43335ca0a3ee36ff9bfb828da27a"
+    },
+    {
+      "id": "36",
+      "name": "Fitting the frame",
+      "series": "Studio",
+      "file": "36-fitting-the-frame.webp",
+      "alt": "Two people hold opposite sides of a large blue frame.",
+      "bounds": [
+        186,
+        96,
+        1159,
+        860
+      ],
+      "sha256": "8eb4570df10bafaa0b34a9a68036b0521545c2fce5bd64239fb5f6d03d0b3e31"
+    },
+    {
+      "id": "37",
+      "name": "Wall of plates",
+      "series": "Pottery",
+      "file": "37-wall-of-plates.webp",
+      "alt": "A gallery worker lifts a white plate painted with a cobalt fish to join a pair on the wall.",
+      "bounds": [
+        236,
+        38,
+        1079,
+        967
+      ],
+      "sha256": "136c7e62881fc0531eec33a10191c175d8dcb34a01a742a6d6597e2c843dd0e6"
+    },
+    {
+      "id": "38",
+      "name": "The foot ring",
+      "series": "Pottery",
+      "file": "38-the-foot-ring.webp",
+      "alt": "A seated potter lifts an inverted blue vessel to inspect its base.",
+      "bounds": [
+        235,
+        87,
+        988,
+        881
+      ],
+      "sha256": "263d8a849c6c668da09028aad7e87ae4c400120e8657c0c7ec396bae2bcb4ca6"
+    },
+    {
+      "id": "39",
+      "name": "Slab roller",
+      "series": "Pottery",
+      "file": "39-slab-roller.webp",
+      "alt": "A ceramicist rolls a slab of clay at a worktable.",
+      "bounds": [
+        293,
+        57,
+        907,
+        907
+      ],
+      "sha256": "1a51045f16b8bd378a7c9738d7fe85fde4f7dd032e9ddb5cf7c3b317b4d8c2ac"
+    },
+    {
+      "id": "40",
+      "name": "Rain catcher",
+      "series": "Pottery",
+      "file": "40-rain-catcher.webp",
+      "alt": "A woman waters an orange flower on a tall stand.",
+      "bounds": [
+        522,
+        52,
+        508,
+        917
+      ],
+      "sha256": "9dce9bd6ec6d8e1c222801539e829e3909f10a0478a85f2d029afd2d4a4c2d55"
+    },
+    {
+      "id": "41",
+      "name": "The tile setter",
+      "series": "Pottery",
+      "file": "41-the-tile-setter.webp",
+      "alt": "A kneeling craftsman places an orange tile among blue squares.",
+      "bounds": [
+        230,
+        102,
+        998,
+        819
+      ],
+      "sha256": "07cc1b7574e4e2836dee5b6c05b3d2d0ddce10941a431517493f6ba952fe4197"
+    },
+    {
+      "id": "42",
+      "name": "An even pour",
+      "series": "Pottery",
+      "file": "42-an-even-pour.webp",
+      "alt": "A man pours tea as his companion lifts her cup.",
+      "bounds": [
+        146,
+        147,
+        1261,
+        818
+      ],
+      "sha256": "22f09dbbf3db0416424526b29af99f8dd1ddacb9be3ae1336a1a32aa2a02d95a"
+    },
+    {
+      "id": "43",
+      "name": "Newsstand",
+      "series": "Print shop",
+      "file": "43-newsstand.webp",
+      "alt": "A woman with an angular bob reads a blue magazine beside a news rack.",
+      "bounds": [
+        382,
+        38,
+        736,
+        953
+      ],
+      "sha256": "2b7a37e04fa1a4874f75afb18ebe28edc20e1c8deb0d73b70fd695fac9969fb4"
+    },
+    {
+      "id": "44",
+      "name": "The letterpress drawer",
+      "series": "Print shop",
+      "file": "44-the-letterpress-drawer.webp",
+      "alt": "A man leans over an open drawer in a type cabinet.",
+      "bounds": [
+        503,
+        58,
+        838,
+        914
+      ],
+      "sha256": "0e0da6bf21e99fdf66b5305fe61515fdeb98bcf88eb4be83409847b302f956e7"
+    },
+    {
+      "id": "45",
+      "name": "Screen test",
+      "series": "Print shop",
+      "file": "45-screen-test.webp",
+      "alt": "A printmaker raises a blue sun print for inspection.",
+      "bounds": [
+        382,
+        26,
+        716,
+        962
+      ],
+      "sha256": "e08067613120cafd18d71f084c6ccefd3f6f36fb91851642da41502ed386d01c"
+    },
+    {
+      "id": "46",
+      "name": "Collation",
+      "series": "Print shop",
+      "file": "46-collation.webp",
+      "alt": "Two workers sort blue sheets into stacks at a table.",
+      "bounds": [
+        173,
+        74,
+        1169,
+        885
+      ],
+      "sha256": "18d0a855dccc04a54def541d824cba758a6cdcd54b139932245063dd37e9edf2"
+    },
+    {
+      "id": "47",
+      "name": "Wrapping ribbon",
+      "series": "Print shop",
+      "file": "47-wrapping-ribbon.webp",
+      "alt": "A woman in a short blue dress pulls orange ribbon from a spool beside stacked gifts.",
+      "bounds": [
+        378,
+        40,
+        719,
+        940
+      ],
+      "sha256": "49dd6e864fb802cfa73d2d7311d7235ffadde63828776332395bba9cd086cf63"
+    },
+    {
+      "id": "48",
+      "name": "At the proof wall",
+      "series": "Print shop",
+      "file": "48-at-the-proof-wall.webp",
+      "alt": "A man raises his phone toward four blue geometric prints.",
+      "bounds": [
+        216,
+        101,
+        995,
+        845
+      ],
+      "sha256": "330363ab2008415d58e6092ba719e5f5fb346ebcc3a9723a200839d59dc766ae"
+    },
+    {
+      "id": "49",
+      "name": "Binding linen",
+      "series": "Print shop",
+      "file": "49-binding-linen.webp",
+      "alt": "A bookbinder draws orange thread from a book at a standing workbench.",
+      "bounds": [
+        145,
+        57,
+        1207,
+        916
+      ],
+      "sha256": "4a38d791b179b66ec35793de124d2359d064852acbb7b320949c8f4a54906b3b"
+    },
+    {
+      "id": "50",
+      "name": "Book launch",
+      "series": "Print shop",
+      "file": "50-book-launch.webp",
+      "alt": "A writer in a blue gown signs a book at a round table.",
+      "bounds": [
+        300,
+        67,
+        814,
+        904
+      ],
+      "sha256": "b092e007e642ed2e0f55b5f9836175d012cacaf0b8349c9298aecdae243be26d"
+    },
+    {
+      "id": "51",
+      "name": "Closing time",
+      "series": "Print shop",
+      "file": "51-closing-time.webp",
+      "alt": "A man sweeps scraps of paper toward a blue wastebasket.",
+      "bounds": [
+        106,
+        106,
+        1333,
+        821
+      ],
+      "sha256": "b941ed702fb3f3ad16c90b82c452714bf62c79f001d89e9fe3d572af330eea60"
+    },
+    {
+      "id": "52",
+      "name": "Arrival",
+      "series": "Harbour",
+      "file": "52-arrival.webp",
+      "alt": "A woman steadies her hat while stepping down a gangway in a blue gown.",
+      "bounds": [
+        145,
+        21,
+        1176,
+        1001
+      ],
+      "sha256": "4ce63c235b3826eedabb05c6f6462f734de3e1db33354426f605bb59136a0412"
+    },
+    {
+      "id": "53",
+      "name": "Skipping stones",
+      "series": "Harbour",
+      "file": "53-skipping-stones.webp",
+      "alt": "A man skips a stone across the water near a distant buoy.",
+      "bounds": [
+        53,
+        175,
+        1423,
+        691
+      ],
+      "sha256": "a31614376afcd7b35b7a3f40b8c6e90e2e21687e40db379854818dfb245d79f8"
+    },
+    {
+      "id": "54",
+      "name": "Launching a kite",
+      "series": "Harbour",
+      "file": "54-launching-a-kite.webp",
+      "alt": "A sailor braces on the pier with a kite spool in one hand.",
+      "bounds": [
+        122,
+        36,
+        1227,
+        988
+      ],
+      "sha256": "59e6978c022dd2c46537778ff3bc0603fbde129f914500174f18ca84ddf12d28"
+    },
+    {
+      "id": "55",
+      "name": "Lobster pots",
+      "series": "Harbour",
+      "file": "55-lobster-pots.webp",
+      "alt": "A fisherman in a blue cap grips the handle of a lobster pot.",
+      "bounds": [
+        267,
+        34,
+        1004,
+        955
+      ],
+      "sha256": "6ab7e218e3ce81d0cf59d0bd0615bd24f9d699fd9597487f6cb9e75016ef5bed"
+    },
+    {
+      "id": "56",
+      "name": "On the promenade",
+      "series": "Harbour",
+      "file": "56-on-the-promenade.webp",
+      "alt": "A couple walks arm in arm as the long black skirt blows behind them.",
+      "bounds": [
+        218,
+        23,
+        984,
+        965
+      ],
+      "sha256": "16a76e874da0de4e3e011ed17473f9a3f509cc0b6bbb28277dea46d2919f2849"
+    },
+    {
+      "id": "57",
+      "name": "Shore leave",
+      "series": "Harbour",
+      "file": "57-shore-leave.webp",
+      "alt": "A sailor walks with a blue duffel bag as a sailboat passes in the distance.",
+      "bounds": [
+        149,
+        90,
+        1327,
+        864
+      ],
+      "sha256": "408027276e96c30872a621020507112d5ea188f2b51bc0a14e1c20c71c124667"
+    },
+    {
+      "id": "58",
+      "name": "First catch",
+      "series": "Harbour",
+      "file": "58-first-catch.webp",
+      "alt": "A seated angler leans into a bending fishing rod.",
+      "bounds": [
+        105,
+        145,
+        1369,
+        763
+      ],
+      "sha256": "7d365b44487235eb78c710114381b9ec8025bf77cdd66ab9246da919bc65c5bc"
+    },
+    {
+      "id": "59",
+      "name": "Paddle out",
+      "series": "Harbour",
+      "file": "59-paddle-out.webp",
+      "alt": "A paddleboarder braces a paddle against the water.",
+      "bounds": [
+        112,
+        93,
+        1312,
+        863
+      ],
+      "sha256": "0bdae29c6c3aa0e4906013890e09118673bca07f43c0d62f5dda535985ac049d"
+    },
+    {
+      "id": "60",
+      "name": "Departure lounge",
+      "series": "Harbour",
+      "file": "60-departure-lounge.webp",
+      "alt": "A traveler in a blue dress sits on a suitcase reading a ticket beside a clock.",
+      "bounds": [
+        212,
+        93,
+        1106,
+        847
+      ],
+      "sha256": "6f5c80cdffa59144cfdb643df53d8cb50a68919589cdc53524ab93cb62e4aeda"
+    },
+    {
+      "id": "61",
+      "name": "Side B",
+      "series": "After hours",
+      "file": "61-side-b.webp",
+      "alt": "A woman listens on headphones beside a turntable.",
+      "bounds": [
+        380,
+        33,
+        828,
+        946
+      ],
+      "sha256": "66721e973c1f4368240ad0b11b66fc2b9bedb3b224c85fcec2b23822b0539442"
+    },
+    {
+      "id": "62",
+      "name": "Last tango",
+      "series": "After hours",
+      "file": "62-last-tango.webp",
+      "alt": "Two dancers pause in a close tango embrace, with four separate shoes in profile.",
+      "bounds": [
+        445,
+        28,
+        569,
+        960
+      ],
+      "sha256": "67b5162ae77b134a4f7368d0f7dc16484626565c844d4524e0e696503dff0a93"
+    },
+    {
+      "id": "63",
+      "name": "High tide",
+      "series": "After hours",
+      "file": "63-high-tide.webp",
+      "alt": "A surfer sits on the edge of a blue longboard with both feet in the water.",
+      "bounds": [
+        57,
+        25,
+        1413,
+        915
+      ],
+      "sha256": "47d27a037e32676f4d88f887bd34871959fadd2746bd678dea13a278447119f6"
+    },
+    {
+      "id": "64",
+      "name": "The descent",
+      "series": "After hours",
+      "file": "64-the-descent.webp",
+      "alt": "A woman lifts the train of her gown as she descends three steps.",
+      "bounds": [
+        350,
+        32,
+        916,
+        946
+      ],
+      "sha256": "5ecbaf1702393311f7eb15b95ec4f55871d3dee0e8e9be00bac24a6e85400178"
+    },
+    {
+      "id": "65",
+      "name": "Night bloom",
+      "series": "After hours",
+      "file": "65-night-bloom.webp",
+      "alt": "A woman lifts a lily to her nose while her other hand rests on a table beside a blue vase.",
+      "bounds": [
+        518,
+        31,
+        559,
+        953
+      ],
+      "sha256": "1601e78dba0984ce500d946e55cf4a0dd276062a50564d2fd4e2a82f9742e409"
+    },
+    {
+      "id": "66",
+      "name": "Encore",
+      "series": "After hours",
+      "file": "66-encore.webp",
+      "alt": "A singer in a cobalt gown leans toward a microphone.",
+      "bounds": [
+        569,
+        35,
+        484,
+        943
+      ],
+      "sha256": "0546fd2a2eb37bd51cd212c2cb0d13ec4098d55e2d5cd8d48ef264c43ea48376"
+    },
+    {
+      "id": "67",
+      "name": "Velvet rope",
+      "series": "After hours",
+      "file": "67-velvet-rope.webp",
+      "alt": "A woman in a cobalt halter dress lifts the clasp of a red velvet rope.",
+      "bounds": [
+        180,
+        22,
+        1095,
+        968
+      ],
+      "sha256": "b4408200d04f985f320d154cdb8b7792105972fc239508b131eda08bee630b71"
+    },
+    {
+      "id": "68",
+      "name": "Table for two",
+      "series": "After hours",
+      "file": "68-table-for-two.webp",
+      "alt": "A woman reaches across a café table toward a man leaning in.",
+      "bounds": [
+        230,
+        30,
+        1072,
+        967
+      ],
+      "sha256": "5361fb7c6487128fc21f7694367ce5ec72d21fc2503be6ba46159a18fae7b1e8"
+    },
+    {
+      "id": "69",
+      "name": "Roller disco",
+      "series": "After hours",
+      "file": "69-roller-disco.webp",
+      "alt": "A skater leans into a low glide with both skates on the ground.",
+      "bounds": [
+        321,
+        67,
+        921,
+        896
+      ],
+      "sha256": "8fd04f84825e008207839f222563988ceb5816a539c44332b628ab2c93a7fa39"
+    },
+    {
+      "id": "70",
+      "name": "Room service",
+      "series": "After hours",
+      "file": "70-room-service.webp",
+      "alt": "A woman lifts the lid from a dish on a serving trolley.",
+      "bounds": [
+        316,
+        13,
+        724,
+        981
+      ],
+      "sha256": "cae177c137b833cbd6825f013908112b8255acda629c4bc681ac1cd4159e942e"
+    },
+    {
+      "id": "71",
+      "name": "Moonlight sonata",
+      "series": "After hours",
+      "file": "71-moonlight-sonata.webp",
+      "alt": "A pianist in a floor-length blue dress plays a black grand piano.",
+      "bounds": [
+        131,
+        163,
+        1250,
+        760
+      ],
+      "sha256": "b68fdd8a261a0697f24a7ed9cf80c37d6256e8b67f16dcaa9cb574cfcfe4a652"
+    },
+    {
+      "id": "72",
+      "name": "The last ferry",
+      "series": "After hours",
+      "file": "72-the-last-ferry.webp",
+      "alt": "A traveler with a handbag watches a distant ferry.",
+      "bounds": [
+        137,
+        40,
+        1061,
+        941
+      ],
+      "sha256": "585cf08f4a1bf92c839f73767a5fae8cb7e0f28d1e1e0ba7f1bfc5091c6e6e3e"
+    },
+    {
+      "id": "73",
+      "name": "Corner pocket",
+      "series": "After hours",
+      "file": "73-corner-pocket.webp",
+      "alt": "A woman holds a cue at the corner of a blue billiard table.",
+      "bounds": [
+        266,
+        76,
+        1108,
+        870
+      ],
+      "sha256": "be0300541e288dfb0816d6a98df1f62c081d0082a7472e5d115cedb564b1a353"
+    },
+    {
+      "id": "74",
+      "name": "Silk in flight",
+      "series": "After hours",
+      "file": "74-silk-in-flight.webp",
+      "alt": "A dancer arches back beneath a billowing length of blue silk.",
+      "bounds": [
+        79,
+        82,
+        1429,
+        849
+      ],
+      "sha256": "9bb4dcb0afb0489094353ca75479aeb8deadc24073a903f4576dcf6b6b32ba29"
+    },
+    {
+      "id": "75",
+      "name": "Checkmate",
+      "series": "After hours",
+      "file": "75-checkmate.webp",
+      "alt": "A woman in a blue dress plays an orange queen as her opponent studies the board.",
+      "bounds": [
+        118,
+        135,
+        1292,
+        827
+      ],
+      "sha256": "042bab90f7f5b4f4aa33cf9a56d9dc5592d842965e4ed0e7dfa68f1794931abe"
+    },
+    {
+      "id": "76",
+      "name": "Postal kiss",
+      "series": "After hours",
+      "file": "76-postal-kiss.webp",
+      "alt": "A woman slips an orange envelope into a blue postbox.",
+      "bounds": [
+        337,
+        47,
+        829,
+        920
+      ],
+      "sha256": "093f01325a66278724c92a1d152cf98409e84da18aa26e797602d500d08ac9df"
+    },
+    {
+      "id": "78",
+      "name": "Red line",
+      "series": "After hours",
+      "file": "78-red-line.webp",
+      "alt": "A woman rides a blue scooter with a red scarf streaming behind her.",
+      "bounds": [
+        247,
+        25,
+        1035,
+        987
+      ],
+      "sha256": "a596f8b36418adfdad36a1b2c70a0b379dd879f52ee4d35c0088892bc54a84e9"
+    },
+    {
+      "id": "79",
+      "name": "Midnight call",
+      "series": "After hours",
+      "file": "79-midnight-call.webp",
+      "alt": "A woman rests on her elbows and listens on a blue rotary phone.",
+      "bounds": [
+        38,
+        227,
+        1464,
+        609
+      ],
+      "sha256": "9854ec0ee27fb673099a76c328800d580d652c9cc74ff1cc79f91e92dd138825"
+    },
+    {
+      "id": "80",
+      "name": "A sudden shower",
+      "series": "After hours",
+      "file": "80-a-sudden-shower.webp",
+      "alt": "Two people walk through the rain under a blue umbrella.",
+      "bounds": [
+        250,
+        14,
+        1062,
+        994
+      ],
+      "sha256": "bf072990581df376545502ae2c0b057df24f685c5c3c265637bfcfbe3f40ecc7"
+    },
+    {
+      "id": "81",
+      "name": "Dressing room",
+      "series": "After hours",
+      "file": "81-dressing-room.webp",
+      "alt": "A woman gathers her hair in front of a blue dressing room mirror.",
+      "bounds": [
+        412,
+        29,
+        677,
+        968
+      ],
+      "sha256": "ca6f6348a09e745262a1c99583b5de9e231e332bbb9aa0241b18541fae0a4fcb"
+    },
+    {
+      "id": "82",
+      "name": "Coast road",
+      "series": "After hours",
+      "file": "82-coast-road.webp",
+      "alt": "A woman holding a poppy rests her hand on the saddle of a blue bicycle.",
+      "bounds": [
+        280,
+        37,
+        1040,
+        951
+      ],
+      "sha256": "9827c5cf9d84ede58edda652b80eea804f6fdb6040cb5853ed38c2222827618e"
+    },
+    {
+      "id": "83",
+      "name": "Fan dance",
+      "series": "After hours",
+      "file": "83-fan-dance.webp",
+      "alt": "A dancer raises a blue fan and sweeps the train of her black dress to the side.",
+      "bounds": [
+        113,
+        21,
+        1187,
+        976
+      ],
+      "sha256": "81cc409cf9ec878a3e7f37f8109d4ce7bf147af6716fc1a3a257ab2c1c9cd1cc"
+    },
+    {
+      "id": "84",
+      "name": "The red thread",
+      "series": "After hours",
+      "file": "84-the-red-thread.webp",
+      "alt": "A dressmaker bends to adjust the hem of a blue dress on a mannequin.",
+      "bounds": [
+        278,
+        39,
+        948,
+        947
+      ],
+      "sha256": "5b58dae9c2bd7700ae43dc3723efd3485ba3a2c65c13f58983308e6bb22e4c92"
+    },
+    {
+      "id": "85",
+      "name": "Runaway hat",
+      "series": "After hours",
+      "file": "85-runaway-hat.webp",
+      "alt": "A running woman catches the ribbon of her windblown hat.",
+      "bounds": [
+        164,
+        31,
+        1260,
+        941
+      ],
+      "sha256": "2c6e7042c56639d5d6593999af637fa0d8665c3175e82b73a2a50a95d5c72710"
+    },
+    {
+      "id": "86",
+      "name": "Curtain call",
+      "series": "After hours",
+      "file": "86-curtain-call.webp",
+      "alt": "An actress in a black off-the-shoulder dress bows with one hand on her heart and the other holding a blue curtain.",
+      "bounds": [
+        224,
+        16,
+        1097,
+        983
+      ],
+      "sha256": "13f24f4b76c488a9ceca77af34614112eeb7a6cc97a09cbf6bb49f5f6df0c7c5"
+    },
+    {
+      "id": "86B",
+      "name": "Curtain call in orange",
+      "series": "After hours",
+      "file": "86B-curtain-call-in-orange.webp",
+      "alt": "An actress in an orange dress bows with a rose in one hand.",
+      "bounds": [
+        538,
+        24,
+        496,
+        978
+      ],
+      "sha256": "b6485bc8188ac96c5a354d122bd93ae529dea298bebbd5b852d9688b967004b2"
+    },
+    {
+      "id": "87",
+      "name": "Elegance",
+      "series": "Concepts",
+      "file": "87-elegance.webp",
+      "alt": "A woman in a black evening gown and opera gloves descends cobalt steps.",
+      "bounds": [
+        421,
+        28,
+        695,
+        964
+      ],
+      "sha256": "6d00d47c0450af183aa86c0321cffa37b88833299d5c428ae5320dbd7e87db37"
+    },
+    {
+      "id": "88",
+      "name": "Sexy",
+      "series": "Concepts",
+      "file": "88-sexy.webp",
+      "alt": "A woman in a one-shoulder blue dress braces both hands on a black bench.",
+      "bounds": [
+        258,
+        18,
+        1021,
+        987
+      ],
+      "sha256": "41ef56201dd03797810c536b2647ce89fccf1bcdbcaf328dcd16561560f22134"
+    },
+    {
+      "id": "89",
+      "name": "All-in-one",
+      "series": "Concepts",
+      "file": "89-all-in-one.webp",
+      "alt": "A man looks down at an open laptop in a travel trunk.",
+      "bounds": [
+        333,
+        88,
+        901,
+        856
+      ],
+      "sha256": "4761f612a1d1e3ea037d1743d8483b3a7ffedc29db53a85f6bf0549e12b0251a"
+    },
+    {
+      "id": "90",
+      "name": "Futuristic",
+      "series": "Concepts",
+      "file": "90-futuristic.webp",
+      "alt": "A commuter in a high collar and visor awaits a hovering sky taxi.",
+      "bounds": [
+        147,
+        121,
+        1202,
+        813
+      ],
+      "sha256": "c21e67558a34686f51e598a1e5e622848e10a4c125c8c490e3a38983631a8382"
+    },
+    {
+      "id": "91",
+      "name": "Brutalist",
+      "series": "Concepts",
+      "file": "91-brutalist.webp",
+      "alt": "A visitor looks up at a massive cantilever above a blue concrete pavilion.",
+      "bounds": [
+        121,
+        109,
+        1258,
+        856
+      ],
+      "sha256": "e829ff6ccbe755dd2a604162d74cda6efe9bc80289ff760b638e7b4897276cd4"
+    },
+    {
+      "id": "92",
+      "name": "Safe",
+      "series": "Concepts",
+      "file": "92-safe.webp",
+      "alt": "A woman shares her umbrella with a terrier.",
+      "bounds": [
+        187,
+        23,
+        1144,
+        971
+      ],
+      "sha256": "8a03f5f301c410852eafae066cc9d16c4ca1c7b2402a7d6672db626873162969"
+    },
+    {
+      "id": "93",
+      "name": "Personal",
+      "series": "Concepts",
+      "file": "93-personal.webp",
+      "alt": "A listener holds an album with her own profile on its cover.",
+      "bounds": [
+        266,
+        38,
+        922,
+        949
+      ],
+      "sha256": "8dd07e5f87f636a3c560b83a4f6ad54a33efd14400010afa3898001c222d525f"
+    },
+    {
+      "id": "94",
+      "name": "Private",
+      "series": "Concepts",
+      "file": "94-private.webp",
+      "alt": "A standing man takes a call in a blue privacy screen, his free hand in his pocket.",
+      "bounds": [
+        457,
+        31,
+        631,
+        953
+      ],
+      "sha256": "400cef23c6b71f92c621fddc24d94b3f218a232ec319c73c786b3a0f3297d2eb"
+    },
+    {
+      "id": "95",
+      "name": "Bespoke",
+      "series": "Concepts",
+      "file": "95-bespoke.webp",
+      "alt": "A tailor adjusts the lapel of a client’s cobalt suit.",
+      "bounds": [
+        407,
+        26,
+        638,
+        967
+      ],
+      "sha256": "9c13eb0f0dac020fc18382b33f3ce5eabf7809d76b39140e0f1d0abb09ef8f04"
+    },
+    {
+      "id": "96",
+      "name": "Magical",
+      "series": "Concepts",
+      "file": "96-magical.webp",
+      "alt": "Three origami cranes fly up from a seated woman’s open blue book.",
+      "bounds": [
+        304,
+        25,
+        924,
+        961
+      ],
+      "sha256": "ff3aab2270f50759cf2667723519b5e4c510809153bf8203c5b3c8d49d2fc24b"
+    },
+    {
+      "id": "97",
+      "name": "After Dark",
+      "series": "After hours",
+      "file": "97-after-dark.webp",
+      "alt": "A woman strides through a blue doorway in a backless gown with a long black train.",
+      "bounds": [
+        314,
+        67,
+        923,
+        901
+      ],
+      "sha256": "e9fbbdb244e7138d4f5f3db0e20e05d41fa7a2a2f1f1ddba1d02bf3817f4aa97"
+    },
+    {
+      "id": "98",
+      "name": "Heatwave",
+      "series": "After hours",
+      "file": "98-heatwave.webp",
+      "alt": "A woman in a knotted cobalt shirt and black shorts leans into the breeze from a tabletop fan.",
+      "bounds": [
+        294,
+        22,
+        882,
+        970
+      ],
+      "sha256": "b60641c4262790551ea6f094b06177017ec9e2300e9203ce6522b32ee83cbcf9"
+    },
+    {
+      "id": "99",
+      "name": "The Whisper",
+      "series": "After hours",
+      "file": "99-the-whisper.webp",
+      "alt": "A woman in a blue dress shares a secret with a man in a white dinner jacket.",
+      "bounds": [
+        440,
+        37,
+        683,
+        948
+      ],
+      "sha256": "52030e0da21f84354dff7363c1d4cb6fe7d3570deb2bd8a11c9f1a124331ba17"
+    },
+    {
+      "id": "100",
+      "name": "Boots Off Duty",
+      "series": "After hours",
+      "file": "100-boots-off-duty.webp",
+      "alt": "A woman in a tailored blue blazer dress rests one thigh-high boot on a cube.",
+      "bounds": [
+        487,
+        20,
+        520,
+        966
+      ],
+      "sha256": "ca38eea6bb54fc34dfd4304a3a82e7f1177b4d5a9ee07545e4a319f9cbab3f0b"
+    },
+    {
+      "id": "101",
+      "name": "Between Rounds",
+      "series": "After hours",
+      "file": "101-between-rounds.webp",
+      "alt": "A boxer in black gloves rests on a stool with a towel over one shoulder.",
+      "bounds": [
+        397,
+        36,
+        677,
+        945
+      ],
+      "sha256": "5af9b3fdf7ccaaa045b9725effe08a14a992b69b0107ce2dee9381c23a0cb3fb"
+    },
+    {
+      "id": "102",
+      "name": "Fast Lane",
+      "series": "After hours",
+      "file": "102-fast-lane.webp",
+      "alt": "A racing driver carries a helmet under one arm, her overalls tied around her waist.",
+      "bounds": [
+        504,
+        26,
+        523,
+        965
+      ],
+      "sha256": "69b8f50bfcb4fa6b718ba38786f25d5745182e46dde43e56cdc3f4cdb81ef2d1"
+    },
+    {
+      "id": "103",
+      "name": "Bassline",
+      "series": "After hours",
+      "file": "103-bassline.webp",
+      "alt": "A DJ with headphones around her neck places her fingers on a vinyl record.",
+      "bounds": [
+        298,
+        34,
+        884,
+        954
+      ],
+      "sha256": "06ff073f97c538f0e3398acb050d73cf0258f0bb82e57ccfeaed14d7349483db"
+    },
+    {
+      "id": "104",
+      "name": "Extra Dry",
+      "series": "After hours",
+      "file": "104-extra-dry.webp",
+      "alt": "A woman in a vermilion slip dress sits at a small table beside a blue martini.",
+      "bounds": [
+        351,
+        44,
+        755,
+        928
+      ],
+      "sha256": "276a4448b929f6652e793fdc7f5bd9292b233d76274700f6d615b1c8d39758e6"
+    },
+    {
+      "id": "105",
+      "name": "High Kick",
+      "series": "After hours",
+      "file": "105-high-kick.webp",
+      "alt": "A cabaret dancer in a black bustier and tailored shorts leans back in a blue chair, one leg kicking high.",
+      "bounds": [
+        316,
+        54,
+        868,
+        939
+      ],
+      "sha256": "51da1a898471a4aa999930d86c1b9807d69a8e7307540d8cfed8747c08addafe"
+    },
+    {
+      "id": "106",
+      "name": "One Breath",
+      "series": "After hours",
+      "file": "106-one-breath.webp",
+      "alt": "A tango couple holds a long step, faces close. She wears a short blue halter dress.",
+      "bounds": [
+        215,
+        16,
+        1063,
+        991
+      ],
+      "sha256": "ade41bfb4c98f912e7b07b0ca99d61174414147de0f01b6227e4733a8d611009"
+    },
+    {
+      "id": "107",
+      "name": "Dead centre",
+      "series": "Games",
+      "file": "107-dead-centre.webp",
+      "alt": "A woman in a one-shoulder black mini dress aims an orange dart at a blue and white board.",
+      "bounds": [
+        159,
+        21,
+        1257,
+        986
+      ],
+      "sha256": "74e71e0f1e826c62cffa582b0f3a24b810445076b2ed5d48a1c255ee90422b8a"
+    },
+    {
+      "id": "108",
+      "name": "Before the plunge",
+      "series": "Everyday life",
+      "file": "108-before-the-plunge.webp",
+      "alt": "A diver stretches her arms forward at the tip of a blue springboard.",
+      "bounds": [
+        46,
+        13,
+        1439,
+        978
+      ],
+      "sha256": "98e2d8f39b34ffec25dd5a7000bb5de109afd3e4ad0664042b7b1f6a6ca9be3d"
+    },
+    {
+      "id": "109",
+      "name": "Check-in",
+      "series": "Everyday life",
+      "file": "109-check-in.webp",
+      "alt": "A hotel concierge holds out a key with an orange fob above a guest’s open hand.",
+      "bounds": [
+        253,
+        24,
+        924,
+        962
+      ],
+      "sha256": "7ea3b96f715e0608362107bca14ea79d8960304f4025d02a5049c92f56e9d40d"
+    },
+    {
+      "id": "110",
+      "name": "First sip",
+      "series": "Everyday life",
+      "file": "110-first-sip.webp",
+      "alt": "A woman in a tied blue blouse lifts a tiny espresso cup beside a moka pot.",
+      "bounds": [
+        138,
+        15,
+        1038,
+        991
+      ],
+      "sha256": "747ba3469eb90d9f94225a2cc1000e814ff70f2489ba57048ac9641afee1cd34"
+    },
+    {
+      "id": "111",
+      "name": "In step",
+      "series": "Everyday life",
+      "file": "111-in-step.webp",
+      "alt": "A woman in a blue trench coat walks a black greyhound with an orange collar.",
+      "bounds": [
+        144,
+        27,
+        1205,
+        965
+      ],
+      "sha256": "b7befd637f6ec4e0fa712e20d235a7a3fac2f3afcc781bf9e56f91336e087e62"
+    },
+    {
+      "id": "112",
+      "name": "Blue note",
+      "series": "After hours",
+      "file": "112-blue-note.webp",
+      "alt": "A jazz singer in black gloves and an electric blue gown leans into a vintage microphone.",
+      "bounds": [
+        238,
+        23,
+        990,
+        978
+      ],
+      "sha256": "c5d3eefe7646858910c32076427e35229c93be7273f27c130a31fb4ae400a061"
+    },
+    {
+      "id": "113",
+      "name": "Sleight of hand",
+      "series": "After hours",
+      "file": "113-sleight-of-hand.webp",
+      "alt": "A magician in a blue dinner jacket meets the gaze of a white rabbit peeking over the brim of his hat.",
+      "bounds": [
+        457,
+        18,
+        573,
+        986
+      ],
+      "sha256": "81fbe07ba60dd14fbd73a71a914b145a3ab552864d10d1a8d1339d482a740ecc"
+    },
+    {
+      "id": "114",
+      "name": "Take two",
+      "series": "Everyday life",
+      "file": "114-take-two.webp",
+      "alt": "Seated in a director’s chair, a woman lifts the hinged bar of a clapperboard.",
+      "bounds": [
+        377,
+        24,
+        744,
+        974
+      ],
+      "sha256": "caa0a2c16307e6b7fa8d70c131a0587ee32a18cf93178f7cf9d675aee7ba0e49"
+    },
+    {
+      "id": "115",
+      "name": "Hanging the moon",
+      "series": "After hours",
+      "file": "115-hanging-the-moon.webp",
+      "alt": "A woman in a tailored shirt suspends a blue crescent moon by a short thread.",
+      "bounds": [
+        531,
+        23,
+        464,
+        970
+      ],
+      "sha256": "63e5b3e78856a15f27fb94530c01f542128521c2ff8665dad6efdbb280e14c63"
+    },
+    {
+      "id": "116",
+      "name": "A little closer",
+      "series": "After hours",
+      "file": "116-a-little-closer.webp",
+      "alt": "A woman with her hands clasped behind her leans towards a seated man for a kiss.",
+      "bounds": [
+        225,
+        40,
+        1077,
+        947
+      ],
+      "sha256": "b0fec5c936fe6a0a074e8fc177830c473cf4d2900aafd804e689293117773d55"
+    },
+    {
+      "id": "117",
+      "name": "First serve",
+      "series": "Games",
+      "file": "117-first-serve.webp",
+      "alt": "A tennis player tosses an orange ball, her racket trailing behind her.",
+      "bounds": [
+        352,
+        23,
+        856,
+        977
+      ],
+      "sha256": "b229b326e851e6f16ad350bd37f0f139ea842d5ce2484d8e261ed5939997b498"
+    },
+    {
+      "id": "118",
+      "name": "Soft landing",
+      "series": "After hours",
+      "file": "118-soft-landing.webp",
+      "alt": "A butterfly rests on a gloved fingertip above the sharp white folds of a blue cocktail dress.",
+      "bounds": [
+        486,
+        14,
+        462,
+        995
+      ],
+      "sha256": "63b3d5ebf488665b2d3bb4d7734bd7c80d0f0e9014334e407848d1a5dd7cd6e5"
+    },
+    {
+      "id": "119",
+      "name": "On the flip side",
+      "series": "Everyday life",
+      "file": "119-on-the-flip-side.webp",
+      "alt": "A cook in a blue apron flips a pancake in a black pan.",
+      "bounds": [
+        424,
+        13,
+        628,
+        993
+      ],
+      "sha256": "7ca9b38da14a1d16a7873c820148eb0b30519eb5653348a2d2c95d549d70da34"
+    },
+    {
+      "id": "120",
+      "name": "Running late",
+      "series": "Everyday life",
+      "file": "120-running-late.webp",
+      "alt": "A traveller checks her watch with one hand on the handle of an upright blue carry-on.",
+      "bounds": [
+        479,
+        18,
+        503,
+        977
+      ],
+      "sha256": "2baf1e91d3ca7fd98194088be6f718b155e6ee6dcdb10c19af141694faa5f14a"
+    },
+    {
+      "id": "121A",
+      "name": "In stride",
+      "series": "After hours",
+      "file": "121A-in-stride.webp",
+      "alt": "A woman strides to the right in a sweeping blue gown, balancing a martini on her open left palm.",
+      "bounds": [
+        136,
+        19,
+        1016,
+        982
+      ],
+      "sha256": "7d295477827ed8cf621406acc995fb525af261b0ec9896b6fde5567e8bc31801"
+    },
+    {
+      "id": "121B",
+      "name": "Hand on hip",
+      "series": "After hours",
+      "file": "121B-hand-on-hip.webp",
+      "alt": "A woman in a blue cocktail dress rests her right hand on her hip and balances a tray on her left palm.",
+      "bounds": [
+        425,
+        19,
+        598,
+        987
+      ],
+      "sha256": "fa4a98a68136a81e74cbc35ffd3e3e9d9d6dd30941a65c39f2049cf6c8bdb5ae"
+    },
+    {
+      "id": "122",
+      "name": "Photo finish",
+      "series": "After hours",
+      "file": "122-photo-finish.webp",
+      "alt": "A man kisses his partner’s temple as she smiles down at their photo strip.",
+      "bounds": [
+        527,
+        18,
+        493,
+        987
+      ],
+      "sha256": "59d71bb480fac5ad47f6f16e59956a1e37f6d15fd91cf8f56f2db21771257cf3"
+    },
+    {
+      "id": "123",
+      "name": "Cat and ball",
+      "series": "Everyday life",
+      "file": "123-cat-and-ball.webp",
+      "alt": "A woman in a knotted blue blouse dangles an orange ball as a black cat reaches for it.",
+      "bounds": [
+        175,
+        17,
+        1066,
+        980
+      ],
+      "sha256": "6c18532ae1e82d1c53a1fd2e68846230be5edc0e2ae1ffa615c6f18a9132628a"
+    },
+    {
+      "id": "124",
+      "name": "The salute",
+      "series": "Games",
+      "file": "124-the-salute.webp",
+      "alt": "A fencer holds her mask against her hip and raises her foil in salute.",
+      "bounds": [
+        337,
+        25,
+        950,
+        974
+      ],
+      "sha256": "fa0cdd34206000ffdd581c5651cacdda2b59ed6fe981fbb332c22a1642734149"
+    },
+    {
+      "id": "125",
+      "name": "Test flight",
+      "series": "Everyday life",
+      "file": "125-test-flight.webp",
+      "alt": "A man on a bench holds a paper plane at eye level, ready to launch it.",
+      "bounds": [
+        138,
+        31,
+        1182,
+        963
+      ],
+      "sha256": "be2ca6a9fcc2d2fc3ca324935c13ecd407f0ec435d365a0ada2c6e25184b4ca4"
+    },
+    {
+      "id": "126",
+      "name": "High swing",
+      "series": "Everyday life",
+      "file": "126-high-swing.webp",
+      "alt": "A woman leans back on a swing, her blue dress streaming behind her.",
+      "bounds": [
+        33,
+        0,
+        1403,
+        987
+      ],
+      "sha256": "1602147da0f4a0caecb513c4cbf75323d96f91f176fa21e63feb81362011b45c"
+    },
+    {
+      "id": "127",
+      "name": "Machine vision",
+      "series": "AI",
+      "file": "127-machine-vision.webp",
+      "alt": "A woman in a white blouse meets the gaze of a blue camera on an articulated arm.",
+      "bounds": [
+        267,
+        25,
+        986,
+        970
+      ],
+      "sha256": "f1e9794b083d90f2f2a66bb24b4a41287fb8c680341f50e994cfc898c7b054cd"
+    },
+    {
+      "id": "128",
+      "name": "Voice match",
+      "series": "AI",
+      "file": "128-voice-match.webp",
+      "alt": "A seated man holds his headphones to one ear as a microphone picks up his voice in a blue and orange waveform.",
+      "bounds": [
+        233,
+        11,
+        996,
+        989
+      ],
+      "sha256": "6945a8a140e1d9c4e8d51f75584077ebcc19dca7e3ba054ad84c08caa2271b94"
+    },
+    {
+      "id": "129",
+      "name": "Sketch to flight",
+      "series": "AI",
+      "file": "129-sketch-to-flight.webp",
+      "alt": "An artist in a high-neck black dress paints a butterfly on a blue canvas as two butterflies take flight.",
+      "bounds": [
+        310,
+        24,
+        1007,
+        976
+      ],
+      "sha256": "724258114b520b158b1696c0f96992f3d55f41a624d9b0587edf41844bf48170"
+    },
+    {
+      "id": "130",
+      "name": "Special delivery",
+      "series": "Customer experience",
+      "file": "130-special-delivery.webp",
+      "alt": "A woman in a blue wrap dress presents a ribboned gift with both hands.",
+      "bounds": [
+        565,
+        17,
+        441,
+        983
+      ],
+      "sha256": "654425b4d0e072fda5cc09719ebd3988eb480ecae090282585fb7eb9ba37c7a3"
+    },
+    {
+      "id": "131",
+      "name": "On the line",
+      "series": "Customer experience",
+      "file": "131-on-the-line.webp",
+      "alt": "An agent in a straight blue blazer and headset answers a call while typing at a desk.",
+      "bounds": [
+        260,
+        19,
+        921,
+        982
+      ],
+      "sha256": "5ffc1c7eb20aeaf7cbd858cca69dfcf7c44b203e83d479928437f9d0800168f8"
+    },
+    {
+      "id": "132",
+      "name": "True colour",
+      "series": "Design",
+      "file": "132-true-colour.webp",
+      "alt": "A designer holds a fan of colour swatches up to a blue circle on an easel.",
+      "bounds": [
+        271,
+        23,
+        919,
+        980
+      ],
+      "sha256": "8aa621623e2abacee50ed5522ebf484c63baae9a04516a751e75b18f464af7ac"
+    },
+    {
+      "id": "133",
+      "name": "Chair study",
+      "series": "Design",
+      "file": "133-chair-study.webp",
+      "alt": "A seated designer leans over a pedestal table to check the backrest of a miniature black chair.",
+      "bounds": [
+        194,
+        44,
+        1150,
+        935
+      ],
+      "sha256": "80365fac8e86a7373ebdeb409c705f5e111c01b0185720db94c9400183a8b8de"
+    },
+    {
+      "id": "134",
+      "name": "Cut on the bias",
+      "series": "Design",
+      "file": "134-cut-on-the-bias.webp",
+      "alt": "A couturier lifts a sweep of blue fabric fastened to a dress form.",
+      "bounds": [
+        195,
+        20,
+        1123,
+        979
+      ],
+      "sha256": "d37ed0f5f7ff7007f8074d450b992280fd607324db32f1fe4370cc3ad8640fe9"
+    },
+    {
+      "id": "135",
+      "name": "The bottleneck",
+      "series": "Consultancy",
+      "file": "135-the-bottleneck.webp",
+      "alt": "Two consultants watch blue sand trickle through an hourglass on a plinth.",
+      "bounds": [
+        320,
+        20,
+        891,
+        979
+      ],
+      "sha256": "1d2429d8966a420228bb89bc7c96c16dc234b825ba835a964eac4d4f6de1a81d"
+    },
+    {
+      "id": "136",
+      "name": "The missing step",
+      "series": "Consultancy",
+      "file": "136-the-missing-step.webp",
+      "alt": "A consultant places an orange block on the tallest of three blue stacks.",
+      "bounds": [
+        316,
+        13,
+        872,
+        983
+      ],
+      "sha256": "e6018efc5287d972101a67aeff5e7a5fe97267e4985d586ee367f57760fe4373"
+    },
+    {
+      "id": "137",
+      "name": "Extra ball",
+      "series": "Games",
+      "file": "137-extra-ball.webp",
+      "alt": "A woman in white trousers presses the side button of a blue pinball machine.",
+      "bounds": [
+        159,
+        66,
+        1242,
+        907
+      ],
+      "sha256": "988ca4520dfcbc57eda9595d226351be30853f27a05138d4068e6668eb468c53"
+    },
+    {
+      "id": "138",
+      "name": "Co-op",
+      "series": "Games",
+      "file": "138-co-op.webp",
+      "alt": "Two players on a blue bench lean forward, each holding a controller.",
+      "bounds": [
+        206,
+        23,
+        1127,
+        979
+      ],
+      "sha256": "6fcdfa83e1e5e5646ffdb7335f69acec65617079de41affc94927dbfb9c17800"
+    },
+    {
+      "id": "139",
+      "name": "The floor is yours",
+      "series": "Meetings",
+      "file": "139-the-floor-is-yours.webp",
+      "alt": "A woman in a blue suit offers a microphone to a seated colleague.",
+      "bounds": [
+        205,
+        12,
+        1127,
+        1002
+      ],
+      "sha256": "dcfd93e201b9dd5c8a2cb99e966acfed734a161ee27d5757f10d68b185303bbf"
+    },
+    {
+      "id": "140",
+      "name": "Five minutes",
+      "series": "Meetings",
+      "file": "140-five-minutes.webp",
+      "alt": "A woman checks her wristwatch beside an empty blue chair and a meeting table.",
+      "bounds": [
+        307,
+        37,
+        927,
+        931
+      ],
+      "sha256": "376fac2d9229ad3071767101f6dad9d31f13c5aa43da000d5fa86fd57b1b6c03"
+    },
+    {
+      "id": "141",
+      "name": "The signature",
+      "series": "Executive",
+      "file": "141-the-signature.webp",
+      "alt": "An executive signs a document marked with an orange tab.",
+      "bounds": [
+        234,
+        11,
+        1017,
+        1004
+      ],
+      "sha256": "5d551ecaed54d6512cbbf2d464f59b173d4ba7ff37b142e95af093485843d022"
+    },
+    {
+      "id": "142",
+      "name": "Going up",
+      "series": "Executive",
+      "file": "142-going-up.webp",
+      "alt": "An executive carrying a briefcase strides out of a blue lift.",
+      "bounds": [
+        496,
+        14,
+        548,
+        1005
+      ],
+      "sha256": "2422ddee850c206531a10f7a2983168c379266be8c06974dcb0290b96c84b905"
+    },
+    {
+      "id": "143",
+      "name": "On the glove",
+      "series": "UAE",
+      "file": "143-on-the-glove.webp",
+      "alt": "An Emirati falconer in a white kandura carries a falcon on a blue glove.",
+      "bounds": [
+        507,
+        16,
+        530,
+        991
+      ],
+      "sha256": "922db55367744b28fd05a53d3dcbaf7846da2cfb5312fba997a216a188855262"
+    },
+    {
+      "id": "144",
+      "name": "Creek crossing",
+      "series": "UAE",
+      "file": "144-creek-crossing.webp",
+      "alt": "A woman in a black abaya carries a blue handbag as an abra crosses Dubai Creek.",
+      "bounds": [
+        27,
+        21,
+        1371,
+        980
+      ],
+      "sha256": "7d9a96e784a8f5ced70d85c2ad69ca99475ced5dfd8803f051526863e3b61d9e"
+    },
+    {
+      "id": "145",
+      "name": "Canal bridge",
+      "series": "Europe",
+      "file": "145-canal-bridge.webp",
+      "alt": "A woman walks her bicycle over an arched bridge past Amsterdam canal houses.",
+      "bounds": [
+        28,
+        16,
+        1474,
+        994
+      ],
+      "sha256": "50ffe730867ea6afcab578b439628d2e9d264bd2c2d2fec5f6db6bc359cef3bb"
+    },
+    {
+      "id": "146",
+      "name": "Espresso in Paris",
+      "series": "Europe",
+      "file": "146-espresso-in-paris.webp",
+      "alt": "A woman peers over a blue newspaper beside an espresso, with the Eiffel Tower in the distance.",
+      "bounds": [
+        110,
+        17,
+        1281,
+        988
+      ],
+      "sha256": "8d3beec04a34a158710e621186110f3e5ab54aa4c0c97d78b2b7fb5e3eb514aa"
+    },
+    {
+      "id": "147",
+      "name": "Teaching the arm",
+      "series": "AI",
+      "file": "147-teaching-the-arm.webp",
+      "alt": "An engineer demonstrates a paper crane grip to a robotic arm.",
+      "bounds": [
+        234,
+        27,
+        1076,
+        967
+      ],
+      "sha256": "76ff27237dd630c99dca65cb3a941feb1b10cf8519dbaa8e1e2670ea5388cb8f"
+    },
+    {
+      "id": "148",
+      "name": "Odd one out",
+      "series": "AI",
+      "file": "148-odd-one-out.webp",
+      "alt": "A man picks an orange pear from a line of blue apples beneath an inspection camera.",
+      "bounds": [
+        234,
+        31,
+        1073,
+        942
+      ],
+      "sha256": "ea2bc3b21f139d82dea40c110c1e441aa8ca91de89194e6a55c262462b7d47fb"
+    },
+    {
+      "id": "149",
+      "name": "Fill in the blanks",
+      "series": "AI",
+      "file": "149-fill-in-the-blanks.webp",
+      "alt": "A seated illustrator draws a half-finished butterfly with a stylus.",
+      "bounds": [
+        190,
+        43,
+        1154,
+        934
+      ],
+      "sha256": "6a29e4d91f2faa602351c196fa839b10e4f47bb81aa4dc5f02b2b6aed63357a9"
+    },
+    {
+      "id": "150",
+      "name": "In her wake",
+      "series": "AI",
+      "file": "150-in-her-wake.webp",
+      "alt": "A woman glances back at a blue robotic terrier walking at her heel.",
+      "bounds": [
+        236,
+        22,
+        932,
+        949
+      ],
+      "sha256": "4a6fa51d1ae5f461231fd7208f221bb1ebd2683c98b6c5717271a84750de9a25"
+    },
+    {
+      "id": "151",
+      "name": "At your service",
+      "series": "Customer experience",
+      "file": "151-at-your-service.webp",
+      "alt": "A guest in a one-shoulder dress taps a service bell on a blue counter.",
+      "bounds": [
+        418,
+        30,
+        620,
+        945
+      ],
+      "sha256": "08c286af87bc31841962a959c5bfc2d01a827da0583a6c74f3b0922d44b9a3fa"
+    },
+    {
+      "id": "152",
+      "name": "Under one umbrella",
+      "series": "Customer experience",
+      "file": "152-under-one-umbrella.webp",
+      "alt": "A doorman shelters a visitor under a single blue umbrella.",
+      "bounds": [
+        398,
+        9,
+        685,
+        992
+      ],
+      "sha256": "ea015b74e7f8dc2fa65991cb67aa424105981dc9cbd68890616ce05d946f8eb2"
+    },
+    {
+      "id": "153",
+      "name": "Espresso service",
+      "series": "Customer experience",
+      "file": "153-espresso-service.webp",
+      "alt": "A waiter balances an espresso on a blue tray.",
+      "bounds": [
+        429,
+        26,
+        640,
+        964
+      ],
+      "sha256": "9edd5719fcf11a65da8e755cca70f5b91e1b6a724382692c1ca402724f212ee7"
+    },
+    {
+      "id": "154",
+      "name": "Finding the balance",
+      "series": "Design",
+      "file": "154-finding-the-balance.webp",
+      "alt": "A sculptor steadies the blue crescent of a suspended mobile.",
+      "bounds": [
+        207,
+        5,
+        1128,
+        992
+      ],
+      "sha256": "5fa63ee90ee3d0c497a53d7a285b9b147452ab7fa593e34c3585af47983c55db"
+    },
+    {
+      "id": "155",
+      "name": "A better light",
+      "series": "Design",
+      "file": "155-a-better-light.webp",
+      "alt": "An architect tilts a blue drafting lamp toward his work.",
+      "bounds": [
+        208,
+        12,
+        1118,
+        1005
+      ],
+      "sha256": "85d53427a820714d51e244108db0072f4a3dc396e2a60008898450c8e180d057"
+    },
+    {
+      "id": "156",
+      "name": "The negative space",
+      "series": "Design",
+      "file": "156-the-negative-space.webp",
+      "alt": "A designer studies a circular cutout in a blue square.",
+      "bounds": [
+        510,
+        9,
+        431,
+        1003
+      ],
+      "sha256": "cd8d9b06f9d50afb8ee6f75c1d51c86084d9d79c89e2ace1aa1bf16a6685663c"
+    },
+    {
+      "id": "157",
+      "name": "The final pleat",
+      "series": "Design",
+      "file": "157-the-final-pleat.webp",
+      "alt": "A designer clips a sharp blue pleat at the waist of a dress form.",
+      "bounds": [
+        427,
+        57,
+        629,
+        915
+      ],
+      "sha256": "e0b50be92e914cf004b0f5a1ccaaa38f0cd7b5a740001f8d62539262b7041596"
+    },
+    {
+      "id": "158",
+      "name": "Bridging the gap",
+      "series": "Consultancy",
+      "file": "158-bridging-the-gap.webp",
+      "alt": "Two consultants lower a blue span across a gap in a bridge model.",
+      "bounds": [
+        194,
+        29,
+        1158,
+        957
+      ],
+      "sha256": "3582d85eea40b33ffef0ad6214adee8529ca9ae0b8f225735ceeeb1eaf1712f2"
+    },
+    {
+      "id": "159",
+      "name": "Closer inspection",
+      "series": "Consultancy",
+      "file": "159-closer-inspection.webp",
+      "alt": "A seated analyst examines an orange gear tooth through a magnifying glass.",
+      "bounds": [
+        277,
+        62,
+        821,
+        910
+      ],
+      "sha256": "166ff7de868cce13b8380d9802223fef70183c3f1b8e76082a2e9105baf0659f"
+    },
+    {
+      "id": "160",
+      "name": "Change of course",
+      "series": "Consultancy",
+      "file": "160-change-of-course.webp",
+      "alt": "A consultant stops a falling line of dominoes with one blue tile.",
+      "bounds": [
+        151,
+        55,
+        1232,
+        918
+      ],
+      "sha256": "f488586c2b144e92d027fc05b077d7f1d66ffa7ba851302ce8a60aa48892ac09"
+    },
+    {
+      "id": "161",
+      "name": "The catch",
+      "series": "Games",
+      "file": "161-the-catch.webp",
+      "alt": "A woman at a blue claw machine watches an orange teddy bear lift into the air.",
+      "bounds": [
+        279,
+        18,
+        853,
+        981
+      ],
+      "sha256": "57c2c51bdb0036a1fa9bc0e61420fc42d34f138cee227e7968c259c9e47865d3"
+    },
+    {
+      "id": "162",
+      "name": "Steady hands",
+      "series": "Games",
+      "file": "162-steady-hands.webp",
+      "alt": "Two players hold their breath as one pulls a block from a tower.",
+      "bounds": [
+        56,
+        70,
+        1422,
+        922
+      ],
+      "sha256": "b1d856fb0d22f44750fa76ed82ca78c94d88c42f6dffd1a365f3455f2954f76a"
+    },
+    {
+      "id": "163",
+      "name": "The high score",
+      "series": "Games",
+      "file": "163-the-high-score.webp",
+      "alt": "A player moves a joystick while an orange ball rebounds on an arcade screen.",
+      "bounds": [
+        369,
+        31,
+        769,
+        941
+      ],
+      "sha256": "6d84ce949ee251d707640b11a679a45023702223c90ffb58cfc5d4adddb1aa4a"
+    },
+    {
+      "id": "164",
+      "name": "Follow-through",
+      "series": "Games",
+      "file": "164-follow-through.webp",
+      "alt": "A golfer holds her follow-through with her weight over her lead foot.",
+      "bounds": [
+        297,
+        19,
+        710,
+        977
+      ],
+      "sha256": "2c09f7e2c31e5a2c95fd05bc2435955cbdfdbe052b520cd87c50d2c6adf02152"
+    },
+    {
+      "id": "165",
+      "name": "Take a seat",
+      "series": "Meetings",
+      "file": "165-take-a-seat.webp",
+      "alt": "A host pulls out a blue chair for an arriving colleague.",
+      "bounds": [
+        208,
+        43,
+        1084,
+        941
+      ],
+      "sha256": "b83eb5081a5824f1d8e8cc1c47a25260a63a8dabfceb57db06807b2080f1a406"
+    },
+    {
+      "id": "166",
+      "name": "The next item",
+      "series": "Meetings",
+      "file": "166-the-next-item.webp",
+      "alt": "A facilitator completes a four-note grid on a meeting board.",
+      "bounds": [
+        402,
+        33,
+        725,
+        948
+      ],
+      "sha256": "b61546a23910614e3f8f0a1ef40dc0e78d0daed4c8479f8c4f72c0be710adc0c"
+    },
+    {
+      "id": "167",
+      "name": "Across time zones",
+      "series": "Meetings",
+      "file": "167-across-time-zones.webp",
+      "alt": "An executive listens to a colleague on a video call, her profile framed inside a circular avatar.",
+      "bounds": [
+        161,
+        25,
+        1216,
+        977
+      ],
+      "sha256": "45fc971da2899aad67f80c28cf38a42c95b9167cea8ef71de595ad513d16e9b5"
+    },
+    {
+      "id": "168",
+      "name": "Opening remarks",
+      "series": "Executive",
+      "file": "168-opening-remarks.webp",
+      "alt": "A keynote speaker raises a handheld microphone beside a blue lectern.",
+      "bounds": [
+        424,
+        22,
+        678,
+        977
+      ],
+      "sha256": "e9dd285051fe803e3582876d30fdbaa229a33854865dd84fd50789912ba7c776"
+    },
+    {
+      "id": "169",
+      "name": "Between flights",
+      "series": "Executive",
+      "file": "169-between-flights.webp",
+      "alt": "An executive reviews a blue file as a jet takes off in the distance.",
+      "bounds": [
+        364,
+        28,
+        977,
+        963
+      ],
+      "sha256": "54592d07849b5bca5996da4c93fac1054951ebbd9f941b65327fa076064f6538"
+    },
+    {
+      "id": "170",
+      "name": "The outlook",
+      "series": "Executive",
+      "file": "170-the-outlook.webp",
+      "alt": "A woman in a blue blazer looks out over a distant skyline.",
+      "bounds": [
+        58,
+        86,
+        1422,
+        889
+      ],
+      "sha256": "710259b35bdc2e42b54d68d6cbb4e455a02bff3404a067a26a074cc81756895b"
+    },
+    {
+      "id": "171",
+      "name": "A cup of gahwa",
+      "series": "UAE",
+      "file": "171-a-cup-of-gahwa.webp",
+      "alt": "An Emirati host offers a cup of Arabic coffee while holding a blue dallah.",
+      "bounds": [
+        553,
+        13,
+        429,
+        992
+      ],
+      "sha256": "05eb427e6fc6fef8530d4e960d20cc18431382d7c4d839dcaad98beea46b8856"
+    },
+    {
+      "id": "172",
+      "name": "New roots",
+      "series": "UAE",
+      "file": "172-new-roots.webp",
+      "alt": "An Emirati woman in profile carries a young date palm in a blue pot.",
+      "bounds": [
+        504,
+        21,
+        451,
+        971
+      ],
+      "sha256": "2dc3011e5174ce92f24eff409aed9536b100cebd066df8755572234cffd8e752"
+    },
+    {
+      "id": "173",
+      "name": "Framed in Dubai",
+      "series": "UAE",
+      "file": "173-framed-in-dubai.webp",
+      "alt": "A photographer lines up the Burj Khalifa inside the Dubai Frame.",
+      "bounds": [
+        239,
+        44,
+        1149,
+        937
+      ],
+      "sha256": "d855509564ece7bd37fa45a2a16eaa3e0d95764c461b3d3a6bce7ebc943a3b06"
+    },
+    {
+      "id": "174",
+      "name": "Lisbon uphill",
+      "series": "Europe",
+      "file": "174-lisbon-uphill.webp",
+      "alt": "A pedestrian climbs a Lisbon hill behind a vintage blue tram.",
+      "bounds": [
+        61,
+        26,
+        1440,
+        986
+      ],
+      "sha256": "f01010100b22b68eae887e630f6cbe4f85d5dbd88ce7b579d80551672baa7ad2"
+    },
+    {
+      "id": "175",
+      "name": "Milan stopover",
+      "series": "Europe",
+      "file": "175-milan-stopover.webp",
+      "alt": "A woman in sunglasses and a silk scarf pauses astride a blue scooter.",
+      "bounds": [
+        257,
+        24,
+        1022,
+        982
+      ],
+      "sha256": "758b937e34a0709c518bf8d5336a161e018c24ed383276f9cffea1219e46f488"
+    },
+    {
+      "id": "176",
+      "name": "Venetian crossing",
+      "series": "Europe",
+      "file": "176-venetian-crossing.webp",
+      "alt": "A gondolier propels a black gondola with a single long oar.",
+      "bounds": [
+        57,
+        51,
+        1418,
+        938
+      ],
+      "sha256": "f0e397bd4f0c1e6fec4177425e9b0aa9486667a81de628a6061acfd7cb85f92c"
+    },
+    {
+      "id": "177",
+      "name": "The runway",
+      "series": "Modeling",
+      "file": "177-the-runway.webp",
+      "alt": "A runway model walks straight toward the viewer in a white bikini with cobalt trim.",
+      "bounds": [
+        549,
+        13,
+        386,
+        990
+      ],
+      "sha256": "808561d58476bc763b2f140fc7800a678bfc29376314a20bd33e12fba42a60df"
+    },
+    {
+      "id": "F1",
+      "name": "Surveying",
+      "series": "FLS",
+      "file": "F1-surveying.webp",
+      "alt": "A surveyor adjusts the orange knob of a tripod-mounted level.",
+      "bounds": [
+        391,
+        27,
+        752,
+        971
+      ],
+      "sha256": "88a5c0c07bbee945012a4c7e75c60d53315ed7110dc6a41c94cfefdf6691fccf"
+    },
+    {
+      "id": "F2",
+      "name": "Archive boxes",
+      "series": "FLS",
+      "file": "F2-archive-boxes.webp",
+      "alt": "An archivist places a labeled white box on another box.",
+      "bounds": [
+        398,
+        26,
+        669,
+        974
+      ],
+      "sha256": "111f2fe4066b23a13d62feeb5e02d14e3d5c62744b4c5ec10f0464a6f698931e"
+    },
+    {
+      "id": "F3",
+      "name": "Planning",
+      "series": "FLS",
+      "file": "F3-planning.webp",
+      "alt": "An architect holds a clipped floor plan open with both hands.",
+      "bounds": [
+        497,
+        17,
+        503,
+        989
+      ],
+      "sha256": "a97fdaa27bea0341b72cbb2d633a173beaf50ae5b819994c39abfba80781efa1"
+    }
+  ],
+  "studioClosing": {
+    "example": "https://artlesshand.github.io/design-system/guide.html#fls-closing",
+    "css": "https://artlesshand.github.io/design-system/assets/fls-closing.css",
+    "artwork": "https://artlesshand.github.io/design-system/assets/illustrations/F2-archive-boxes.webp"
+  },
   "artDirection": "https://artlesshand.github.io/design-system/assets/art-direction.md",
   "signature": "https://artlesshand.github.io/design-system/assets/farzan-balkani.svg",
   "identityCSS": "https://artlesshand.github.io/design-system/assets/identity.css",
@@ -127,144 +3214,5 @@
     "guide": "https://artlesshand.github.io/design-system/assets/documents.md",
     "document": "https://artlesshand.github.io/design-system/assets/working-paper.docx",
     "proposal": "https://artlesshand.github.io/design-system/assets/proposal.docx"
-  },
-  "illustrations": {
-    "letterform": {
-      "light": "https://artlesshand.github.io/design-system/assets/letterform.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/letterform-dark.webp"
-    },
-    "proofs": {
-      "light": "https://artlesshand.github.io/design-system/assets/proofs.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/proofs-dark.webp"
-    },
-    "critique": {
-      "light": "https://artlesshand.github.io/design-system/assets/critique.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/critique-dark.webp"
-    },
-    "shoot": {
-      "light": "https://artlesshand.github.io/design-system/assets/shoot.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/shoot-dark.webp"
-    },
-    "frames": {
-      "light": "https://artlesshand.github.io/design-system/assets/frames.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/frames-dark.webp"
-    },
-    "camera": {
-      "light": "https://artlesshand.github.io/design-system/assets/camera.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/camera-dark.webp"
-    },
-    "carry": {
-      "light": "https://artlesshand.github.io/design-system/assets/carry.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/carry-dark.webp"
-    },
-    "easel": {
-      "light": "https://artlesshand.github.io/design-system/assets/easel.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/easel-dark.webp"
-    },
-    "ink": {
-      "light": "https://artlesshand.github.io/design-system/assets/ink.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/ink-dark.webp"
-    },
-    "crease": {
-      "light": "https://artlesshand.github.io/design-system/assets/crease.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/crease-dark.webp"
-    },
-    "thread": {
-      "light": "https://artlesshand.github.io/design-system/assets/thread.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/thread-dark.webp"
-    },
-    "inspect": {
-      "light": "https://artlesshand.github.io/design-system/assets/inspect.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/inspect-dark.webp"
-    },
-    "glass": {
-      "light": "https://artlesshand.github.io/design-system/assets/glass.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/glass-dark.webp"
-    },
-    "hang": {
-      "light": "https://artlesshand.github.io/design-system/assets/hang.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/hang-dark.webp"
-    },
-    "reading": {
-      "light": "https://artlesshand.github.io/design-system/assets/reading.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/reading-dark.webp"
-    },
-    "vase": {
-      "light": "https://artlesshand.github.io/design-system/assets/vase.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/vase-dark.webp"
-    },
-    "glaze": {
-      "light": "https://artlesshand.github.io/design-system/assets/glaze.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/glaze-dark.webp"
-    },
-    "exchange": {
-      "light": "https://artlesshand.github.io/design-system/assets/exchange.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/exchange-dark.webp"
-    },
-    "crates": {
-      "light": "https://artlesshand.github.io/design-system/assets/crates.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/crates-dark.webp"
-    },
-    "rim": {
-      "light": "https://artlesshand.github.io/design-system/assets/rim.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/rim-dark.webp"
-    },
-    "bowl": {
-      "light": "https://artlesshand.github.io/design-system/assets/bowl.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/bowl-dark.webp"
-    },
-    "quay": {
-      "light": "https://artlesshand.github.io/design-system/assets/quay.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/quay-dark.webp"
-    },
-    "helm": {
-      "light": "https://artlesshand.github.io/design-system/assets/helm.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/helm-dark.webp"
-    },
-    "ring": {
-      "light": "https://artlesshand.github.io/design-system/assets/ring.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/ring-dark.webp"
-    },
-    "wipe": {
-      "light": "https://artlesshand.github.io/design-system/assets/wipe.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/wipe-dark.webp"
-    },
-    "line": {
-      "light": "https://artlesshand.github.io/design-system/assets/line.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/line-dark.webp"
-    },
-    "watch": {
-      "light": "https://artlesshand.github.io/design-system/assets/watch.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/watch-dark.webp"
-    },
-    "sail": {
-      "light": "https://artlesshand.github.io/design-system/assets/sail.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/sail-dark.webp"
-    },
-    "gull": {
-      "light": "https://artlesshand.github.io/design-system/assets/gull.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/gull-dark.webp"
-    },
-    "buoy": {
-      "light": "https://artlesshand.github.io/design-system/assets/buoy.webp",
-      "dark": "https://artlesshand.github.io/design-system/assets/buoy-dark.webp"
-    }
-  },
-  "illustrationPairs": {
-    "letterform": "vase",
-    "proofs": "glaze",
-    "critique": "exchange",
-    "shoot": "crates",
-    "frames": "rim",
-    "camera": "bowl",
-    "carry": "quay",
-    "easel": "helm",
-    "ink": "ring",
-    "crease": "wipe",
-    "thread": "line",
-    "inspect": "watch",
-    "glass": "sail",
-    "hang": "gull",
-    "reading": "buoy"
   }
 }

@@ -1,0 +1,81 @@
+/* Load Raleway and fls-buttons.css. The blue field supplies the colour in the drawing. */
+.fls-closing {
+  container-type: inline-size;
+  background: var(--fls-blue, #0432ff);
+  color: #fff;
+  font:
+    400 1rem/1.7 Raleway,
+    Arial,
+    sans-serif;
+}
+.fls-closing__inner {
+  box-sizing: border-box;
+  width: min(100%, 96rem);
+  margin-inline: auto;
+  padding: clamp(2rem, 3.55cqi, 3.5rem) 0;
+  display: grid;
+  grid-template-columns: 8% 52% 38% 2%;
+  align-items: center;
+}
+.fls-closing__copy {
+  grid-column: 2;
+  display: grid;
+  justify-items: start;
+  gap: clamp(1.25rem, 2.2cqi, 2.125rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fls-closing__kicker {
+  margin: 0;
+  font:
+    600 0.875rem/1.2 Raleway,
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.fls-closing__title {
+  margin: 0;
+  font:
+    600 clamp(2.25rem, 5cqi, 4.75rem)/1.09 Raleway,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.fls-closing__intro {
+  margin: 0;
+  max-width: 19.5em;
+  font-size: clamp(1rem, 1.5cqi, 1.25rem);
+  text-wrap: pretty;
+}
+.fls-closing__art {
+  grid-column: 3;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fls-closing .fls-action--closing {
+    --offset: 3px;
+  }
+}
+@container (width < 48rem) {
+  .fls-closing__inner {
+    grid-template-columns: 6% 88% 6%;
+    row-gap: 2rem;
+  }
+  .fls-closing__title {
+    font-size: clamp(2rem, 9cqi, 3.5rem);
+  }
+  .fls-closing__art {
+    grid-column: 2;
+    justify-self: center;
+    width: min(100%, 23rem);
+  }
+}
+/* F2 only. Let the studio field show through the paper around the archivist. */
+.fls-closing__art--archive {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1536 1024'%3E%3Cpath fill-rule='evenodd' d='M805 27L817 26L827 30L831 34L850 37L856 43L859 54L863 58L871 61L871 58L873 58L879 63L881 67L879 80L883 80L887 85L886 98L879 107L871 110L871 113L865 110L876 104L878 100L877 94L871 102L863 105L861 122L852 127L852 132L849 133L849 137L846 141L845 157L836 159L835 164L832 165L831 170L827 174L823 186L856 218L867 247L870 265L879 272L882 286L898 318L908 323L913 332L930 335L938 353L950 368L950 384L960 398L988 452L1009 485L1037 516L1043 558L1040 564L1038 578L1024 603L1020 606L1020 638L1016 641L1023 642L1023 741L1067 741L1067 950L1036 991L700 991L701 772L1019 772L1025 765L1035 759L1047 748L1042 748L1040 753L1024 754L1023 752L1023 755L1018 757L1008 768L704 768L743 741L749 740L749 686L742 685L742 651L751 646L751 622L730 602L728 594L717 576L704 533L700 530L691 515L678 502L681 555L679 658L655 805L641 905L628 906L628 908L661 948L686 959L691 964L693 972L696 974L696 982L690 985L677 987L639 986L619 982L605 971L588 975L564 969L566 932L575 907L575 905L571 905L570 902L578 839L586 726L592 694L602 661L591 591L575 512L514 682L481 831L467 910L454 912L464 950L469 961L478 972L480 983L483 985L483 995L472 999L445 1000L414 993L408 989L407 980L402 979L398 973L399 958L401 957L401 941L410 913L410 907L403 905L403 902L421 737L427 694L432 673L461 602L475 444L482 407L494 384L530 329L526 320L526 309L548 294L557 274L580 237L596 187L635 158L658 144L718 133L736 120L748 118L749 102L745 86L751 78L747 69L747 62L750 55L755 50L755 55L763 52L766 49L768 38L775 31L781 30L777 33L776 36L778 36L792 34L795 30ZM786 299L713 349L690 362L688 368L683 371L686 387L695 404L690 421L716 479L734 507L756 512L764 519H929V511H965V519H981L978 511L978 502L972 494L940 461L912 439L896 421L882 420L868 403L853 390L856 377L837 366L825 346Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}

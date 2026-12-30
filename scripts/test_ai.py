@@ -1,4 +1,5 @@
 """Offline checks for the exported kit. Run with python3 scripts/test_ai.py."""
+from hashlib import sha256
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -191,7 +192,7 @@ class AgentResources(unittest.TestCase):
         index = (DOCS / "guide.html").read_text()
         illustration = index.split('id="illustrations"', 1)[1].split('</section>', 1)[0]
         self.assertIn('id="drawings"', illustration)
-        self.assertIn('assets/letterform.webp', illustration)
+        self.assertIn('assets/illustrations/96-magical.webp', illustration)
         self.assertNotIn("download", illustration.lower())
         self.assertNotIn("All six drawings", index)
         self.assertNotIn("Example saved.", library)
@@ -210,30 +211,49 @@ class AgentResources(unittest.TestCase):
     def test_studio_and_illustrations(self):
         index = json.loads((AI / "manifest.json").read_text())
         self.assertIn("fls", index["views"])
-        pairs = index["illustrationPairs"]
-        self.assertEqual(set(pairs), {
-            "shoot", "frames", "camera", "proofs", "letterform", "critique",
-            "carry", "easel", "ink", "crease", "thread", "inspect", "glass", "hang", "reading",
-        })
-        self.assertEqual(len(set(pairs.values())), len(pairs))
-        self.assertTrue(set(pairs).isdisjoint(pairs.values()))
-        self.assertEqual(set(index["illustrations"]), set(pairs) | set(pairs.values()))
-        skill = (AI / "artlesshand-illustration" / "SKILL.md").read_text()
-        references = set(re.findall(r"references/([a-z]+)\.webp", skill))
-        self.assertEqual(references, set(index["illustrations"]))
-        seen = set()
+        catalogue = json.loads((ROOT / "illustrations.json").read_text())
+        ids = [f"{i:02}" for i in range(1, 178) if i != 77]
+        ids.insert(ids.index("86") + 1, "86B")
+        at = ids.index("121")
+        ids[at:at + 1] = ["121A", "121B"]
+        ids.extend(["F1", "F2", "F3"])
+        self.assertEqual(len(ids), 181)
+        self.assertEqual([item["id"] for item in catalogue], ids)
+        self.assertEqual(index["illustrationCatalogue"], catalogue)
+        self.assertEqual(list(index["illustrations"]), ids)
+        self.assertEqual(len(set(row["sha256"] for row in catalogue)), len(ids))
+        self.assertEqual(index["studioClosing"]["artwork"], index["illustrations"]["F2"]["light"])
+        assets = DOCS / "assets/illustrations"
+        expected = {row["file"] for row in catalogue}
+        self.assertEqual(len(expected), len(ids))
+        for row in catalogue:
+            x, y, w, h = row["bounds"]
+            self.assertTrue(0 <= x < x + w <= 1536 and 0 <= y < y + h <= 1024, row["id"])
+            self.assertTrue(row["alt"].strip(), row["id"])
+        self.assertEqual({p for p in DOCS.rglob("*.webp")}, {assets / name for name in expected})
+        source = ROOT / ".agents/skills/artlesshand-illustration/references"
+        self.assertEqual(set(source.rglob("*.webp")), {source / "illustrations" / name for name in expected})
+        for refs, prefix in [(source, "illustrations"), (AI / "artlesshand-illustration/references", "../../../assets/illustrations")]:
+            links = re.findall(r"\]\(([^)]+\.webp)\)", (refs / "illustrations.md").read_text())
+            self.assertEqual(links, [prefix + "/" + row["file"] for row in catalogue])
+            self.assertTrue(all((refs / file).is_file() for file in links))
+        for zip_name, prefix in (("artlesshand", "artlesshand/skills/"), ("artlesshand-illustration", "")):
+            with ZipFile(AI / (zip_name + ".zip")) as bundle:
+                folder = prefix + "artlesshand-illustration/references/illustrations/"
+                self.assertCountEqual([f for f in bundle.namelist() if f.endswith(".webp")],
+                                      [folder + file for file in expected])
+                for row in catalogue:
+                    file = row["file"]
+                    data = bundle.read(folder + file)
+                    self.assertEqual(data[8:12], b"WEBP")
+                    self.assertEqual(data, (assets / file).read_bytes())
+                    self.assertEqual(sha256(data).hexdigest(), row["sha256"])
+                    self.assertEqual(index["illustrations"][row["id"]],
+                                     {"light": "https://artlesshand.github.io/design-system/assets/illustrations/" + file})
         with ZipFile(AI / "artlesshand.zip") as bundle:
             for resource in ("artDirection", "studioButtons"):
                 path = "assets/" + Path(index[resource]).name
                 self.assertEqual(bundle.read("artlesshand/" + path), (DOCS / path).read_bytes())
-            for editions in index["illustrations"].values():
-                self.assertEqual(set(editions), {"light", "dark"})
-                for url in editions.values():
-                    data = bundle.read("artlesshand/assets/" + Path(url).name)
-                    self.assertEqual(data[8:12], b"WEBP")
-                    self.assertFalse(data in seen, f"Duplicate illustration at {url}")
-                    seen.add(data)
-                    self.assertEqual(data, (DOCS / "assets" / Path(url).name).read_bytes())
 
     def test_editable_documents(self):
         index = json.loads((AI / "manifest.json").read_text())

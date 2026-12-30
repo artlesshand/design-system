@@ -31,16 +31,6 @@
     if (!initial && root.dataset.theme === nextTheme) return;
     root.dataset.theme = nextTheme;
     const dark = root.dataset.theme === "dark";
-    document
-      .querySelectorAll(":is(.feature, .art-lead) img[src], img.work-art")
-      .forEach((image) => {
-        const source = image.getAttribute("src");
-        const next = source.replace(
-          /(?:-dark)?\.webp$/,
-          dark ? "-dark.webp" : ".webp",
-        );
-        if (next !== source) image.setAttribute("src", next);
-      });
     document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
       button.setAttribute("aria-pressed", String(dark));
       button.title = dark ? "Use light mode" : "Use dark mode";
