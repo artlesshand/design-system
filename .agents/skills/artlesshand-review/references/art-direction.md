@@ -2,11 +2,11 @@
 
 **Simple, sexy and sharp.** Give one gesture room on the page. Use the tilt of a chin, a deliberate stance or the cut of a dress to give an adult figure presence. Reserve the sharpest breaks for a fold under tension, a change of plane or a sliver of light.
 
-The [library](https://artlesshand.github.io/design-system/guide.html#illustrations) contains 181 complete drawings. Search for a number, title or action. Guides show the outer limits of the ink and the centre lines of the canvas. Use Thumbnails to compare silhouettes at 144px.
+The [library](https://artlesshand.github.io/design-system/guide.html#illustrations) contains 201 complete drawings. Search for a number, title or action. Guides show the outer limits of the ink and the centre lines of the canvas. Use Thumbnails to compare silhouettes at 144px.
 
-## How the 181 drawings use space
+## How the 201 drawings use space
 
-A figure can fill the page vertically and still feel spacious. Across the 181 canvases the median span of the visible marks is about **93% of the height and 65% of the width**. The middle half of the widths ranges from about 49% to 77%. These measurements include props and ground lines. Use them to diagnose a cramped frame or a tiny subject. Let the action decide the width.
+A figure can fill the page vertically and still feel spacious. Across the 201 canvases the median span of the visible marks is about **93% of the height and 64% of the width**. The middle half of the widths ranges from about 47% to 75%. These measurements include props and ground lines. Use them to diagnose a cramped frame or a tiny subject. Let the action decide the width.
 
 - **One upright figure.** In 86B the bow, skirt, rose and shoes fit into about a third of the width. The empty sides keep the gesture intimate.
 - **A distant object.** In 24 the lighthouse and traveller span almost seven eighths of the width. The uninterrupted white between them describes the distance. A horizon or skyline would compete with the lighthouse.
@@ -68,7 +68,7 @@ Start with black and white. Give ultramarine #0000FF one continuous plane. In 96
 
 Orange usually rewards a second look. In 49 it is the thread, in 76 the letter and in F2 the label. In 86B and 104 the dress carries the warm colour instead. Let the rest of the scene go quiet when orange takes that much space. In F1–F3, black, white and one warm detail are enough.
 
-Use the same full 3:2 drawing on white in both themes. For the FLS closing section, the archive mask lets the studio blue show around F2 while preserving the white shirt and boxes. Use #0432FF and #FF4B23 for the studio.
+Use the same full 3:2 drawing on white in both gallery themes. On a coloured page, mask the paper outside the subject. In 02 on the homepage, the background shows through the ring while the shirt and hands stay white. For the FLS closing section, the archive mask lets the studio blue show around F2 while preserving the white shirt and boxes. Use #0432FF and #FF4B23 for the studio.
 
 ## Decide what to redraw
 

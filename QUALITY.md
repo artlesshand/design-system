@@ -29,7 +29,7 @@ Use `npm run test:browser -- --project=webkit-phone-dark -g 'art direction'` to 
 
 [Playwright](playwright.config.cjs) runs Chromium and WebKit with a 1440 × 960 desktop and a 390 × 820 touch viewport, each in light and dark mode. Layout checks add 320 and 768 pixels. The [landing checks](tests/consistency.spec.cjs) also verify the full artwork at 741 pixels, just above the layout change.
 
-The illustration checks cover all 181 approved files, library search, keyboard navigation, series, guides, thumbnails and the full-size view. They verify checksums, exports and image selection across themes. Check the gesture, points of support and alignment by eye using the [illustration review](ILLUSTRATION-REVIEW.md).
+The illustration checks cover all 201 approved files, library search, keyboard navigation, series, guides, thumbnails and the full-size view. They verify checksums, exports and image selection across themes. Check the gesture, points of support and alignment by eye using the [illustration review](ILLUSTRATION-REVIEW.md).
 
 The suite checks the landing page, ten guide chapters and the standalone previews with axe. [Browser fixtures](tests/fixtures.cjs) surface uncaught exceptions, console errors and HTTP failures. The interaction tests cover the embedded catalogue as well. Mobile runs use browser emulation. Review changed artwork, actual device input, screen reader output and printed page breaks separately when relevant. Automated checks cannot judge those reliably.
 

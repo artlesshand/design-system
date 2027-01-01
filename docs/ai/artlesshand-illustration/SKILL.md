@@ -104,7 +104,7 @@ Deliver the requested art with concise alt text describing the action. For revie
 
 ## Compare a technique
 
-Choose a study from the [catalogue of 181 approved illustrations](references/illustrations.md). Each entry links to one full-resolution drawing. Compare the specific decision you need, then return to your brief.
+Choose a study from the [catalogue of 201 approved illustrations](references/illustrations.md). Each entry links to one full-resolution drawing. Compare the specific decision you need, then return to your brief.
 
 | Decision | Studies | Where to look |
 | --- | --- | --- |

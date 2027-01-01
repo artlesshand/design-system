@@ -647,6 +647,66 @@
     "177": {
       "light": "https://artlesshand.github.io/design-system/assets/illustrations/177-the-runway.webp"
     },
+    "178": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/178-the-perfumer.webp"
+    },
+    "179": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/179-last-pin.webp"
+    },
+    "180": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/180-on-the-rim.webp"
+    },
+    "181": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/181-eye-level.webp"
+    },
+    "182": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/182-still-wet.webp"
+    },
+    "183": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/183-unmasked.webp"
+    },
+    "184": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/184-the-baton.webp"
+    },
+    "185": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/185-first-light.webp"
+    },
+    "186": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/186-rehearsal.webp"
+    },
+    "187": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/187-the-handover.webp"
+    },
+    "188": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/188-the-regular.webp"
+    },
+    "189": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/189-the-perfect-arc.webp"
+    },
+    "190": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/190-the-pitch.webp"
+    },
+    "191": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/191-in-the-air.webp"
+    },
+    "192": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/192-the-last-word.webp"
+    },
+    "193": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/193-glasshouse.webp"
+    },
+    "194": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/194-the-sound-of-blue.webp"
+    },
+    "195": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/195-between-stops.webp"
+    },
+    "196": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/196-two-shadows.webp"
+    },
+    "197": {
+      "light": "https://artlesshand.github.io/design-system/assets/illustrations/197-last-train.webp"
+    },
     "F1": {
       "light": "https://artlesshand.github.io/design-system/assets/illustrations/F1-surveying.webp"
     },
@@ -3149,6 +3209,286 @@
         990
       ],
       "sha256": "808561d58476bc763b2f140fc7800a678bfc29376314a20bd33e12fba42a60df"
+    },
+    {
+      "id": "178",
+      "name": "The perfumer",
+      "series": "After hours",
+      "file": "178-the-perfumer.webp",
+      "alt": "A perfumer in a sharply tailored blue wrap dress presents a black perfume bottle on her open left palm. Her right hand rests inside her pocket.",
+      "bounds": [
+        505,
+        15,
+        520,
+        994
+      ],
+      "sha256": "f79564d2f8b70d7eab6901c2a16fbc7d0753099c0ef574c46ae29a8982197d6a"
+    },
+    {
+      "id": "179",
+      "name": "Last pin",
+      "series": "Games",
+      "file": "179-last-pin.webp",
+      "alt": "A bowler steadies a black ball as she sights the last pin.",
+      "bounds": [
+        268,
+        37,
+        1048,
+        957
+      ],
+      "sha256": "7b970d6d942f7ea057e69b996d0c84709d05a6b4ba6b95a5725611543273a779"
+    },
+    {
+      "id": "180",
+      "name": "On the rim",
+      "series": "After hours",
+      "file": "180-on-the-rim.webp",
+      "alt": "A waiter balances a blue teapot on a tray at shoulder height.",
+      "bounds": [
+        516,
+        17,
+        541,
+        987
+      ],
+      "sha256": "de08abe97ceff8cfb819985163526c30ea1698a7c655c451e16dea83539f0d81"
+    },
+    {
+      "id": "181",
+      "name": "Eye level",
+      "series": "AI",
+      "file": "181-eye-level.webp",
+      "alt": "A designer in a blue blouse meets the camera of a wheeled robot at eye level.",
+      "bounds": [
+        469,
+        30,
+        609,
+        964
+      ],
+      "sha256": "0887f48b7e217a1c5222f7fc0bff2489348d1be87abb31c0ecee1148cd33c672"
+    },
+    {
+      "id": "182",
+      "name": "Still wet",
+      "series": "Studio",
+      "file": "182-still-wet.webp",
+      "alt": "A photographer clips a blue mountain print to a line.",
+      "bounds": [
+        205,
+        19,
+        998,
+        971
+      ],
+      "sha256": "ea08bcd938634b3d5a5ce8a5c6b79e40e1e25bb676f1bce7224d963002b2d46f"
+    },
+    {
+      "id": "183",
+      "name": "Unmasked",
+      "series": "Europe",
+      "file": "183-unmasked.webp",
+      "alt": "At a masquerade, a woman holds up a blue mask. Her fitted black cocktail dress has a diagonal hem that echoes the one-shoulder neckline.",
+      "bounds": [
+        595,
+        19,
+        422,
+        982
+      ],
+      "sha256": "cb8ce19ac8bbe23ec03875883b43eb75fd724987fc1050742df70c5aa03eb363"
+    },
+    {
+      "id": "184",
+      "name": "The baton",
+      "series": "After hours",
+      "file": "184-the-baton.webp",
+      "alt": "A conductor raises a baton above an open score.",
+      "bounds": [
+        387,
+        22,
+        721,
+        975
+      ],
+      "sha256": "9a2ae57493cd042e9e0ee75a43aaddf56e0ff4c6ad0d9a705b2622bf6a8a82cc"
+    },
+    {
+      "id": "185",
+      "name": "First light",
+      "series": "UAE",
+      "file": "185-first-light.webp",
+      "alt": "A man in a white kandura steadies a hanging blue lantern.",
+      "bounds": [
+        431,
+        21,
+        603,
+        976
+      ],
+      "sha256": "97ae139fb11b85628df83160d6e0911e3117f416ecdd5e29036ef958e5b24a32"
+    },
+    {
+      "id": "186",
+      "name": "Rehearsal",
+      "series": "Studio",
+      "file": "186-rehearsal.webp",
+      "alt": "A dancer extends her foot while resting one hand on a barre.",
+      "bounds": [
+        279,
+        23,
+        979,
+        967
+      ],
+      "sha256": "7a8aa017b134fef35ee50295b607b9c6b4be26a762e209d65a7e8bbc6c1a7375"
+    },
+    {
+      "id": "187",
+      "name": "The handover",
+      "series": "Customer experience",
+      "file": "187-the-handover.webp",
+      "alt": "A hotel attendant offers a key card to a guest in a blue dress.",
+      "bounds": [
+        281,
+        21,
+        947,
+        975
+      ],
+      "sha256": "91b50db26bb65e604f92846a812f61c8fe299e1f54976b413917654b3510549d"
+    },
+    {
+      "id": "188",
+      "name": "The regular",
+      "series": "Everyday life",
+      "file": "188-the-regular.webp",
+      "alt": "A man seated on a blue block looks down at a cat gazing up at him.",
+      "bounds": [
+        227,
+        38,
+        1061,
+        953
+      ],
+      "sha256": "bc2d688a5680c6f4c941e7f0cc56ca07081be6886584188cded2c6dbabd06298"
+    },
+    {
+      "id": "189",
+      "name": "The perfect arc",
+      "series": "Design",
+      "file": "189-the-perfect-arc.webp",
+      "alt": "A designer touches the rim of a bowl holding an orange sphere.",
+      "bounds": [
+        338,
+        32,
+        764,
+        962
+      ],
+      "sha256": "5583ab1439ecb5de9d4ea9ce7e77020e863c5ecc2dfef315c016cedb93229a95"
+    },
+    {
+      "id": "190",
+      "name": "The pitch",
+      "series": "Consultancy",
+      "file": "190-the-pitch.webp",
+      "alt": "A consultant tosses an orange ball to his colleague in a blue suit.",
+      "bounds": [
+        135,
+        37,
+        1218,
+        963
+      ],
+      "sha256": "d8a8d00c0fa6bd605fb163c867dff846ae35272af0b33a2ce516b91908da23fa"
+    },
+    {
+      "id": "191",
+      "name": "In the air",
+      "series": "Games",
+      "file": "191-in-the-air.webp",
+      "alt": "A badminton player lunges for a shuttlecock.",
+      "bounds": [
+        48,
+        131,
+        1430,
+        803
+      ],
+      "sha256": "33fb54a4a4e29847f7f0c81afcd5c7b0b3204c6a31f5c3111f1ec73452cdde36"
+    },
+    {
+      "id": "192",
+      "name": "The last word",
+      "series": "Executive",
+      "file": "192-the-last-word.webp",
+      "alt": "A woman in a black suit presses an orange button on a blue pedestal.",
+      "bounds": [
+        473,
+        25,
+        594,
+        965
+      ],
+      "sha256": "fbde0d3f3722910ed3291b75fd152f37d29b0856f5d700f49b54e04d42abae02"
+    },
+    {
+      "id": "193",
+      "name": "Glasshouse",
+      "series": "Everyday life",
+      "file": "193-glasshouse.webp",
+      "alt": "A woman waters a small potted citrus tree.",
+      "bounds": [
+        331,
+        22,
+        862,
+        978
+      ],
+      "sha256": "b3aac6ceff286c7cc7231b64f7873ff5488dfb3e70be3891c9be83512c4afe57"
+    },
+    {
+      "id": "194",
+      "name": "The sound of blue",
+      "series": "After hours",
+      "file": "194-the-sound-of-blue.webp",
+      "alt": "A singer leans toward a blue microphone with his eyes closed.",
+      "bounds": [
+        521,
+        18,
+        425,
+        975
+      ],
+      "sha256": "da1aa70b8bcd8e64233ac56a6aa402323861752f2b4a910fd8f698ec5ee18388"
+    },
+    {
+      "id": "195",
+      "name": "Between stops",
+      "series": "Europe",
+      "file": "195-between-stops.webp",
+      "alt": "A woman with a ticket waits beside the entrance to an underground station.",
+      "bounds": [
+        245,
+        23,
+        1030,
+        977
+      ],
+      "sha256": "836d545fc71ba755428cdfb87be13fcbc7f8ca75ea2567e1fce3a23253cc53e8"
+    },
+    {
+      "id": "196",
+      "name": "Two shadows",
+      "series": "Design",
+      "file": "196-two-shadows.webp",
+      "alt": "A woman carrying a clutch studies a framed portrait of her double.",
+      "bounds": [
+        470,
+        29,
+        607,
+        966
+      ],
+      "sha256": "81ec8f0b85d19e8303595854cd00a8c3cbea243992842f90897dfa1b0a883e8f"
+    },
+    {
+      "id": "197",
+      "name": "Last train",
+      "series": "After hours",
+      "file": "197-last-train.webp",
+      "alt": "A woman leans in to kiss a traveler holding a briefcase.",
+      "bounds": [
+        404,
+        21,
+        682,
+        981
+      ],
+      "sha256": "32b71e7282d1d6e958098727131e2b67dafd3681e5d674a17cde1e21925ddc91"
     },
     {
       "id": "F1",

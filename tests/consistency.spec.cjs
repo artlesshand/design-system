@@ -164,6 +164,10 @@ test("art direction · series, search and composition guides", async ({
   await expect(cards).toHaveText(["161 · The catch"]);
   await search.fill("177");
   await expect(cards).toHaveText(["177 · The runway"]);
+  await search.fill("183");
+  await expect(cards).toHaveText(["183 · Unmasked"]);
+  await search.fill("197");
+  await expect(cards).toHaveText(["197 · Last train"]);
   await search.fill("77");
   await expect(cards).toHaveCount(0);
   await expect(page.locator("#art-count")).toContainText("No matches");
@@ -249,6 +253,23 @@ test("landing · both figures and the full ring fit on the page", async ({
   await page.goto("/");
   const feature = page.locator(".drawing-story .feature"),
     image = feature.locator("img");
+  await expect(image).toHaveCSS("mask-image", /carrying-the-circle-mask\.svg/);
+  const opacity = await image.evaluate(async (img) => {
+    const mask = new Image();
+    mask.src = getComputedStyle(img).maskImage.match(/url\("([^"]+)"\)/)[1];
+    await mask.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = mask.naturalWidth;
+    canvas.height = mask.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(mask, 0, 0);
+    const alpha = (x, y) => ctx.getImageData(x, y, 1, 1).data[3];
+    return {
+      paper: [alpha(10, 10), alpha(755, 410), alpha(750, 800)],
+      ink: [alpha(485, 370), alpha(590, 410), alpha(988, 340)],
+    };
+  });
+  expect(opacity).toEqual({ paper: [0, 0, 0], ink: [255, 255, 255] });
   for (const width of isMobile ? [320, 390] : [741, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await image.scrollIntoViewIfNeeded();

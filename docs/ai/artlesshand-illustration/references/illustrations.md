@@ -180,6 +180,26 @@
 | [175 · Milan stopover](../../../assets/illustrations/175-milan-stopover.webp) | Europe | A woman in sunglasses and a silk scarf pauses astride a blue scooter. |
 | [176 · Venetian crossing](../../../assets/illustrations/176-venetian-crossing.webp) | Europe | A gondolier propels a black gondola with a single long oar. |
 | [177 · The runway](../../../assets/illustrations/177-the-runway.webp) | Modeling | A runway model walks straight toward the viewer in a white bikini with cobalt trim. |
+| [178 · The perfumer](../../../assets/illustrations/178-the-perfumer.webp) | After hours | A perfumer in a sharply tailored blue wrap dress presents a black perfume bottle on her open left palm. Her right hand rests inside her pocket. |
+| [179 · Last pin](../../../assets/illustrations/179-last-pin.webp) | Games | A bowler steadies a black ball as she sights the last pin. |
+| [180 · On the rim](../../../assets/illustrations/180-on-the-rim.webp) | After hours | A waiter balances a blue teapot on a tray at shoulder height. |
+| [181 · Eye level](../../../assets/illustrations/181-eye-level.webp) | AI | A designer in a blue blouse meets the camera of a wheeled robot at eye level. |
+| [182 · Still wet](../../../assets/illustrations/182-still-wet.webp) | Studio | A photographer clips a blue mountain print to a line. |
+| [183 · Unmasked](../../../assets/illustrations/183-unmasked.webp) | Europe | At a masquerade, a woman holds up a blue mask. Her fitted black cocktail dress has a diagonal hem that echoes the one-shoulder neckline. |
+| [184 · The baton](../../../assets/illustrations/184-the-baton.webp) | After hours | A conductor raises a baton above an open score. |
+| [185 · First light](../../../assets/illustrations/185-first-light.webp) | UAE | A man in a white kandura steadies a hanging blue lantern. |
+| [186 · Rehearsal](../../../assets/illustrations/186-rehearsal.webp) | Studio | A dancer extends her foot while resting one hand on a barre. |
+| [187 · The handover](../../../assets/illustrations/187-the-handover.webp) | Customer experience | A hotel attendant offers a key card to a guest in a blue dress. |
+| [188 · The regular](../../../assets/illustrations/188-the-regular.webp) | Everyday life | A man seated on a blue block looks down at a cat gazing up at him. |
+| [189 · The perfect arc](../../../assets/illustrations/189-the-perfect-arc.webp) | Design | A designer touches the rim of a bowl holding an orange sphere. |
+| [190 · The pitch](../../../assets/illustrations/190-the-pitch.webp) | Consultancy | A consultant tosses an orange ball to his colleague in a blue suit. |
+| [191 · In the air](../../../assets/illustrations/191-in-the-air.webp) | Games | A badminton player lunges for a shuttlecock. |
+| [192 · The last word](../../../assets/illustrations/192-the-last-word.webp) | Executive | A woman in a black suit presses an orange button on a blue pedestal. |
+| [193 · Glasshouse](../../../assets/illustrations/193-glasshouse.webp) | Everyday life | A woman waters a small potted citrus tree. |
+| [194 · The sound of blue](../../../assets/illustrations/194-the-sound-of-blue.webp) | After hours | A singer leans toward a blue microphone with his eyes closed. |
+| [195 · Between stops](../../../assets/illustrations/195-between-stops.webp) | Europe | A woman with a ticket waits beside the entrance to an underground station. |
+| [196 · Two shadows](../../../assets/illustrations/196-two-shadows.webp) | Design | A woman carrying a clutch studies a framed portrait of her double. |
+| [197 · Last train](../../../assets/illustrations/197-last-train.webp) | After hours | A woman leans in to kiss a traveler holding a briefcase. |
 | [F1 · Surveying](../../../assets/illustrations/F1-surveying.webp) | FLS | A surveyor adjusts the orange knob of a tripod-mounted level. |
 | [F2 · Archive boxes](../../../assets/illustrations/F2-archive-boxes.webp) | FLS | An archivist places a labeled white box on another box. |
 | [F3 · Planning](../../../assets/illustrations/F3-planning.webp) | FLS | An architect holds a clipped floor plan open with both hands. |

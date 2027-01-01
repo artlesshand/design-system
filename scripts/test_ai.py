@@ -212,12 +212,12 @@ class AgentResources(unittest.TestCase):
         index = json.loads((AI / "manifest.json").read_text())
         self.assertIn("fls", index["views"])
         catalogue = json.loads((ROOT / "illustrations.json").read_text())
-        ids = [f"{i:02}" for i in range(1, 178) if i != 77]
+        ids = [f"{i:02}" for i in range(1, 198) if i != 77]
         ids.insert(ids.index("86") + 1, "86B")
         at = ids.index("121")
         ids[at:at + 1] = ["121A", "121B"]
         ids.extend(["F1", "F2", "F3"])
-        self.assertEqual(len(ids), 181)
+        self.assertEqual(len(ids), 201)
         self.assertEqual([item["id"] for item in catalogue], ids)
         self.assertEqual(index["illustrationCatalogue"], catalogue)
         self.assertEqual(list(index["illustrations"]), ids)

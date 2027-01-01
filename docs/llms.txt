@@ -15,7 +15,7 @@
 - [Working paper](https://artlesshand.github.io/design-system/assets/working-paper.docx): Editable DOCX.
 - [Proposal](https://artlesshand.github.io/design-system/assets/proposal.docx): Editable DOCX.
 - [Illustration notes](https://artlesshand.github.io/design-system/assets/art-direction.md): Gesture, colour and framing on white paper.
-- [Illustration catalogue](https://artlesshand.github.io/design-system/ai/artlesshand-illustration/references/illustrations.md): All 181 drawings by number and series.
+- [Illustration catalogue](https://artlesshand.github.io/design-system/ai/artlesshand-illustration/references/illustrations.md): All 201 drawings by number and series.
 - [FLS buttons](https://artlesshand.github.io/design-system/assets/fls-buttons.css): Studio action styles and interaction states.
 - [FLS closing section](https://artlesshand.github.io/design-system/guide.html#fls-closing): A short question, one action and a transparent figure on studio blue.
 

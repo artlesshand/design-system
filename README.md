@@ -36,7 +36,7 @@ Rebuild after changing tokens, guide text, previews or skills with `python3 scri
 - **Foundations** — Download the [signature](docs/assets/farzan-balkani.svg), copy colour values, check link contrast, and typeset a sample.
 - **Components** — The [component library](https://artlesshand.github.io/design-system/components.html) has its own page. Switch examples with Back and Forward. Drafts and filters last until reload. Phones use the available width. Wider screens offer size presets that fit. Expand an example in place and press Escape to return. Try the [form controls](https://artlesshand.github.io/design-system/components.html?view=fields), [project tracker](https://artlesshand.github.io/design-system/components.html?view=data) and [mobile navigation](https://artlesshand.github.io/design-system/components.html?view=mobile).
 - **Templates** — Compare the [homepage](https://artlesshand.github.io/design-system/library.html?view=home), [case study](https://artlesshand.github.io/design-system/library.html?view=case) and [documents](https://artlesshand.github.io/design-system/guide.html#documents). Open the editable [working paper](docs/assets/working-paper.docx) or [proposal](docs/assets/proposal.docx) in Word or Google Docs. See the [typesetting guide](docs/assets/documents.md). Both examples use fictional content.
-- **Illustrations** — Browse [181 drawings](https://artlesshand.github.io/design-system/guide.html#illustrations) by number, title, action or series. Use the [local catalogue](.agents/skills/artlesshand-illustration/references/illustrations.md) and [art direction notes](docs/assets/art-direction.md) offline.
+- **Illustrations** — Browse [201 drawings](https://artlesshand.github.io/design-system/guide.html#illustrations) by number, title, action or series. Use the [local catalogue](.agents/skills/artlesshand-illustration/references/illustrations.md) and [art direction notes](docs/assets/art-direction.md) offline.
 
 Forms and data controls run locally as demonstrations. The theme follows the system preference until you choose one. The browser remembers that choice.
 
@@ -44,7 +44,7 @@ Forms and data controls run locally as demonstrations. The theme follows the sys
 
 Roboto Serif carries headlines and editorial emphasis. Open Sans handles interface copy and controls. Both document examples use Roboto Serif throughout. Spacing starts at 4px. Press feedback is immediate. Colour settles in 100ms, selection in 180ms and an entrance in 220ms, with reduced motion support.
 
-Keep signature blue for graphic shapes and primary actions. Use the link token for text so links stay legible on dark paper. Orange marks a small detail. In the illustrations, give each scene one clear gesture, preserve natural hands and use a few angular changes in fabric to suggest movement. The 181 AI-generated illustrations keep their white paper in both interface themes.
+Keep signature blue for graphic shapes and primary actions. Use the link token for text so links stay legible on dark paper. Orange marks a small detail. In the illustrations, give each scene one clear gesture, preserve natural hands and use a few angular changes in fabric to suggest movement. The 201 AI-generated illustrations keep their white paper in both gallery themes. On the homepage a mask lets the grey background show through the ring in study 02.
 
 ## Use the tokens
 

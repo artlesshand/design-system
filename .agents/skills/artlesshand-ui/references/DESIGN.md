@@ -378,7 +378,7 @@ Start with Artless System for personal work. Choose **FLS** for Fractured Light 
 
 White paper, near-black ink and saturated blue. Blue marks a decision, a link, a selected item or the largest coloured plane in a drawing. The orange detail should fit under a fingertip. Use it for a full stop or a piece of tape. Error messages have their own ink and plain-language text.
 
-Use the light or dark group as a complete set. Use **link** on **paper** for interactive text and focus. Keep **signature** for filled graphic shapes and white-on-blue actions. A dark page uses lighter link text. Keep the same illustration on white paper in both themes. Never invert the drawing. Use **field** for text entry and **control** for unselected checkboxes and radio buttons.
+Use the light or dark group as a complete set. Use **link** on **paper** for interactive text and focus. Keep **signature** for filled graphic shapes and white-on-blue actions. A dark page uses lighter link text. Keep the same white paper in both themes for gallery studies. Never invert the drawing. Use **field** for text entry and **control** for unselected checkboxes and radio buttons.
 
 FLS uses the studio blue and warmer orange under **fls**. Printed panels keep their white paper in both themes. The illustrated closing section uses a transparent figure on studio blue. The [FLS comparison](https://artlesshand.github.io/design-system/guide.html#fls) shows the same words in both identities.
 
@@ -432,7 +432,7 @@ The [FLS buttons](https://artlesshand.github.io/design-system/guide.html#fls-but
 
 #### Read the approved drawings
 
-The 181 studies give the figure height and leave space beside it. The marks typically span about nine tenths of the page height and two thirds of its width. Let the action set the margins. In 24 a very small lighthouse holds the far side of the page. In 86B the figure and rose need only a narrow central strip.
+The 201 studies give the figure height and leave space beside it. The marks typically span about nine tenths of the page height and two thirds of its width. Let the action set the margins. In 24 a very small lighthouse holds the far side of the page. In 86B the figure and rose need only a narrow central strip.
 
 Look for contrasts in the pose. In 98 one arm takes weight while the other rests on the hip. The tied shirt and the hair respond to the fan. In 106 the short blue dress keeps the dancers’ long opposing steps visible. In 97 the sweep of the train carries the movement. Fit the cut to the gesture and preserve the natural width of the waist, thigh and calf.
 
@@ -481,11 +481,11 @@ Read both arms independently. In a carrying pose, centre the load over the open 
 
 #### Library and checks
 
-Use the [illustration library](https://artlesshand.github.io/design-system/guide.html#illustrations) for finished artwork. Each study has one approved 1536 × 1024 drawing. Keep the full frame and white paper in both interface themes. In the FLS closing section the page masks the paper around the archivist in F2 so the blue field surrounds the figure. Use studio blue `#0432FF` and orange `#FF4B23` for FLS.
+Use the [illustration library](https://artlesshand.github.io/design-system/guide.html#illustrations) for finished artwork. Each study has one approved 1536 × 1024 drawing. Keep the full frame and white paper in the gallery. For artwork placed directly on a coloured section, mask the surrounding paper and open gaps while preserving white details inside the figures. Study 02 on the homepage lets the grey background show through the ring. In the FLS closing section the page masks the paper around the archivist in F2 so the blue field surrounds the figure. Use studio blue `#0432FF` and orange `#FF4B23` for FLS.
 
 At 144px wide, name the action and locate the support. If either is unclear, change the silhouette or open a gap. At full size trace each finger to the wrist and each tool to its contact. Check the actual phone layout with the complete gesture in view. Use a deliberate close study when the grip itself is the subject. Crop through a forearm or surface, clear of joints, contact and fingertips. Write alt text that names the action.
 
-The library contains 181 drawings across 18 series, including Studio, After hours, AI, Customer experience, Games, UAE, Europe and FLS. Search by number, title or action. Guides mark the limits of the ink against the centre of the page. Use the [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md) to compare gestures across settings.
+The library contains 201 drawings across 18 series, including Studio, After hours, AI, Customer experience, Games, UAE, Europe and FLS. Search by number, title or action. Guides mark the limits of the ink against the centre of the page. Use the [art direction notes](https://artlesshand.github.io/design-system/assets/art-direction.md) to compare gestures across settings.
 
 ## Icons
 

@@ -166,6 +166,11 @@
   width: 100%;
   margin-block: 32px;
 }
+/* Only the outer paper and the opening in study 02 should show the page. */
+.drawing-story img[src$="/02-carrying-the-circle.webp"] {
+  background: transparent;
+  mask: url("assets/carrying-the-circle-mask.svg") center / contain no-repeat;
+}
 .studio-story .spread {
   padding-block: var(--spread-gap);
   grid-template-columns: 40% minmax(0, 1fr);
